@@ -637,7 +637,7 @@
     }
 
     // Target beside live pointer, clamped safely inside viewport
-    var targetX = Math.max(16, Math.min(window.innerWidth - 118, lastX - 58));
+    var targetX = Math.max(118, Math.min(window.innerWidth - 238, lastX - 58));
     var targetY = Math.max(118, Math.min(window.innerHeight - 92, lastY - 34));
 
     leapTo(targetX, targetY, 540, function () {
