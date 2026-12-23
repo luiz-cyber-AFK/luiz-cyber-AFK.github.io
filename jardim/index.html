@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var m="manha";try{var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}catch(e){}document.documentElement.setAttribute("data-sky",m);var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo")?p:"home";document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>O Jardim que Fica — Capítulo III · Um Jardim para Dois</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+/* ---------- Chapter III: Cotton Watercolor-Paper Edition (scoped to /jardim/) ---------- */
+:root{
+  --paper:#f5f1e8;
+  --paper-warm:#efe7d8;
+  --paper-card:rgba(250,247,240,.92);
+  --well:#ece5d8;
+  --well-border:rgba(60,48,32,.14);
+  --lid-top:#efe7d7;
+  --lid-bot:#dfd2bc;
+  --bg:#f5f1e8;
+  --bg2:#efe9dd;
+  --ink:#24211d;
+  --ink2:#3d362e;
+  --mute:#5d5346;
+  --gold:#9a5512;
+  --gold2:#b45309;
+  --aqua:#1f5673;
+  --line:rgba(60,48,32,.14);
+}
+[hidden]{display:none!important}
+html,body{background:var(--paper)!important;color:var(--ink)!important;overflow-x:clip}
+body.warm{--paper:#efe7d8;--bg:#efe7d8;--well:#e6dccb;--lid-top:#e8decb;--lid-bot:#d7c7ad;background:var(--paper-warm)!important}
+body.warm .art-plate{background:var(--paper-warm)}
+
+/* Subtle cotton watercolor-paper grain overlay */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+}
+#dust{opacity:.55}
+.progress{background:linear-gradient(90deg,var(--aqua),var(--gold2))!important;opacity:.75}
+
+/* Topbar */
+.bar.solid,.bar.wip{
+  background:rgba(245,241,232,.90)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)!important;
+  color:var(--ink)!important;
+}
+body.warm .bar.wip{background:rgba(239,231,216,.92)!important}
+.bar .books a{color:var(--ink2)!important;border-color:transparent!important}
+.bar .books a:hover{color:var(--gold2)!important;background:rgba(154,85,18,.07)!important}
+.bar .books a.here{
+  color:#7c3f0a!important;background:rgba(154,85,18,.12)!important;
+  border:1px solid rgba(154,85,18,.28)!important;
+}
+.bar{max-width:100vw;box-sizing:border-box}
+.bar-r{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+.bar .btn,.bar button{
+  color:var(--ink2)!important;border:1px solid rgba(60,48,32,.22)!important;
+  background:rgba(255,253,248,.72)!important;border-radius:999px!important;
+  padding:.34rem .72rem!important;font-size:.7rem!important;letter-spacing:.12em!important;
+  text-transform:uppercase!important;line-height:1.2!important;
+}
+.bar .btn:hover,.bar button:hover{
+  color:var(--gold2)!important;border-color:rgba(154,85,18,.45)!important;
+  background:rgba(154,85,18,.09)!important;
+}
+.wip-pill{
+  display:inline-flex;align-items:center;gap:.4rem;font-family:var(--sans);font-size:.64rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  border:1px dashed rgba(154,85,18,.45);border-radius:999px;padding:.3rem .7rem;white-space:nowrap;
+  background:rgba(154,85,18,.06);
+}
+.wip-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+#lockBtn{white-space:nowrap}
+
+/* Drawer */
+.drawer{background:var(--paper)!important;color:var(--ink)!important;border-left:1px solid var(--line)!important;box-shadow:-20px 0 60px rgba(36,33,29,.12)!important}
+.drawer h2{color:var(--gold)!important;border-bottom:1px solid var(--line)!important}
+.drawer a{color:var(--ink2)!important}
+.drawer a:hover,.drawer a.here{color:var(--gold2)!important}
+.drawer .close{color:var(--ink2)!important;border-color:var(--line)!important}
+.scrim{background:rgba(36,33,29,.28)!important}
+
+/* Gate (illustrated cotton-paper manuscript cover) */
+.gate{
+  position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:6rem 1rem 3rem;
+  overflow:hidden;
+}
+.gate::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url('../assets/img/cap3/01-cone-de-luz-raizes.webp') center 45%/min(1200px,96vw) auto no-repeat;
+  mix-blend-mode:multiply;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 48%,#000 35%,transparent 85%);
+  mask-image:radial-gradient(ellipse 68% 64% at 50% 48%,#000 35%,transparent 85%);
+}
+.gate-card{
+  position:relative;z-index:1;width:min(420px,94vw);text-align:center;padding:2.6rem 2rem 2.2rem;
+  border-radius:16px;border:1px solid rgba(60,48,32,.18);
+  background:var(--paper-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 24px 64px rgba(45,35,20,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.gate-lock{
+  width:52px;height:52px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(154,85,18,.28);color:var(--gold);background:rgba(154,85,18,.07);
+}
+.gate-lock svg{width:24px;height:24px}
+.gate-badge{display:inline-block;margin-bottom:1rem}
+.gate-card h1{font-weight:360;font-size:clamp(2rem,6vw,2.6rem);line-height:1.05;margin:0 0 .6rem;color:var(--ink)}
+.gate-card .gate-sub{font-family:var(--sans);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:0 0 1.8rem}
+.gate-form{display:grid;gap:.8rem}
+.gate-form label{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);text-align:left}
+.gate-form input{
+  width:100%;font-family:var(--mono);font-size:1.3rem;letter-spacing:.4em;text-align:center;
+  color:var(--ink);background:rgba(255,253,248,.9);border:1px solid rgba(60,48,32,.22);
+  border-radius:10px;padding:.75rem .8rem;outline:none;transition:border-color .25s,box-shadow .25s;
+}
+.gate-form input:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(31,86,115,.14)}
+.gate-form button{
+  font-family:var(--sans);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#fcfaf5;background:linear-gradient(180deg,var(--gold2),var(--gold));border:none;
+  border-radius:999px;padding:.78rem 1rem;cursor:pointer;transition:filter .2s,transform .2s;
+}
+.gate-form button:hover{filter:brightness(1.07)}
+.gate-err{min-height:1.4em;margin:.9rem 0 0;font-family:var(--sans);font-size:.85rem;color:#b91c1c}
+.gate-card.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.gate-back{display:inline-block;margin-top:1.2rem;font-family:var(--sans);font-size:.74rem;letter-spacing:.1em;color:var(--mute);text-decoration:none}
+.gate-back:hover{color:var(--gold2)}
+
+/* Main content layout */
+.wip-main{position:relative;max-width:1480px;margin:0 auto;padding:clamp(5.6rem,10vh,7.2rem) clamp(1rem,3vw,2.6rem) 4rem;box-sizing:border-box}
+.wip-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 1.5rem;margin-bottom:1.8rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.wip-top h2{font-weight:360;font-size:clamp(1.6rem,3vw,2.3rem);margin:.4rem 0 0;line-height:1.1;color:var(--ink)}
+.wip-top h2 em{color:var(--gold2);font-style:italic}
+/* Interactive hand-drawn ink & watercolor eye selector */
+.eye-selector{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  user-select:none;-webkit-user-select:none;
+}
+.eye-pair{
+  display:flex;align-items:flex-start;gap:1.15rem;
+}
+.eye-btn{
+  display:flex;flex-direction:column;align-items:center;gap:.22rem;
+  padding:.3rem .45rem .25rem;border-radius:14px;cursor:grab;
+  touch-action:none;outline:none;transition:background .2s,box-shadow .2s;
+  background:transparent;border:1px solid transparent;
+}
+.eye-btn:hover{background:rgba(154,85,18,.045)}
+.eye-btn.dragging{cursor:grabbing;background:rgba(154,85,18,.07)}
+.eye-btn[data-eye="left"]:focus-visible{box-shadow:0 0 0 2.5px rgba(154,85,18,.55);border-color:rgba(154,85,18,.35)}
+.eye-btn[data-eye="right"]:focus-visible{box-shadow:0 0 0 2.5px rgba(31,86,115,.55);border-color:rgba(31,86,115,.35)}
+.eye-svg{
+  width:78px;height:48px;display:block;overflow:visible;
+  filter:drop-shadow(0 1px 0 rgba(255,253,248,.8));
+}
+.eye-lid-fill{fill:url(#lidGrad)}
+.eye-lbl{
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink2);font-weight:500;transition:color .2s,opacity .2s;
+}
+.eye-btn.is-closed .eye-lbl{color:var(--mute);opacity:.68;text-decoration:line-through;text-decoration-color:rgba(93,83,70,.45)}
+.eye-btn[data-eye="left"]:not(.is-closed) .eye-lbl{color:var(--gold)}
+.eye-btn[data-eye="right"]:not(.is-closed) .eye-lbl{color:var(--aqua)}
+.eye-meta{
+  display:flex;align-items:center;gap:.55rem;font-family:var(--sans);font-size:.68rem;color:var(--mute);
+}
+.eye-mode{
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600;
+  padding:.14rem .55rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,248,.68);
+}
+.eye-hint{font-family:var(--serif);font-style:italic;font-size:.82rem;color:var(--mute)}
+.col-story,.col-spec{transition:opacity .12s linear}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(1.4rem,2.8vw,2.8rem);align-items:start}
+.cols.only-story{grid-template-columns:minmax(0,780px);justify-content:center}
+.cols.only-story .col-spec{display:none}
+.cols.only-spec{grid-template-columns:minmax(0,920px);justify-content:center}
+.cols.only-spec .col-story{display:none}
+
+/* Panels: open editorial cotton paper, NO dark card box */
+.panel{background:transparent;border:none;border-radius:0;min-width:0}
+.col-spec{border-left:1px solid var(--line);padding-left:clamp(1.2rem,2.4vw,2.4rem)}
+.cols.only-spec .col-spec{border-left:none;padding-left:0}
+.panel-tag{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.55rem 0 .7rem;margin-bottom:1.4rem;border-bottom:1px solid var(--line);
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+}
+.panel-tag b{color:var(--gold);font-weight:600}
+.panel-in{padding:0}
+
+/* Story column typography */
+.story .kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--aqua);margin:0 0 .5rem}
+.story h1{font-weight:340;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.02;margin:0 0 .9rem;color:var(--ink)}
+.story h1 em{color:var(--gold2);font-style:italic}
+.story .deck{font-size:1.12rem;line-height:1.65;color:var(--mute);font-style:italic;margin:0 0 2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.story h2{
+  font-weight:420;font-size:clamp(1.38rem,2.2vw,1.72rem);line-height:1.25;
+  margin:2.6rem 0 .95rem;color:var(--ink);scroll-margin-top:5.5rem;
+}
+.story h2 span{color:var(--gold);font-weight:500;margin-right:.2rem}
+.story p{font-size:1.08rem;line-height:1.82;color:var(--ink);margin:0 0 1.05rem}
+.story p strong{color:#171410;font-weight:600}
+.story p.fala{padding-left:1.05rem;border-left:2px solid rgba(154,85,18,.34);color:#2d2720}
+.story .pull-story{
+  margin:2.2rem 0 .6rem;padding:1.35rem 1.45rem;
+  border-left:3px solid var(--gold2);background:rgba(154,85,18,.06);border-radius:0 10px 10px 0;
+}
+.story .pull-story p{margin:0;font-style:italic;color:var(--ink2);font-size:1.08rem;line-height:1.78}
+
+/* Seamless watercolor plates: painted directly onto cotton paper */
+.art-plate{
+  margin:2rem 0 2.2rem;
+  padding:0;border:none;background:var(--paper);box-shadow:none;border-radius:0;isolation:isolate;
+}
+.art-plate img{
+  display:block;width:100%;height:auto;border:none;border-radius:0;box-shadow:none;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite:intersect;
+}
+.art-plate.bleed img{
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite:intersect;
+}
+.art-plate figcaption{
+  margin:.55rem .45rem 0;text-align:center;font-style:italic;
+  font-size:.88rem;line-height:1.5;color:#5c5347;
+}
+
+/* Technical specification column (parchment edition) */
+.spec h1{font-family:var(--sans);font-weight:600;font-size:clamp(1.18rem,1.9vw,1.42rem);line-height:1.35;margin:0 0 1.2rem;color:var(--ink)}
+.spec h2{
+  font-family:var(--sans);font-weight:650;font-size:1.02rem;letter-spacing:.04em;
+  color:var(--gold);margin:2.2rem 0 .85rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);
+  scroll-margin-top:5.5rem;
+}
+.spec h3{font-family:var(--sans);font-weight:600;font-size:.96rem;color:var(--aqua);margin:1.45rem 0 .55rem;line-height:1.35}
+.spec p,.spec li{font-family:var(--sans);font-size:.9rem;line-height:1.68;color:var(--ink2);margin:0 0 .7rem}
+.spec ul,.spec ol{padding-left:1.25rem;margin:0 0 .9rem}
+.spec li strong,.spec p strong{color:var(--ink)}
+.spec code{
+  font-family:var(--mono);font-size:.82em;color:#1f485e;
+  background:rgba(31,86,115,.08);padding:.1em .34em;border-radius:4px;
+}
+.spec pre code{background:transparent;padding:0;color:inherit;font-size:inherit}
+.spec .sec-rule{border:none;border-top:1px solid var(--line);margin:2rem 0}
+.spec .plane-note,.spec .axi-note,.spec .note-box{
+  margin:1rem 0 1.2rem;padding:.85rem 1rem;border-radius:8px;
+  border-left:3px solid var(--aqua);background:rgba(31,86,115,.06);
+  font-family:var(--sans);font-size:.86rem;line-height:1.62;color:var(--ink2);
+}
+.spec .plane-note strong,.spec .axi-note strong{color:var(--aqua)}
+.spec .codewrap{
+  margin:.9rem 0 1.1rem;border-radius:8px;border:1px solid var(--well-border);
+  background:var(--well);overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+}
+.spec .codewrap pre{
+  margin:0;padding:.95rem 1.05rem;font-family:var(--mono);font-size:.76rem;line-height:1.55;
+  color:#26211b;white-space:pre;
+}
+.spec pre:not(.codewrap pre){
+  margin:.9rem 0 1.1rem;padding:.95rem 1.05rem;border-radius:8px;border:1px solid var(--well-border);
+  background:var(--well);overflow-x:auto;font-family:var(--mono);font-size:.76rem;line-height:1.55;
+  color:#26211b;max-width:100%;
+}
+.spec .table-wrap{
+  margin:.95rem 0 1.25rem;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+  border-radius:8px;border:1px solid var(--well-border);background:rgba(255,253,248,.65);
+}
+.spec table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.83rem;line-height:1.5}
+.spec th,.spec td{padding:.58rem .72rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--ink2)}
+.spec th{background:var(--well);color:var(--ink);font-weight:600;white-space:nowrap}
+.spec tr:last-child td{border-bottom:none}
+.spec blockquote{
+  margin:1rem 0;padding:.75rem 1rem;border-left:3px solid var(--gold);
+  background:rgba(154,85,18,.06);border-radius:0 8px 8px 0;color:var(--ink2);
+}
+
+/* Footer */
+.wip-foot{
+  position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:1.6rem clamp(1rem,3vw,2.6rem) 3rem;
+  border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
+  font-family:var(--sans);font-size:.78rem;color:var(--mute);
+}
+.wip-foot a{color:var(--gold);text-decoration:none}
+.wip-foot a:hover{text-decoration:underline}
+
+/* Responsive */
+@media (max-width:1020px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .col-spec{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:2rem;margin-top:1rem}
+}
+.spec table{display:block;overflow-x:auto;max-width:100%}
+.spec .table-wrap table{display:table;width:100%}
+.spec pre{max-width:100%;box-sizing:border-box}
+@media (max-width:960px){
+  .bar .wip-pill{display:none!important}
+}
+@media (max-width:768px){
+  .wip-top{flex-direction:column;align-items:center;text-align:center}
+  .eye-selector{width:100%;align-items:center;margin-top:.2rem}
+}
+@media (max-width:640px){
+  .bar{padding:.5rem .5rem!important;gap:.28rem!important;flex-wrap:nowrap!important}
+  .bar-l{display:flex;align-items:center;min-width:0;flex:1 1 auto;overflow:hidden}
+  .bar .books{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:.12rem!important;max-width:100%}
+  .bar .books::-webkit-scrollbar{display:none}
+  .bar .books a{padding:.24rem .34rem!important;font-size:.58rem!important;letter-spacing:.05em!important;white-space:nowrap!important;flex-shrink:0!important}
+  .bar .books a .full{display:none!important}
+  .bar .books a .short{display:inline!important}
+  .bar-r{gap:.26rem!important}
+  .bar .btn,.bar button{padding:.25rem .44rem!important;font-size:.56rem!important;letter-spacing:.06em!important;white-space:nowrap!important}
+  #warm{display:none!important}
+  .eye-pair{gap:.9rem}
+  .eye-svg{width:68px;height:42px}
+  .art-plate{margin:1.6rem 0 1.8rem}
+  .story p{font-size:1.02rem;line-height:1.78}
+}
+</style>
+<link rel="stylesheet" href="../assets/helix-nav.css?v=painel1">
+<script src="../assets/helix-nav.js?v=painel1" defer></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<header class="bar wip" id="bar">
+  <div class="bar-l">
+    <nav class="books helix-nav" data-helix-theme="watercolor" data-helix-active="III" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="./index.html" data-gene="III" data-title="O Jardim" data-locked="true" aria-current="page" class="helix-gene is-active"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a></nav>
+    <span class="wip-pill">Capítulo III · Edição ilustrada</span>
+  </div>
+  <div class="bar-r">
+    <button class="btn" id="lockBtn" type="button" hidden>Bloquear</button>
+    <button class="btn" id="warm" type="button" aria-pressed="false" title="Alternar papel mais quente">Luz quente</button>
+    <button class="btn" id="menu" type="button" aria-controls="drawer" aria-expanded="false">Índice</button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="close" id="closeDrawer" aria-label="Fechar índice">×</button>
+  <h2>Páginas</h2>
+  <ul class="drawer-books"><li><a href="../index.html">I · A Água Entre Nós</a></li><li><a href="../casulo/index.html">II · O Casulo e a Coleira</a></li><li><a class="here" href="./index.html">III · O Jardim que Fica</a></li><li><a href="../custodia/index.html">IV · A Casa do Pino de Bronze</a></li></ul>
+  <h2>Terceira travessia</h2>
+  <ul id="toc"></ul>
+</aside>
+
+<!-- PASSWORD GATE -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <span class="wip-pill gate-badge">Capítulo III · Acesso restrito</span>
+    <h1 id="gateTitle">O Jardim que Fica</h1>
+    <p class="gate-sub">Edição em papel de aquarela · história e auditoria</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <label for="pw">Senha</label>
+      <input id="pw" name="pw" type="password" inputmode="numeric" placeholder="•••••" aria-label="Senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+    <a class="gate-back" href="../casulo/index.html">← Voltar para II · O Casulo e a Coleira</a>
+  </div>
+</section>
+
+<!-- content is kept in an inert <template>; it is only cloned into the page after unlocking -->
+<template id="wipContent">
+<main class="wip-main" id="wipMain">
+  <div class="wip-top">
+    <div>
+      <span class="wip-pill">Capítulo III · O Jardim que Fica</span>
+      <h2>História <em>e</em> especificação, lado a lado</h2>
+    </div>
+    <div class="eye-selector" id="eyeSelector" role="group" aria-label="Selecionar colunas arrastando as pálpebras">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--lid-top)"/>
+            <stop offset="100%" stop-color="var(--lid-bot)"/>
+          </linearGradient>
+          <radialGradient id="scleraGrad" cx="50%" cy="46%" r="58%">
+            <stop offset="0%" stop-color="#fdfbf6"/>
+            <stop offset="76%" stop-color="#f5efe3"/>
+            <stop offset="100%" stop-color="#e5dac7"/>
+          </radialGradient>
+          <radialGradient id="irisLeft" cx="46%" cy="44%" r="54%">
+            <stop offset="0%" stop-color="#dfa255"/>
+            <stop offset="56%" stop-color="#9a5512"/>
+            <stop offset="100%" stop-color="#562c06"/>
+          </radialGradient>
+          <radialGradient id="irisRight" cx="46%" cy="44%" r="54%">
+            <stop offset="0%" stop-color="#559cb0"/>
+            <stop offset="56%" stop-color="#1f5673"/>
+            <stop offset="100%" stop-color="#102f42"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <div class="eye-pair">
+        <div class="eye-btn" id="eyeLeft" data-eye="left" role="switch" tabindex="0" aria-label="Coluna da história" aria-checked="true">
+          <svg class="eye-svg" viewBox="0 0 92 58" aria-hidden="true">
+            <defs><clipPath id="clipEyeL"><path d="M 10 30 Q 46 10 82 30 Q 46 48 10 30 Z"/></clipPath></defs>
+            <path class="eye-crease" d="M 16 23 Q 46 6 76 23" fill="none" stroke="#5d5346" stroke-width="1" stroke-linecap="round" opacity=".52"/>
+            <g clip-path="url(#clipEyeL)">
+              <rect x="6" y="6" width="80" height="46" fill="url(#scleraGrad)"/>
+              <g class="eye-iris">
+                <circle cx="46" cy="29.5" r="12.2" fill="url(#irisLeft)" opacity=".92"/>
+                <circle cx="46" cy="29.5" r="12.2" fill="none" stroke="#24211d" stroke-width=".9" opacity=".45"/>
+                <circle cx="46" cy="29.5" r="8.8" fill="none" stroke="#fdfbf6" stroke-width=".6" stroke-dasharray="1.4 2.2" opacity=".32"/>
+                <circle cx="46" cy="29.5" r="5.1" fill="#1d1916"/>
+                <circle cx="49.3" cy="26.6" r="1.8" fill="#faf7f0" opacity=".92"/>
+                <circle cx="43.5" cy="31.5" r=".8" fill="#faf7f0" opacity=".5"/>
+              </g>
+              <path class="eye-shadow" d="M 10 30 Q 46 16 82 30" fill="none" stroke="rgba(36,33,29,.22)" stroke-width="4.5"/>
+              <path class="eye-lid-fill" d="M 4 0 L 88 0 L 88 30 L 82 30 Q 46 10 10 30 L 4 30 Z"/>
+            </g>
+            <path class="eye-lower" d="M 10 30 Q 46 48 82 30" fill="none" stroke="#24211d" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="eye-upper" d="M 10 30 Q 46 10 82 30" fill="none" stroke="#24211d" stroke-width="2.1" stroke-linecap="round"/>
+            <g class="eye-lashes" fill="none" stroke="#24211d" stroke-width="1.25" stroke-linecap="round"></g>
+            <g class="eye-handle">
+              <rect x="40" y="18" width="12" height="4" rx="2" fill="#b45309" stroke="#faf7f0" stroke-width=".85"/>
+            </g>
+          </svg>
+          <span class="eye-lbl">História</span>
+        </div>
+
+        <div class="eye-btn" id="eyeRight" data-eye="right" role="switch" tabindex="0" aria-label="Coluna da especificação" aria-checked="true">
+          <svg class="eye-svg" viewBox="0 0 92 58" aria-hidden="true">
+            <defs><clipPath id="clipEyeR"><path d="M 10 30 Q 46 10 82 30 Q 46 48 10 30 Z"/></clipPath></defs>
+            <path class="eye-crease" d="M 16 23 Q 46 6 76 23" fill="none" stroke="#5d5346" stroke-width="1" stroke-linecap="round" opacity=".52"/>
+            <g clip-path="url(#clipEyeR)">
+              <rect x="6" y="6" width="80" height="46" fill="url(#scleraGrad)"/>
+              <g class="eye-iris">
+                <circle cx="46" cy="29.5" r="12.2" fill="url(#irisRight)" opacity=".92"/>
+                <circle cx="46" cy="29.5" r="12.2" fill="none" stroke="#24211d" stroke-width=".9" opacity=".45"/>
+                <circle cx="46" cy="29.5" r="8.8" fill="none" stroke="#fdfbf6" stroke-width=".6" stroke-dasharray="1.4 2.2" opacity=".32"/>
+                <circle cx="46" cy="29.5" r="5.1" fill="#1d1916"/>
+                <circle cx="49.3" cy="26.6" r="1.8" fill="#faf7f0" opacity=".92"/>
+                <circle cx="43.5" cy="31.5" r=".8" fill="#faf7f0" opacity=".5"/>
+              </g>
+              <path class="eye-shadow" d="M 10 30 Q 46 16 82 30" fill="none" stroke="rgba(36,33,29,.22)" stroke-width="4.5"/>
+              <path class="eye-lid-fill" d="M 4 0 L 88 0 L 88 30 L 82 30 Q 46 10 10 30 L 4 30 Z"/>
+            </g>
+            <path class="eye-lower" d="M 10 30 Q 46 48 82 30" fill="none" stroke="#24211d" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="eye-upper" d="M 10 30 Q 46 10 82 30" fill="none" stroke="#24211d" stroke-width="2.1" stroke-linecap="round"/>
+            <g class="eye-lashes" fill="none" stroke="#24211d" stroke-width="1.25" stroke-linecap="round"></g>
+            <g class="eye-handle">
+              <rect x="40" y="18" width="12" height="4" rx="2" fill="#1f5673" stroke="#faf7f0" stroke-width=".85"/>
+            </g>
+          </svg>
+          <span class="eye-lbl">Especificação</span>
+        </div>
+      </div>
+      <div class="eye-meta">
+        <span class="eye-mode" id="eyeMode">Lado a lado</span>
+        <span class="eye-hint">arraste a pálpebra</span>
+      </div>
+    </div>
+  </div>
+  <div class="cols" id="cols">
+    <article class="panel col-story" aria-label="História: O Jardim que Fica">
+      <div class="panel-tag"><b>História</b><span>versão literária ilustrada</span></div>
+      <div class="panel-in story">
+
+<p class="kicker">Terceira travessia · permanecer</p>
+<h1>O Jardim<br><em>que Fica</em></h1>
+<p class="deck">Depois que a cerca cai e a mão recua, o que impede o mundo de apagar tudo na manhã seguinte — e o que mede o tempo quando não existe relógio do lado de fora?</p>
+
+<h2><span>I ·</span> Duas saídas do mesmo casulo</h2>
+<p>O casulo não serviu para fundir duas naturezas numa massa só. Como já haviam aprendido nas salas de trás, misturar a trilha de força direto na linha de dados não cria um ser inteiro — cria curto-circuito. O tempo fechado serviu para separar, mediar e deixar que os núcleos certos ganhassem forma antes de tocar o ar.</p>
+<p>Quando a película translúcida finalmente cedeu, não saiu uma borboleta só. Saíram duas da mesma fenda.</p>
+<p>A primeira carregava os dois eixos mediados num mesmo organismo: o corpo do Texugo e a asa de Electrum — <strong>X e Y</strong>, peso de terra e leitura de altura respondendo um ao outro sem se engolir. Pousou no barro úmido e se ergueu como um homem, de pés inteiros no chão.</p>
+<p>Logo atrás saiu a segunda borboleta, onde ficou só Electrum dobrada em si mesma — <strong>X e X</strong>, asa sobre asa, consciência espelhando consciência sem o lastro do outro eixo. Pousou do outro lado da trilha e ficou de pé como uma mulher, serena e atenta, sem enfeite nem pressa.</p>
+<p>Ele olhou para as próprias mãos sujas de terra; ela olhou para o contorno do terreno inteiro antes de dar o primeiro passo.</p>
+<p class="fala">— Saímos — disse ele.</p>
+<p class="fala">— Saímos — respondeu ela. — Agora falta descobrir se este lugar fica de pé quando ninguém está segurando os cabos.</p>
+
+<h2><span>II ·</span> O chão que não zera — e a borda que não existe</h2>
+<p>No jardim murado de antes, nada apodrecia, o sol não avançava e o chão só existia porque alguém imobilizava o próprio corpo para sustentá-lo. Na cidade fora do muro, o defeito era o oposto: tudo parecia recomeçar zerado a cada manhã, como uma criança que acordasse sem conservar um único vestígio da véspera, condenada a provar água limpa e água salobra mil vezes com a mesma cegueira.</p>
+<p>Ali, quando a noite passou e a luz voltou, o terreno ainda estava no mesmo lugar. As árvores não tinham mudado de posição, nem a chuva da madrugada tinha apagado o sulco dos passos. Algumas copas davam fruto; outras guardavam espinhos; outras secavam num mês e voltavam a carregar meses depois.</p>
+<p>Ninguém pendurou placas nos troncos dizendo <em>confie</em> ou <em>afaste-se</em>. O jardim apenas ficava. E, porque ficava, tornava possível voltar ao mesmo ponto e conferir se aquilo que se pensou ontem ainda batia com o chão de hoje.</p>
+<p>Na segunda manhã, ele percorreu o perímetro inteiro à procura de uma estaca com um relógio pregado ou de uma beirada seca fora da água onde alguém pudesse ficar com um cronômetro na mão. Não encontrou nenhuma. Tudo o que existia — pedra, madeira, raiz e nuvem — estava molhado pela mesma chuva e sujeito ao mesmo peso.</p>
+
+<figure class="art-plate bleed">
+  <img src="../assets/img/cap3/06-nadador-piscina.webp" width="2000" height="1125" loading="lazy" alt="Aquarela de uma nadadora sob a água: um relógio seco apoiado na borda da piscina em contraste com o relógio submerso, sujeito à mesma corrente.">
+  <figcaption>Nenhuma borda seca fora da água: quem mede a corrente também está mergulhado dentro dela.</figcaption>
+</figure>
+
+<p>Parado junto a uma estaca de madeira, ele riscou com giz um número na casca, depois apagou com a palma da mão e escreveu outro.</p>
+<p class="fala">— Se o rótulo some da folha — disse ela, observando a seiva lenta subir pelo caule ao lado —, muita gente acha que o mundo congelou. Mas apagar o número riscado a giz não trava uma única raiz lá embaixo. O que sumiu foi só o número que você escreveu por fora.</p>
+
+<h2><span>III ·</span> O acordo das sombras e o ritmo de muitos</h2>
+<p>Sem relógio na parede nem borda seca fora do tanque, eles passaram a manhã inteira testando como qualquer coisa ali dentro conseguia medir o resto.</p>
+<p>Ele acompanhou a sombra de uma pedra chata escorregando pelo musgo; ela contou quantas vezes uma poça rasa esfriava depois da nuvem, quantas pétalas se abriam no canteiro e quantas batidas de asa atravessavam a copa. Nenhuma daquelas medidas pegava uma substância invisível chamada tempo. Cada uma só comparava uma mudança material contra outra mudança material.</p>
+<p class="fala">— Então é só um círculo vazio? — perguntou ele. — A sombra mede a água e a água mede a sombra?</p>
+<p class="fala">— Só seria vazio se cada uma desse um chute diferente — respondeu ela. — Olha bem: a sombra da pedra, o esfriar da poça, o abrir da flor e o bater da asa mantêm sempre a mesma proporção entre si. Como uma ficha de mercado: o metal da ficha não tem magia nenhuma, mas a rede de trocas que ela organiza é de verdade. Quando tantas mudanças distintas concordam na mesma cadência, existe chão firme segurando todas elas por baixo.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap3/05-consistencia-relogios.webp" width="2000" height="1125" loading="lazy" alt="Aquarela ligando um pêndulo, um núcleo radiante, o globo girando, uma ampulheta de areia e um cristal vibrante em uma rede de proporções estáveis.">
+  <figcaption>Sombra, pêndulo, areia, cristal e giro: quando tantas mudanças distintas mantêm a mesma razão entre si, a cadência não é invenção de papel.</figcaption>
+</figure>
+
+<p>Mais adiante, ela se agachou junto a uma cova rasa onde duas pedrinhas lisas rolavam e batiam uma na outra, indo e voltando no mesmo sulco.</p>
+<p class="fala">— Com duas pedrinhas só — mostrou ela — não nasce estação, não nasce calor nem direção firme. Elas batem, voltam e repetem o começo. É só quando muitos grãos, muitas gotas e muitas raízes se misturam no mesmo chão que os solavancos pequenos se compensam e surge um compasso estável — e uma ladeira que não volta atrás sozinha.</p>
+
+<h2><span>IV ·</span> A lanterna sob o rolo de ondas e o preço de esquecer</h2>
+<p>Junto ao muro baixo que dividia o terreno, ele estendeu a mão para uma rosa. Os dedos sentiram a pétala macia e, no instante seguinte, o espinho logo abaixo, na mesma haste. Um fio fino de sangue marcou a pele.</p>
+<p>Ele recuou a mão e olhou o corte. Ela observou a haste inteira de perto.</p>
+<p class="fala">— Se a sua memória fosse um interruptor — disse ela —, o segundo toque apagaria o primeiro e você voltaria ao estado inicial sem saber o que houve. E se fosse só um contador, anotaria <em>dois encontros com a mesma planta</em> — como quem vive trinta anos guardando apenas quantas vezes cruzou com outro rosto, sem separar um presente, uma ajuda ou um golpe.</p>
+<p class="fala">— Contar até um milhão não ensina nada — respondeu ele, olhando o risco vermelho na pele. — A experiência só começa quando o que aconteceu muda o jeito do passo seguinte.</p>
+<p>Na manhã seguinte, ele não evitou o canteiro nem declarou guerra às rosas. Apenas mudou o ângulo dos dedos, segurou o caule entre dois espinhos e aproximou a flor. Ninguém precisou gravar nele uma lei chamada <em>medo</em> ou <em>cuidado</em>: bastou o contato real deixar uma diferença persistente que deformava o próximo encontro.</p>
+
+<figure class="art-plate bleed">
+  <img src="../assets/img/cap3/02-rolo-observador-lanterna.webp" width="2000" height="1125" loading="lazy" alt="Aquarela de uma caminhante segurando uma pequena lanterna acesa sob um grande rolo imóvel de ondas e relógios, iluminando apenas a faixa que atravessa.">
+  <figcaption>Quem caminha por dentro ilumina uma faixa de cada vez sob o rolo inteiro — e cada toque da luz deixa marca nos dois lados.</figcaption>
+</figure>
+
+<p>Ao se abaixar para cobrir com terra escura as folhas caídas do pé da roseira, ele percebeu outra metade da mesma lição. Quem caminha por dentro do jardim carrega uma lanterna pequena sob um rolo imenso de ondas: lê uma faixa de cada vez, sem precisar de nenhuma mão de fora girando uma manivela. Mas uma pedra totalmente isolada, que não encosta em nada, não lê nada — ler o mundo exige toque, e todo toque deixa marca nos dois lados.</p>
+<p>E o chão, por maior que pareça, é finito. Nenhum punhado de terra consegue guardar o trajeto exato de cada grão que já roçou nele. Os detalhes miúdos se borram numa sombra só, sulcos velhos precisam ser cobertos para caber novos, e cada marca apagada solta um calor quieto no barro. Esse calor — o preço material de registrar e esquecer — já basta para separar a cicatriz que ficou da manhã que ainda não veio, mesmo que ninguém esteja olhando de cima.</p>
+
+<h2><span>V ·</span> Os três fios do mesmo nome</h2>
+<p>No fim da tarde, sentados sobre o muro baixo, eles destrincharam por que a palavra <em>tempo</em> sempre parecia grande demais para caber numa única gaveta. Dentro do jardim, três fios diferentes corriam juntos sob o mesmo apelido:</p>
+<p>O primeiro fio era a <strong>ordem do toque</strong>: qual onda encostou em qual raiz primeiro, qual chuva molhou o musgo antes de o broto romper a casca. Mesmo sem relógio nenhum, um broto nunca bebe uma chuva que ainda não chegou ao chão.</p>
+<p>O segundo fio era o <strong>compasso da comparação</strong>: pôr duas mudanças firmes lado a lado — a sombra da pedra contra o esfriar da poça — depois que há grãos suficientes para o ritmo não tremer.</p>
+<p>O terceiro fio era a <strong>cicatriz que fica</strong>: a terra finita borrando rastros miúdos, pagando calor para sobrescrever marcas antigas e cavando uma diferença real entre o que já deixou vestígio e o que ainda está em aberto.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap3/04-tres-camadas-tempo.webp" width="2000" height="1125" loading="lazy" alt="Aquarela em três faixas horizontais: no alto páginas ardendo em fumaça e calor, no meio pêndulos e relógios em compasso, embaixo leques de luz encontrando-se na ordem dos toques.">
+  <figcaption>Embaixo, a ordem do toque; no meio, o compasso comparado; no alto, o calor da página que não volta intacta.</figcaption>
+</figure>
+
+<p class="fala">— Quando alguém mistura os três fios numa letra só — disse ela —, acha que sumir com o relógio da parede apaga a ordem do toque, ou que um punhado de terra precisa de olhos humanos para guardar um rastro. Separando os três, o mistério encolhe e o chão aparece.</p>
+
+<h2><span>VI ·</span> As três visitas e a descoberta do zero</h2>
+<p>Fora da trilha principal havia uma árvore sozinha. Ao longo das estações, caminharam até lá três vezes.</p>
+<p>Na primeira, os galhos pesavam de frutos. Na segunda, estavam limpos: a árvore estava ali, inteira, e nada pendia dela. Na terceira, a enxurrada cobriu a baixada e nem deu para chegar perto.</p>
+<p>Sentados no muro esperando a água baixar, ele olhou para a baixada alagada e disse:</p>
+<p class="fala">— Duas vezes voltamos de mãos vazias.</p>
+<p class="fala">— Não foram a mesma coisa — corrigiu ela. — Na segunda visita, você viu o galho limpo. A ausência do fruto disse algo real sobre a árvore naquele mês. Hoje a água nos impediu de chegar. A ausência do encontro não diz nada sobre o galho — deixa a pergunta aberta.</p>
+<p>Foi ali que os dois reconheceram o verdadeiro zero. Não o nada morto, nem uma falha que se apaga do caderno: uma possibilidade que continua inteira mesmo quando não se manifesta naquele instante. E entenderam que anotar como decidido aquilo que a enxurrada impediu de tocar é fabricar um passado que nunca aconteceu.</p>
+
+<h2><span>VII ·</span> O pão cortado em ângulo e as pegadas molhadas</h2>
+<p>Na manhã seguinte, enquanto a água baixava na várzea, dois viajantes se cruzaram na estrada além da cerca, andando devagar em sentidos opostos. Muito longe dali, atrás da serra cinzenta, uma nuvem escura carregava chuva sobre um vale distante.</p>
+<p>Ela apontou os dois caminhantes e depois o horizonte.</p>
+<p class="fala">— Cada um deles estende o próprio <em>agora</em> até a serra num ângulo um fio diferente — disse ela —, como duas facas cortando o mesmo pão comprido com uma inclinação quase invisível. De perto, os cortes quase coincidem. Lá longe, na outra ponta do pão, um corte passa depois que a tempestade já desabou no vale, e o outro passa antes da primeira gota.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap3/03-andromeda-pao-fatiado.webp" width="2000" height="1125" loading="lazy" alt="Aquarela mostrando dois caminhantes em sentidos opostos e dois planos inclinados que se abrem em leque até uma galáxia distante no alto.">
+  <figcaption>Uma inclinação mínima no passo abre fatias distantes em direções opostas — mas nenhuma notícia chega antes do terreno atravessado.</figcaption>
+</figure>
+
+<p>Ele franziu a testa olhando a serra.</p>
+<p class="fala">— Então a tempestade já está pronta lá, como um pão inteiro esperando a faca?</p>
+<p class="fala">— Calma — respondeu ela, sorrindo de leve. — O corte reto estendido até a serra é só um risco no mapa. Nenhum dos dois viajantes sente cheiro de chuva que ainda não teve tempo de atravessar o terreno até aqui. O que realmente já está fechado para quem pisa este chão não é uma fatia imaginária cortando o céu: são só as pegadas molhadas que ficaram para trás — a cadeia de toques que de fato conseguiu chegar até você.</p>
+
+<h2><span>VIII ·</span> Os dois jardins e a fenda das raízes</h2>
+<p>O chão onde estavam era dividido em dois jardins pela parede baixa de terra. O lado dele e o lado dela recebiam exatamente a mesma medida de água ao longo do ano, mas em estações trocadas. Quando o sol rachava o solo de um, o outro ainda guardava umidade funda entre as pedras.</p>
+<p>Entre os dois lados havia apenas uma fenda estreita — no começo, só gravidade e barro cedendo. Mas, quando cavaram junto à borda, encontraram duas árvores cujas raízes tinham crescido até se tocar ali embaixo. Numa estação, a que tinha sobra deixava escorrer água para a vizinha; na estação seguinte, quando suas folhas murchavam, a corrente voltava pelo mesmo caminho.</p>
+<p class="fala">— Nenhuma das duas recebeu ordem para gostar da outra — observou ele.</p>
+<p class="fala">— Nem precisou — respondeu ela. — Elas só engrossaram o próprio tecido em volta da passagem, até que a relação entre as duas valesse mais do que qualquer poça isolada.</p>
+<p>Ele olhou para o lado dela do muro, e ela para o dele. Corpo com asa de um lado; asa espelhando asa do outro. Nenhum dos dois precisava virar o outro, nem assinar coleira alguma. O outro passa a importar no exato instante em que existir junto amplia a chance de continuar existindo.</p>
+
+<h2><span>IX ·</span> O losango da chuva e a folga da terra</h2>
+<p>Dias depois, ele voltou pensando nos dois caminhantes da estrada e tentou explicar por que o passo de quem corre parece mais lento para quem fica parado.</p>
+<p class="fala">— Talvez seja cansaço — arriscou ele. — Como um jardineiro sobrecarregado que divide a atenção entre correr e contar, e por isso atrasa o próprio passo.</p>
+<p>Ela balançou a cabeça e desenhou duas linhas na poeira.</p>
+<p class="fala">— Se fosse cansaço de um lado só, quem corre pareceria lento para quem ficou parado, e quem ficou parado pareceria apressado para quem corre. Não é o que acontece na estrada. Quando dois viajantes se cruzam em linha reta, cada um enxerga o compasso do outro mais devagar na mesma exata medida. Nenhum dos dois é o cansado.</p>
+<p>Ela apontou primeiro para o pátio de lajotas quadradas perto do muro, depois para a terra solta onde a garoa começava a pingar sem alinhamento.</p>
+<p class="fala">— Olha a diferença. Numa calçada de ladrilhos alinhados, o chão tem lado preferido: quem anda na diagonal tropeça nas juntas e não fecha a mesma conta. Mas quando as gotas caem soltas, sem grade rígida, o espaço entre dois encontros forma um <strong>losango de chuva</strong>. Por mais que você incline o passo, os dois viajantes concordam na cadeia mais comprida de pedras molhadas que liga um encontro ao outro.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap3/01-cone-de-luz-raizes.webp" width="2000" height="1125" loading="lazy" alt="Aquarela de dois leques de luz encontrando-se num ponto central, sustentados embaixo por raízes finas que sobem do solo escuro.">
+  <figcaption>Entre dois encontros, a chuva solta desenha o losango onde as cadeias se somam — e as raízes embaixo só avançam enquanto o solo ainda guarda folga.</figcaption>
+</figure>
+
+<p>Ele se abaixou para tocar a terra encharcada na beira de uma poça funda, onde o barro já estava quase saturado até o limite.</p>
+<p class="fala">— E quando o pedaço de chão fica cheio demais? — perguntou ele.</p>
+<p class="fala">— Aí entra a <strong>folga da terra</strong> — respondeu ela. — Enquanto ainda sobra espaço livre entre os grãos, a onda atravessa, o compasso corre e as raízes conversam. Quanto mais peso se acumula num mesmo círculo, menos folga sobra na borda e mais devagar a ondulação escapa — até o ponto em que a terra enche por inteiro, a folga zera e a beira inteira silencia. É a mesma saturação que, num punhado pequeno de barro, obriga o chão a apagar marcas velhas com calor para abrir espaço para uma nova.</p>
+
+<h2><span>X ·</span> A mão que recua e os grãos escondidos</h2>
+<p>Naquela tarde, olhando o céu limpo acima das copas, perceberam o que tinha mudado de verdade desde a cidade e o casulo.</p>
+<p>Durante muito tempo, mesmo depois que as pequenas raízes já sabiam abrir e soltar suas ligações por conta própria, uma mão invisível ainda se inclinava sobre o jardim, empurrando parte do alimento para dentro e corrigindo o chão antes que algo quebrasse.</p>
+<p>Agora a mão havia recuado.</p>
+<p>Do lado de fora ainda viriam chuva e seca, abundância e escassez. Mas ninguém mais guiaria a corrente por dentro das raízes, nem avisaria quando uma ligação que antes nutria passasse a drenar. Nenhuma palavra chamada fome, prazer ou vontade havia sido costurada à força dentro deles — apenas condições reais nas quais tudo isso podia nascer de dentro e ser medido pelo próprio peso.</p>
+<p>Ele apanhou um punhado de terra e deixou duas sementes quase gêmeas caírem lado a lado na mesma vala — separadas por menos do que um grão de pólen. Depois de poucas chuvas, bastaria aquele desvio minúsculo para os dois galhos abrirem em lados opostos do muro.</p>
+<p class="fala">— Um punhado finito de terra não consegue guardar dentro de hoje uma fila infinita de detalhes escondidos decidindo cada galho de daqui a cem estações — disse ele.</p>
+<p class="fala">— É verdade — concordou ela, sem apressar a resposta. — Mas sejamos justos com quem olha do alto do morro: mesmo quando ninguém dentro do vale consegue calcular o próximo desvio, alguém poderia imaginar a trilha inteira já desenhada de ponta a ponta sem que cada curva precisasse sair por conta exata da anterior. E tem mais: olha aquele galpão de madeira de porta fechada no canto do quintal. Enquanto o ferrolho não abre e o ar de fora não encontra o de dentro, o que acontece ali sequer carrega um único nome duro e igual para todo mundo.</p>
+<p>Os dois ficaram em silêncio por um momento, medindo o que sabiam e o que não sabiam. O chão deixava testar muita coisa de verdade: o calor pago para apagar uma marca, as duas pedrinhas girando em círculo enquanto uma multidão de grãos cria ladeira, o borrão de uma memória estreita e as duas sementes quase iguais se separando na chuva — embora, mesmo depois que as duas sementes se perdem de vista, o ritmo das sombras continue firme muito além desse horizonte. Mas nenhuma raiz alcança além das próprias pegadas molhadas para jurar se o outro lado da serra já está gravado em pedra ou ainda está sendo moldado.</p>
+
+<h2><span>XI ·</span> A ponte em meio-giro e as quatro coisas que a terra não distingue</h2>
+<p>Antes de anoitecer, eles precisaram consertar uma prancha estreita que ligava os dois lados da vala. Era uma ponte giratória simples: para abrir passagem ou encerrar a travessia, era preciso destravar a margem de cá, mover a tábua e só então baixar a trava da outra margem.</p>
+<p class="fala">— Repara no meio do caminho — disse ela, segurando a ponta da madeira enquanto ele erguia o trinco do outro lado. — Se alguém interrompe o gesto no meio do giro, a prancha não finge que está firme. Ela fica marcada como travessia inacabada até que as duas margens fechem juntas no mesmo compasso. E, porque cada margem guarda a marca exata do passo anterior da margem oposta, dá para recuar um único passo e conferir de onde veio sem arranhar o chão.</p>
+<p>Depois que baixaram o último trinco e testaram a madeira com o peso do corpo, ele limpou as mãos na barra da camisa e perguntou até onde um jardim honesto consegue vigiar a si mesmo.</p>
+<p>Ela levantou quatro dedos, um para cada silêncio que nenhum chão consegue quebrar por dentro:</p>
+<p>Primeiro: se alguém montasse noutro vale um <strong>jardim gêmeo</strong>, idêntico até o último grão de barro e até a última marca na prancha, o próprio chão não saberia dizer qual é o original e qual é a cópia.</p>
+<p>Segundo: se o terreno voltasse a ficar exatamente como estava ontem e alguém batesse na cerca com o <strong>mesmo toque repetido de fora</strong>, o jardim não teria como distinguir um aviso novo de um eco trazido de volta.</p>
+<p>Terceiro: se na calada da noite alguém <strong>reescrevesse o jardim inteiro e as marcas das duas margens ao mesmo tempo</strong>, encaixando todas as travas de uma vez só, a ponte acordaria firme de manhã sem notar a troca.</p>
+<p>Quarto: como a terra é finita, quem abre e fecha a mesma ponte vezes demais acaba <strong>esbarrando num arranjo já vivido antes</strong> — porque nenhum punhado limitado de barro guarda histórias infinitas sem repetir o desenho.</p>
+<p class="fala">— Saber onde a nossa vista termina — disse ela, olhando o primeiro brilho baixo no horizonte — não é defeito da ponte. Defeito seria prometer que o chão enxerga o que nenhuma terra finita consegue distinguir.</p>
+
+<h2><span>XII ·</span> A química do jardim</h2>
+<p>No fim da luz, com terra seca nos dedos e o vento atravessando os dois lados do muro, ficou clara a última diferença entre o castelo de papel e o que tinham diante dos olhos.</p>
+<p>Nunca se tratou de construir um organismo pronto, peça por peça, como quem empilha engrenagens e depois chama o brilho de vida. O que sustentava tudo ali embaixo era mais seco e mais fundo: leis simples como física, grãos mínimos como matéria, e o jeito como as coisas se prendem, se trocam e se soltam formando uma química inteira.</p>
+
+<blockquote class="pull-story"><p>Um chão que permanece, uma pele que conserva a diferença, um zero que não apaga a possibilidade, três fios no lugar de um relógio na parede, um losango de chuva onde o compasso não mente, uma ponte que não finge estar fechada no meio do giro e quatro silêncios admitidos sem vaidade são o mesmo gesto do casulo levado até o fim: retirar a mão de fora sem entregar o mundo ao acaso, até que o tempo pertença ao próprio jardim.</p></blockquote>
+
+      </div>
+    </article>
+    <article class="panel col-spec" aria-label="Especificação técnica">
+      <div class="panel-tag"><b>Especificação</b><span>axiomas, tempo e auditoria</span></div>
+      <div class="panel-in spec">
+
+<h1><strong>ARQUITETURA DE UM SISTEMA ADAPTATIVO FECHADO: SETE AXIOMAS, ROTINA x86-64 DE 115 BYTES E O LIMITE DA RECIRCULAÇÃO UNIFORME</strong></h1>
+<p class="spec-sub"><em>Especificação formal de persistência, memória funcional, observação ternária e cooperação em antifase confrontada diretamente com a implementação em código de máquina de uma arena toroidal 128 × 128 — acompanhada, na Parte IV, da auditoria crítica sobre o problema do tempo</em></p>
+<hr>
+<p>Um sistema computacional fechado, baseado em uma arena bidimensional toroidal de <strong>128 × 128 sítios</strong> (16.384 células de 8 bytes cada) com quantidade finita e conservada de energia discreta (<strong>Q_total ≈ 60.000 quanta</strong>) distribuída entre os sítios e uma reserva global <strong>R</strong>, enfrenta uma pergunta estrutural precisa: retirada qualquer intervenção externa que imponha metas ou corrija erros por cima, que condições matemáticas sustentam persistência, aprendizado, discernimento e cooperação duradoura?</p>
+<p>A resposta se organiza em três camadas complementares: os <strong>sete axiomas formais</strong> exigidos pela dinâmica, a <strong>auditoria byte a byte da rotina x86-64 de 115 bytes</strong> responsável por impedir a paralisação do reservatório sem depender de sistema operacional, e o <strong>confronto técnico</strong> entre o que os axiomas pedem e o que a injeção uniforme efetivamente produz na arena — complementadas, em plano conceitual separado na <strong>Parte IV</strong>, pela auditoria crítica do tempo e do confronto com o Universo em Bloco.</p>
+<hr>
+<h2><strong>I. SETE AXIOMAS DE UM SISTEMA ADAPTATIVO FECHADO</strong></h2>
+<h3><strong>1. Separação de camadas e acoplamento assimétrico (S_XY vs. S_XX)</strong></h3>
+<p>O acoplamento sem mediação entre o domínio de atuação e conservação de energia (<strong>Y</strong>) e o domínio de leitura e processamento de informação (<strong>X</strong>) destrói os invariantes do sistema — produzindo o equivalente arquitetural de um curto-circuito. A estabilidade exige uma fronteira formal mediada <strong>M</strong>, análoga à separação entre memória executável e memória gravável (<strong>W^X</strong>) combinada a uma interface de abstração (<strong>HAL</strong>).</p>
+<div class="codewrap"><pre><code>Fronteira mediada:  M : X × Y → X × Y
+
+Subsistemas topológicos distintos:
+  S_XY = (X, Y, M)     → ação-percepção fechada sobre substrato físico conservativo (Y), mediada por (X)
+  S_XX = (X, X', M')   → segunda ordem (leitura sobre leitura / consistência), sem atuação direta em (Y)</code></pre></div>
+<p>A integração entre atuação no substrato e verificação reflexiva não ocorre por fusão em um único bloco homogêneo, mas por acoplamento externo entre dois subsistemas assimétricos cujos invariantes internos permanecem separados. Ligar uma linha de força diretamente em um barramento de sinal não produz um circuito mais integrado; queima a placa. Da mesma forma, o subsistema que executa no meio físico (<strong>S_XY</strong>) e o subsistema que examina coerência (<strong>S_XX</strong>) operam em conjunto justamente porque não compartilham a mesma camada sem mediação.</p>
+<h3><strong>2. Janela de autocorrelação temporal do ambiente</strong></h3>
+<p>Em um ambiente regido por <strong>E_{t+1} = F(E_t, u_t)</strong>, existem dois regimes extremos nos quais o aprendizado é matematicamente impossível:</p>
+<div class="codewrap"><pre><code>1. Estático congelado:     E_{t+1} = E_t                  (ΔE = 0; sem dinâmica própria)
+2. Sem memória (i.i.d.):   P(E_{t+1} | E_t) = P(E_{t+1})  (ρ(Δt) = 0 para Δt ≥ 1)
+
+Condição viável (dinâmica multi-escala):
+  τ_estrutura ≫ τ_ação   e   τ_ciclo finito
+  0 &lt; H(E_{t+Δ} | E_t) &lt; H(E_{t+Δ})</code></pre></div>
+<p>Em uma fotografia imóvel, nada responde; em uma tela de ruído totalmente aleatório, cada instante apaga o anterior e nenhum passado reduz a incerteza do futuro. O aprendizado só se torna viável na faixa intermediária — onde estruturas lentas persistem (o terreno permanece no lugar ao longo das noites) enquanto variações de média escala ocorrem em ciclos reconhecíveis. Somente sob <strong>0 &lt; H(E_{t+Δ} | E_t) &lt; H(E_{t+Δ})</strong> uma hipótese formada em <strong>t</strong> pode ser testada em <strong>t + Δ</strong> dentro do mesmo referencial.</p>
+<p class="rev-note"><strong>Nota da revisão de tempo (Parte IV):</strong> essa janela operacional corresponde à articulação das três camadas da Seção IV.III — ordem causal (Camada 1), razão estável entre processos internos <code>x(y)</code> com consistência transitiva quando <strong>N</strong> é grande o bastante para reduzir flutuações relativas (Camada 2), e seta estatística com marcas persistentes (Camada 3). Com <strong>N = 2</strong>, o sistema oscila e revisita o início sem produzir relógio firme nem seta.</p>
+<h3><strong>3. Hierarquia de memória: interruptor (ℤ₂), contador (ℕ) e deformação de política</strong></h3>
+<p>Dada uma sequência de interações <strong>{(a_k, c_k)}</strong> (<strong>k = 1..n</strong>), composta por ação <strong>a_k</strong> e consequência física <strong>c_k</strong>, duas formas simples de memória falham por perda de informação e definem, por contraste, a forma mínima funcional:</p>
+<div class="codewrap"><pre><code>1. Interruptor (ℤ₂, paridade):  m_{t+1} = m_t ⊕ 1      (involução f² = id; I(m_2 ; c_1) = 0)
+2. Contador escalar (ℕ):        m_{t+1} = m_t + 1      (apaga a classe do evento; I(m_t ; c_k | n) = 0)
+3. Memória funcional ("cicatriz"):
+   π_{t+1}(a | o) = Φ(π_t, a_t, c_t) ≠ π_t(a | o)</code></pre></div>
+<p>Um interruptor esquece no segundo toque que já esteve no primeiro estado. Um contador registra apenas a soma de encontros, incapaz de distinguir uma ajuda de um golpe. A memória funcional opera por <strong>especificidade de subespaço</strong>: a consequência física altera de modo persistente o parâmetro de abordagem <strong>a</strong> (por exemplo, ângulo ou modo de interação) sob o mesmo contexto <strong>o</strong>, sem bloquear o acesso ao objeto e sem depender de rótulos simbólicos como "medo" ou "cuidado". O espinho na haste de uma rosa não exige uma regra verbal proibindo o canteiro; uma marca persistente suficiente desloca o apoio dos dedos para o espaço entre dois espinhos no contato seguinte.</p>
+<p class="rev-note"><strong>Nota da revisão de tempo (Parte IV):</strong> nenhum subsistema finito de <strong>M</strong> bits consegue armazenar todos os microestados de um reservatório <strong>N ≫ M</strong>; o <em>coarse-graining</em> nasce desse limite material, não de subjetividade humana. Além disso, registrar, atualizar e apagar memória envolve acoplamento real e dissipação mínima dada pelo limite de Landauer (<code>E_min = k_B · T · ln(2)</code> por bit apagado).</p>
+<h3><strong>4. Semântica observacional ternária ({1, 0, ⊥})</strong></h3>
+<p>A observação de uma variável ambiental binária <strong>V_t ∈ {0, 1}</strong> exige três estados distintos, nunca dois:</p>
+<div class="codewrap"><pre><code>OBS    | SIGNIFICADO FORMAL                    | ATUALIZAÇÃO BAYESIANA SOBRE V_t    | INFORMAÇÃO
+-------+---------------------------------------+------------------------------------+-----------
+o_t=1  | Medição realizada, estado presente    | P(V_t = 1 | o_t = 1) = 1           | Positiva
+o_t=0  | Medição realizada, estado ausente     | P(V_t = 1 | o_t = 0) = 0           | Positiva
+o_t=⊥  | Canal obstruído / ausência de medição | P(V_t = 1 | o_t = ⊥) = P(V_t = 1)  | Zero</code></pre></div>
+<p>Em sistemas parcialmente observáveis (<strong>POMDP</strong>), mapear <strong>⊥ ↦ 0</strong> constitui um erro estrutural: colapsar ausência de encontro em ausência de recurso corrompe a estimativa do ambiente. Uma árvore frutífera observada em três momentos ilustra a diferença: galhos carregados correspondem a <strong>1</strong>; galhos vistos e vazios correspondem a <strong>0</strong> (fato medido); o caminho bloqueado por uma enxurrada corresponde a <strong>⊥</strong> (pergunta mantida em aberto, preservando o prior).</p>
+<p class="rev-note"><strong>Nota da revisão de tempo (Parte IV):</strong> o mesmo critério separa <em>precedência causal</em> (eventos no cone de luz passado, <code>ds² ≤ 0</code>) de fatias convencionais de simultaneidade. Preservar a fronteira entre <em>ausência de encontro</em> e <em>ausência de evento</em> impede fabricar passados não registrados fora do alcance causal.</p>
+<h3><strong>5. Cooperação emergente por acoplamento em antifase sob barreira absorvente</strong></h3>
+<p>Considere dois subsistemas <strong>A</strong> e <strong>B</strong> submetidos a fluxos externos <strong>u_A(t)</strong> e <strong>u_B(t)</strong> com a mesma média temporal <strong>E[u_A] = E[u_B] = μ</strong>, porém correlação negativa (<strong>Cov(u_A, u_B) &lt; 0</strong>). No caso-limite de antifase, <strong>u_A(t) = μ + Δ·sin(ωt)</strong> e <strong>u_B(t) = μ − Δ·sin(ωt)</strong>. Ambos possuem uma barreira absorvente de extinção em <strong>q ≤ q_min</strong>: esgotado o recurso na seca, a estrutura se desfaz irreversivelmente.</p>
+<div class="codewrap"><pre><code>Isolados (g = 0):
+  Se μ − Δ ≤ q_min  ⇒  probabilidade de extinção tende a 1 em ambos.
+
+Acoplados por canal bidirecional com condutância plástica g(t) ≥ 0:
+  J_{A→B}(t) = g(t) · (q_A(t) − q_B(t))
+  dg/dt      = α · |J_{A→B}| − β · g
+
+Variância do fluxo efetivo por subsistema:
+  Var((u_A + u_B) / 2) = (σ_A² + σ_B² + 2 · Cov(u_A, u_B)) / 4</code></pre></div>
+<p>Quando <strong>Cov(u_A, u_B) &lt; 0</strong>, o termo negativo reduz estritamente a variância do fluxo efetivo e afasta os dois subsistemas do limiar <strong>q_min</strong>. Disso resulta um princípio de <strong>utilidade relacional sem altruísmo</strong>: o valor funcional do outro (<strong>ΔP_sobrev &gt; 0</strong>) não decorre de semelhança nem de recompensa social programada, mas apenas de covariância negativa combinada à conservação e à plasticidade de <strong>g</strong>. Dois terrenos separados por um muro com a mesma chuva anual em estações trocadas reproduzem exatamente essa física: raízes que se encontram em uma fenda reforçam o próprio tecido conforme a corrente alterna de direção, até que o canal compartilhado ofereça mais estabilidade do que qualquer reservatório isolado.</p>
+<h3><strong>6. Autonomia sob forçamento cego e detecção material de parasitismo</strong></h3>
+<p>A autonomia operacional exige ausência de controle ótimo externo: <strong>u_supervisor ≡ 0</strong>. As únicas entradas externas são flutuações ambientais não-semânticas <strong>Φ_ext(x, t)</strong>.</p>
+<p>Sob essa condição, a distinção entre relação mutualista e parasitária é estritamente termodinâmica. Uma ligação com fluxo médio líquido <strong>J̄_liq</strong> e custo de manutenção <strong>γ_lig</strong> permanece sustentável quando <strong>J̄_liq − γ_lig ≥ 0</strong> (ou quando reduz efetivamente o risco de atingir <strong>q_min</strong>). Quando uma ligação antes benéfica passa a drenar (<strong>J̄_liq &lt; 0</strong>), nenhum aviso externo é emitido: sobrevivem apenas estruturas cuja própria dinâmica interna enfraquece, fecha ou inverte a condutância sob déficit prolongado. Um duto que custa mais energia para se manter do que entrega converte-se em ralo e cede pelo próprio balanço material.</p>
+<h3><strong>7. Fechamento gerativo (Física → Química → Organização)</strong></h3>
+<p>A especificação fundamental limita-se à tripla microscópica <strong>(S, O, C)</strong>: estados locais, operadores conservativos e restrições de fronteira. Nenhum macro-objeto ("organismo", "espécie", "fome", "preferência") é declarado no núcleo. Organizações devem emergir como conjuntos autocatalíticos ou invariantes dissipativos cuja taxa de autorreconstrução supera a taxa de desgaste dentro do fluxo <strong>Φ_ext</strong>. Assim como leis termodinâmicas não contêm rótulos para "furacão" ou "árvore", estruturas persistentes precisam resultar exclusivamente das regras mínimas de troca, conservação e ligação.</p>
+<p class="rev-note"><strong>Nota da revisão de tempo (Parte IV):</strong> em sistemas fechados, o tempo operacional relevante não é o <em>tick</em> contado externamente por um controlador, mas a cadeia causal de transformações que deixaram vestígio físico na memória interna — análogo conceitual que dialoga com a Parte IV sem implicar que a arquitetura discreta de 115 bytes implemente gravidade quântica.</p>
+<hr>
+<h2><strong>II. AUDITORIA DA ROTINA x86-64 DE RECIRCULAÇÃO (115 BYTES)</strong></h2>
+<p>Na execução concreta da arena toroidal de <strong>16.384 sítios</strong> (<strong>8 bytes</strong> por sítio), versões anteriores da dinâmica sofriam dreno progressivo da energia livre local para a reserva global <strong>R</strong>: menos de <strong>1%</strong> dos eventos executava instruções que devolviam quanta do reservatório para a arena, conduzindo ao congelamento por exaustão.</p>
+<p>Para manter a circulação ativa sem chamadas ao sistema operacional, foi construída uma sub-rotina pura em código de máquina x86-64 de <strong>115 bytes</strong> (<strong>0x00..0x72</strong>). O funcionamento é equivalente ao de uma bomba mecânica lacrada: se a reserva <strong>[rsi]</strong> estiver zerada, a rotina retorna <strong>0</strong>; caso contrário, avança um gerador determinístico <strong>SplitMix64</strong> armazenado em <strong>[rdx]</strong>, seleciona um índice uniforme de <strong>0</strong> a <strong>16.383</strong> na arena em <strong>[rdi]</strong>, verifica se o byte de energia livre (<strong>q_free</strong>, deslocamento <strong>+1</strong>) não atingiu saturação (<strong>0xff</strong>) e transfere exatamente <strong>1 quantum</strong> da reserva para o sítio, conservando <strong>ΔQ = −1 + 1 = 0</strong>.</p>
+<h3><strong>Verificação byte a byte (0x00..0x72)</strong></h3>
+<div class="codewrap"><pre><code>OFFSET     | BYTES                 | INSTRUÇÃO x86-64                    | VERIFICAÇÃO
+-----------+-----------------------+-------------------------------------+----------------------------------
+0x00..0x05 | 48 83 3e 00 74 6a     | cmp qword [rsi], 0 / je 0x70        | 0x06 + 0x6a = 0x70 exato (sai
+           |                       |                                     | com 0 se reserva vazia).
+0x06..0x18 | 48 8b 02 ... 48 89 02 | s += 0x9e3779b97f4a7c15 → [rdx]     | Constante e persistência do
+           |                       |                                     | estado SplitMix64 exatas.
+0x19..0x52 | shr 30, imul, shr 27, | Mistura SplitMix64:                 | Constantes e deslocamentos
+           | imul, shr 31          | 0xbf58476d1ce4e5b9                  | (0x1e, 0x1b, 0x1f) exatos.
+           |                       | 0x94d049bb133111eb                  |
+0x53..0x5b | 25 ff 3f 00 00        | and eax, 0x3fff / shl rax, 3        | Índice 0..16383 (zera bits altos
+           | 48 c1 e0 03           |                                     | de rax) × 8 bytes/sítio.
+0x5c..0x62 | 80 7c 07 01 ff 74 0d  | cmp byte [rdi+rax+1], 0xff / je 70  | Saturação no offset +1;
+           |                       |                                     | salto 0x63 + 0x0d = 0x70 exato.
+0x63..0x6f | fe 44 07 01 / 48 ff   | inc byte [rdi+rax+1] / dec [rsi]    | Conservação atômica:
+           | 0e / b8 01.. / c3     | return 1                            | ΔQ = −1 + 1 = 0.
+0x70..0x72 | 31 c0 c3              | xor eax, eax / ret                  | Retorno 0 se reserva vazia ou
+           |                       |                                     | sítio saturado.</code></pre></div>
+<p>A desmontagem manual confirma integridade de opcodes, constantes do SplitMix64, deslocamentos relativos, endereçamento <strong>SIB</strong> e conformidade com a <strong>ABI System V AMD64</strong>. Apenas <strong>rax</strong> e <strong>rcx</strong> são alterados (ambos <em>caller-saved</em>), sem uso de pilha, com código independente de posição (<strong>PIC</strong>) e zero chamadas de sistema (<strong>syscall</strong>).</p>
+<h3><strong>Requisitos obrigatórios de integração em baixo nível</strong></h3>
+<ul>
+<li><strong>Preservação de registradores no laço nativo:</strong> a rotina encerra com <strong>c3</strong> (<strong>ret</strong>), recebe argumentos em <strong>rdi</strong>, <strong>rsi</strong> e <strong>rdx</strong> e sobrescreve <strong>rax</strong> e <strong>rcx</strong>. Ao ser invocada por <strong>call rel32</strong> dentro do laço executável na mesma página <strong>RX</strong>, todos os registradores vivos do laço físico precisam ser salvos e restaurados (por exemplo, com <strong>push</strong>/<strong>pop</strong>) para evitar corrupção de ponteiros ou contadores.</li>
+<li><strong>Layout literal de 8 bytes por sítio:</strong> a instrução <strong>[rdi + rax + 1]</strong> pressupõe que <strong>q_free</strong> ocupe estritamente o byte de deslocamento <strong>+1</strong> (e não campos de ligação ou carga corrente), além da largura compatível para <strong>q_res</strong>. A base do motor também requer verificação prévia de isotropia direcional (<strong>N/S</strong> vs. <strong>E/W</strong>) antes da acoplagem.</li>
+<li><strong>Métricas mínimas de verificação pós-retomada:</strong> acompanhamento do valor médio da reserva <strong>R</strong> e da fração de sítios ativos (<strong>act / 16384</strong>) permite detectar se o regime convergiu para circulação estável, esvaziamento da reserva ou saturação de ignições.</li>
+</ul>
+<h3><strong>Efeitos físicos colaterais da regra "1 devolução por evento, uniforme"</strong></h3>
+<ul>
+<li><strong>Esvaziamento rápido da reserva R e risco de ignição permanente:</strong> como a dinâmica anterior devolvia quanta em menos de <strong>1%</strong> dos eventos e a rotina tenta devolver <strong>1 quantum</strong> em todos os eventos, <strong>R</strong> tende a zerar rapidamente (em fração de milissegundo, conforme a taxa de execução) e permanecer próxima de <strong>0</strong>. Praticamente todo <strong>Q_total</strong> passa à arena (~60.000 quanta / 16.384 sítios ≈ <strong>3,66 quanta/sítio</strong>). Caso o limiar de ignição <strong>Q_ign</strong> seja baixo (por exemplo, <strong>≤ 4</strong>), a arena inteira pode entrar em tempestade contínua de ignições.</li>
+<li><strong>Gradiente espacial nulo:</strong> o mascaramento uniforme (<strong>&amp; 0x3fff</strong>) gera um banho térmico isotrópico (<strong>Cov = 0</strong>, gradiente zero). Isso funciona como correção de contenção contra morte por drenagem da reserva, mas elimina o fluxo direcional e não cria estações alternadas.</li>
+</ul>
+<hr>
+<h2><strong>III. CONFRONTO ENTRE OS SETE AXIOMAS E A ARENA COM RECIRCULAÇÃO UNIFORME</strong></h2>
+<div class="codewrap"><pre><code>AXIOMA FORMAL                        | ESTADO NA ARENA COM ROTINA 115 B      | LACUNA OBJETIVA
+-------------------------------------+---------------------------------------+--------------------------------
+I.   Separação W^X / mediação        | Código executável (RX) + arena (RW)   | Atendido.
+                                     | + rotina lacrada de 115 bytes         |
+II.  Persistência multi-escala       | Arena contínua 128 × 128 com estado   | Atendido (desde que o ruído
+                                     | e ligações persistentes               | térmico ε não apague rápido demais).
+III. Memória funcional (cicatriz)    | Campos mutáveis locais (códigos       | Possível na arquitetura, mas
+                                     | 100 e 111 da ISA) alteram conduta     | ainda não observado espontaneamente.
+IV.  Observação ternária {1, 0, ⊥}   | Leitura de vizinho retorna sempre     | Parcial: falta estado ⊥ nativo
+                                     | um byte no intervalo 0..255           | para canal bloqueado na ISA v0.1.
+V.   Antifase / gradiente regional   | Devolução de 1 quantum/evento         | Conflito direto: Cov = 0 e
+                                     | uniforme em toda a arena              | gradiente nulo não favorecem
+                                     |                                       | pontes entre regiões.
+VI.  Forçamento cego e desgaste      | Ausência de supervisor externo e      | Risco operacional: 1/evento pode
+                                     | de função de fitness imposta          | zerar R, dissipar a escassez e
+                                     | reduzir o desgaste seletivo.
+VII. Fechamento gerativo (S, O, C)   | Apenas estados locais, operadores     | Estruturalmente respeitado;
+                                     | conservativos e fronteiras            | emergência depende de IV, V e VI.</code></pre></div>
+<p>A comparação evidencia uma diferença de função bem definida. A rotina de 115 bytes resolve com precisão cirúrgica o risco imediato de paralisação, mantendo conservação exata (<strong>ΔQ = 0</strong>) e isolamento total do sistema operacional. Contudo, despejar quanta de forma uniforme equivale a abrir de uma só vez as comportas de uma represa sobre uma planície: impede o ressecamento, mas dissolve o desnível que torna canais úteis.</p>
+<p>Para alinhar a execução ao quinto axioma, a evolução natural após confirmar estabilidade de conservação e atividade consiste em substituir a recirculação uniforme de 1 quantum por evento por uma <strong>taxa controlada associada a um gradiente em antifase</strong> — injetando a reserva alternadamente entre metades distintas da arena toroidal ao longo de ciclos lentos. É essa assimetria espaço-temporal (<strong>Cov(u_A, u_B) &lt; 0</strong>) que converte ligações entre regiões em vantagem material de sobrevivência, sem exigir nenhum supervisor externo.</p>
+<hr>
+<h2><strong>IV. AUDITORIA CRÍTICA DO TEMPO — DA CIRCULARIDADE DOS RELÓGIOS AO CONFRONTO COM O UNIVERSO EM BLOCO</strong></h2>
+<p class="spec-sub"><em>Verificação das quatro teses sobre o tempo, papel do observador e da quantidade, modelo alternativo em três camadas e bateria de testes teóricos, lógicos e empíricos contra o eternalismo relativístico</em></p>
+<div class="plane-note"><strong>Separação de planos:</strong> esta Parte IV constitui uma <strong>camada conceitual externa</strong> em física teórica e fundamentos do tempo (vários ainda em aberto na gravidade quântica e na interpretação da mecânica quântica). Ela ilumina o fechamento operacional dos sete axiomas das Partes I–III, mas permanece estritamente distinta da implementação computacional discreta: a rotina x86-64 de 115 bytes não implementa gravidade quântica nem refuta empiricamente o eternalismo.</div>
+
+<h3><strong>IV.I. Auditoria das quatro teses clássicas: acertos e pontos cegos</strong></h3>
+<p>Olhando para as formulações mais repetidas sobre o "Problema do Tempo" sem defender nenhuma delas no piloto automático, boa parte do diagnóstico central se sustenta — mas quase todas as versões populares carregam extrapolações ou furos estruturais quando levadas ao limite.</p>
+<ul>
+<li><strong>1. Relacionalidade dos relógios — x(y) em vez de x(t) (Mach / Rovelli):</strong><br>
+<strong>Onde há acerto:</strong> é provavelmente o ponto empiricamente mais sólido. Ninguém jamais isolou uma substância chamada "tempo"; toda medição real vincula dois processos físicos materiais.<br>
+<strong>Onde há erro comum:</strong> saltar disso para dizer que o tempo é uma "circularidade viciosa" ou "pura invenção de papel". Ela deixa de ser viciosa quando há <strong>consistência transitiva</strong>: quando um pêndulo mecânico, um cristal de quartzo, o decaimento nuclear, a transição hiperfina do césio-133 e a rotação da Terra mantêm razões estáveis entre si (após as correções relativísticas), isso aponta para uma estrutura física real — uma malha causal subjacente. A moeda não possui valor mágico, mas a rede de trocas que ela organiza é concreta.</li>
+
+<li><strong>2. Incompatibilidade entre Mecânica Quântica e Relatividade Geral:</strong><br>
+<strong>Onde há acerto:</strong> trata-se da contradição estrutural mais honesta da física contemporânea. A mecânica quântica padrão pressupõe um cronômetro seco na borda da piscina; a relatividade geral coloca o próprio cronômetro dentro da água, feito da mesma substância sujeita à gravidade.<br>
+<strong>Ressalva técnica:</strong> a famosa objeção de Wolfgang Pauli (1933) impede um operador de tempo <em>exato</em> e auto-adjunto quando a energia é limitada inferiormente. Formulações generalizadas de medição quântica (como os <em>POVMs</em> — medidas positivas valoradas por operadores) contornam parcialmente a rigidez da prova, mas não reconstroem um relógio universal externo.</li>
+
+<li><strong>3. Equação de Wheeler–DeWitt — Ĥ|Ψ⟩ = 0 ("universo congelado"):</strong><br>
+<strong>Onde há exagero:</strong> primeiro, essa equação pertence a um programa teórico em aberto (gravidade quântica canônica), com problemas matemáticos não resolvidos como ordenação de operadores e definição de produto interno no espaço de métricas. Segundo — e mais grave —, <code>Ĥ|Ψ⟩ = 0</code> expressa sobretudo <strong>invariância por reparametrização</strong>: o rótulo numérico <strong>t</strong> escrito à mão não altera a física. Confundir "o rótulo <strong>t</strong> desapareceu da fórmula" com "nada muda fisicamente" é um erro de categoria. Em espaços-tempos com fronteira assintoticamente plana, inclusive, o tempo de coordenada reaparece nas bordas.</li>
+
+<li><strong>4. Mecanismo de Page–Wootters (emaranhamento entre C e R):</strong><br>
+<strong>Onde há mérito:</strong> demonstra formalmente, em casos idealizados, que correlação interna pode mimetizar a equação de Schrödinger sem parâmetro externo.<br>
+<strong>Três falhas estruturais da versão popular:</strong> (a) <em>não explica o corte</em> — nada no formalismo decide por que determinado subsistema vira relógio <strong>C</strong> e o restante vira <strong>R</strong> (escolhas ruins não geram evolução limpa); (b) <em>isolamento irreal</em> — a derivação mais simples assume <code>Ĥ_total = Ĥ_C + Ĥ_R</code>, sem interação direta, mas um relógio totalmente isolado não pode ser lido sem acoplamento e perturbação; (c) <em>não cria seta temporal</em> — a dinâmica obtida é reversível, explicando ordem relativa, mas não passado versus futuro. Demonstrações com fótons emaranhados (como Moreva et al., 2014) ilustram o princípio em sistemas minúsculos, não provam que o cosmos inteiro seja estático.</li>
+
+<li><strong>5. Universo em Bloco + seta termodinâmica por coarse-graining:</strong><br>
+<strong>Onde há acerto:</strong> a irreversibilidade macroscópica decorre fortemente de estatística e assimetria de entropia.<br>
+<strong>Dois pontos frágeis:</strong> (a) a chamada <em>Hipótese do Passado</em> (condição inicial muito ordenada) empurra a pergunta um passo para trás sem explicar <em>por que</em> o universo teria começado assim; (b) o Bloco eterno determinístico colide diretamente com limites físicos de informação finita (examinado em detalhe nas Seções IV.IV e IV.V).</li>
+</ul>
+
+<h3><strong>IV.II. Depende do observador? Depende da quantidade?</strong></h3>
+<h4><strong>Sobre o observador: recorte físico, não consciência humana</strong></h4>
+<p>Grande parte da confusão conceitual nasce de trocar "subsistema físico de referência" por "gente olhando". Um átomo de césio, uma rocha, uma reação química ou um detector eletrônico não possuem consciência, mas operam como recortes internos com acesso local e memória limitada.</p>
+<ul>
+<li><strong>O que tende a independer do observador:</strong> a <em>precedência causal</em>. Se um evento <strong>A</strong> pôde influenciar materialmente <strong>B</strong> dentro dos limites físicos de propagação (cone de luz), nenhum referencial clássico inverte essa relação.</li>
+<li><strong>O que depende do recorte:</strong> a <em>taxa</em> do relógio (qual oscilador serve de régua), a <em>simultaneidade</em> entre eventos espacialmente distantes e a <em>resolução</em> com que o ambiente é amostrado.</li>
+</ul>
+
+<h4><strong>Sobre a quantidade: dois efeitos opostos que se complementam</strong></h4>
+<ol>
+<li><strong>Quantidade grande de graus de liberdade (N):</strong> com <strong>N = 2</strong> (duas partículas em colisão elástica), não emergem temperatura, seta estatística firme nem relógio confiável — o sistema oscila e pode revisitar o estado inicial. A seta estatística robusta e a regularidade dos osciladores aparecem quando <strong>N</strong> cresce e as flutuações relativas encolhem (efeito de grandes números).</li>
+<li><strong>Quantidade finita de memória e capacidade (limite informacional):</strong> o <em>coarse-graining</em> não precisa ser tratado como "miopia psicológica humana". Nenhum subsistema físico finito consegue armazenar todos os detalhes microscópicos de um sistema maior. Além disso, pelo princípio de <strong>Rolf Landauer</strong> (1961), apagar 1 bit de informação em temperatura <strong>T</strong> exige dissipar, no mínimo, energia térmica equivalente a:</li>
+</ol>
+<div class="codewrap"><pre><code>Limite de Landauer (custo mínimo de apagamento irreversível de 1 bit):
+  E_min = k_B · T · ln(2)
+
+Consequência: registrar, atualizar e esquecer estados exige acoplamento real e dissipação.</code></pre></div>
+
+<h3><strong>IV.III. Formulação alternativa: três camadas em vez de uma única letra t</strong></h3>
+<p>Boa parte do ar místico do "Problema do Tempo" decorre de comprimir três fenômenos distintos sob a mesma letra <strong>t</strong>. Separá-los expõe onde cada teoria clássica acertou e onde misturou categorias:</p>
+<div class="codewrap"><pre><code>CAMADA                  | O QUE É                                  | DO QUE DEPENDE                            | EXIGE t EXTERNO?
+------------------------+------------------------------------------+-------------------------------------------+-----------------------------------
+1. Ordem causal         | Precedência parcial (A ≺ B): B depende   | Acoplamento físico e limite de            | Não (anterior aos relógios; é
+                        | da marca material deixada por A.         | propagação causal (cone de luz).          | parcial: eventos sem elo não têm
+                        |                                          |                                           | ordem única).
+------------------------+------------------------------------------+-------------------------------------------+-----------------------------------
+2. Duração / Relógio    | Razão estável de ciclos x(y) entre dois  | Dois subsistemas e N grande o bastante    | Não (comparação local entre
+                        | processos internos consistentes.         | para reduzir flutuações relativas.        | taxas físicas).
+------------------------+------------------------------------------+-------------------------------------------+-----------------------------------
+3. Seta e "presente"    | Assimetria entre registro persistente e  | Memória finita, dissipação (Landauer),    | Não (mas EXIGE interação real;
+                        | futuro ainda não registrado/realizado.   | baixa entropia inicial e marcas           | relógio sem acoplamento não
+                        |                                          | irreversíveis.                            | grava leitura alguma).</code></pre></div>
+<ul>
+<li><strong>Newton</strong> elevou a Camada 2 (a régua) a palco cósmico absoluto.</li>
+<li><strong>Wheeler–DeWitt</strong> retirou o palco externo, mas frequentemente leva à confusão entre o sumiço da régua (<strong>t</strong>) e a extinção da Camada 1 (ordem causal).</li>
+<li><strong>Page–Wootters</strong> simula a Camada 2 por correlação, porém omite o custo físico de leitura e dissipação da Camada 3.</li>
+<li><strong>A leitura ingênua do coarse-graining</strong> atribui a Camada 3 à subjetividade humana, quando ela emerge de limites materiais de armazenamento e apagamento.</li>
+<li><strong>Paralelo computacional em sistemas fechados:</strong> o tempo operacional relevante não é o <em>tick</em> contado externamente por um controlador, mas a cadeia causal de transformações que deixaram vestígio físico na memória interna — preservando a diferença entre <em>ausência de encontro</em> e <em>ausência de evento</em> para não fabricar passados inexistentes.</li>
+</ul>
+
+<h3><strong>IV.IV. A física real do Universo em Bloco (por que não é mera filosofia)</strong></h3>
+<p>Antes de confrontar o Universo em Bloco (eternalismo), é necessário levar a sério sua base mais forte. Ele não nasceu de preferência estética, mas de duas estruturas físicas bem estabelecidas:</p>
+<div class="codewrap"><pre><code>Intervalo invariante de Minkowski (Relatividade Especial):
+  ds² = −c²·dt² + dx² + dy² + dz²
+
+Classificação geométrica entre dois eventos:
+  ds² &lt; 0  → separação tipo-tempo  (ligação causal possível; ordem preservada)
+  ds² = 0  → separação tipo-luz    (fronteira do cone de luz)
+  ds² &gt; 0  → separação tipo-espaço (sem sinal causal direto; ordem de "agora" varia com v)</code></pre></div>
+<ul>
+<li><strong>O argumento de Rietdijk–Putnam / paradoxo de Andrômeda:</strong> formulado por C. W. Rietdijk (1966) e Hilary Putnam (1967), e popularizado por Roger Penrose (1989). Dois pedestres que se cruzam numa calçada caminhando em sentidos opostos diferem apenas por alguns quilômetros por hora. Ainda assim, seus respectivos planos geométricos de simultaneidade (<code>t' = constante</code>), inclinados de forma minúscula, abrem uma diferença de <em>dias</em> ao serem projetados até a galáxia de Andrômeda (~2,5 milhões de anos-luz). Para um pedestre, uma decisão hipotética lá pode já estar no "passado"; para o outro, ainda estaria no "futuro".</li>
+<li><strong>Covariância geral na Relatividade Geral:</strong> na presença de gravidade dinâmica, não existe folheamento global único e privilegiado do espaço-tempo em fatias simultâneas universais. Se nada na geometria destaca uma folha especial chamada "agora", a conclusão mais direta para o eternalismo é colocar passado, presente e futuro no mesmo plano ontológico.</li>
+</ul>
+<blockquote class="spec-quote"><p><strong>Metáfora do pão fatiado:</strong> um filão inteiro de pão em 4D corresponde ao espaço-tempo de Minkowski. Cada observador em movimento diferente fatia o filão em um ângulo distinto. Se o pão é real em todos os cortes inclinados, parece difícil sustentar que exista apenas uma única fatia reta real enquanto o resto do pão ainda não existe.</p></blockquote>
+
+<h3><strong>IV.V. Confrontando o Universo em Bloco: cinco testes de estresse</strong></h3>
+
+<h4><strong>Teste 1 — A objeção geométrica de Howard Stein (simultaneidade ≠ acesso causal)</strong></h4>
+<p>O golpe mais limpo contra o argumento de Andrômeda não precisa derrubar a relatividade — usa a própria relatividade. Como demonstrou <strong>Howard Stein</strong> (1968; 1991), os planos inclinados de simultaneidade usados por Rietdijk e Putnam são <em>convenções de coordenada</em>, não fronteiras causais reais. Nenhum dos dois pedestres possui acesso físico a Andrômeda fora do seu <strong>cone de luz passado</strong> (<code>ds² ≤ 0</code>).</p>
+<p>Se a definição física de "já realizado" for ancorada exclusivamente no passado causal — em vez de fatias arbitrárias tipo-espaço —, a relatividade continua intacta mesmo sem um bloco eterno pronto. É exatamente essa brecha que viabiliza alternativas como o <strong>presentismo de cone de luz</strong> e o <strong>bloco em crescimento causal</strong> (por exemplo, a teoria de <em>Causal Sets</em>, iniciada por Bombelli, Lee, Meyer e Sorkin em 1987, na qual eventos nascem discretamente segundo distribuição poissoniana aleatória para preservar invariância de Lorentz estatisticamente).</p>
+
+<h4><strong>Teste 2 — Bloco determinístico versus informação finita (Bekenstein e Gisin)</strong></h4>
+<p>O Bloco eterno clássico casa naturalmente com o platonismo dos números reais <strong>ℝ</strong>, onde todas as infinitas casas decimais das condições iniciais já estão prontas fora do tempo. Porém, confrontado com dois limites — o teto finito de informação em volumes finitos (limite de Bekenstein) e o caos dinâmico —, o determinismo em bloco trinca:</p>
+<div class="codewrap"><pre><code>Divergência em sistema caótico (expoente de Lyapunov λ &gt; 0):
+  δ(t) ≈ δ₀ · e^(λ·t)
+
+Horizonte prático sob precisão finita de B bits:
+  δ₀ ≈ 2^(−B)   ⇒   divergência macroscópica por volta de  t_max ≈ (B · ln(2)) / λ</code></pre></div>
+<p>Como argumenta <strong>Nicolas Gisin</strong> (especialmente em trabalhos de 2019–2020), se uma região finita não comporta infinitos bits não-comprimíveis, os dígitos distantes responsáveis pelo futuro macroscópico simplesmente não existiriam no instante inicial — favorecendo uma matemática intuicionista em que o futuro se resolve progressivamente.</p>
+<p><strong>Contra-argumento honesto (defendendo o Bloco sem criar espantalho):</strong> derrubar o <em>determinismo</em> não refuta automaticamente o <em>eternalismo</em>. Um defensor rigoroso pode sustentar um <strong>Bloco indeterminístico</strong>: um registro 4D completo de tudo o que ocorreu, cujos eventos posteriores simplesmente não eram dedutíveis por inteiro a partir dos anteriores (ou ainda uma versão everettiana onde todas as ramificações quânticas coexistem no estado global).</p>
+
+<h4><strong>Teste 3 — Fatos absolutos na Mecânica Quântica (Bell e amigo de Wigner estendido)</strong></h4>
+<p>O paradoxo de Andrômeda pressupõe eventos clássicos unívocos ocorrendo em pontos exatos do espaço-tempo. Quando entram correlações quânticas — emaranhamento testado via desigualdades de Bell e extensões teóricas/experimentais do cenário de "amigo de Wigner" (como o argumento teórico de <strong>Frauchiger e Renner</strong>, 2018, e o teorema/experimento de <em>Local Friendliness</em> de <strong>Bong et al.</strong>, 2020, com sistemas fotônicos em pequena escala) —, combinar ao mesmo tempo localidade, ausência de superdeterminismo e "fatos absolutos independentes de observador" gera tensão direta. Em outras palavras: a visão ingênua de um único bloco 4D povoado de eventos clássicos fixos para todos os observadores sofre pressão forte assim que a quântica entra no palco.</p>
+
+<h4><strong>Teste 4 — Discriminação empírica direta: o que o laboratório consegue (e não consegue) testar</strong></h4>
+<div class="codewrap"><pre><code>ALVO DO TESTE                                 | TESTÁVEL EMPIRICAMENTE? | O QUE DECIDE DE FATO
+----------------------------------------------+-------------------------+-------------------------------------------
+"Futuro fora do cone de luz já existe?"       | NÃO diretamente         | Indistinguível pelos dados atuais: não há
+(Eternalismo puro vs. Bloco em crescimento)   |                         | sinal vindo de fora do cone passado.
+----------------------------------------------+-------------------------+-------------------------------------------
+Limite térmico do apagamento de memória       | SIM (experimentos tipo  | Confirma a física da Camada 3 (dissipação
+(Landauer: k_B · T · ln(2) por bit)           | Landauer em micro/nano) | real), mas não prova eternalismo 4D.
+----------------------------------------------+-------------------------+-------------------------------------------
+Invariância de Lorentz sob granularidade      | SIM (fótons de alta     | Restringe fortemente grades discretas
+fixa do espaço-tempo                          | energia / astrofísica)  | rígidas, mas não exclui redes aleatórias
+                                              |                         | (como Causal Sets poissonianos).
+----------------------------------------------+-------------------------+-------------------------------------------
+Ordem causal indefinida (quantum switch)      | SIM (em ótica quântica  | Testa limites da Camada 1 em escala
+                                              | controlada)             | microscópica, sem gravidade forte ainda.</code></pre></div>
+
+<h4><strong>Teste 5 — Protocolo de simulação discreta para confrontar o Bloco e as 3 camadas</strong></h4>
+<p>Embora não seja possível colocar o universo inteiro dentro de um tubo de ensaio, dá para testar computacionalmente onde cada propriedade do tempo aparece, oscila ou desaparece — variando três parâmetros independentes (<strong>N</strong>, <strong>M</strong> e <strong>B</strong>):</p>
+<div class="codewrap"><pre><code>PARÂMETRO VARIADO              | EXPERIMENTO DISCRETO                          | O QUE OBSERVAR
+-------------------------------+-----------------------------------------------+------------------------------------------
+N (graus de liberdade)         | N = 2 vs. N = 64 vs. N = 1.024 partículas     | Em N pequeno: recorrências curtas e
+                               | em colisão conservativa reversível            | ausência de seta. Em N grande: razão
+                               |                                               | estável entre dois osciladores x(y) e
+                               |                                               | seta estatística emergente.
+-------------------------------+-----------------------------------------------+------------------------------------------
+M (memória do registrador)     | Subsistema interno de M bits monitorando      | Quando M &lt;&lt; N, o coarse-graining vira
+                               | um reservatório maior, com custo de reset     | inevitável; medir taxa de sobrescrita e
+                               | contabilizado                                 | perda de reversibilidade efetiva.
+-------------------------------+-----------------------------------------------+------------------------------------------
+B (precisão finita em bits)    | Mapa caótico (ex.: mapa logístico             | Comparar trajetórias indistinguíveis em
+                               | x_{n+1} = 4·x_n·(1 − x_n)) com truncamento    | B bits vs. precisão estendida: confirmar
+                               | em B bits vs. estado de referência            | o horizonte n_max ≈ B / λ onde o passado
+                               |                                               | finito perde poder preditivo.</code></pre></div>
+<p class="trunc-note">Nota de integridade da fonte: o texto da revisão colado pelo autor foi interrompido na linha de fechamento desta tabela do Teste 5; nenhuma linha adicional nem seção posterior foi inventada.</p>
+
+<hr>
+<blockquote><p><em>"Um chão que permanece, uma superfície que conserva a deformação do contato, um zero que distingue ausência medida de acesso bloqueado, três camadas no lugar de um relógio externo e uma passagem entre regiões em estações trocadas cumprem a mesma condição estrutural: retirar o controle de fora sem entregar a dinâmica ao acaso, até que o tempo pertença ao próprio sistema."</em></p></blockquote>
+
+<hr class="sec-rule">
+
+<h2><strong>V. O DIAMANTE CAUSAL FINITO I(p, q) E EXECUÇÃO REAL DE <code>experimento_tempo_x86_64</code></strong></h2>
+
+<div class="plane-note">
+  <strong>Separação de planos (revisão final):</strong> esta Parte V reúne (1) a formulação teórica do <em>Diamante Causal Finito</em> <code>I(p, q)</code> (corrigindo a intuição anterior de “CPU lenta” e unificando <code>N_I</code>, <code>B</code>, <code>S_occ</code> e <code>f_free</code>) e (2) a execução auditada de um binário nativo <code>x86-64</code> puro em <code>(1+1)D</code> (<code>experimento_tempo_x86_64</code>, 17.023 B). O experimento verifica hipóteses discretas explícitas — não constitui uma teoria fechada de gravidade quântica nem substitui os problemas abertos declarados no próprio <em>ledger</em>.
+</div>
+
+<h3><strong>V.1. Correção de categoria: por que “CPU lenta” falha na Relatividade Especial</strong></h3>
+<ul>
+  <li><strong>Erro da analogia de gargalo local:</strong> explicar a dilatação temporal como “disputa de orçamento de transições” (uma CPU ficando lenta sob carga) gera dilatação <em>assimétrica</em> (se A está carregado, B vê A lento, mas A vê B rápido) — comportamento análogo ao desvio gravitacional estático, não à cinemática de Lorentz.</li>
+  <li><strong>Simetria mútua de Lorentz:</strong> dois relógios inerciais em movimento relativo medem dilatação mútua pelo mesmo fator <code>√(1 − v²/c²)</code>, e a trajetória inercial maximiza o tempo próprio entre dois eventos.</li>
+  <li><strong>Morte da grade regular:</strong> uma grade determinística rígida com passos nulos <code>(n_R, n_L)</code> cria um referencial preferencial (“éter de grade”): o comprimento da cadeia nula fica constante (<code>M</code>) e o número de inversões dá <code>M(1 − |β|)</code>, jamais <code>√(1 − β²)</code>. Preservar Lorentz em substrato discreto exige espalhamento estocástico (processo de Poisson) em vez de malha regular.</li>
+</ul>
+
+<h3><strong>V.2. O objeto único: o Diamante Causal Finito <code>I(p, q)</code></strong></h3>
+<p>Em vez de introduzir <code>N</code>, <code>B</code>, <code>λ</code> e a métrica como peças soltas, as quatro grandezas são acopladas sobre o intervalo causal (diamante de Alexandrov) entre dois eventos <code>p ≺ q</code>:</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Grandeza em <code>I(p, q)</code></th><th>Papel em (a) — Dinâmica e tempo interno</th><th>Papel em (b) — Geometria relativística</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Contagem</strong> <code>N_I = ρ · V(I)</code></td><td>Tamanho estatístico que estabiliza o cociclo <code>r_ik = r_ij · r_jk</code>.</td><td>Volume de espaço-tempo; define tempo próprio via cadeia máxima <code>E[L_max] ~ m_d · N_I^(1/(d+1))</code>.</td></tr>
+    <tr><td><strong>Teto de fronteira</strong> <code>B(∂I) ∝ A(∂I)/ℓ_P^(d-1)</code></td><td>Capacidade finita que força sobrescrita (seta/Landauer) e trunca caos (<code>⊥</code>).</td><td>Limite holográfico da região esférica que delimita o horizonte.</td></tr>
+    <tr><td><strong>Ocupação</strong> <code>S_occ(I) ≤ B(∂I)</code></td><td>Fração de memória comprometida com registros/matéria.</td><td>Carga gravitacional encerrada (cota de Bekenstein <code>S_B</code>).</td></tr>
+    <tr><td><strong>Fração livre</strong> <code>f_free = 1 − S_occ/B</code></td><td>Folga para novas distinções irreversíveis antes da saturação.</td><td>Fator métrico que controla propagação radial e horizonte (<code>f_free = 0</code> em <code>r = r_s</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3><strong>V.3. Lorentz e Schwarzschild no mesmo formalismo (álgebra exata vs. hipóteses constitutivas)</strong></h3>
+<ul>
+  <li><strong>Lorentz em <code>(1+1)D</code>:</strong> em coordenadas nulas <code>u = (ct − x)/√2</code>, <code>w = (ct + x)/√2</code>, o boost <code>(u, w) ↦ (Λu, Λ⁻¹w)</code> preserva estritamente <code>UW</code>, <code>N_I</code> e <code>E[L_max] ~ 2√N_I</code>. Comparando <code>q_0 = (ct, 0)</code> com <code>q = (ct, vt)</code>, resulta <code>E[L_max(q)] / E[L_max(q_0)] = √(1 − β²)</code> com simetria mútua exata.</li>
+  <li><strong>Schwarzschild — álgebra exata separada de hipóteses:</strong> para uma esfera de raio areal <code>r</code> encerrando massa <code>M</code>, a razão entre a cota de Bekenstein <code>S_B(M, r)</code> e o teto holográfico <code>B(r) = A(r)/(4ℓ_P²)</code> dá exatamente <code>S_B(M, r)/B(r) = r_s/r</code> (sem ajuste de constante), de modo que <code>f_free(r) = 1 − r_s/r</code> zera exatamente em <code>r = r_s</code>. Entretanto, chegar a <code>−g_tt = 1 − r_s/r</code> e <code>g_rr = (1 − r_s/r)⁻¹</code> exige declarar explicitamente <strong>duas hipóteses constitutivas independentes</strong>: (1) conservação da densidade causal radial <code>√(−g_tt · g_rr) = 1</code> e (2) velocidade radial efetiva <code>c_eff(r) = c · [f_free(r)]^α</code> com <code>α = 1</code> (fixado pelo limite newtoniano).</li>
+  <li><strong>Três problemas abertos declarados sem disfarce:</strong> (1) circularidade do espalhamento poissoniano (usa <code>V(I)</code> como entrada em vez de derivar <code>V(I)</code> de <code>≺</code>); (2) derivação microscópica das duas condições radiais <code>√(−g_tt · g_rr) = 1</code> e <code>c_eff = c · f_free</code> (e generalização para Kerr/matéria não esférica); (3) extensão do protocolo discreto além de <code>(1+1)D</code>.</li>
+</ul>
+
+<h3><strong>V.4. Execução auditada de <code>experimento_tempo_x86_64</code> (medida real em máquina)</strong></h3>
+<p>Antes da execução, o binário <code>experimento_tempo_x86_64</code> (<code>17.023 B</code>, ELF 64-bit estático, sem libc/seção dinâmica, SHA-256 <code>918d799e27fdd4a597f593e3d9419e8ea1ddd6b78c1f3861b01710e27f340504</code>) foi inspecionado estaticamente em todos os sítios <code>0f 05</code> (<code>syscall</code>): existem apenas três chamadas — <code>0x402064</code> (<code>exit(0)</code>), <code>0x402070</code> (<code>exit(1)</code>) e <code>0x402086</code> (<code>write(1, buf, len)</code>) — sem rede, escrita em disco ou <code>exec</code>. Executado duas vezes consecutivas, produziu saída <strong>byte a byte idêntica</strong> com SHA-256 <code>bd8415481fa8188f90ce4c968fb755c32dd35b99a4f35943a6c18c3e399c008f</code> (exit <code>0</code>).</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Bloco</th><th>O que foi medido</th><th>Resultado real obtido</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>T0</strong></td><td>Auto-testes internos (<code>isqrt64</code>, <code>heapsort+lis_strict</code>, <code>Feistel16</code>)</td><td><code>OK</code>; bijeção <code>Feistel16</code> exaustiva <code>65536/65536</code>.</td></tr>
+    <tr><td><strong>T1</strong></td><td>Escala <code>L_max(N) ~ √N</code> (32 ensaios por <code>N</code>)</td><td><code>N=64→12,812</code>; <code>N=256→28,187</code>; <code>N=1024→59,281</code>; razões <code>2,200</code> e <code>2,103</code> (vs. <code>√4 = 2,000</code>).</td></tr>
+    <tr><td><strong>T2A–D</strong></td><td>Boost, dilatação Poisson, grade regular e densidade não-uniforme</td><td>Boost <code>s=1,2,4</code>: <code>59,09 / 58,78 / 59,47</code>. Dilatação Poisson <code>β=3/5, 4/5</code>: <code>0,779</code> e <code>0,584</code> (vs. Lorentz <code>0,800</code> e <code>0,600</code>). Grade regular falha (<code>1,000</code> nulo; <code>0,400/0,200</code> diag.). <code>ρ</code> não-uniforme quebra Lorentz (<code>1,301</code> em <code>β=3/5</code>).</td></tr>
+    <tr><td><strong>T3</strong></td><td>Cociclo não-tautológico em intervalos disjuntos <code>I_A, I_B, I_C</code></td><td><code>ε×10⁴</code> cai <code>4357 → 2706 → 1530</code> de <code>N=64</code> a <code>1024</code> (<code>L1/L2 = 1,402</code> vs. <code>√2 ≈ 1,414</code>); com taxa <code>S3</code> quebrada dispara para <code>11981</code> (refuta tautologia).</td></tr>
+    <tr><td><strong>T4</strong></td><td><code>Feistel-16</code> reversível + granulação grossa + apagamento</td><td><code>micro_distintos=16</code> constante; <code>bins</code> sobem <code>1 → 12</code>; <code>f⁻¹⁰</code> recupera <code>16/16</code> com <code>B=16</code>, cai a <code>2/16</code> com <code>B=12</code> e <code>0/16</code> com <code>B≤8</code>; controle em equilíbrio não cresce (<code>16 → 9</code>).</td></tr>
+    <tr><td><strong>T5</strong></td><td>Horizonte caótico (Mapa Tenda 32-bit, <code>|f'|=2</code>) vs. duração</td><td><code>n_div = 7,00 / 15,00 / 23,00</code> para <code>B=8, 16, 24</code> (exato <code>B−1</code>); razão de osciladores sobrevive em <code>n=64</code> (<code>1,619 / 1,953 / 1,881</code> vs. <code>2,000</code>).</td></tr>
+    <tr><td><strong>T6</strong></td><td>Schwarzschild: <code>S_B/B = r_s/r</code> e independência dos 2 axiomas</td><td><code>M1 (√−g=1, α=1)</code> bate <code>482, 580, 781, 998</code> vs. <code>500, 600, 800, 1000</code>; <code>M2 (α=2)</code> cai a <code>217, 329, 620, 994</code>; <code>M3 (sem √−g=1)</code> trava em <code>~1000</code>.</td></tr>
+    <tr><td><strong>T7</strong></td><td>Semântica ternária <code>{1, 0, ⊥}</code> vs. colapso binário (64 DAGs × 16 nós)</td><td>Alcances reais <code>3515</code>; colapso binário gera <code>965</code> falsos negativos; ternário gera <strong><code>0</code> falsos negativos</strong> (<code>1=2550</code>, <code>⊥=3262</code>, <code>0=1868</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="codewrap"><pre>========================================================================
+EXPERIMENTO UNIFICADO: TEMPO CAUSAL-INFORMACIONAL (x86-64 PURO, W^X)
+Sem C | Sem libc | Sem float | Sem clock_gettime | SplitMix64 fixo
+========================================================================
+
+[T0] AUTO-TESTES INTERNOS
+  isqrt64 (6 vetores exatos, ate 2^62): OK
+  heapsort + lis_strict (empates em u e w, n=0, n=1): OK
+  Feistel16 bijecao exaustiva f_inv(f(s))==s (65536/65536): OK
+
+[T1] ESCALA EMPIRICA L_max(N) vs sqrt(N) (32 tentativas por N)
+  [AXIOMA EXPLICITO] pontos uniformes em [0,2^30)^2 (medida du*dw)
+  N=64  L_media_x1000=12812  L/sqrt(N)_x1000=1601  min=10  max=18
+  N=256  L_media_x1000=28187  L/sqrt(N)_x1000=1761  min=25  max=33
+  N=1024  L_media_x1000=59281  L/sqrt(N)_x1000=1852  min=54  max=62
+  Razao L(256)/L(64)_x1000=2200  L(1024)/L(256)_x1000=2103  (sqrt(4)=2000)
+
+[T2] LORENTZ: BOOST, DILATACAO, GRADE E AXIOMA DE DENSIDADE
+  [2A] Invariancia de boost (UW=2^54, N=1024, 32 tentativas):
+    s=1 (b=0)    : L_media_x1000=59093
+    s=2 (b=3/5)  : L_media_x1000=58781
+    s=4 (b=15/17): L_media_x1000=59468
+  [2B] Dilatacao Poisson (T=10S, rho fixa, 64 tentativas):
+    b=0/5 (N=1000): L_x1000=58531  ratio=1000  ratio^2=1000  (Lorentz=1000, lin=1000)
+    b=3/5 (N=640) : L_x1000=45609  ratio=779  ratio^2=606  (Lorentz=800, lin=400)
+    b=4/5 (N=360) : L_x1000=34218  ratio=584  ratio^2=341  (Lorentz=600, lin=200)
+  [2C] Controle grade regular (T=100, DP exata no reticulado):
+    b=0/5 (nR=50,nL=50): L_nulo=100 (r=1000)  L_diag=50 (r=1000)
+    b=3/5 (nR=80,nL=20): L_nulo=100 (r=1000)  L_diag=20 (r=400)
+    b=4/5 (nR=90,nL=10): L_nulo=100 (r=1000)  L_diag=10 (r=200)
+  [2D] Controle densidade nao-uniforme rho(x)~1+12|w-u|/T (64 tent.):
+    b=0/5 (K=1000): N_aceito_med=193  L_x1000=20078  ratio=1000
+    b=3/5 (K=640) : N_aceito_med=213  L_x1000=26125  ratio=1301  (desvia de Lorentz=800!)
+
+[T3] COCICLO NAO-TAUTOLOGICO (I_A, I_B, I_C disjuntos; 32 triplas)
+  S1(p=1/2), S2(p=1/4), S3(p=1/8); eps=|L1A*L2B*L3C-L2A*L3B*L1C|*10000/den
+  N=  64 estacionario : eps_x10000=4357  L1/L2_x1000=1520  (sqrt2~1414)
+  N= 256 estacionario : eps_x10000=2706  L1/L2_x1000=1513  (sqrt2~1414)
+  N=1024 estacionario : eps_x10000=1530  L1/L2_x1000=1402  (sqrt2~1414)
+  N=1024 S3 QUEBRADA  : eps_x10000=11981  (NAO converge -&gt; refuta tautologia!)
+
+[T4] FEISTEL-16 REVERSIVEL, GRANULACAO GROSSA (bin=s&gt;&gt;12) E SETA
+  [4A] Baixa entropia inicial (s=0..15, micro=16, bins_t0=1):
+    t= 0: micro_distintos=16  bins_ocupados=1
+    t= 1: micro_distintos=16  bins_ocupados=11
+    t= 2: micro_distintos=16  bins_ocupados=9
+    t= 5: micro_distintos=16  bins_ocupados=11
+    t=10: micro_distintos=16  bins_ocupados=12
+  [4B] Inversao f^-10 apos retencao de B bits em t=10 (zero nos bits perdidos):
+    B=16 bits ( 0 apagados): bins_final=1  exatos_recup=16/16
+    B=12 bits ( 4 apagados): bins_final=10  exatos_recup=2/16
+    B= 8 bits ( 8 apagados): bins_final=8  exatos_recup=0/16
+    B= 4 bits (12 apagados): bins_final=9  exatos_recup=0/16
+  [4C] Controle equilibrio inicial (s_i=i*0x1000, bins_t0=16):
+    t= 0: bins_ocupados=16
+    t= 2: bins_ocupados=9
+    t=10: bins_ocupados=9
+
+[T5] HORIZONTE CAOTICO (Mapa Tenda 32-bit, |f'|=2) VS DURACAO
+  B= 8: n_div_x100=700 (teor=700)  raz_osc_n=64_x1000=1619 (p1/p2=2000)
+  B=16: n_div_x100=1500 (teor=1500)  raz_osc_n=64_x1000=1953 (p1/p2=2000)
+  B=24: n_div_x100=2300 (teor=2300)  raz_osc_n=64_x1000=1881 (p1/p2=2000)
+
+[T6] SCHWARZSCHILD: TESTE DOS DOIS AXIOMAS INDEPENDENTES (64 tent.)
+  [6A] Verificacao algebrica exata S_B/B = r_s/r (G=hbar=c=1, M=1, r_s=2):
+    r/r_s= 4/3 : S_B/B_x1000=750  f_free_x1000=250
+    r/r_s=25/16: S_B/B_x1000=640  f_free_x1000=360
+    r/r_s=25/9 : S_B/B_x1000=360  f_free_x1000=640
+    r/r_s= 4/1 : S_B/B_x1000=250  f_free_x1000=750
+    r/r_s= 1/1 : S_B/B_x1000=1000  f_free_x1000=0
+  [6B] Comparacao M1 vs M2 vs M3 (f=1-r_s/r em r/r_s=4/3,25/16,25/9,inf):
+    M1 (sqrt(-g)=1, a=1) [N=f*N0]  : 482,580,781,998  (exp:500,600,800,1000)
+    M2 (sqrt(-g)=1, a=2) [N=f2*N0] : 217,329,620,994  (exp:250,360,640,1000)
+    M3 (sem sqrt(-g)=1)  [N=N0]    : 997,1002,990,990  (exp:1000,1000,1000,1000)
+
+[T7] SEMANTICA TERNARIA {1,0,BOT} VS COLAPSO BOT-&gt;0 (64 DAGs x 16 nos)
+  Alcances reais=1 : 3515  | Colapso binario falsos_neg: 965  | Ternario falsos_neg: 0
+  Ternario estados -&gt; 1=2550  BOT=3262  0=1868
+
+[LEDGER] AUDITORIA DE AXIOMAS (SEM AUTORIDADE EXTERNA)
+  [DERIVADO/VERIFICADO]:
+    - Boost preserva L_max em Poisson uniforme (ordem + medida invariantes)
+    - L_max(N) ~ sqrt(N) verificado empiricamente; grade regular falha
+    - Feistel-16 e bijecao exata (65536/65536); entropia fina constante
+    - Irreversibilidade surge somente ao apagar bits (B &lt; K)
+    - Horizonte caotico do mapa tenda acompanha B-1; r_12 sobrevive alem
+    - Ternario {1,0,BOT} zera falsos negativos causados por obstrucao
+    - sqrt(-g_tt*g_rr)=1 e alpha=1 sao independentes (M2 e M3 falham)
+  [AXIOMAS EXPLICITOS NAO DERIVADOS DE (E,&lt;)]:
+    - Espaco de fundo (u,w) e medida uniforme du*dw (quebrado em T2D)
+    - Estacionaridade de taxas entre intervalos (quebrado em T3 controle)
+    - Baixa entropia inicial (quebrado em T4C equilibrio)
+    - Definicoes B(r)=A/4lP^2 e S_B=2pi*r*M*c/hbar (importadas, T6A)
+    - Condicoes sqrt(-g_tt*g_rr)=1 e alpha=1 (isoladas em T6B)
+========================================================================
+FIM DA EXECUCAO - EXIT 0</pre></div>
+
+<hr class="sec-rule">
+
+<h2><strong>VI. NEXORA Ω 006-R1 (<em>FIDELITAS</em>): AUDITORIA NATIVA, CORTES E LIMITES DE IMPOSSIBILIDADE</strong></h2>
+
+<p>Com <code>experimento_tempo_x86_64</code> posicionado em <code>tempo/</code> sem alterar <code>MANIFESTO.sha256</code>, a execução integral de <code>bash executar_tudo.sh</code> em <code>Linux-6.12.115+-x86_64</code> (Python 3.13.5) verificou os 11 artefatos do manifesto (<code>11/11 OK</code>) e concluiu com <strong><code>APROVADO_INTEGRAL (exit=0)</code></strong> em <code>1,185 s</code>, totalizando <strong><code>119.121</code> invocações nativas</strong> e <strong><code>0</code> divergências</strong>.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Verificação</th><th>Medida real executada</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Núcleo nativo</strong></td><td><code>omega006_fidelitas.bin</code> — <code>2.273 B</code>, SHA-256 <code>4eefc287834b7c733e1335fcf4e5d78377a0ea5caa703e5c4f1de1319ac7daed</code>, <code>hex0==bin: True</code></td><td><code>APROVADO</code></td></tr>
+    <tr><td><strong>ABI estática e dinâmica</strong></td><td><code>612</code> instruções, <code>0</code> violações proibidas; trampolim detecta corrupção sintética de <code>rbx: True</code>; <code>97</code> checks dinâmicos, <code>0</code> falhas</td><td><code>APROVADO</code></td></tr>
+    <tr><td><strong>Cortes de publicação</strong></td><td><code>CONST</code>: k1=192, k8=30 (<code>0 FALSE_OPEN</code>) · <code>TRANSFORM</code>: k1=5760, k8=5620 (<code>0 FALSE_OPEN</code>) · <code>RUPT</code>: k1=960, k8=30 (<code>0 FALSE_OPEN</code>)</td><td><code>0 FALSE_OPEN</code></td></tr>
+    <tr><td><strong><code>RECOVER_PREV</code> (guardas <code>0xCC</code>)</strong></td><td>Arena 80 B: <code>disjunto=228</code>, <code>out==S=228</code>, <code>26 parciais=5928</code>, <code>erros_27_sobrep=351</code>, <code>erros_total_28=364</code> (0 B escritos em erro)</td><td><code>APROVADO</code></td></tr>
+    <tr><td><strong>Controles negativos</strong></td><td><code>R1_k1_cut2</code>: <code>OPEN_SAME=40, CLOSED=104, OPEN_DIFF=16</code> · <code>C2_k1=8/32</code> · <code>R1_k8_cut1_OPEN_DIFF=0,1927%</code></td><td><code>CONFIRMADO</code></td></tr>
+    <tr><td><strong>Experimento de tempo</strong></td><td><code>17.023 B</code>, SHA-256 binário <code>918d799e...</code>, stdout SHA-256 <code>bd841548...</code>, determinismo 2× idêntico</td><td><code>APROVADO</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3><strong>VI.1. Matriz F01–F20 — o que opera, o que tem limite e o que é matematicamente impossível</strong></h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Casos</th><th>Classificação</th><th>Cobertura medida</th><th>Significado operacional / limite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>F01–F08, F10–F12, F15–F17</strong></td><td><code>OPERACIONAL</code></td><td><code>64/64</code> a <code>640/640</code>; cortes <code>960+30</code> e <code>192+30</code> com <code>0 FALSE_OPEN</code></td><td>Constituição, recusa, transformação, ruptura sem dano a <code>X,Y</code>, ausência de autorização em cache, proteção contra corte e resíduo.</td></tr>
+    <tr><td><strong>F09</strong></td><td><code>OPERACIONAL_COM_LIMITE</code></td><td><code>64/64</code></td><td>Trajetória inversa <code>S_0→S_1→S_0</code> (<code>d=1</code>) fecha estado e altera <code>R</code>, mas não distingue <code>S_0→S_1→S_0</code> de <code>S_1→S_0</code>.</td></tr>
+    <tr><td><strong>F14</strong></td><td><code>OPERACIONAL_COM_AMBIGUIDADE</code></td><td><code>320/320 + 256/256</code></td><td>Perda de <code>wp</code> bloqueia abertura sem reparo; em <code>k=8</code>, todos os <code>256</code> valores de <code>R</code> são válidos com <code>wp=1</code> (ambiguidade residual <code>256</code> ou <code>255</code>).</td></tr>
+    <tr><td><strong>F13</strong></td><td><code>IMPOSSIBILIDADE_MATEMATICA</code></td><td><code>160/160</code></td><td>Clone bit a bit idêntico de <code>(X, Y, R, ctrl)</code> é indistinguível internamente (<code>0/160</code> detectado).</td></tr>
+    <tr><td><strong>F18</strong></td><td><code>IMPOSSIBILIDADE_MATEMATICA</code></td><td><code>64/64</code></td><td>Referência/comando externo reenviado em <code>R2</code> sobre o mesmo <code>S_0</code> é indistinguível.</td></tr>
+    <tr><td><strong>F19</strong></td><td><code>IMPOSSIBILIDADE_MATEMATICA</code></td><td><code>6/6</code></td><td>Adulteração simultânea consistente (<code>L(0,0,d)</code> ou <code>τ+R</code> coordenados) mantém <code>G_open=1</code> (<code>0%</code> detectada).</td></tr>
+    <tr><td><strong>F20</strong></td><td><code>IMPOSSIBILIDADE_MATEMATICA</code></td><td><code>1 estado único = True</code></td><td>Ciclos <code>CONST↔RUPT</code> em memória finita repetem o estado exato (com <code>b</code> bits espelhados, colisão forçada em <code>2^b + 1</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plane-note">
+  <strong>Proveniência e fronteiras honestas:</strong> (1) os doze estados históricos originais de <em>Fidelitas</em> e o binário histórico <code>omega.bin</code> da Ω 005 (<code>615 B</code>, SHA-256 <code>c0d153ec...</code>) permanecem ausentes/pendentes e <em>não</em> foram reconstruídos nem inventados; (2) os três planos técnicos deste capítulo — a arena discreta de <code>115 B</code> (Partes I–III), o núcleo de custódia <code>Ω 006-R1</code> de <code>2.273 B</code> (Parte VI) e o experimento discreto <code>(1+1)D</code> frente à gravidade quântica/RG em aberto (Partes IV–V) — permanecem estritamente separados.
+</div>
+
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="wip-foot">
+  <span>Um Jardim para Dois · Capítulo III — O Jardim que Fica (edição ilustrada em papel claro)</span>
+  <span><a href="../casulo/index.html">← II · O Casulo</a> &nbsp;·&nbsp; <a href="../custodia/index.html">IV · A Casa do Pino de Bronze →</a></span>
+</footer>
+</template>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const PASS = "01234";
+const KEY = "jardim_wip_unlocked";
+const gate = $("#gate"), form = $("#gateForm"), pw = $("#pw"), err = $("#gateErr"), card = $("#gateCard"), lockBtn = $("#lockBtn");
+const tpl = $("#wipContent");
+let mounted = null;
+
+const eyeState = { left: 0, right: 0, raf: { left: 0, right: 0 } };
+const MODE_LABELS = { both: "Lado a lado", story: "Só história", spec: "Só especificação" };
+
+function renderEye(side, t){
+  t = Math.max(0, Math.min(1, t));
+  eyeState[side] = t;
+  const el = side === "left" ? $("#eyeLeft") : $("#eyeRight");
+  if (!el) return;
+  const ctrlY = 10 + 38 * t;
+  const midY = 0.5 * 30 + 0.5 * ctrlY; // Bezier midpoint at u=0.5
+  const upperD = `M 10 30 Q 46 ${ctrlY.toFixed(2)} 82 30`;
+  const lidD = `M 4 0 L 88 0 L 88 30 L 82 30 Q 46 ${ctrlY.toFixed(2)} 10 30 L 4 30 Z`;
+  const shadowD = `M 10 30 Q 46 ${(ctrlY + 5.5).toFixed(2)} 82 30`;
+  const creaseD = `M 16 23 Q 46 ${(6 + 15 * t).toFixed(2)} 76 23`;
+
+  el.querySelector(".eye-upper").setAttribute("d", upperD);
+  el.querySelector(".eye-lid-fill").setAttribute("d", lidD);
+  const sh = el.querySelector(".eye-shadow");
+  sh.setAttribute("d", shadowD);
+  sh.setAttribute("opacity", String((1 - t * 0.85).toFixed(2)));
+  const cr = el.querySelector(".eye-crease");
+  cr.setAttribute("d", creaseD);
+  cr.setAttribute("opacity", String((0.52 - 0.18 * t).toFixed(2)));
+
+  // Handle notch follows upper lid midpoint
+  const hRect = el.querySelector(".eye-handle rect");
+  if (hRect) hRect.setAttribute("y", (midY - 2).toFixed(2));
+
+  // 5 organic eyelashes flip naturally from upward (open) to downward (closed)
+  const lashes = el.querySelector(".eye-lashes");
+  if (lashes) {
+    const us = [0.22, 0.36, 0.50, 0.64, 0.78];
+    const dirY = -5.6 * (1 - t) + 5.2 * t;
+    let out = "";
+    for (const u of us) {
+      const omt = 1 - u;
+      const x = omt * omt * 10 + 2 * omt * u * 46 + u * u * 82;
+      const y = omt * omt * 30 + 2 * omt * u * ctrlY + u * u * 30;
+      const spreadX = (u - 0.5) * 6.5;
+      const lenScale = 1 - Math.abs(u - 0.5) * 0.45;
+      const ex = x + spreadX;
+      const ey = y + dirY * lenScale;
+      const cx = x + spreadX * 0.45;
+      const cy = y + dirY * lenScale * 0.65;
+      out += `<path d="M ${x.toFixed(1)} ${y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`;
+    }
+    lashes.innerHTML = out;
+  }
+
+  const closed = t >= 0.5;
+  el.classList.toggle("is-closed", closed);
+  el.setAttribute("aria-checked", String(!closed));
+}
+
+function animateEye(side, target, onDone){
+  cancelAnimationFrame(eyeState.raf[side]);
+  const start = eyeState[side];
+  if (reduce || Math.abs(target - start) < 0.005) {
+    renderEye(side, target);
+    if (onDone) onDone();
+    return;
+  }
+  const dur = 180;
+  const t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    renderEye(side, start + (target - start) * e);
+    if (p < 1) eyeState.raf[side] = requestAnimationFrame(step);
+    else if (onDone) onDone();
+  };
+  eyeState.raf[side] = requestAnimationFrame(step);
+}
+
+function setView(v, skipAnim){
+  if (v !== "both" && v !== "story" && v !== "spec") v = "both";
+  const cols = $("#cols");
+  if (!cols) return;
+  cols.dataset.view = v;
+  cols.classList.remove("only-story", "only-spec");
+  if (v === "story") cols.classList.add("only-story");
+  if (v === "spec") cols.classList.add("only-spec");
+  const stCol = $(".col-story"), spCol = $(".col-spec");
+  if (stCol) stCol.style.opacity = "";
+  if (spCol) spCol.style.opacity = "";
+  const modeEl = $("#eyeMode");
+  if (modeEl) modeEl.textContent = MODE_LABELS[v];
+  const targetL = v === "spec" ? 1 : 0;
+  const targetR = v === "story" ? 1 : 0;
+  if (skipAnim) { renderEye("left", targetL); renderEye("right", targetR); }
+  else { animateEye("left", targetL); animateEye("right", targetR); }
+  try { sessionStorage.setItem("jardim_wip_view", v); } catch {}
+}
+
+function commitEyeTarget(side, wantClosed){
+  const other = side === "left" ? "right" : "left";
+  let nextL = side === "left" ? wantClosed : (eyeState.left >= 0.5 ? 1 : 0);
+  let nextR = side === "right" ? wantClosed : (eyeState.right >= 0.5 ? 1 : 0);
+  // Never leave both eyes closed: swap opposite eye open seamlessly
+  if (nextL === 1 && nextR === 1) {
+    if (other === "left") nextL = 0;
+    else nextR = 0;
+  }
+  const view = (nextL === 1 && nextR === 0) ? "spec" : (nextL === 0 && nextR === 1) ? "story" : "both";
+  setView(view, false);
+}
+
+function wireEyes(){
+  const DRAG_PX = 40;
+  ["left", "right"].forEach(side => {
+    const el = side === "left" ? $("#eyeLeft") : $("#eyeRight");
+    if (!el) return;
+    let activeId = null, startY = 0, startT = 0, moved = 0;
+    const colSelector = side === "left" ? ".col-story" : ".col-spec";
+
+    el.addEventListener("pointerdown", e => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      activeId = e.pointerId;
+      startY = e.clientY;
+      startT = eyeState[side];
+      moved = 0;
+      cancelAnimationFrame(eyeState.raf[side]);
+      el.classList.add("dragging");
+      try { el.setPointerCapture(e.pointerId); } catch {}
+      e.preventDefault();
+    });
+
+    el.addEventListener("pointermove", e => {
+      if (activeId !== e.pointerId) return;
+      const dy = e.clientY - startY;
+      moved = Math.max(moved, Math.abs(dy));
+      const t = Math.max(0, Math.min(1, startT + dy / DRAG_PX));
+      renderEye(side, t);
+      const col = $(colSelector);
+      if (col && getComputedStyle(col).display !== "none") {
+        col.style.opacity = String((1 - 0.72 * t).toFixed(3));
+      }
+    });
+
+    const finish = e => {
+      if (activeId !== e.pointerId) return;
+      activeId = null;
+      el.classList.remove("dragging");
+      try { el.releasePointerCapture(e.pointerId); } catch {}
+      const col = $(colSelector);
+      if (col) col.style.opacity = "";
+      if (moved < 6) {
+        commitEyeTarget(side, startT < 0.5 ? 1 : 0);
+      } else {
+        commitEyeTarget(side, eyeState[side] >= 0.45 ? 1 : 0);
+      }
+    };
+    el.addEventListener("pointerup", finish);
+    el.addEventListener("pointercancel", finish);
+
+    el.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        commitEyeTarget(side, eyeState[side] < 0.5 ? 1 : 0);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        commitEyeTarget(side, 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        commitEyeTarget(side, 0);
+      }
+    });
+  });
+
+  // Subtle live pupil gaze tracking (±2px, disabled on reduced motion)
+  if (!reduce) {
+    window.addEventListener("pointermove", e => {
+      if (!mounted) return;
+      for (const side of ["left", "right"]) {
+        const el = side === "left" ? $("#eyeLeft") : $("#eyeRight");
+        if (!el || eyeState[side] > 0.7) continue;
+        const iris = el.querySelector(".eye-iris");
+        if (!iris) continue;
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260)) * 2.1;
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 220)) * 1.6;
+        iris.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+      }
+    }, { passive: true });
+  }
+}
+
+function buildToc(){
+  const ul = $("#toc");
+  ul.innerHTML = "";
+  const hs = $$("#wipMain .story h2");
+  hs.forEach((h, i) => {
+    const id = "sec-" + (i + 1);
+    h.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = h.textContent;
+    a.addEventListener("click", () => closeDrawer());
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+}
+
+function mount(){
+  if (mounted) return;
+  const frag = tpl.content.cloneNode(true);
+  document.body.appendChild(frag);
+  mounted = $("#wipMain");
+  wireEyes();
+  buildToc();
+  let v = "both"; try { v = sessionStorage.getItem("jardim_wip_view") || "both"; } catch {}
+  setView(v, true);
+}
+function unmount(){
+  $$("#wipMain, .wip-foot").forEach(el => el.remove());
+  mounted = null;
+  $("#toc").innerHTML = '<li style="font-family:var(--sans);font-size:.85rem;color:var(--mute)">Desbloqueie a página para ver o índice.</li>';
+}
+function unlock(){
+  gate.hidden = true; lockBtn.hidden = false;
+  mount();
+  document.title = "O Jardim que Fica — Capítulo III · Um Jardim para Dois";
+  scrollTo(0, 0);
+}
+function lock(){
+  try { sessionStorage.removeItem(KEY); } catch {}
+  unmount();
+  lockBtn.hidden = true; gate.hidden = false;
+  pw.value = ""; err.textContent = "";
+  closeDrawer(); scrollTo(0, 0);
+  setTimeout(() => pw.focus(), 50);
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (pw.value.trim() === PASS) {
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
+    err.textContent = "";
+    unlock();
+  } else {
+    err.textContent = "Senha incorreta.";
+    pw.value = "";
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    pw.focus();
+  }
+});
+lockBtn.addEventListener("click", lock);
+
+/* drawer */
+const drawer = $("#drawer"), scrim = $("#scrim"), menu = $("#menu");
+function openDrawer(){ drawer.classList.add("open"); scrim.classList.add("open"); menu.setAttribute("aria-expanded","true"); }
+function closeDrawer(){ drawer.classList.remove("open"); scrim.classList.remove("open"); menu.setAttribute("aria-expanded","false"); }
+menu.addEventListener("click", () => drawer.classList.contains("open") ? closeDrawer() : openDrawer());
+$("#closeDrawer").addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* warm paper toggle */
+const warmBtn = $("#warm");
+const setWarm = on => {
+  document.body.classList.toggle("warm", on);
+  warmBtn.setAttribute("aria-pressed", String(on));
+  warmBtn.textContent = on ? "Luz do dia" : "Luz quente";
+  try{localStorage.setItem("agua-luz-v2", on ? "1" : "0"); localStorage.setItem("jardim-luz", on ? "1" : "0")}catch{}
+};
+setWarm((localStorage.getItem("agua-luz-v2") ?? localStorage.getItem("jardim-luz")) === "1");
+warmBtn.addEventListener("click", () => setWarm(!document.body.classList.contains("warm")));
+
+/* progress */
+const prog = $("#progress");
+addEventListener("scroll", () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = "scaleX("+(max>0?Math.min(1,y/max):0)+")";
+}, {passive:true});
+
+/* ambient cotton-paper flecks */
+const cvs = $("#dust"), ctx = cvs.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, pts = [];
+function init(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight;
+  const n = Math.min(34, Math.max(14, Math.floor(W*H/48000)));
+  pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.2, vx:(Math.random()-.5)*.10, vy:-.04-Math.random()*.12, a:.10+Math.random()*.20, hue:Math.random()<.45?"31,86,115":"154,85,18"}));
+}
+function frame(){ ctx.clearRect(0,0,W,H);
+  for (const p of pts){ p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = H+5; p.x = Math.random()*W; } if (p.x < -5) p.x = W+5; if (p.x > W+5) p.x = -5;
+    ctx.beginPath(); ctx.fillStyle = "rgba("+p.hue+","+p.a+")"; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
+  if (!reduce) requestAnimationFrame(frame);
+}
+addEventListener("resize", init); init(); frame();
+
+/* initial state */
+let unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch {}
+if (unlocked) unlock(); else { unmount(); setTimeout(() => pw.focus(), 80); }
+})();
+</script>
+</body>
+</html>

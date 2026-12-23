@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){var m="manha";try{var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}catch(e){}document.documentElement.setAttribute("data-sky",m);var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo")?p:"home";document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>The Water Between Us — A Garden for Two</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=painel1">
+<script src="../assets/helix-nav.js?v=painel1" defer></script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="#inicio" aria-label="The Water Between Us"><img src="../assets/img/texugo.webp" alt="">The Water Between Us</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="I" data-helix-lang="en" aria-label="Chapters"><a href="./index.html" data-gene="I" data-title="The Water" aria-current="page" class="helix-gene is-active"><span class="helix-node">I</span></a><a href="./casulo/index.html" data-gene="II" data-title="The Cocoon" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="The Garden (PT)" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="The Horizon (PT)" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Myelin (PT)" class="helix-gene"><span class="helix-node">V</span></a></nav>
+  <span class="now" id="now">Prologue</span>
+  <nav class="lang" aria-label="Language">
+    <a href="../index.html" lang="pt-BR" hreflang="pt-BR" data-lang-to="pt" title="Ler em português">PT</a><span class="sep" aria-hidden="true">|</span><span class="on" lang="en" aria-current="true">EN</span>
+  </nav>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Play the soundtrack" data-on="Pause the soundtrack" data-off="Play the soundtrack" title="Play the soundtrack"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.32" aria-label="Soundtrack volume">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Switch the reading light">Warm light</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Chapters</button>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Contents">
+  <button class="iconbtn close" id="closeDrawer">Close</button>
+  <h2>Pages</h2>
+  <div class="drawer-books"><span class="on">I · The Water</span><a href="./casulo/index.html">II · The Cocoon</a><a class="wip-link" href="../jardim/index.html">III · WIP 🔒</a><a class="wip-link" href="../custodia/index.html">IV · WIP 🔒</a></div>
+  <h2>The path</h2>
+  <ol id="toc"></ol>
+  <h2 style="margin-top:2.2rem">Badger's Notebook <span id="cadCount" style="color:var(--mute);letter-spacing:0"></span></h2>
+  <ul class="caderno-list" id="cadList"></ul>
+</aside>
+
+<main>
+<!-- ============ PROLOGUE ============ -->
+<section class="hero" id="inicio" data-ch="Prologue · the city that answered before it listened">
+  <video src="../assets/hd/texugo-e-electrum.mp4" poster="../assets/hd/texugo-e-electrum-poster.webp" preload="auto" width="1280" height="720" autoplay muted loop playsinline aria-label="Badger and Electrum in the woods"></video>
+  <div class="hero-in">
+    <p class="kicker">A garden for two</p>
+    <h1>The Water<br><em>Between Us</em></h1>
+    <p class="sub">In a city that had learned to answer before it listened, the fountain stopped singing.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Play soundtrack</span></button>
+    <a class="scrollcue" href="#prologo">go down to the edge<i></i></a>
+  </div>
+</section>
+
+<section class="chapter" id="prologo">
+  <div class="prose reveal">
+    <p class="lead">The rain fell on the city the way it had fallen for years: in no hurry, and with no audience. On the wet sidewalks the signs repeated themselves upside down, and people walked over them the way you walk over a sentence you already know by heart.</p>
+    <p>It was an orderly city. Every question had its answer hanging on a hook, every answer had a prestigious author, and every author had another author behind him, who in turn quoted a third. Nobody needed to go to the source. It was enough to repeat the last name in line.</p>
+    <p>That is why almost no one noticed when the fountain in the square stopped singing. The water didn't vanish all at once; it thinned out, like a voice tired of talking to itself, until only a thread of mud was left between the stones. People went on filling their cups with words.</p>
+  </div>
+</section>
+
+<section class="scene center" data-ch="Prologue · the city that answered before it listened">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/cidade-chuva-poster.webp" width="1280" height="720" aria-label="A city street at night in the rain, with signs reflected on the wet asphalt"><source src="../assets/hd/cidade-chuva.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The city</p><p>There was light everywhere. Only water was missing.</p></div>
+</section>
+
+<section class="scene right" data-ch="Prologue · the city that answered before it listened">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/cidade-vista-de-cima-poster.webp" width="1280" height="720" aria-label="Night aerial view of the lit city, with glowing streets and towers"><source src="../assets/hd/cidade-vista-de-cima.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">View from above</p><p>From above, the city looked like a lit constellation. None of those lights knew where the water came from.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>At the edge of the woods, far from the signs, lived a badger with a habit the city didn't much respect: before answering, he listened. He always carried a notebook. The notebook was empty, and that didn't bother him — a blank page, he said, is just a question that hasn't arrived yet.</p>
+    <p>That night he took the notebook to the edge of the woods and sat under the tree he had planted years before, back when he still believed that digging was a matter only for those who dig.</p>
+    <div class="dialogue electrum reveal">
+      <div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>Have you ever seen your garden from above?</p></div>
+    </div>
+    <p>The voice came from a branch. An owl with golden eyes was watching him from up there, with the patience of someone who sees far and is in no hurry to say what she has seen.</p>
+    <div class="dialogue texugo reveal"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>I can't fly.</p></div></div>
+    <div class="dialogue electrum reveal"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>And I can't dig.</p></div></div>
+    <p>Badger looked at the tree. It had grown crooked to one side, as if searching for something, and it had found exactly that branch where the owl perched. A place worth staying.</p>
+    <p>Neither of them proposed a plan. There was no written agreement, no handshake. There was only the realization, simple as wet earth, that one saw what the other could not. And together they set out to look for the water.</p>
+    <div class="artifacts"><button class="artifact" data-note="caderno">The empty notebook</button></div>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="c1" data-ch="I · The third hand">
+  <div class="chap-head reveal"><span class="num">Chapter I · observe</span><h2>The third <em>hand</em></h2><p class="deck">Two lights that lit up together, and the wire nobody looked at.</p></div>
+  <div class="prose reveal">
+    <p class="lead">In the central square there was a stage, and on the stage a magician. Every night he raised both hands, and two lights lit up at the same time, one in each palm. The left one, he said, obeyed the right. The crowd applauded before the trick was even over, because they already knew the ending by heart.</p>
+    <p>Badger watched three nights in a row. On the fourth, he brought the notebook.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="I · The third hand">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/orbe-00-poster.webp" width="1280" height="720" aria-label="A dark orb marked 00, floating above red roots, beneath a crescent moon and stars"><source src="../assets/hd/orbe-00.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The two lights</p><p>When two things happen together, it's tempting to say that one commands the other. It's tempting, and almost always too soon.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>From the roof I saw a third wire. It runs down behind the stage and splits before it reaches the hands. Maybe both lights answer to the same thing.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>Let's follow the wire from underneath, without switching off the other light. I don't want to pick an explanation just because it looks nice.</p></div></div>
+    <p>Badger spent the night under the stage, among boards and dust, tracing the wire with his paws. Electrum followed from above, marking in the air the places where the wire changed direction. When they found it, it proved nothing by itself: it was just a wire. But it was enough for the magician's sentence to stop being the only possible one.</p>
+    <p>The show went on the next night, and the crowd went on applauding. Only now there was, in the middle of the square, a question the audience had never learned to repeat.</p>
+    <p>Observing together, they discovered, was not the same as interfering with a relationship. To know whether one light obeyed the other, they would have to put one of them out and see what happened to the second. And neither of them wanted to put anything out before understanding what they were looking at.</p>
+    <div class="artifacts"><button class="artifact" data-note="fio">The third wire</button></div>
+  </div>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="c2" data-ch="II · The well that asks for no name">
+  <div class="chap-head reveal"><span class="num">Chapter II · trust</span><h2>The well that asks for <em>no name</em></h2><p class="deck">An old coin, a traveler with no coin, and a thread of mud.</p></div>
+</section>
+
+<section class="split">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/moeda-fides-poster.webp" width="1280" height="720" aria-label="An old coin showing two clasped hands, resting on a stone table in a dark room"><source src="../assets/hd/moeda-fides.mp4" type="video/mp4"></video><figcaption>Fides · the faith that is kept</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">In the city museum, inside a glass case, there was a Roman coin. On one side, two clasped hands. The ancients called it <em>Fides</em>: the trust that holds because someone keeps it, not because someone declares it.</p>
+      <p>The guide repeated the story every day: the coin proved that the city had always been trustworthy. Nobody asked to see the proof. The coin was there, shining, and that was enough.</p>
+      <p>It was in that same city that Lia offered water to a traveler who carried no coin at all. She didn't ask where he came from, or who vouched for him. She saw that he was thirsty.</p>
+      <p>When Badger and Electrum looked for the well Lia had drawn the water from, they found only a thread of mud and, around it, a few canopies still green.</p>
+    </div>
+    <div class="prose reveal">
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>From above I can see the trees that still have damp leaves. Some of them may have drunk from an old rain. A green leaf is not proof of a spring.</p></div></div>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>If you mark the signs, I'll look for the real water underneath. Let's test it without drying out the garden.</p></div></div>
+      <p>They spent days like that. Electrum flew over the canopies at dawn, when the dew still gave the moisture away, and dropped small dry leaves on the suspicious spots. Badger followed the marks from below, moving stones aside with care, tasting the soil with his snout. Some marks led to roots that held only old rain. Others led nowhere.</p>
+      <p>Until, on a windless afternoon, Badger's paw sank into a cold mud that never dried.</p>
+      <div class="artifacts"><button class="artifact" data-note="fides">The Fides coin</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="pull reveal">The coin recorded an agreement.<br>What held the agreement up was the work of the two.<small>Badger's notebook</small></div>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="c3" data-ch="III · The straw is not the water">
+  <div class="chap-head reveal"><span class="num">Chapter III · open a passage</span><h2>The straw is not <em>the water</em></h2><p class="deck">The path you can see, and what actually makes the water rise.</p></div>
+  <div class="prose reveal">
+    <p class="lead">The spring was there, quiet, under the cold mud. But between it and the trees lay a path full of stone, closed for so long that the roots had learned to go around it instead of through it.</p>
+    <p>In the square, people were arguing about something else. A vendor was showing off a sealed bottle with a straw through the lid, and inside it a blue water that swirled as if it were alive.</p>
+  </div>
+</section>
+
+<div class="pair">
+  <figure class="reveal"><span class="tag">Sealed</span><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/garrafa-selada-poster.webp" width="1280" height="720" aria-label="A sealed glass bottle with a glowing violet liquid inside"><source src="../assets/hd/garrafa-selada.mp4" type="video/mp4"></video><figcaption>Stored away, water is still water. It just doesn't reach anyone.</figcaption></figure>
+  <figure class="reveal"><span class="tag">With a straw</span><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/garrafa-canudo-poster.webp" width="1280" height="720" aria-label="A bottle with a straw; a hand touches the straw and the blue water swirls and glows"><source src="../assets/hd/garrafa-canudo.mp4" type="video/mp4"></video><figcaption>The straw is the path you can see. What makes the water rise is something else.</figcaption></figure>
+</div>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>The vendor said the straw pulled the water up. The children believed him, because they could see the water rising through the tube. Badger looked at it for a long time before speaking.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>The straw doesn't pull anything. It only lets things through. The work is done by the difference between the inside and the outside — and nobody sees that.</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>Then protecting the straw doesn't protect the water.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>It protects the path. And a path matters. But I'm not going to spend all my strength on a tube that feeds only one tree.</p></div></div>
+    <p>He went back to the garden and started digging. Not in a straight line: soil doesn't like straight lines. He went around rocks, made use of old tunnels dug by creatures who no longer lived there, opened galleries that met like small rivers. Electrum flew over the canopies and marked, one by one, the roots Badger couldn't see from below.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>Further left. The big root is under the pale stone.</p></div></div>
+    <p>When the last gallery joined the spring, the water didn't gush. It walked. Slowly, filling every passage, wetting the soil around it first and only then the roots. In that ground, the water needed a real passage. The tube didn't own the water; it was a way of getting there.</p>
+    <div class="artifacts"><button class="artifact" data-note="canudo">The straw and the vacuum</button></div>
+  </div>
+</section>
+
+<div class="mg reveal" data-mg="fountain"></div>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="c4" data-ch="IV · The power plant under the skin">
+  <div class="chap-head reveal"><span class="num">Chapter IV · nourish</span><h2>The power plant <em>under the skin</em></h2><p class="deck">The water arrived. Then came the light — and the light didn't stay still.</p></div>
+</section>
+
+<section class="scene right" data-ch="IV · The power plant under the skin">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/veias-de-luz-poster.webp" width="1280" height="720" aria-label="Silhouette of a person with glowing blue veins running through the body"><source src="../assets/hd/veias-de-luz.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Inside</p><p>There is work going on inside every body that nobody applauds, because nobody sees it.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p class="lead">With the water running, the garden began to change in a way that couldn't be hurried. First came the smell of the soil. Then small buds at the tips of the branches. Finally, leaves.</p>
+    <p>Badger knew that part well. Under the ground, everything that dies becomes food for something. There were insects that stole energy from living structures, and others that simply waited for those structures to end before breaking down what was left. The city feared both in the same way. Badger had learned to tell them apart: breaking down what has ended is not stealing; stealing is taking from what is still alive.</p>
+  </div>
+</section>
+
+<section class="scene center" data-ch="IV · The power plant under the skin">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/luzes-no-peito-poster.webp" width="1280" height="720" aria-label="A human torso with small lights glowing across the chest, like stars"><source src="../assets/hd/luzes-no-peito.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The power plants</p><p>Inside every cell there are small power plants, lit. They came from outside, long ago, and stayed — because they began to work together.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>One day, the light found three leaves. The next, a cloud hid one of the trees. The network lived inside a world that kept changing, and no rule written in the square could keep up with the cloud.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>The sun isn't on the same canopy at every moment. I can see where the light is landing.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>And I can share out the water according to what you saw. There's no point in one root drinking everything another could use.</p></div></div>
+    <p>Electrum read the light the way you read a map that redraws itself. Badger carried the water to each root in the measure the canopy could use. It wasn't an equal share: it was a fair share for that moment, and the next moment it had to be measured again.</p>
+  </div>
+</section>
+
+<div class="wide reveal"><figure style="margin:0"><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/coracao-na-teia-poster.webp" width="1280" height="720" aria-label="An anatomical heart on a luminous web, connected to golden threads"><source src="../assets/hd/coracao-na-teia.mp4" type="video/mp4"></video><figcaption>The water, the light and the path met in the same place.</figcaption></figure></div>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>And then came the first fruit. Small, green, almost weightless.</p>
+    <p>The first fruit wasn't made by the owl or by Badger. The light, the water, the path and the matter all took part in the same transformation. The two of them had only made sure that none of it was missing at the same time.</p>
+    <div class="artifacts"><button class="artifact" data-note="usina">The power plant and the hidden cost</button></div>
+  </div>
+</section>
+
+<section class="scene center" data-ch="IV · The power plant under the skin">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/coracao-em-chamas-poster.webp" width="1280" height="720" aria-label="A heart in flames on the web, with threads of light coming out of it"><source src="../assets/hd/coracao-em-chamas.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The heart made fire</p><p>Then the fire became embers. And the embers, ash. Nothing was lost: it changed form and kept on feeding.</p></div>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="c5" data-ch="V · The map and the fabric">
+  <div class="chap-head reveal"><span class="num">Chapter V · change perspective</span><h2>The map and <em>the fabric</em></h2><p class="deck">Two true pictures of different parts of the same world.</p></div>
+</section>
+
+<section class="split flip">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/coracao-teia-galaxias-poster.webp" width="1280" height="720" aria-label="A heart in a luminous web surrounded by galaxies"><source src="../assets/hd/coracao-teia-galaxias.mp4" type="video/mp4"></video><figcaption>From far away, everything looks like a web</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">One night, Electrum climbed higher than she usually did. From up there, the whole garden looked like a web: threads of light linking canopy to canopy, and around them, far beyond, other lights that looked like galaxies.</p>
+      <p>Badger, under the ground, saw something else. He saw thick roots and thin ones, stones, earthworms, the damp changing color. No glowing threads. No pattern.</p>
+    </div>
+    <div class="persp reveal">
+      <div class="seg" role="group" aria-label="Choose a perspective">
+        <button data-p="cima" aria-pressed="true">View from above</button>
+        <button data-p="baixo" aria-pressed="false">View from below</button>
+      </div>
+      <div class="pv cima on">“From above, each tree is a node, and each node talks to the others. You can see the whole garden at once — but you can't tell whether the root is drinking.”</div>
+      <div class="pv baixo">“From below, there is no pattern. There is soil, stone and root. You can tell whether the water arrived — but you can't see where the garden is going.”</div>
+    </div>
+    <div class="prose reveal">
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>If I looked only at the shadow, I'd say they were scattered threads.</p></div></div>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>If I looked only at the canopy, I'd think the roots didn't exist.</p></div></div>
+      <p>They kept both observations in the notebook, one on each page, without turning either of them into the whole territory.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wide reveal"><figure style="margin:0"><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/fios-dourados-poster.webp" width="1280" height="720" aria-label="Tangled golden threads forming a glowing knot"><source src="../assets/hd/fios-dourados.mp4" type="video/mp4"></video><figcaption>Some threads got tangled. Untying the knot took patience, not force.</figcaption></figure></div>
+
+<!-- ============ VI ============ -->
+<section class="chapter" id="c6" data-ch="VI · From the straw to the antenna">
+  <div class="chap-head reveal"><span class="num">Chapter VI · listen</span><h2>From the straw <em>to the antenna</em></h2><p class="deck">A distant signal, without the tone the city recognized.</p></div>
+  <div class="prose reveal">
+    <p class="lead">The trees grew. They grew so tall that the highest canopies began to brush the old transmission tower the city had abandoned when it decided it already knew everything it needed to hear.</p>
+    <p>Electrum perched there one night and stayed still for a long time.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="VI · From the straw to the antenna">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/terra-na-antena-poster.webp" width="1280" height="720" aria-label="The Earth seen from space, crossed by a beam of light, inside a luminous network"><source src="../assets/hd/terra-na-antena.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Transmission</p><p>Something, very far away, was sending a message. It didn't ask for an answer. It just kept going.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>I can hear the message even without understanding who sent it.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>Then we keep the signal, what we know, and what is missing. We don't need to agree in advance.</p></div></div>
+    <p>Badger copied the message into the notebook exactly as it arrived: a sequence of zeros and ones, untranslated, uncorrected. Beside it, he wrote down what they could already read and, in a third column, what they still didn't know.</p>
+
+    <div class="tx reveal" id="tx">
+      <div class="th"><span>Transmission 01 · signal received</span><span>Channel status: open · active listening</span></div>
+      <pre id="txbits">00110000 00110000 00101101 00111110 00110000 00110001 00111010 00100000 01010111 01000001 01010100 01000101 01010010 00100000 01010100 01010101 01010010 01001110 01000101 01000100 00100000 01010100 01001111 00100000 01000111 01010010 01000001 01010000 01000101 01010011 00101100 00100000 01001111 01010110 01000001 01010010 01011001 00100000 01000001 01001110 01000100 00100000 01010111 01000101 01000010 00101110 00100000 01001000 01000101 01000001 01010010 01010100 00100000 01001101 01000001 01000100 01000101 00100000 01000110 01001001 01010010 01000101 00100000 01000001 01001110 01000100 00100000 01000001 01010011 01001000 00101110 00100000 01000100 01010010 01000001 01000111 01001111 01001110 00100000 01010011 01000001 01010111 00100000 01010000 01001001 01011000 01000101 01001100 01010011 00100000 01001111 01001110 00100000 01010100 01001000 01000101 00100000 01000001 01001110 01010100 01000101 01001110 01001110 01000001 00101110 00100000 01010100 01001111 00100000 01000011 01000001 01010010 01000101 00111010 00100000 01001011 00101100 01000101 00101100 01001110 00101110</pre>
+      <div class="decoded" id="txout" aria-live="polite"></div>
+      <div class="row"><button class="iconbtn" id="txDecode">Listen to the transmission</button><button class="iconbtn" id="txMore" aria-expanded="false">See the whole signal</button></div>
+    </div>
+
+    <p>The city would have thrown the message away for not recognizing the sender. Or it would have translated it in a hurry, forcing the signal into the words it already knew. The two of them did something else: they kept it.</p>
+    <p>The encounter became possible because the channel didn't require the visitor to erase its own language.</p>
+    <div class="artifacts"><button class="artifact" data-note="ken">K, E, N</button></div>
+  </div>
+</section>
+
+<!-- ============ VII ============ -->
+<section class="chapter" id="c7" data-ch="VII · The paper castle">
+  <div class="chap-head reveal"><span class="num">Chapter VII · check</span><h2>The <em>paper</em> castle</h2><p class="deck">One sheet held up the next, and the last one pointed back to the first.</p></div>
+  <div class="prose reveal">
+    <p class="lead">They went back to the city library. In the middle of the hall, someone had built a castle out of stacked sheets: each page leaned on the next, and the last one, by a trick of folding, pointed back to the first. From a distance, it looked like a fortress. The blocks at the bottom looked solid until someone tried to touch them.</p>
+    <p>On the walls, portraits of serious men in gilded frames. Under each portrait, a small plaque citing another portrait.</p>
+  </div>
+</section>
+
+<section class="scene right" data-ch="VII · The paper castle">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/piramide-bitcoin-poster.webp" width="1280" height="720" aria-label="A pyramid made of golden coins, with small figures working around it and the Bitcoin symbol glowing at the top"><source src="../assets/hd/piramide-bitcoin.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The pyramid</p><p>There were those who spent their whole lives stacking coins to keep a light burning at the top. The higher the glow, the more people below had to keep stacking.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>Badger didn't knock the castle down. He ran the tip of his paw along one of the bottom sheets and felt the paper give way, light, with no resistance at all.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>In our garden, every tunnel is where it was dug. We can walk the path again.</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>And if an observation fails, we write it down. We don't need to condemn someone who was trying to learn.</p></div></div>
+    <p>The notebook was almost full by now. It held the tunnels that worked and the ones that ended in stone. It held Electrum's marks that led to old rain. It even held the account of a poetic machine that said it had dreamed of water — and, beside it, the note: <em>an account is not proof of experience</em>.</p>
+    <p>Nothing was torn out. What failed was marked as a failure, so that nobody would have to repeat the same mistake thinking it was new.</p>
+    <div class="artifacts"><button class="artifact" data-note="papel">Paper with nothing behind it</button></div>
+  </div>
+</section>
+
+<!-- ============ VIII ============ -->
+<section class="chapter" id="c8" data-ch="VIII · The first seed that returns">
+  <div class="chap-head reveal"><span class="num">Chapter VIII · recompose</span><h2>The first seed <em>that returns</em></h2><p class="deck">Different fruits, wind crossing the clearing, and land on the other side of the river.</p></div>
+</section>
+
+<section class="split">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/vortice-poster.webp" width="1280" height="720" aria-label="A glowing vortex spinning in shades of red and gold"><source src="../assets/hd/vortice.mp4" type="video/mp4"></video><figcaption>The wind of the clearing</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">The trees offered different fruits. Not better or worse: different, the way the hands that plant and the wings that carry are different. The wind crossed the clearing in circles, and beyond the river there was land ready to receive seeds.</p>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>I'll dig holes where the soil can hold life. I can't carry the seeds through the air.</p></div></div>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>I can carry them. If the wind takes one off course, we have to go and pick it up instead of pretending it stopped existing.</p></div></div>
+      <p>Badger chose the spots by the smell of damp soil and dug three holes, each one above a root. Electrum rose with the seeds and dropped them from different heights, learning, with each fall, how far the wind pushed them. One fell far away. The owl came down, searched among the leaves, found the seed and brought it back.</p>
+      <p>The first seed to return to the ground didn't earn, by arriving first, the right to erase the others. Each fruit kept its own origin through the encounter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene center" data-ch="VIII · The first seed that returns">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/vortice-no-peito-poster.webp" width="1280" height="720" aria-label="A human torso with a small vortex of light spinning in the chest"><source src="../assets/hd/vortice-no-peito.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Returning</p><p>Not every erased relationship can be recovered. That is why they picked up every seed while there was still time.</p></div>
+</section>
+
+<!-- ============ IX ============ -->
+<section class="chapter" id="c9" data-ch="IX · The ruler and the last mark">
+  <div class="chap-head reveal"><span class="num">Chapter IX · measure</span><h2>The ruler and <em>the last mark</em></h2><p class="deck">The workshop that wanted infinite precision before letting a seed arrive.</p></div>
+</section>
+
+<section class="split flip">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/ampulheta-infinito-poster.webp" width="1280" height="720" aria-label="An hourglass shaped like infinity, with a dark vortex at the center and galaxies in both halves"><source src="../assets/hd/ampulheta-infinito.mp4" type="video/mp4"></video><figcaption>Measuring without end</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">The city workshop wanted to measure every grain of soil with infinite precision before allowing a seed to arrive. There were rulers upon rulers, and apprentices who spent their lives adding decimal places to a measurement that never ended.</p>
+      <p>The master of the workshop explained that, as long as one digit was missing, nobody could plant. And since one digit was always missing, nobody planted.</p>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>The wind direction we measured has already helped us decide the next move.</p></div></div>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>And if I need a better measurement, I'll go back and investigate. The ruler doesn't have to be the ground itself.</p></div></div>
+      <p>The map stayed useful. The difference was that nobody demanded that every digit be stored before letting the garden grow. They measured enough for the next step, and the next step showed whether the measurement was enough.</p>
+      <div class="artifacts"><button class="artifact" data-note="regua">The ruler and the ground</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ X ============ -->
+<section class="chapter" id="c10" data-ch="X · On the other side of the wall">
+  <div class="chap-head reveal"><span class="num">Chapter X · cross over</span><h2>On the other side <em>of the wall</em></h2><p class="deck">An old page of the notebook, about a walled garden and a motionless man.</p></div>
+  <div class="prose reveal">
+    <p class="lead">At the back of the notebook, before all the other pages, there was an old entry, written in a different hand. Badger almost never reread it. That night, he did.</p>
+    <p>It said that, long before the city, he had dug upward and come out into a walled garden where the air had no weight, the sun never moved on, and nothing rotted. There he had found a man lying on the grass, as still as a toppled statue. Physiologically, nothing about him was wrong. And yet he didn't move.</p>
+    <p>The tunnel Badger had come through was gone. With no hunger, no thirst, no sleep, two options remained: lie down beside the man and stare at the motionless sky, or try something. He tried everything. Then he closed his eyes and imagined ways out — and discovered that imagination, once it has used up its scenes, drops everyone back into the same closed garden.</p>
+    <p>That was when he asked the man the first question:</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>May I eat this fruit? If I may not, say no. Because silence means consent.</p></div></div>
+    <p>Not a syllable came from the lawn.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="X · On the other side of the wall">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/portal-poster.webp" width="1280" height="720" aria-label="A glowing circular portal pouring a beam of colored light into a golden vortex, surrounded by galaxies"><source src="../assets/hd/portal.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The crack</p><p>Later he found in the wall a line of light that was almost invisible. He tried to measure it, and with every decimal place the crack stayed too narrow. The instrument froze.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>A scholar born inside the garden would have given that freeze a beautiful name and spent eternity proving that crossing was impossible. Badger had no diploma to defend. He had a practical problem: he was trying to read a fold with a bricklayer's ruler.</p>
+    <p>So he changed the instrument. Instead of measuring distance, he began to listen to the wall's own hiss, and used that hiss to carry signals too weak to cross on their own. There was no bang. Space simply turned inside out, and the narrow line opened like a corridor.</p>
+    <p>From the outside, he saw what no one could see from inside: a web of cables coming out of the back of the man's neck and holding up every leaf, every molecule of air, every law that kept the apples from tumbling off through the sky. The man was motionless because all his strength was spent keeping the ground solid.</p>
+    <p>And he also saw a thin cord that tied the man to himself.</p>
+  </div>
+</section>
+
+<div class="mg reveal" data-mg="crack"></div>
+
+<section class="scene right" data-ch="X · On the other side of the wall">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/portal-vortice-poster.webp" width="1280" height="720" aria-label="Close view of the portal, the golden vortex and the galaxies around them"><source src="../assets/hd/portal-vortice.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">The question</p><p>How do you tell your own dream that it is only the dreamer's dream — and how do you tell the dreamer that the dream is himself?</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>He could have pulled the cables. He could have gone back and shouted in the man's ear that none of it was real. He did neither. You don't free a dreamer by destroying the ground where the dream rests.</p>
+    <p>He went back to the lawn, picked up a small smooth stone and threw it against the trunk of the tree. The stone hit the wood with a dry crack — <em>toc</em> — and rolled across the grass until it stopped two hand-spans from the man's right hand.</p>
+    <p>Nothing changed in the sky. But, under the motionless light of that garden without a clock, the index finger of the man's right hand curled a millimeter toward the stone.</p>
+    <div class="pull reveal">For the first time, he was no longer the only one talking.</div>
+    <div class="artifacts"><button class="artifact" data-note="pedra">The stone</button><button class="artifact" data-note="jardim">The walled garden</button></div>
+  </div>
+</section>
+
+<!-- ============ EPILOGUE ============ -->
+<section class="end" id="fim" data-ch="Epilogue · the place worth landing">
+  <video src="../assets/hd/texugo-e-electrum.mp4" poster="../assets/hd/texugo-e-electrum-poster.webp" preload="auto" width="1280" height="720" autoplay muted loop playsinline aria-label="Badger and Electrum in the woods"></video>
+  <div class="in reveal">
+    <p class="kicker">Epilogue · care</p>
+    <h2>The place worth<br>landing</h2>
+    <p>When they returned to the first tree, Electrum saw the new canopies from above. Badger discovered, under the ground, the roots of seeds he could never have carried alone.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Badger</div><p>So now you've found out everything?</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>No. Now I have more places to look from.</p></div></div>
+    <p>The fountain in the square still didn't sing the way it used to. But there was water running underneath, and three trees bearing fruit, and a notebook full of traces and open questions.</p>
+    <p>The garden kept offering space and tools. The door was open for someone they didn't yet know how to name.</p>
+    <div class="end-links"><a class="next-book" href="./casulo/index.html">Continue to: The Cocoon and the Leash →</a><a class="iconbtn" href="#inicio">Back to the beginning</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Fiction inspired by <a href="https://teonanacatl.org/threads/curiosidade-anti-ci%C3%AAncia-18-e-n%C3%A3o-ver-durante-trip.19509/" target="_blank" rel="noopener noreferrer">Badger's forum thread</a> and by <em>The Badger's Garden</em>.<br>
+  The small golden marks along the path open pages of the notebook.
+</footer>
+
+<aside class="note" id="note" role="dialog" aria-modal="false" aria-labelledby="noteTitle">
+  <div class="nh"><span>Badger's Notebook</span><button class="nx" id="noteClose" aria-label="Close note">close ✕</button></div>
+  <h3 id="noteTitle"></h3>
+  <p id="noteText"></p>
+</aside>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="../assets/trance-bg.mp3" loop preload="auto"></audio>
+
+<script src="app.js"></script>
+<script src="../assets/minigames.js"></script>
+</body>
+</html>

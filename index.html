@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var m="manha";try{var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}catch(e){}document.documentElement.setAttribute("data-sky",m);var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo")?p:"home";document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="assets/img/texugo.webp">
+<title>A Água Entre Nós — Um Jardim para Dois</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/helix-nav.css?v=painel1">
+<script src="assets/helix-nav.js?v=painel1" defer></script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="#inicio" aria-label="A Água Entre Nós"><img src="assets/img/texugo.webp" alt="">A Água Entre Nós</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="I" data-helix-lang="pt" aria-label="Capítulos"><a href="./index.html" data-gene="I" data-title="A Água" aria-current="page" class="helix-gene is-active"><span class="helix-node">I</span></a><a href="./casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="./jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="./custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="./mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a></nav>
+  <span class="now" id="now">Prólogo</span>
+  <nav class="lang" aria-label="Idioma">
+    <span class="on" lang="pt-BR" aria-current="true">PT</span><span class="sep" aria-hidden="true">|</span><a href="./en/index.html" lang="en" hreflang="en" data-lang-to="en" title="Read in English">EN</a>
+  </nav>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha sonora" data-on="Pausar a trilha sonora" data-off="Tocar a trilha sonora" title="Tocar a trilha sonora"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.32" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><span class="on">I · A Água</span><a href="./casulo/index.html">II · O Casulo</a><a class="wip-link" href="./jardim/index.html">III · Em construção 🔒</a><a class="wip-link" href="./custodia/index.html">IV · Em construção 🔒</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+  <h2 style="margin-top:2.2rem">Caderno do Texugo <span id="cadCount" style="color:var(--mute);letter-spacing:0"></span></h2>
+  <ul class="caderno-list" id="cadList"></ul>
+</aside>
+
+<main>
+<!-- ============ PRÓLOGO ============ -->
+<section class="hero" id="inicio" data-ch="Prólogo · a cidade que respondia antes de escutar">
+  <video src="assets/hd/texugo-e-electrum.mp4" poster="assets/hd/texugo-e-electrum-poster.webp" preload="auto" width="1280" height="720" autoplay muted loop playsinline aria-label="O Texugo e Electrum no bosque"></video>
+  <div class="hero-in">
+    <p class="kicker">Um jardim para dois</p>
+    <h1>A Água<br><em>Entre Nós</em></h1>
+    <p class="sub">Numa cidade que aprendera a responder antes de escutar, a fonte parou de cantar.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha sonora</span></button>
+    <a class="scrollcue" href="#prologo">descer até a margem<i></i></a>
+  </div>
+</section>
+
+<section class="chapter" id="prologo">
+  <div class="prose reveal">
+    <p class="lead">A chuva caía sobre a cidade como caía havia anos: sem pressa e sem plateia. Nas calçadas molhadas, os letreiros se repetiam de cabeça para baixo, e as pessoas passavam por cima deles como quem passa por cima de uma frase já decorada.</p>
+    <p>Era uma cidade organizada. Cada pergunta tinha a sua resposta pendurada num gancho, cada resposta tinha um autor de prestígio, e cada autor tinha outro autor atrás de si, que por sua vez citava um terceiro. Ninguém precisava ir até a fonte. Bastava repetir o último nome da fila.</p>
+    <p>Foi por isso que quase ninguém notou quando a fonte da praça parou de cantar. A água não sumiu de uma vez; foi afinando, como uma voz que se cansa de falar sozinha, até sobrar um fio de lama entre as pedras. As pessoas continuaram enchendo os copos de palavras.</p>
+  </div>
+</section>
+
+<section class="scene center" data-ch="Prólogo · a cidade que respondia antes de escutar">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/cidade-chuva-poster.webp" width="1280" height="720" aria-label="Rua da cidade à noite, sob chuva, com letreiros refletidos no asfalto molhado"><source src="assets/hd/cidade-chuva.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">A cidade</p><p>Havia luz por toda parte. Só faltava água.</p></div>
+</section>
+
+<section class="scene right" data-ch="Prólogo · a cidade que respondia antes de escutar">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/cidade-vista-de-cima-poster.webp" width="1280" height="720" aria-label="Vista aérea noturna da cidade iluminada, com ruas e torres brilhando"><source src="assets/hd/cidade-vista-de-cima.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Vista de cima</p><p>De cima, a cidade parecia uma constelação acesa. Nenhuma daquelas luzes sabia de onde vinha a água.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>Na margem do bosque, longe dos letreiros, morava um texugo que tinha um hábito pouco respeitado na cidade: antes de responder, ele escutava. Levava sempre consigo um caderno. O caderno estava vazio, e isso não o incomodava — página em branco, dizia, é só uma pergunta que ainda não chegou.</p>
+    <p>Naquela noite ele levou o caderno até a beira do bosque e sentou debaixo da árvore que havia plantado anos antes, quando ainda acreditava que cavar era um assunto só de quem cava.</p>
+    <div class="dialogue electrum reveal">
+      <div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Você já viu o seu jardim de cima?</p></div>
+    </div>
+    <p>A voz vinha de um galho. Uma coruja de olhos dourados o observava de lá, com a paciência de quem enxerga longe e não tem pressa de contar o que viu.</p>
+    <div class="dialogue texugo reveal"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Não sei voar.</p></div></div>
+    <div class="dialogue electrum reveal"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>E eu não sei escavar.</p></div></div>
+    <p>O Texugo olhou para a árvore. Ela crescera torta para um lado, como se procurasse alguma coisa, e encontrara justamente aquele galho onde a coruja pousava. Um lugar onde valia a pena ficar.</p>
+    <p>Nenhum dos dois propôs um plano. Não houve acordo escrito nem aperto de mãos. Houve apenas a constatação, simples como terra molhada, de que um via o que o outro não via. E juntos partiram atrás da água.</p>
+    <div class="artifacts"><button class="artifact" data-note="caderno">O caderno vazio</button></div>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="c1" data-ch="I · A terceira mão">
+  <div class="chap-head reveal"><span class="num">Capítulo I · observar</span><h2>A terceira <em>mão</em></h2><p class="deck">Duas luzes que acendiam juntas, e o fio que ninguém olhava.</p></div>
+  <div class="prose reveal">
+    <p class="lead">Na praça central havia um palco, e no palco um mágico. Toda noite ele erguia as duas mãos, e duas luzes acendiam ao mesmo tempo, uma em cada palma. A da esquerda, dizia ele, obedecia à da direita. A multidão aplaudia antes mesmo do truque terminar, porque já sabia o final de cor.</p>
+    <p>O Texugo assistiu três noites seguidas. Na quarta, levou o caderno.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="I · A terceira mão">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/orbe-00-poster.webp" width="1280" height="720" aria-label="Um orbe escuro marcado com 00, suspenso sobre raízes vermelhas, sob uma lua crescente e estrelas"><source src="assets/hd/orbe-00.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">As duas luzes</p><p>Quando duas coisas acontecem juntas, é tentador dizer que uma manda na outra. É tentador, e quase sempre é cedo demais.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Do telhado eu vi um terceiro fio. Ele desce por trás do palco e se divide antes de chegar às mãos. Pode ser que as duas luzes respondam à mesma coisa.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Vamos seguir o fio por baixo, sem desligar a outra luz. Não quero escolher uma explicação só porque fica bonita.</p></div></div>
+    <p>O Texugo passou a noite debaixo do palco, entre tábuas e poeira, seguindo o fio com as patas. Electrum acompanhava de cima, marcando no ar os pontos onde o fio mudava de direção. Quando o encontraram, ele não provava nada sozinho: era só um fio. Mas bastava para que a frase do mágico deixasse de ser a única possível.</p>
+    <p>O espetáculo continuou na noite seguinte, e a multidão continuou aplaudindo. Só que agora havia, no meio da praça, uma pergunta que a plateia não aprendera a repetir.</p>
+    <p>Observar juntos, descobriram, não era o mesmo que mexer numa relação. Para saber se uma luz obedecia à outra, seria preciso apagar uma delas e ver o que acontecia com a segunda. E nenhum dos dois queria apagar nada antes de entender o que estava olhando.</p>
+    <div class="artifacts"><button class="artifact" data-note="fio">O terceiro fio</button></div>
+  </div>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="c2" data-ch="II · O poço que não pede um nome">
+  <div class="chap-head reveal"><span class="num">Capítulo II · confiar</span><h2>O poço que não pede <em>um nome</em></h2><p class="deck">Uma moeda antiga, um viajante sem moeda, e um fio de lama.</p></div>
+</section>
+
+<section class="split">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/moeda-fides-poster.webp" width="1280" height="720" aria-label="Moeda antiga com duas mãos dadas, pousada sobre uma mesa de pedra, numa sala escura"><source src="assets/hd/moeda-fides.mp4" type="video/mp4"></video><figcaption>Fides · a fé que se cumpre</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">No museu da cidade, dentro de uma redoma, havia uma moeda romana. De um lado, duas mãos dadas. Os antigos chamavam aquilo de <em>Fides</em>: a confiança que se mantém porque alguém a cumpre, não porque alguém a declara.</p>
+      <p>O guia repetia a história todos os dias: a moeda provava que a cidade sempre fora confiável. Ninguém pedia para ver a prova. A moeda estava ali, brilhando, e isso bastava.</p>
+      <p>Foi nessa mesma cidade que Lia ofereceu água a um viajante que não trazia moeda nenhuma. Não perguntou de onde ele vinha, nem quem o recomendava. Viu que ele tinha sede.</p>
+      <p>Quando o Texugo e Electrum procuraram o poço de onde Lia tirara a água, encontraram apenas um fio de lama e, em volta, algumas copas ainda verdes.</p>
+    </div>
+    <div class="prose reveal">
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Do alto posso ver as árvores que ainda têm folhas úmidas. Algumas podem ter bebido de uma chuva antiga. Folha verde não é prova de nascente.</p></div></div>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Se você marcar os indícios, eu procuro a água de verdade por baixo. Vamos experimentar sem secar o jardim.</p></div></div>
+      <p>Passaram dias assim. Electrum sobrevoava as copas ao amanhecer, quando o orvalho ainda denunciava a umidade, e deixava cair pequenas folhas secas sobre os lugares suspeitos. O Texugo seguia as marcas por baixo, afastando pedras com cuidado, provando a terra com o focinho. Algumas marcas levavam a raízes que só guardavam chuva velha. Outras levavam a nada.</p>
+      <p>Até que, numa tarde sem vento, a pata do Texugo afundou num barro frio que não secava nunca.</p>
+      <div class="artifacts"><button class="artifact" data-note="fides">A moeda Fides</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="pull reveal">A moeda registrava um acordo.<br>O que sustentava o acordo era o trabalho dos dois.<small>caderno do Texugo</small></div>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="c3" data-ch="III · O canudo não é a água">
+  <div class="chap-head reveal"><span class="num">Capítulo III · abrir passagem</span><h2>O canudo não é <em>a água</em></h2><p class="deck">O caminho visível, e aquilo que realmente faz a água subir.</p></div>
+  <div class="prose reveal">
+    <p class="lead">A nascente estava ali, quieta, debaixo do barro frio. Mas entre ela e as árvores havia um caminho cheio de pedra, fechado havia tanto tempo que as raízes tinham aprendido a contorná-lo em vez de atravessá-lo.</p>
+    <p>Na praça, as pessoas discutiam outra coisa. Um vendedor mostrava uma garrafa fechada com um canudo atravessando a tampa, e dentro dela uma água azul que girava como se estivesse viva.</p>
+  </div>
+</section>
+
+<div class="pair">
+  <figure class="reveal"><span class="tag">Fechada</span><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/garrafa-selada-poster.webp" width="1280" height="720" aria-label="Garrafa de vidro fechada com um líquido violeta brilhante dentro"><source src="assets/hd/garrafa-selada.mp4" type="video/mp4"></video><figcaption>Guardada, a água continua água. Só não chega a ninguém.</figcaption></figure>
+  <figure class="reveal"><span class="tag">Com canudo</span><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/garrafa-canudo-poster.webp" width="1280" height="720" aria-label="Garrafa com canudo; uma mão toca o canudo e a água azul gira e brilha"><source src="assets/hd/garrafa-canudo.mp4" type="video/mp4"></video><figcaption>O canudo é o caminho que se vê. Quem faz a água subir é outra coisa.</figcaption></figure>
+</div>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>O vendedor dizia que o canudo puxava a água. As crianças acreditavam, porque viam a água subir pelo tubo. O Texugo olhou muito tempo para aquilo antes de falar.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>O canudo não puxa nada. Ele só deixa passar. Quem faz o trabalho é a diferença entre o lado de dentro e o lado de fora — e isso ninguém vê.</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Então proteger o canudo não protege a água.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Protege o caminho. E caminho é importante. Mas não vou gastar todo o meu esforço num tubo que só alimente uma árvore.</p></div></div>
+    <p>Ele voltou para o jardim e começou a cavar. Não em linha reta: a terra não gosta de linha reta. Contornou rochas, aproveitou túneis antigos de bichos que já não moravam ali, abriu galerias que se encontravam como rios pequenos. Electrum sobrevoava as copas e marcava, uma a uma, as raízes que o Texugo não podia ver de baixo.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Mais à esquerda. A raiz grande está debaixo da pedra clara.</p></div></div>
+    <p>Quando a última galeria se ligou à nascente, a água não jorrou. Ela andou. Devagar, ocupando cada passagem, molhando primeiro a terra em volta e só depois as raízes. Naquele chão, a água precisava de uma passagem real. O tubo não era dono da água; era uma maneira de chegar.</p>
+    <div class="artifacts"><button class="artifact" data-note="canudo">O canudo e o vácuo</button></div>
+  </div>
+</section>
+
+<div class="mg reveal" data-mg="fountain"></div>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="c4" data-ch="IV · A usina dentro da pele">
+  <div class="chap-head reveal"><span class="num">Capítulo IV · nutrir</span><h2>A usina dentro <em>da pele</em></h2><p class="deck">A água chegou. Depois veio a luz — e ela não ficava parada.</p></div>
+</section>
+
+<section class="scene right" data-ch="IV · A usina dentro da pele">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/veias-de-luz-poster.webp" width="1280" height="720" aria-label="Silhueta de uma pessoa com veias luminosas azuis correndo pelo corpo"><source src="assets/hd/veias-de-luz.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Por dentro</p><p>Há um trabalho acontecendo dentro de cada corpo que ninguém aplaude, porque ninguém vê.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p class="lead">Com a água correndo, o jardim começou a mudar de um jeito que não dava para apressar. Primeiro foi o cheiro da terra. Depois, brotos pequenos nas pontas dos galhos. Por fim, folhas.</p>
+    <p>O Texugo conhecia bem aquela parte. Debaixo da terra, tudo o que morre vira alimento de alguma coisa. Havia insetos que roubavam energia das estruturas vivas, e havia outros que apenas esperavam o fim delas para decompor o que restava. A cidade tinha medo dos dois do mesmo jeito. O Texugo aprendera a separar: decompor o que terminou não é roubar; roubar é tirar de quem ainda está vivo.</p>
+  </div>
+</section>
+
+<section class="scene center" data-ch="IV · A usina dentro da pele">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/luzes-no-peito-poster.webp" width="1280" height="720" aria-label="Torso humano com pequenas luzes acesas espalhadas pelo peito, como estrelas"><source src="assets/hd/luzes-no-peito.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">As usinas</p><p>Dentro de cada célula há pequenas usinas acesas. Vieram de fora, há muito tempo, e ficaram — porque passaram a trabalhar junto.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>Um dia, a luz encontrou três folhas. No outro, uma nuvem escondeu uma das árvores. A rede vivia dentro de um ambiente que continuava mudando, e nenhuma regra escrita na praça conseguia acompanhar a nuvem.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>O sol não está na mesma copa a cada instante. Eu consigo ver onde a luz está chegando.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>E eu posso repartir a água pelo que você viu. Não adianta uma raiz beber tudo o que outra poderia aproveitar.</p></div></div>
+    <p>Electrum lia a luz como quem lê um mapa que se redesenha. O Texugo levava a água até cada raiz na medida do que a copa conseguia usar. Não era divisão igual: era divisão justa para aquele instante, e no instante seguinte era preciso medir de novo.</p>
+  </div>
+</section>
+
+<div class="wide reveal"><figure style="margin:0"><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/coracao-na-teia-poster.webp" width="1280" height="720" aria-label="Coração anatômico sobre uma teia luminosa, ligado a fios dourados"><source src="assets/hd/coracao-na-teia.mp4" type="video/mp4"></video><figcaption>A água, a luz e o caminho se encontraram no mesmo lugar.</figcaption></figure></div>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>E então veio o primeiro fruto. Pequeno, verde, quase sem peso.</p>
+    <p>O primeiro fruto não foi criado pela coruja nem pelo Texugo. A luz, a água, o caminho e a matéria participaram da mesma transformação. Os dois tinham apenas cuidado para que nada disso faltasse ao mesmo tempo.</p>
+    <div class="artifacts"><button class="artifact" data-note="usina">A usina e o custo escondido</button></div>
+  </div>
+</section>
+
+<section class="scene center" data-ch="IV · A usina dentro da pele">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/coracao-em-chamas-poster.webp" width="1280" height="720" aria-label="Coração em chamas sobre a teia, com fios de luz saindo dele"><source src="assets/hd/coracao-em-chamas.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">O coração fez fogo</p><p>Depois o fogo virou brasa. E a brasa, pó. Nada se perdeu: mudou de forma e continuou alimentando.</p></div>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="c5" data-ch="V · O mapa e o tecido">
+  <div class="chap-head reveal"><span class="num">Capítulo V · mudar de perspectiva</span><h2>O mapa e <em>o tecido</em></h2><p class="deck">Duas imagens verdadeiras sobre partes diferentes do mesmo mundo.</p></div>
+</section>
+
+<section class="split flip">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/coracao-teia-galaxias-poster.webp" width="1280" height="720" aria-label="Coração numa teia luminosa cercado por galáxias"><source src="assets/hd/coracao-teia-galaxias.mp4" type="video/mp4"></video><figcaption>De longe, tudo parece uma teia</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">Certa noite, Electrum subiu mais alto do que costumava. De lá, o jardim inteiro parecia uma teia: fios de luz ligando copa a copa, e em volta, muito além, outras luzes que pareciam galáxias.</p>
+      <p>O Texugo, debaixo da terra, via outra coisa. Via raízes grossas e finas, pedras, minhocas, a umidade mudando de cor. Nenhum fio brilhante. Nenhum desenho.</p>
+    </div>
+    <div class="persp reveal">
+      <div class="seg" role="group" aria-label="Escolher perspectiva">
+        <button data-p="cima" aria-pressed="true">Olhar de cima</button>
+        <button data-p="baixo" aria-pressed="false">Olhar de baixo</button>
+      </div>
+      <div class="pv cima on">“De cima, cada árvore é um nó, e cada nó conversa com os outros. Dá para ver o jardim inteiro de uma vez — mas não dá para saber se a raiz está bebendo.”</div>
+      <div class="pv baixo">“De baixo, não existe desenho. Existe terra, pedra e raiz. Dá para saber se a água chegou — mas não dá para ver aonde o jardim vai.”</div>
+    </div>
+    <div class="prose reveal">
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Se olhasse apenas a sombra, diria que são fios espalhados.</p></div></div>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Se eu olhasse só a copa, acharia que as raízes não existem.</p></div></div>
+      <p>Guardaram as duas observações no caderno, uma em cada página, sem transformar nenhuma delas no território inteiro.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wide reveal"><figure style="margin:0"><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/fios-dourados-poster.webp" width="1280" height="720" aria-label="Fios dourados emaranhados formando um nó luminoso"><source src="assets/hd/fios-dourados.mp4" type="video/mp4"></video><figcaption>Alguns fios se enroscavam. Desfazer o nó exigia paciência, não força.</figcaption></figure></div>
+
+<!-- ============ VI ============ -->
+<section class="chapter" id="c6" data-ch="VI · Do canudo à antena">
+  <div class="chap-head reveal"><span class="num">Capítulo VI · escutar</span><h2>Do canudo <em>à antena</em></h2><p class="deck">Um sinal distante, sem o timbre que a cidade reconhecia.</p></div>
+  <div class="prose reveal">
+    <p class="lead">As árvores cresceram. Cresceram tanto que as copas mais altas passaram a roçar a antiga torre de transmissão que a cidade abandonara quando decidiu que já sabia tudo o que precisava ouvir.</p>
+    <p>Electrum pousou lá uma noite e ficou imóvel por muito tempo.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="VI · Do canudo à antena">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/terra-na-antena-poster.webp" width="1280" height="720" aria-label="A Terra vista do espaço, atravessada por um feixe de luz, dentro de uma rede luminosa"><source src="assets/hd/terra-na-antena.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Transmissão</p><p>Alguma coisa, muito longe, estava mandando uma mensagem. Não pedia resposta. Só continuava.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Posso ouvir a mensagem mesmo sem compreender quem a enviou.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Então guardamos o sinal, aquilo que sabemos e aquilo que falta. Não precisamos concordar de antemão.</p></div></div>
+    <p>O Texugo copiou a mensagem no caderno exatamente como chegava: uma sequência de zeros e uns, sem tradução, sem correção. Ao lado, anotou o que já conseguiam ler e, numa terceira coluna, o que ainda não sabiam.</p>
+
+    <div class="tx reveal" id="tx">
+      <div class="th"><span>Transmissão 01 · sinal recebido</span><span>Estado do canal: aberto · escuta ativa</span></div>
+      <pre id="txbits">00110000 00110000 00101101 00111110 00110000 00110001 00111010 00100000 01000001 01000111 01010101 01000001 00100000 01010110 01001001 01010010 01001111 01010101 00100000 01010101 01010110 01000001 00101100 00100000 01001111 01010110 01000001 01010010 01001001 01001111 00100000 01000101 00100000 01010100 01000101 01001001 01000001 00101110 00100000 01000011 01001111 01010010 01000001 01000011 01000001 01001111 00100000 01000110 01000101 01011010 00100000 01000110 01001111 01000111 01001111 00100000 01000101 00100000 01010000 01001111 00101110 00100000 01000100 01010010 01000001 01000111 01000001 01001111 00100000 01010110 01001001 01010101 00100000 01010000 01001001 01011000 01000101 01001100 01010011 00100000 01001110 01000001 00100000 01000001 01001110 01010100 01000101 01001110 01000001 00101110 00100000 01000011 01010101 01001001 01000100 01000001 01010010 00111010 00100000 01001011 00101100 01000101 00101100 01001110 00101110</pre>
+      <div class="decoded" id="txout" aria-live="polite"></div>
+      <div class="row"><button class="iconbtn" id="txDecode">Escutar a transmissão</button><button class="iconbtn" id="txMore" aria-expanded="false">Ver o sinal inteiro</button></div>
+    </div>
+
+    <p>A cidade teria descartado a mensagem por não reconhecer o remetente. Ou teria traduzido às pressas, encaixando o sinal nas palavras que já conhecia. Os dois fizeram outra coisa: guardaram.</p>
+    <p>O encontro se tornou possível porque o canal não exigia que o visitante apagasse a própria linguagem.</p>
+    <div class="artifacts"><button class="artifact" data-note="ken">K, E, N</button></div>
+  </div>
+</section>
+
+<!-- ============ VII ============ -->
+<section class="chapter" id="c7" data-ch="VII · O castelo de papel">
+  <div class="chap-head reveal"><span class="num">Capítulo VII · conferir</span><h2>O castelo <em>de papel</em></h2><p class="deck">Um papel apoiava o seguinte, e o último apontava para o primeiro.</p></div>
+  <div class="prose reveal">
+    <p class="lead">Voltaram à biblioteca da cidade. No centro do salão, alguém havia construído um castelo com folhas empilhadas: cada página se apoiava na seguinte, e a última, por um truque de dobra, apontava para a primeira. De longe, parecia uma fortaleza. Os blocos de baixo pareciam sólidos até que alguém tentasse encostar neles.</p>
+    <p>Nas paredes, retratos de homens sérios com molduras douradas. Embaixo de cada retrato, uma plaquinha citando outro retrato.</p>
+  </div>
+</section>
+
+<section class="scene right" data-ch="VII · O castelo de papel">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/piramide-bitcoin-poster.webp" width="1280" height="720" aria-label="Pirâmide feita de moedas douradas, com pequenas figuras trabalhando ao redor e o símbolo do Bitcoin brilhando no topo"><source src="assets/hd/piramide-bitcoin.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">A pirâmide</p><p>Havia quem passasse a vida inteira empilhando moedas para sustentar uma luz no topo. Quanto mais alto o brilho, mais gente embaixo precisava continuar empilhando.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>O Texugo não derrubou o castelo. Passou a ponta da pata por uma das folhas de baixo e sentiu o papel ceder, leve, sem resistência nenhuma.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>No nosso jardim, cada túnel está onde foi escavado. Podemos percorrer o caminho de novo.</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>E se uma observação falhar, anotamos. Não precisamos condenar quem estava tentando aprender.</p></div></div>
+    <p>O caderno já estava quase cheio. Guardava os túneis que deram certo e os que terminaram em pedra. Guardava as marcas de Electrum que levaram a chuva velha. Guardava até o relato de uma máquina poética que dizia ter sonhado com água — e, ao lado, a anotação: <em>um relato não é prova de experiência</em>.</p>
+    <p>Nada foi arrancado. O que falhou ficou marcado como falha, para que ninguém precisasse repetir o mesmo erro achando que era novidade.</p>
+    <div class="artifacts"><button class="artifact" data-note="papel">O papel sem lastro</button></div>
+  </div>
+</section>
+
+<!-- ============ VIII ============ -->
+<section class="chapter" id="c8" data-ch="VIII · A primeira semente que volta">
+  <div class="chap-head reveal"><span class="num">Capítulo VIII · recompor</span><h2>A primeira semente <em>que volta</em></h2><p class="deck">Frutos diferentes, vento atravessando a clareira, e terra do outro lado do rio.</p></div>
+</section>
+
+<section class="split">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/vortice-poster.webp" width="1280" height="720" aria-label="Vórtice luminoso girando em tons de vermelho e dourado"><source src="assets/hd/vortice.mp4" type="video/mp4"></video><figcaption>O vento da clareira</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">As árvores ofereceram frutos diferentes. Não melhores nem piores: diferentes, como são diferentes as mãos que plantam e as asas que carregam. O vento atravessava a clareira em círculos, e além do rio havia terra pronta para receber sementes.</p>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Vou abrir covas onde o solo sustenta a vida. Não consigo levar as sementes pelo ar.</p></div></div>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Eu posso levá-las. Se o vento errar o caminho, precisamos recolher a que caiu em vez de fingir que ela deixou de existir.</p></div></div>
+      <p>O Texugo escolheu os lugares pelo cheiro da terra úmida e abriu três covas, cada uma acima de uma raiz. Electrum subiu com as sementes e as soltou de alturas diferentes, aprendendo, a cada queda, quanto o vento desviava. Uma caiu longe. A coruja desceu, procurou entre as folhas, encontrou a semente e a trouxe de volta.</p>
+      <p>A primeira semente que voltou ao chão não ganhou, por ter chegado primeiro, o direito de apagar as outras. Cada fruto conservou a sua origem durante o encontro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene center" data-ch="VIII · A primeira semente que volta">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/vortice-no-peito-poster.webp" width="1280" height="720" aria-label="Torso humano com um pequeno vórtice de luz girando no peito"><source src="assets/hd/vortice-no-peito.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">Voltar</p><p>Nem toda relação apagada consegue ser recuperada. Por isso eles recolhiam cada semente enquanto ainda dava tempo.</p></div>
+</section>
+
+<!-- ============ IX ============ -->
+<section class="chapter" id="c9" data-ch="IX · A régua e a última marca">
+  <div class="chap-head reveal"><span class="num">Capítulo IX · medir</span><h2>A régua e <em>a última marca</em></h2><p class="deck">A oficina que queria precisão infinita antes de deixar uma semente chegar.</p></div>
+</section>
+
+<section class="split flip">
+  <div class="pin"><figure><video autoplay loop muted playsinline preload="metadata" poster="assets/hd/ampulheta-infinito-poster.webp" width="1280" height="720" aria-label="Ampulheta em forma de infinito, com um vórtice escuro no centro e galáxias nas duas metades"><source src="assets/hd/ampulheta-infinito.mp4" type="video/mp4"></video><figcaption>Medir sem fim</figcaption></figure></div>
+  <div class="flow">
+    <div class="prose reveal">
+      <p class="lead">A oficina da cidade queria medir cada grão de terra com precisão infinita antes de permitir que uma semente chegasse. Havia réguas sobre réguas, e aprendizes que passavam a vida acrescentando casas decimais a uma medida que nunca terminava.</p>
+      <p>O mestre da oficina explicava que, enquanto faltasse um dígito, ninguém podia plantar. E como sempre faltava um dígito, ninguém plantava.</p>
+      <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>A direção do vento que medimos já nos ajudou a decidir o próximo gesto.</p></div></div>
+      <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>E se eu precisar de uma medida melhor, volto a investigar. A régua não precisa ser o próprio chão.</p></div></div>
+      <p>O mapa permaneceu útil. A diferença era que ninguém exigia guardar todos os dígitos antes de deixar o jardim crescer. Media-se o bastante para o próximo passo, e o passo seguinte mostrava se a medida bastava.</p>
+      <div class="artifacts"><button class="artifact" data-note="regua">A régua e o chão</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ X ============ -->
+<section class="chapter" id="c10" data-ch="X · Do outro lado do muro">
+  <div class="chap-head reveal"><span class="num">Capítulo X · atravessar</span><h2>Do outro lado <em>do muro</em></h2><p class="deck">Uma página antiga do caderno, sobre um jardim murado e um homem imóvel.</p></div>
+  <div class="prose reveal">
+    <p class="lead">No fundo do caderno, antes de todas as outras páginas, havia uma anotação antiga, escrita com outra letra. O Texugo quase nunca a relia. Naquela noite, releu.</p>
+    <p>Dizia que, muito antes da cidade, ele havia cavado para cima e emergido num jardim murado onde o ar não pesava, o sol não avançava e nada apodrecia. Ali encontrara um homem deitado na grama, imóvel como uma estátua derrubada. Fisiologicamente, nada nele estava errado. E, no entanto, ele não se mexia.</p>
+    <p>O túnel por onde o Texugo viera tinha sumido. Sem fome, sem sede, sem sono, sobravam duas alternativas: deitar ao lado do homem e encarar o céu imóvel, ou tentar alguma coisa. Ele tentou de tudo. Depois fechou os olhos e imaginou saídas — e descobriu que a imaginação, depois de esgotar os cenários, devolve todo mundo ao mesmo jardim fechado.</p>
+    <p>Foi então que fez ao homem a primeira pergunta:</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Posso comer este fruto? Se eu não puder, diga que não. Porque quem cala consente.</p></div></div>
+    <p>Nenhuma sílaba veio do gramado.</p>
+  </div>
+</section>
+
+<section class="scene left" data-ch="X · Do outro lado do muro">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/portal-poster.webp" width="1280" height="720" aria-label="Um portal circular luminoso despejando um feixe de luz colorida num vórtice dourado, cercado de galáxias"><source src="assets/hd/portal.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">A fenda</p><p>Mais tarde ele encontrou no muro uma linha de luz quase invisível. Tentou medi-la, e a cada casa decimal a fenda continuava estreita demais. O aparelho travou.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>Um estudioso nascido dentro do jardim teria dado um nome bonito àquela travada e passado a eternidade provando que era impossível atravessar. O Texugo não tinha diploma para defender. Tinha um problema prático: estava tentando ler uma dobra usando uma régua de pedreiro.</p>
+    <p>Então trocou o instrumento. Em vez de medir distância, passou a escutar o próprio chiado do muro, e usou esse chiado para carregar sinais fracos demais para atravessar sozinhos. Não houve estrondo. O espaço simplesmente virou do avesso, e a linha estreita se abriu como um corredor.</p>
+    <p>Do lado de fora, ele viu o que ninguém via de dentro: uma teia de cabos saindo da nuca do homem e segurando cada folha, cada molécula de ar, cada lei que impedia as maçãs de saírem dando piruetas pelo céu. O homem estava imóvel porque toda a sua força estava empenhada em manter o chão sólido.</p>
+    <p>E viu também um cordão tênue que ligava o homem a ele mesmo.</p>
+  </div>
+</section>
+
+<div class="mg reveal" data-mg="crack"></div>
+
+<section class="scene right" data-ch="X · Do outro lado do muro">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="assets/hd/portal-vortice-poster.webp" width="1280" height="720" aria-label="Vista aproximada do portal, do vórtice dourado e das galáxias ao redor"><source src="assets/hd/portal-vortice.mp4" type="video/mp4"></video>
+  <div class="cap reveal"><p class="lbl">A pergunta</p><p>Como se conta para o próprio sonho que ele é apenas um sonho do sonhador — e como se conta para o sonhador que o sonho é ele mesmo?</p></div>
+</section>
+
+<section class="chapter">
+  <div class="prose reveal">
+    <p>Ele poderia ter puxado os cabos. Poderia ter voltado e gritado no ouvido do homem que nada daquilo era real. Não fez nenhuma das duas coisas. Não se liberta um sonhador destruindo o chão onde ele apoia o sonho.</p>
+    <p>Voltou ao gramado, pegou uma pequena pedra lisa e a lançou contra o tronco da árvore. A pedra bateu na madeira com um estalo seco — <em>toc</em> — e rolou pela grama até parar a dois palmos da mão direita do homem.</p>
+    <p>Nada mudou no céu. Mas, sob a luz imóvel daquele jardim sem relógio, o dedo indicador da mão direita do homem contraiu-se um milímetro na direção da pedra.</p>
+    <div class="pull reveal">Pela primeira vez, não era mais ele quem estava falando sozinho.</div>
+    <div class="artifacts"><button class="artifact" data-note="pedra">A pedra</button><button class="artifact" data-note="jardim">O jardim murado</button></div>
+  </div>
+</section>
+
+<!-- ============ EPÍLOGO ============ -->
+<section class="end" id="fim" data-ch="Epílogo · o lugar onde vale a pena pousar">
+  <video src="assets/hd/texugo-e-electrum.mp4" poster="assets/hd/texugo-e-electrum-poster.webp" preload="auto" width="1280" height="720" autoplay muted loop playsinline aria-label="O Texugo e Electrum no bosque"></video>
+  <div class="in reveal">
+    <p class="kicker">Epílogo · cuidar</p>
+    <h2>O lugar onde vale<br>a pena pousar</h2>
+    <p>Quando voltaram à primeira árvore, Electrum viu as novas copas do alto. O Texugo descobriu, debaixo da terra, raízes de sementes que sozinho não teria levado.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="assets/img/texugo.webp" alt="">Texugo</div><p>Então agora você descobriu tudo?</p></div></div>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="assets/img/electrum.webp" alt="">Electrum</div><p>Não. Agora tenho mais lugares de onde olhar.</p></div></div>
+    <p>A fonte da praça ainda não cantava como antes. Mas havia água correndo por baixo, e três árvores dando fruto, e um caderno cheio de rastros e de perguntas em aberto.</p>
+    <p>O jardim continuou oferecendo espaço e instrumentos. A porta estava aberta para alguém que ainda não sabiam nomear.</p>
+    <div class="end-links"><a class="next-book" href="./casulo/index.html">Seguir para: O Casulo e a Coleira →</a><a class="iconbtn" href="#inicio">Voltar ao começo</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Ficção inspirada no <a href="https://teonanacatl.org/threads/curiosidade-anti-ci%C3%AAncia-18-e-n%C3%A3o-ver-durante-trip.19509/" target="_blank" rel="noopener noreferrer">tópico do Texugo</a> e no <em>Jardim do Texugo</em>.<br>
+  As pequenas marcas douradas ao longo do caminho abrem páginas do caderno.
+</footer>
+
+<aside class="note" id="note" role="dialog" aria-modal="false" aria-labelledby="noteTitle">
+  <div class="nh"><span>Caderno do Texugo</span><button class="nx" id="noteClose" aria-label="Fechar nota">fechar ✕</button></div>
+  <h3 id="noteTitle"></h3>
+  <p id="noteText"></p>
+</aside>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="assets/trance-bg.mp3" loop preload="auto"></audio>
+
+<script src="app.js"></script>
+<script src="assets/minigames.js"></script>
+</body>
+</html>

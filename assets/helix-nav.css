@@ -1,0 +1,1847 @@
+/* ==========================================================================
+   Jardim do Texugo — Unified Fixed Meadow Header & Double-Helix Selector
+   Identical across all 7 pages: sky, drifting clouds, animated corner sun,
+   swaying grass, Texugo & Coruja, and double-helix chapter genes (I–V).
+   ========================================================================== */
+
+:root {
+  --meadow-h: 64px;
+}
+
+/* ---------- Unified Fixed Topbar Across ALL 7 Pages ---------- */
+header.bar,
+header.bar.solid,
+header.bar.wip,
+body.warm header.bar,
+body.warm header.bar.wip,
+header.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 35 !important;
+  height: var(--meadow-h) !important;
+  min-height: var(--meadow-h) !important;
+  max-height: var(--meadow-h) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.55rem !important;
+  padding: 0 clamp(0.85rem, 2.4vw, 1.5rem) 0 98px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-bottom: 1.5px solid #3c7535 !important;
+  box-shadow: 0 4px 18px rgba(24, 54, 34, 0.14) !important;
+  color: #1c3138 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  transition: none !important;
+}
+
+/* Hide inconsistent page-specific brand stickers / status pills so all 7 headers match */
+header.bar .brand,
+header.bar .wip-pill,
+header.bar .barpill,
+header.bar .now {
+  display: none !important;
+}
+
+header.bar .bar-l {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+header.bar .bar-r,
+header.topbar .top-actions {
+  position: relative !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.42rem !important;
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
+
+/* Reading progress bar sits cleanly along the very top edge above the meadow */
+.progress {
+  z-index: 36 !important;
+}
+
+/* Ensure page content & gates clear the fixed 64px meadow header */
+.stage {
+  padding-top: calc(var(--meadow-h) + clamp(0.75rem, 2vw, 1.25rem)) !important;
+}
+
+.gate {
+  padding-top: calc(var(--meadow-h) + 2.2rem) !important;
+}
+
+.wip-top {
+  padding-top: calc(var(--meadow-h) + 1.4rem) !important;
+}
+
+/* ---------- Bounded Meadow Scene Layer (clipped neatly to header box) ---------- */
+.meadow-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, #6eb6e5 0%, #a5d7f3 56%, #e4f4fc 84%, #6dae58 84%, #4b8e40 100%);
+}
+
+.meadow-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.meadow-vignette {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  display: block;
+  z-index: 1;
+}
+
+/* Animated Sun, Clouds, Grass & Owl Blink */
+.meadow-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meadowSunSpin 26s linear infinite;
+}
+
+.meadow-sun-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meadowSunPulse 4.6s ease-in-out infinite;
+}
+
+.meadow-cloud-1 {
+  animation: meadowCloudDriftA 46s linear infinite;
+}
+
+.meadow-cloud-2 {
+  animation: meadowCloudDriftB 62s linear infinite;
+}
+
+.meadow-cloud-3 {
+  animation: meadowCloudDriftC 54s linear infinite;
+}
+
+.meadow-blade {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: meadowGrassSway 3.8s ease-in-out infinite;
+}
+
+.meadow-blade-b {
+  animation-delay: -1.6s;
+  animation-duration: 4.4s;
+}
+
+.meadow-owl-lid {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: meadowOwlBlink 6.4s ease-in-out infinite;
+}
+
+@keyframes meadowSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes meadowSunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.14); opacity: 0.96; }
+}
+
+@keyframes meadowCloudDriftA {
+  0% { transform: translateX(-80px); }
+  100% { transform: translateX(1520px); }
+}
+
+@keyframes meadowCloudDriftB {
+  0% { transform: translateX(-140px); }
+  100% { transform: translateX(1500px); }
+}
+
+@keyframes meadowCloudDriftC {
+  0% { transform: translateX(-110px); }
+  100% { transform: translateX(1520px); }
+}
+
+@keyframes meadowGrassSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes meadowOwlBlink {
+  0%, 91%, 97%, 100% { transform: scaleY(0); }
+  94% { transform: scaleY(1); }
+}
+
+/* ---------- Harmonized Translucent Ivory-Glass Controls on Right ---------- */
+header.bar .iconbtn,
+header.bar .btn,
+header.bar button,
+header.topbar .pill-btn {
+  position: relative !important;
+  z-index: 4 !important;
+  background: rgba(255, 253, 248, 0.9) !important;
+  color: #1c3138 !important;
+  border: 1px solid rgba(31, 86, 115, 0.24) !important;
+  box-shadow: 0 2px 8px rgba(24, 54, 42, 0.1) !important;
+  font-family: var(--sans, system-ui, -apple-system, sans-serif) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+header.bar .iconbtn:hover,
+header.bar .btn:hover,
+header.bar button:hover,
+header.topbar .pill-btn:hover {
+  background: #fffdf8 !important;
+  color: #8f530b !important;
+  border-color: rgba(217, 147, 38, 0.58) !important;
+}
+
+header.bar .lang {
+  position: relative !important;
+  z-index: 4 !important;
+  background: rgba(255, 253, 248, 0.88) !important;
+  border: 1px solid rgba(31, 86, 115, 0.22) !important;
+  border-radius: 999px !important;
+  padding: 0.28rem 0.58rem !important;
+  box-shadow: 0 2px 8px rgba(24, 54, 42, 0.08) !important;
+  margin-left: auto !important;
+}
+
+header.bar .lang a {
+  color: #36505a !important;
+}
+
+header.bar .lang a:hover {
+  color: #8f530b !important;
+}
+
+header.bar .lang .on {
+  color: #8f530b !important;
+  border-bottom-color: #d99326 !important;
+}
+
+header.bar .lang .sep {
+  color: rgba(31, 86, 115, 0.35) !important;
+}
+
+header.bar .sound {
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+header.bar .soundbtn.playing {
+  border-color: #d99326 !important;
+  color: #8f530b !important;
+}
+
+/* ---------- Unified Double-Helix Chapter Selector (Identical on All 7 Pages) ---------- */
+nav.books.helix-nav,
+nav.nav-links.helix-nav {
+  --hx-strand-a: #d99326;
+  --hx-strand-b: #1f6a82;
+  --hx-rung: rgba(29, 47, 51, 0.26);
+  --hx-rung-hi: rgba(217, 147, 38, 0.82);
+  --hx-node-bg: #fffdf6;
+  --hx-node-border: rgba(31, 106, 130, 0.38);
+  --hx-node-ink: #1d2f33;
+  --hx-active-bg: #fff4d6;
+  --hx-active-border: #d99326;
+  --hx-active-ink: #7d4805;
+  --hx-active-glow: rgba(245, 184, 65, 0.48);
+  --hx-pop-bg: #fffdf8;
+  --hx-pop-border: rgba(217, 147, 38, 0.62);
+  --hx-pop-ink: #1d2f33;
+  --hx-pop-num: #b86f10;
+  --hx-pop-shadow: 0 10px 26px rgba(20, 44, 52, 0.2), 0 0 0 1px rgba(217, 147, 38, 0.16);
+  --hx-lock-pip: #b86f10;
+  --hx-lock-ring: #fffdf6;
+
+  position: relative !important;
+  z-index: 5 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 248px !important;
+  min-width: 248px !important;
+  max-width: 248px !important;
+  height: 36px !important;
+  padding: 0 6px !important;
+  margin: 0 auto 0 0 !important;
+  gap: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 253, 248, 0.26) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34) !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Inline SVG Double Helix Ribbon */
+.helix-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.helix-strand-a {
+  fill: none;
+  stroke: var(--hx-strand-a);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.helix-strand-b {
+  fill: none;
+  stroke: var(--hx-strand-b);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+}
+
+.helix-rung {
+  stroke: var(--hx-rung);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  transition: stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.helix-shimmer {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 22 98;
+  opacity: 0.55;
+  animation: helixDrift 14s linear infinite;
+}
+
+@keyframes helixDrift {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+.helix-lobe {
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.helix-lobe.is-active {
+  opacity: 0.58;
+}
+
+.helix-lobe.is-hovered {
+  opacity: 1;
+}
+
+.helix-lobe .lobe-a {
+  fill: none;
+  stroke: var(--hx-strand-a);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.helix-lobe .lobe-b {
+  fill: none;
+  stroke: var(--hx-strand-b);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.helix-lobe .lobe-rung {
+  stroke: var(--hx-rung-hi);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* Individual Gene Nodes */
+nav.helix-nav a.helix-gene {
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--hx-node-ink) !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  flex: 0 0 auto !important;
+  outline: none !important;
+}
+
+nav.helix-nav a.helix-gene:hover,
+nav.helix-nav a.helix-gene:focus-visible {
+  z-index: 60 !important;
+  background: transparent !important;
+}
+
+.helix-node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 50%;
+  background: var(--hx-node-bg);
+  border: 1.25px solid var(--hx-node-border);
+  font-family: var(--sans, system-ui, -apple-system, sans-serif);
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--hx-node-ink);
+  box-shadow: 0 1px 5px rgba(24, 52, 60, 0.16);
+  transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.25, 1),
+              border-color 0.22s ease,
+              background-color 0.22s ease,
+              box-shadow 0.22s ease,
+              color 0.22s ease;
+}
+
+nav.helix-nav a.helix-gene.is-active .helix-node {
+  background: var(--hx-active-bg);
+  border-color: var(--hx-active-border);
+  border-width: 1.6px;
+  color: var(--hx-active-ink);
+  box-shadow: 0 0 0 3px var(--hx-active-glow), 0 2px 8px rgba(143, 83, 11, 0.22);
+}
+
+nav.helix-nav a.helix-gene:hover .helix-node,
+nav.helix-nav a.helix-gene:focus-visible .helix-node {
+  transform: scale(1.16);
+  border-color: var(--hx-active-border);
+  color: var(--hx-active-ink);
+}
+
+nav.helix-nav a.helix-gene:focus-visible .helix-node {
+  box-shadow: 0 0 0 3px var(--hx-active-glow);
+}
+
+/* Discreet lock pip */
+.helix-lock-pip {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 4.5px !important;
+  height: 4.5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  line-height: 0 !important;
+  border-radius: 50%;
+  background: var(--hx-lock-pip);
+  box-shadow: 0 0 0 1.5px var(--hx-lock-ring);
+  pointer-events: none;
+}
+
+/* Expanded Gene Capsule */
+.helix-pop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.84);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  height: 30px;
+  padding: 0 0.72rem !important;
+  border-radius: 999px;
+  background: var(--hx-pop-bg);
+  border: 1.3px solid var(--hx-pop-border);
+  color: var(--hx-pop-ink);
+  box-shadow: var(--hx-pop-shadow);
+  font-family: var(--sans, system-ui, -apple-system, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.18s ease,
+              transform 0.24s cubic-bezier(0.18, 0.9, 0.24, 1);
+}
+
+nav.helix-nav a.helix-gene[data-gene-pos="first"] .helix-pop {
+  left: 0;
+  transform: translate(0, -50%) scale(0.84);
+  transform-origin: left center;
+}
+
+nav.helix-nav a.helix-gene[data-gene-pos="last"] .helix-pop {
+  left: auto;
+  right: 0;
+  transform: translate(0, -50%) scale(0.84);
+  transform-origin: right center;
+}
+
+nav.helix-nav a.helix-gene:hover .helix-pop,
+nav.helix-nav a.helix-gene:focus-visible .helix-pop {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+nav.helix-nav a.helix-gene[data-gene-pos="first"]:hover .helix-pop,
+nav.helix-nav a.helix-gene[data-gene-pos="first"]:focus-visible .helix-pop,
+nav.helix-nav a.helix-gene[data-gene-pos="last"]:hover .helix-pop,
+nav.helix-nav a.helix-gene[data-gene-pos="last"]:focus-visible .helix-pop {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+
+.helix-pop-num,
+.helix-pop-dot,
+.helix-pop-title {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.helix-pop-num {
+  color: var(--hx-pop-num);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.helix-pop-dot {
+  opacity: 0.45;
+  font-weight: 400;
+}
+
+.helix-pop-title {
+  color: var(--hx-pop-ink);
+}
+
+.helix-pop-lock {
+  display: inline-flex;
+  align-items: center;
+  width: 11px;
+  height: 11px;
+  margin-left: 0.06rem;
+  color: var(--hx-pop-num);
+  opacity: 0.88;
+  flex-shrink: 0;
+}
+
+/* High-specificity guard against page-level .bar .books span overrides */
+header .books.helix-nav span.helix-node,
+header .books.helix-nav span.helix-lock-pip,
+header .books.helix-nav span.helix-pop-num,
+header .books.helix-nav span.helix-pop-dot,
+header .books.helix-nav span.helix-pop-title {
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+header .books.helix-nav span.helix-pop {
+  padding: 0 0.72rem !important;
+}
+header .books.helix-nav span.helix-lock-pip {
+  width: 4.5px !important;
+  height: 4.5px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  line-height: 0 !important;
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .helix-shimmer,
+  .meadow-sun-rays,
+  .meadow-sun-halo,
+  .meadow-cloud-1,
+  .meadow-cloud-2,
+  .meadow-cloud-3,
+  .meadow-blade,
+  .meadow-owl-lid {
+    animation: none !important;
+  }
+  .helix-node,
+  .helix-pop,
+  .helix-lobe {
+    transition: none !important;
+  }
+}
+
+/* ---------- Mobile Responsive (390x844 — identical meadow, zero clipping) ---------- */
+@media (max-width: 760px) {
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav {
+    width: 204px !important;
+    min-width: 204px !important;
+    max-width: 204px !important;
+    height: 34px !important;
+    padding: 0 4px !important;
+  }
+  nav.helix-nav a.helix-gene {
+    width: 32px !important;
+    height: 34px !important;
+  }
+  .helix-node {
+    width: 21px;
+    height: 21px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --meadow-h: 58px;
+  }
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  header.topbar {
+    padding: 0 0.42rem 0 74px !important;
+    gap: 0.28rem !important;
+  }
+  .meadow-vignette {
+    width: 82px !important;
+    height: 58px !important;
+  }
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav {
+    width: 146px !important;
+    min-width: 146px !important;
+    max-width: 146px !important;
+    height: 32px !important;
+    padding: 0 2px !important;
+  }
+  nav.helix-nav a.helix-gene {
+    width: 26px !important;
+    height: 32px !important;
+  }
+  .helix-node {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.56rem !important;
+  }
+  header.bar .bar-r,
+  header.topbar .top-actions {
+    gap: 0.24rem !important;
+  }
+  header.bar .iconbtn,
+  header.bar .btn,
+  header.topbar .pill-btn {
+    padding: 0.28rem 0.44rem !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra-tight fit when a page has 4 right-side controls (PT|EN + Som + Luz quente + Capítulos) */
+  header.bar:has(.lang) {
+    padding: 0 0.35rem 0 66px !important;
+    gap: 0.2rem !important;
+  }
+  header.bar:has(.lang) .meadow-vignette {
+    width: 72px !important;
+    height: 58px !important;
+  }
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: 118px !important;
+    min-width: 118px !important;
+    max-width: 118px !important;
+  }
+  header.bar:has(.lang) nav.helix-nav a.helix-gene {
+    width: 22px !important;
+    height: 30px !important;
+  }
+  header.bar:has(.lang) .helix-node {
+    width: 17px !important;
+    height: 17px !important;
+    font-size: 0.52rem !important;
+  }
+  header.bar:has(.lang) .lang {
+    padding: 0.22rem 0.38rem !important;
+    font-size: 0.58rem !important;
+    gap: 0.16rem !important;
+    letter-spacing: 0.04em !important;
+  }
+  header.bar:has(.lang) .iconbtn {
+    padding: 0.26rem 0.36rem !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.01em !important;
+  }
+  header.bar:has(.lang) .soundbtn {
+    padding: 0.26rem 0.34rem !important;
+  }
+}
+
+@media (hover: none) {
+  nav.helix-nav a.helix-gene:hover .helix-pop {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Sky modes — Manhã (default, unchanged) · Tarde (sunset aurora, red sun) ·
+   Noite (zodiac constellations, moon). Switched by <html data-sky="...">.
+   ========================================================================== */
+
+/* ---------- Segmented sky switch ---------- */
+.sky-switch {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 0 0 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.62);
+  border: 1px solid rgba(31, 86, 115, 0.22);
+  box-shadow: 0 2px 8px rgba(24, 54, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+.sky-switch .sky-opt {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 26px;
+  padding: 0 0.58rem !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #27424c !important;
+  font-family: var(--sans, system-ui, -apple-system, sans-serif) !important;
+  font-size: 0.66rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  line-height: 1 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.sky-switch .sky-opt svg { width: 15px; height: 15px; display: block; flex: 0 0 auto; }
+.sky-switch .sky-opt-manha svg { color: #d99326; }
+.sky-switch .sky-opt-tarde svg { color: #c8322c; }
+.sky-switch .sky-opt-noite svg { color: #3b4f86; }
+.sky-switch .sky-opt:hover { background: rgba(255, 255, 255, 0.7) !important; }
+.sky-switch .sky-opt:focus-visible { outline: 2px solid #1f5673 !important; outline-offset: 1px; }
+.sky-switch .sky-opt[aria-pressed="true"] {
+  background: #fffdf6 !important;
+  color: #1c3138 !important;
+  border-color: rgba(217, 147, 38, 0.55) !important;
+  box-shadow: 0 1px 5px rgba(24, 52, 60, 0.2) !important;
+}
+
+/* ---------- Sky layers ---------- */
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 0;
+}
+.sky-aurora { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sky-corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 108 / 64;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+.sky-red-sun, .sky-moon { opacity: 0; transition: opacity 0.45s ease; }
+.mdw-sun-day { transition: opacity 0.45s ease; }
+
+.sky-ambient, .sky-zodiac, .sky-fireflies { position: absolute; inset: 0; }
+.sky-amb-star {
+  position: absolute;
+  width: 1.6px;
+  height: 1.6px;
+  border-radius: 50%;
+  background: #e8eeff;
+  box-shadow: 0 0 3px rgba(200, 216, 255, 0.8);
+  animation: skyTwinkle 3.6s ease-in-out infinite;
+}
+.sky-firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe28a;
+  box-shadow: 0 0 6px 2px rgba(255, 214, 110, 0.75);
+  opacity: 0;
+  animation: skyFirefly 5.4s ease-in-out infinite;
+}
+.zodiac-fig { position: absolute; width: 62px; height: 33px; overflow: visible; display: block; }
+.zodiac-lines line { stroke: rgba(196, 214, 255, 0.34); stroke-width: 0.55; stroke-linecap: round; }
+.zodiac-star {
+  fill: #f3f6ff;
+  filter: drop-shadow(0 0 1.6px rgba(190, 210, 255, 0.95));
+  animation: skyStarTwinkle 4.2s ease-in-out infinite;
+}
+.zodiac-star.is-bright { fill: #ffffff; filter: drop-shadow(0 0 2.6px rgba(255, 236, 190, 0.95)); }
+.zodiac-aries       { left: 10%;  top: 6%; }
+.zodiac-touro       { left: 19%;  top: 30%; }
+.zodiac-gemeos      { left: 28.5%; top: 3%; }
+.zodiac-cancer      { left: 38%;  top: 34%; width: 46px; }
+.zodiac-leao        { left: 45%;  top: 4%; }
+.zodiac-virgem      { left: 54.5%; top: 32%; }
+.zodiac-libra       { left: 63%;  top: 3%; }
+.zodiac-escorpiao   { left: 71.5%; top: 30%; width: 70px; }
+.zodiac-sagitario   { left: 80%;  top: 3%; }
+.zodiac-capricornio { left: 88.5%; top: 32%; }
+.zodiac-aquario     { left: 36%;  top: 2%; display: none; }
+.zodiac-peixes      { left: 93.5%; top: 2%; }
+
+.sky-red-rays { transform-box: fill-box; transform-origin: center; animation: meadowSunSpin 34s linear infinite; }
+.sky-red-halo { transform-box: fill-box; transform-origin: center; animation: meadowSunPulse 5.2s ease-in-out infinite; }
+.sky-moon-halo { transform-box: fill-box; transform-origin: center; animation: skyMoonPulse 6.5s ease-in-out infinite; }
+.sky-moon-spark { transform-box: fill-box; transform-origin: center; animation: skyTwinkle 3.2s ease-in-out infinite; }
+.sky-aurora-a { animation: skyAuroraDriftA 16s ease-in-out infinite alternate; }
+.sky-aurora-b { animation: skyAuroraDriftB 21s ease-in-out infinite alternate; }
+.sky-aurora-c { animation: skyAuroraDriftA 26s ease-in-out infinite alternate-reverse; }
+
+@keyframes skyTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes skyStarTwinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes skyFirefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 35% { opacity: 0.95; } 60% { opacity: 0.35; transform: translate(3px, -3px); } 80% { opacity: 0.8; } }
+@keyframes skyMoonPulse { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes skyAuroraDriftA { from { transform: translate(-26px, -1.5px); opacity: 0.75; } to { transform: translate(26px, 2px); opacity: 1; } }
+@keyframes skyAuroraDriftB { from { transform: translate(22px, 1px); opacity: 0.7; } to { transform: translate(-22px, -2px); opacity: 1; } }
+
+/* ======================= TARDE ======================= */
+html[data-sky="tarde"] .meadow-scene {
+  background: linear-gradient(180deg, #4A235A 0%, #8E3466 26%, #B84760 44%, #E8753E 66%, #F6B25E 80%, #F9C46C 84%, #8f7d3a 84.5%, #6d662c 100%);
+}
+html[data-sky="tarde"] .mdw-sky-base { opacity: 0; }
+html[data-sky="tarde"] .sky-tarde-layer { opacity: 1; }
+html[data-sky="tarde"] .sky-red-sun { opacity: 1; }
+html[data-sky="tarde"] .mdw-sun-day { opacity: 0; }
+html[data-sky="tarde"] .meadow-cloud-1 ellipse { fill: #FFD2B8; }
+html[data-sky="tarde"] .meadow-cloud-2 ellipse { fill: #F9BBA8; }
+html[data-sky="tarde"] .meadow-cloud-3 ellipse { fill: #FFDCC4; }
+html[data-sky="tarde"] .meadow-cloud-1 { opacity: 0.62; }
+html[data-sky="tarde"] .meadow-cloud-2 { opacity: 0.5; }
+html[data-sky="tarde"] .meadow-cloud-3 { opacity: 0.5; }
+html[data-sky="tarde"] #mdwHillBack stop:first-child { stop-color: #9C9A48; }
+html[data-sky="tarde"] #mdwHillBack stop:last-child { stop-color: #7B7C36; }
+html[data-sky="tarde"] #mdwHillFront stop:first-child { stop-color: #7E8336; }
+html[data-sky="tarde"] #mdwHillFront stop:last-child { stop-color: #5E6429; }
+html[data-sky="tarde"] .mdw-fg-grass .meadow-blade { fill: #5C6428; }
+html[data-sky="tarde"] .mdw-fg-grass .meadow-blade-b { fill: #8C8A34; }
+html[data-sky="tarde"] .mdw-flower { fill: #FFD98A; }
+html[data-sky="tarde"] .mdw-shadow { fill: #4A3A1E; }
+html[data-sky="tarde"] .meadow-texugo,
+html[data-sky="tarde"] .meadow-coruja { filter: sepia(0.28) saturate(1.25) brightness(1.02) hue-rotate(-8deg); }
+
+html[data-sky="tarde"] header.bar,
+html[data-sky="tarde"] header.topbar { border-bottom-color: #6d5a28 !important; box-shadow: 0 4px 18px rgba(90, 36, 40, 0.22) !important; }
+
+html[data-sky="tarde"] .sky-switch { background: rgba(255, 236, 222, 0.66); border-color: rgba(120, 40, 50, 0.28); }
+html[data-sky="tarde"] .sky-switch .sky-opt { color: #4a2230 !important; }
+html[data-sky="tarde"] .sky-switch .sky-opt[aria-pressed="true"] { background: #FFF1E4 !important; color: #7a1f22 !important; border-color: rgba(200, 60, 48, 0.6) !important; }
+
+html[data-sky="tarde"] nav.helix-nav {
+  --hx-strand-a: #ffd08a;
+  --hx-strand-b: #ffd9e2;
+  --hx-rung: rgba(255, 236, 220, 0.5);
+  --hx-rung-hi: rgba(255, 200, 130, 0.95);
+  --hx-node-bg: #fff3e6;
+  --hx-node-border: rgba(150, 60, 50, 0.45);
+  --hx-node-ink: #4a2230;
+  --hx-active-bg: #ffe0b8;
+  --hx-active-border: #d9553a;
+  --hx-active-ink: #8a2418;
+  --hx-active-glow: rgba(255, 170, 110, 0.55);
+  --hx-pop-bg: #fff4ea;
+  --hx-pop-border: rgba(214, 96, 64, 0.65);
+  --hx-pop-ink: #3e1c24;
+  --hx-pop-num: #b8402a;
+  --hx-pop-num: #b8402a;
+  --hx-lock-pip: #b8402a;
+  --hx-lock-ring: #fff3e6;
+  background: rgba(60, 18, 40, 0.22) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 200, 0.35) !important;
+}
+html[data-sky="tarde"] .helix-shimmer { stroke: #fff0d0; }
+
+/* ======================= NOITE ======================= */
+html[data-sky="noite"] .meadow-scene {
+  background:
+    radial-gradient(ellipse 38% 70% at 4% 10%, rgba(190, 208, 245, 0.16), transparent 70%),
+    linear-gradient(180deg, #060C1E 0%, #0E1A3A 52%, #1B2B55 76%, #2A3C6A 84%, #1a2740 84.5%, #111c2e 100%);
+}
+html[data-sky="noite"] .mdw-sky-base { opacity: 0; }
+html[data-sky="noite"] .sky-noite-layer { opacity: 1; }
+html[data-sky="noite"] .sky-moon { opacity: 1; }
+html[data-sky="noite"] .mdw-sun-day { opacity: 0; }
+html[data-sky="noite"] .meadow-cloud-1 ellipse,
+html[data-sky="noite"] .meadow-cloud-2 ellipse,
+html[data-sky="noite"] .meadow-cloud-3 ellipse { fill: #8FA3D6; }
+html[data-sky="noite"] .meadow-cloud-1 { opacity: 0.16; }
+html[data-sky="noite"] .meadow-cloud-2 { opacity: 0.13; }
+html[data-sky="noite"] .meadow-cloud-3 { opacity: 0.12; }
+html[data-sky="noite"] #mdwHillBack stop:first-child { stop-color: #1E3350; }
+html[data-sky="noite"] #mdwHillBack stop:last-child { stop-color: #172840; }
+html[data-sky="noite"] #mdwHillFront stop:first-child { stop-color: #162A3A; }
+html[data-sky="noite"] #mdwHillFront stop:last-child { stop-color: #0F1F2C; }
+html[data-sky="noite"] .mdw-fg-grass .meadow-blade { fill: #0B1822; }
+html[data-sky="noite"] .mdw-fg-grass .meadow-blade-b { fill: #132634; }
+html[data-sky="noite"] .mdw-flower { fill: #C9D6F5; opacity: 0.55; }
+html[data-sky="noite"] .mdw-shadow { fill: #050B14; }
+html[data-sky="noite"] .meadow-texugo,
+html[data-sky="noite"] .meadow-coruja { filter: brightness(0.92) saturate(0.72) contrast(1.04); }
+
+html[data-sky="noite"] header.bar,
+html[data-sky="noite"] header.topbar { border-bottom-color: #1d2c4a !important; box-shadow: 0 4px 18px rgba(2, 6, 18, 0.45) !important; }
+
+html[data-sky="noite"] .sky-switch { background: rgba(14, 24, 50, 0.72); border-color: rgba(170, 190, 235, 0.32); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+html[data-sky="noite"] .sky-switch .sky-opt { color: #d6def2 !important; }
+html[data-sky="noite"] .sky-switch .sky-opt-manha svg { color: #f1c56a; }
+html[data-sky="noite"] .sky-switch .sky-opt-tarde svg { color: #f07a66; }
+html[data-sky="noite"] .sky-switch .sky-opt-noite svg { color: #c9d7ff; }
+html[data-sky="noite"] .sky-switch .sky-opt:hover { background: rgba(255, 255, 255, 0.1) !important; }
+html[data-sky="noite"] .sky-switch .sky-opt[aria-pressed="true"] { background: #e8edfb !important; color: #14203f !important; border-color: rgba(190, 206, 245, 0.9) !important; }
+html[data-sky="noite"] .sky-switch .sky-opt[aria-pressed="true"] svg { color: #2c3f78; }
+html[data-sky="noite"] .sky-switch .sky-opt:focus-visible { outline-color: #c9d7ff !important; }
+
+html[data-sky="noite"] nav.helix-nav {
+  --hx-strand-a: #f0cf86;
+  --hx-strand-b: #b9cbf2;
+  --hx-rung: rgba(210, 222, 250, 0.45);
+  --hx-rung-hi: rgba(240, 207, 134, 0.95);
+  --hx-node-bg: #16223f;
+  --hx-node-border: rgba(185, 203, 242, 0.6);
+  --hx-node-ink: #e8edfb;
+  --hx-active-bg: #f0cf86;
+  --hx-active-border: #ffe6ad;
+  --hx-active-ink: #2a1f08;
+  --hx-active-glow: rgba(240, 207, 134, 0.35);
+  --hx-pop-bg: #16223f;
+  --hx-pop-border: rgba(240, 207, 134, 0.7);
+  --hx-pop-ink: #eef2fc;
+  --hx-pop-num: #f0cf86;
+  --hx-lock-pip: #f0cf86;
+  --hx-lock-ring: #16223f;
+  background: rgba(8, 14, 32, 0.38) !important;
+  box-shadow: inset 0 0 0 1px rgba(185, 203, 242, 0.28) !important;
+}
+html[data-sky="noite"] .helix-shimmer { stroke: #ffffff; }
+
+html[data-sky="noite"] header.bar .iconbtn,
+html[data-sky="noite"] header.bar .btn,
+html[data-sky="noite"] header.bar button:not(.sky-opt),
+html[data-sky="noite"] header.topbar .pill-btn {
+  background: rgba(18, 28, 56, 0.82) !important;
+  color: #e6ecfa !important;
+  border-color: rgba(170, 190, 235, 0.34) !important;
+}
+html[data-sky="noite"] header.bar .iconbtn:hover,
+html[data-sky="noite"] header.bar .btn:hover,
+html[data-sky="noite"] header.bar button:not(.sky-opt):hover,
+html[data-sky="noite"] header.topbar .pill-btn:hover {
+  background: rgba(30, 44, 82, 0.95) !important;
+  color: #f0cf86 !important;
+  border-color: rgba(240, 207, 134, 0.6) !important;
+}
+html[data-sky="noite"] header.bar .lang { background: rgba(18, 28, 56, 0.82) !important; border-color: rgba(170, 190, 235, 0.34) !important; }
+html[data-sky="noite"] header.bar .lang a { color: #c9d3ea !important; }
+html[data-sky="noite"] header.bar .lang .on { color: #f0cf86 !important; border-bottom-color: #f0cf86 !important; }
+html[data-sky="noite"] header.bar .lang .sep { color: rgba(185, 203, 242, 0.45) !important; }
+
+/* ---------- Reduced motion: pause every sky animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sky-red-rays, .sky-red-halo, .sky-moon-halo, .sky-moon-spark,
+  .sky-aurora-a, .sky-aurora-b, .sky-aurora-c,
+  .sky-amb-star, .sky-firefly, .zodiac-star {
+    animation: none !important;
+  }
+  .sky-firefly { opacity: 0.8; }
+  .sky-layer, .sky-red-sun, .sky-moon, .mdw-sun-day { transition: none !important; }
+}
+
+/* ---------- Responsive switch placement ---------- */
+@media (max-width: 1100px) {
+  .sky-switch { margin-left: 0.5rem; }
+  .sky-switch .sky-opt { padding: 0 0.46rem !important; }
+}
+@media (max-width: 760px) {
+  .sky-switch .sky-opt-label { display: none; }
+  .sky-switch .sky-opt { width: 26px; padding: 0 !important; }
+  .sky-switch { margin-left: 0.4rem; }
+}
+@media (max-width: 640px) {
+  .sky-switch { padding: 2px; gap: 1px; margin-left: auto; margin-right: 0.2rem; }
+  .sky-switch .sky-opt { width: 22px; height: 24px; }
+  .sky-switch .sky-opt svg { width: 13px; height: 13px; }
+  .sky-corner { width: 82px !important; height: 58px !important; aspect-ratio: auto; }
+  .zodiac-fig { width: 44px; height: 24px; }
+  .zodiac-cancer { width: 34px; }
+  .zodiac-escorpiao { width: 50px; }
+  .zodiac-aries { left: 22%; }
+  .zodiac-gemeos, .zodiac-libra { top: 2%; }
+}
+@media (max-width: 480px) {
+  header.bar:has(.lang) .sky-corner { width: 72px !important; height: 58px !important; }
+  .sky-switch .sky-opt { width: 20px; height: 22px; }
+  .sky-switch .sky-opt svg { width: 12px; height: 12px; }
+}
+
+
+/* ==========================================================================
+   Page themes for Tarde / Noite (Manhã keeps every page's original palette)
+   ========================================================================== */
+
+/* ---------------- Ch. I & II (dark storytelling pages) ---------------- */
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) {
+  --bg: #1d0f1c; --bg2: #271426;
+  --ink: #f9ebdd; --ink2: #ecd3c2; --mute: #c4a191;
+  --gold: #f0a35e; --gold2: #f9cf98; --aqua: #f3b3a4; --ember: #ff7a4a;
+  --line: rgba(240, 163, 94, .26);
+}
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)).warm {
+  --bg: #24101a; --bg2: #2e1420;
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) {
+  --bg: #060a16; --bg2: #0d152b;
+  --ink: #e4e9f6; --ink2: #c5cfe6; --mute: #93a1c2;
+  --gold: #d9c08a; --gold2: #efe0b8; --aqua: #a9c6f2; --ember: #e89a6a;
+  --line: rgba(169, 198, 242, .24);
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)).warm {
+  --bg: #0a0d1a; --bg2: #10152a;
+}
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .hero::after { background: radial-gradient(ellipse at 50% 40%, rgba(29,15,28,0) 20%, rgba(29,15,28,.55) 70%, var(--bg) 100%), linear-gradient(to bottom, rgba(29,15,28,.35), rgba(29,15,28,0) 30%, rgba(29,15,28,.75) 80%, var(--bg)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .hero::after { background: radial-gradient(ellipse at 50% 40%, rgba(6,10,22,0) 20%, rgba(6,10,22,.55) 70%, var(--bg) 100%), linear-gradient(to bottom, rgba(6,10,22,.35), rgba(6,10,22,0) 30%, rgba(6,10,22,.75) 80%, var(--bg)); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .scene::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(29,15,28,.1) 22%, rgba(29,15,28,.05) 45%, rgba(29,15,28,.78) 78%, var(--bg) 100%); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(6,10,22,.1) 22%, rgba(6,10,22,.05) 45%, rgba(6,10,22,.78) 78%, var(--bg) 100%); }
+@media (min-width: 761px) {
+  html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .scene.left::after { background: linear-gradient(to right, rgba(29,15,28,.9) 0%, rgba(29,15,28,.65) 35%, rgba(29,15,28,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+  html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to left, rgba(29,15,28,.9) 0%, rgba(29,15,28,.65) 35%, rgba(29,15,28,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.left::after { background: linear-gradient(to right, rgba(6,10,22,.9) 0%, rgba(6,10,22,.65) 35%, rgba(6,10,22,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to left, rgba(6,10,22,.9) 0%, rgba(6,10,22,.65) 35%, rgba(6,10,22,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+}
+@media (max-width: 760px) {
+  html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .scene.left::after,
+  html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(29,15,28,.05) 25%, rgba(29,15,28,.2) 48%, rgba(29,15,28,.86) 76%, var(--bg) 100%); }
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.left::after,
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(6,10,22,.05) 25%, rgba(6,10,22,.2) 48%, rgba(6,10,22,.86) 76%, var(--bg) 100%); }
+}
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .split .pin { background: radial-gradient(ellipse at center, rgba(58,28,44,.6), var(--bg) 72%); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .split .pin { background: radial-gradient(ellipse at center, rgba(20,30,58,.6), var(--bg) 72%); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .end::after { background: radial-gradient(ellipse at center, rgba(29,15,28,.35), rgba(29,15,28,.85) 75%, var(--bg)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .end::after { background: radial-gradient(ellipse at center, rgba(6,10,22,.35), rgba(6,10,22,.85) 75%, var(--bg)); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .drawer { background: rgba(34,16,32,.96); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .drawer { background: rgba(10,16,34,.97); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .rail a span { background: rgba(29,15,28,.88); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .rail a span { background: rgba(6,10,22,.88); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .note { background: linear-gradient(180deg, #2c1722, #1d0f18); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .note { background: linear-gradient(180deg, #121a33, #0a1022); border-color: rgba(169,198,242,.35); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .tx { background: linear-gradient(180deg, rgba(52,24,40,.72), rgba(29,15,28,.45)); border-color: rgba(243,179,164,.26); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .tx { background: linear-gradient(180deg, rgba(16,26,52,.72), rgba(6,10,22,.45)); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .tx pre { color: #f0bfae; }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .tx pre { color: #b4c8ec; }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .mg { background: radial-gradient(ellipse at 50% 0%, rgba(243,179,164,.07), rgba(29,15,28,.78) 65%), linear-gradient(180deg, rgba(44,22,38,.9), rgba(26,12,24,.92)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .mg { background: radial-gradient(ellipse at 50% 0%, rgba(169,198,242,.07), rgba(6,10,22,.78) 65%), linear-gradient(180deg, rgba(16,24,48,.9), rgba(8,12,26,.92)); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .vol { background: rgba(29,15,28,.86); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .vol { background: rgba(6,10,22,.86); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .soundcue { background: rgba(29,15,28,.4); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .soundcue { background: rgba(6,10,22,.4); }
+html[data-sky="tarde"] body:has(> header.bar:not(.wip)) .mg-stage,
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .mg-stage { background: #07060c; }
+
+/* soft atmosphere wash at top of I & II under the header */
+html[data-sky="tarde"] body:has(> header.bar:not(.wip))::after,
+html[data-sky="noite"] body:has(> header.bar:not(.wip))::after {
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 46vh; pointer-events: none; z-index: 0;
+}
+html[data-sky="tarde"] body:has(> header.bar:not(.wip))::after { background: linear-gradient(180deg, rgba(184, 71, 96, .16), rgba(232, 117, 62, .06) 45%, transparent 100%); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip))::after { background: linear-gradient(180deg, rgba(60, 84, 150, .14), transparent 100%); }
+
+/* ---------------- Ch. III /jardim/ ---------------- */
+html[data-sky="tarde"] body:has(header.bar.wip):not(:has(> header.bar:not(.wip))) {}
+html[data-sky="tarde"] .art-plate {}
+html[data-sky="tarde"][data-page="jardim"] {
+  --paper: #f5dfce; --paper-warm: #f0d3bf; --paper-card: rgba(252, 236, 226, .93);
+  --well: #efd4c2; --well-border: rgba(80, 40, 36, .16);
+  --lid-top: #f1d6c4; --lid-bot: #e2bfa9;
+  --bg: #f5dfce; --bg2: #efd4c2;
+  --ink: #2b1919; --ink2: #46292a; --mute: #6e4b48;
+  --gold: #a6382e; --gold2: #b8432f; --aqua: #8a3f5a;
+  --line: rgba(80, 40, 36, .16);
+}
+html[data-sky="tarde"][data-page="jardim"] body { background: var(--paper) !important; }
+html[data-sky="tarde"][data-page="jardim"] body.warm {
+  --paper: #f0d3bf; --bg: #f0d3bf; --well: #e9c9b5; --lid-top: #eccbb6; --lid-bot: #dbb49c;
+  background: #f0d3bf !important;
+}
+html[data-sky="tarde"][data-page="jardim"] .story p strong { color: #22100f; }
+html[data-sky="tarde"][data-page="jardim"] .story p.fala { color: #3c2222; border-left-color: rgba(166, 56, 46, .4); }
+html[data-sky="tarde"][data-page="jardim"] .art-plate figcaption { color: #6b4742; }
+html[data-sky="tarde"][data-page="jardim"] .spec code { color: #7a2f4a; background: rgba(138, 63, 90, .09); }
+html[data-sky="tarde"][data-page="jardim"] .spec .codewrap pre,
+html[data-sky="tarde"][data-page="jardim"] .spec pre:not(.codewrap pre) { color: #2e1b1a; }
+html[data-sky="tarde"][data-page="jardim"] .gate-form input { background: rgba(255, 246, 240, .92); }
+html[data-sky="tarde"][data-page="jardim"] .art-plate img { mix-blend-mode: multiply; }
+
+html[data-sky="noite"][data-page="jardim"] {
+  --paper: #0f1629; --paper-warm: #121a30; --paper-card: rgba(21, 30, 54, .94);
+  --well: #151e36; --well-border: rgba(190, 205, 240, .16);
+  --lid-top: #1a2440; --lid-bot: #131b31;
+  --bg: #0f1629; --bg2: #151e36;
+  --ink: #eae4d8; --ink2: #d3cdbf; --mute: #a6a294;
+  --gold: #e2c48a; --gold2: #f0d6a2; --aqua: #a9c6f2;
+  --line: rgba(190, 205, 240, .16);
+  color-scheme: dark;
+}
+html[data-sky="noite"][data-page="jardim"] body,
+html[data-sky="noite"][data-page="jardim"] body.warm { background: var(--paper) !important; color: var(--ink) !important; }
+html[data-sky="noite"][data-page="jardim"] body.warm { --paper: #141a2c; --bg: #141a2c; background: #141a2c !important; }
+html[data-sky="noite"][data-page="jardim"] .story p strong { color: #fbf6ea; }
+html[data-sky="noite"][data-page="jardim"] .story p.fala { color: #ddd6c8; border-left-color: rgba(226, 196, 138, .45); }
+html[data-sky="noite"][data-page="jardim"] .story .pull-story { background: rgba(226, 196, 138, .08); }
+html[data-sky="noite"][data-page="jardim"] .art-plate figcaption { color: #bdb7a8; }
+html[data-sky="noite"][data-page="jardim"] .spec code { color: #bcd3f7; background: rgba(169, 198, 242, .12); }
+html[data-sky="noite"][data-page="jardim"] .spec .plane-note,
+html[data-sky="noite"][data-page="jardim"] .spec .axi-note,
+html[data-sky="noite"][data-page="jardim"] .spec .note-box { background: rgba(169, 198, 242, .08); }
+html[data-sky="noite"][data-page="jardim"] .spec .codewrap pre,
+html[data-sky="noite"][data-page="jardim"] .spec pre:not(.codewrap pre) { color: #e6e0d2; }
+html[data-sky="noite"][data-page="jardim"] .spec .table-wrap { background: rgba(255, 255, 255, .035); }
+html[data-sky="noite"][data-page="jardim"] .gate-card { border-color: rgba(190, 205, 240, .2); box-shadow: 0 24px 64px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
+html[data-sky="noite"][data-page="jardim"] .gate-form input { background: rgba(10, 16, 32, .85); border-color: rgba(190, 205, 240, .28); color: var(--ink); }
+html[data-sky="noite"][data-page="jardim"] .gate-form button { color: #1a1408; }
+html[data-sky="noite"][data-page="jardim"] .gate-lock { border-color: rgba(226, 196, 138, .35); background: rgba(226, 196, 138, .08); }
+html[data-sky="noite"][data-page="jardim"] .gate-err { color: #ff9a8f; }
+html[data-sky="noite"][data-page="jardim"] .eye-mode { background: rgba(255, 255, 255, .06); }
+html[data-sky="noite"][data-page="jardim"] .drawer .close { border-color: var(--line) !important; }
+html[data-sky="noite"][data-page="jardim"] .scrim { background: rgba(2, 5, 14, .6) !important; }
+/* Watercolors at night: show as moonlit parchment plates (multiply would turn them black) */
+html[data-sky="noite"][data-page="jardim"] .art-plate img {
+  mix-blend-mode: normal;
+  filter: brightness(0.84) contrast(1.04) saturate(0.92) sepia(0.06);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(226, 196, 138, .22), 0 18px 44px rgba(0, 0, 0, .45), inset 0 0 60px rgba(40, 30, 20, .25);
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, #000 62%, rgba(0,0,0,.85) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 50%, #000 62%, rgba(0,0,0,.85) 82%, transparent 100%);
+}
+html[data-sky="noite"][data-page="jardim"] .art-plate { background: transparent; }
+html[data-sky="noite"][data-page="jardim"] .gate::before { mix-blend-mode: screen; opacity: .07; filter: invert(1) sepia(0.3); }
+
+/* eye SVGs of Ch. III: keep ink legible at night by giving them a soft parchment disc */
+html[data-sky="noite"][data-page="jardim"] .eye-btn { background: transparent; }
+
+/* ---------------- Ch. IV /custodia/ ---------------- */
+html[data-sky="tarde"][data-page="custodia"] {
+  --sand: #f3ddd1; --sand2: #e9cec2; --well: #ecd2c6;
+  --ink: #2a1d24; --ink2: #46323a; --mute: #6e5560;
+  --sea: #7a3b5e; --sea2: #94507a; --coral: #a8402f;
+  --gold: #7a3b5e; --gold2: #94507a; --aqua: #7a3b5e;
+  --line: rgba(60, 34, 44, .14); --line-strong: rgba(60, 34, 44, .24);
+}
+html[data-sky="tarde"][data-page="custodia"] body {
+  background-color: var(--sand) !important;
+  background-image: radial-gradient(ellipse 115% 42% at 50% 0%, rgba(232, 117, 62, .26), rgba(232, 117, 62, .06) 52%, transparent 78%), linear-gradient(180deg, rgba(244, 196, 150, .55) 0%, rgba(243, 221, 209, 0) 420px) !important;
+}
+html[data-sky="tarde"][data-page="custodia"] body.warm {
+  --sand: #f1d3c0; --sand2: #e7c4b2; --well: #e8c7b4;
+  background-color: #f1d3c0 !important;
+  background-image: radial-gradient(ellipse 115% 42% at 50% 0%, rgba(214, 110, 70, .28), rgba(214, 110, 70, .07) 52%, transparent 78%), linear-gradient(180deg, rgba(236, 176, 130, .55) 0%, rgba(241, 211, 192, 0) 420px) !important;
+}
+html[data-sky="tarde"][data-page="custodia"] .gate { background: radial-gradient(ellipse 90% 45% at 50% 18%, rgba(232,117,62,.26), transparent 65%), radial-gradient(ellipse 80% 40% at 50% 88%, rgba(168,64,47,.08), transparent 60%); }
+html[data-sky="tarde"][data-page="custodia"] .gate-card,
+html[data-sky="tarde"][data-page="custodia"] body.warm .gate-card { background: linear-gradient(180deg, rgba(253, 240, 232, .95), rgba(246, 226, 214, .96)); }
+html[data-sky="tarde"][data-page="custodia"] .drawer { background: var(--sand) !important; }
+
+html[data-sky="noite"][data-page="custodia"] {
+  --sand: #0c1424; --sand2: #121d32; --well: #15213a;
+  --ink: #e4ebf4; --ink2: #c9d4e3; --mute: #9aa9bf;
+  --sea: #9cc3ea; --sea2: #b6d4f2; --coral: #f0b27a;
+  --gold: #9cc3ea; --gold2: #b6d4f2; --aqua: #9cc3ea;
+  --line: rgba(190, 208, 235, .14); --line-strong: rgba(190, 208, 235, .26);
+  color-scheme: dark;
+}
+html[data-sky="noite"][data-page="custodia"] body,
+html[data-sky="noite"][data-page="custodia"] body.warm {
+  background-color: var(--sand) !important;
+  color: var(--ink) !important;
+  background-image: radial-gradient(ellipse 115% 42% at 50% 0%, rgba(120, 150, 210, .20), rgba(120, 150, 210, .05) 52%, transparent 78%), linear-gradient(180deg, rgba(24, 38, 70, .6) 0%, rgba(12, 20, 36, 0) 420px) !important;
+}
+html[data-sky="noite"][data-page="custodia"] body.warm { background-color: #10182a !important; }
+html[data-sky="noite"][data-page="custodia"] .gate { background: radial-gradient(ellipse 90% 45% at 50% 18%, rgba(120,150,210,.22), transparent 65%), radial-gradient(ellipse 80% 40% at 50% 88%, rgba(240,178,122,.07), transparent 60%); }
+html[data-sky="noite"][data-page="custodia"] .gate-card,
+html[data-sky="noite"][data-page="custodia"] body.warm .gate-card { background: linear-gradient(180deg, rgba(20, 30, 52, .96), rgba(15, 23, 42, .97)); border-color: var(--line-strong); box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+html[data-sky="noite"][data-page="custodia"] .gate-form input { background: #0a1120; color: var(--ink); }
+html[data-sky="noite"][data-page="custodia"] .gate-form button,
+html[data-sky="noite"][data-page="custodia"] .viewbar button[aria-pressed="true"] { color: #0b1424; background: linear-gradient(180deg, #b6d4f2, #9cc3ea); }
+html[data-sky="noite"][data-page="custodia"] .drawer { background: var(--sand) !important; }
+html[data-sky="noite"][data-page="custodia"] .drawer-books a, html[data-sky="noite"][data-page="custodia"] .drawer-books span { background: rgba(255, 255, 255, .05) !important; }
+html[data-sky="noite"][data-page="custodia"] .spec .table-wrap, html[data-sky="noite"][data-page="custodia"] .spec table { background: rgba(255, 255, 255, .035); }
+html[data-sky="noite"][data-page="custodia"] .omega-eq code { background: rgba(255, 255, 255, .07); color: #cfe2f7; }
+html[data-sky="noite"][data-page="custodia"] .spec .spec-fig-matte { background: #0a1019; border-color: rgba(190, 208, 235, .18); }
+html[data-sky="noite"][data-page="custodia"] .scrim { background: rgba(2, 5, 14, .6) !important; }
+
+/* ---------------- Ch. V /mielina/ ---------------- */
+html[data-sky="tarde"][data-page="mielina"] {
+  --paper: #f6dfce; --paper2: #efcbb7;
+  --ink: #2c1b1c; --ink2: #503538; --mute: #765a56;
+  --line: rgba(80, 40, 36, .16);
+  --ochre: #a8412c; --ochre-bright: #d9683a;
+}
+html[data-sky="tarde"][data-page="mielina"] body { background: var(--paper) !important; }
+html[data-sky="tarde"][data-page="mielina"] .face-zone { background: radial-gradient(ellipse 72% 65% at 50% 42%, rgba(255, 226, 196, .95) 0%, rgba(250, 196, 170, .5) 56%, rgba(246, 223, 206, 0) 100%); }
+html[data-sky="tarde"][data-page="mielina"] .win-title { color: #7a2c14; }
+html[data-sky="tarde"][data-page="mielina"] .honest-box { color: #6a2a14; }
+
+html[data-sky="noite"][data-page="mielina"] {
+  --paper: #0c1324; --paper2: #131c33;
+  --ink: #ece6da; --ink2: #d2ccbf; --mute: #a5a193;
+  --line: rgba(190, 205, 240, .16);
+  --ochre: #e8c27e; --ochre-bright: #f2cf7c;
+  --board-top: #0a1322; --board-bot: #101d30;
+  color-scheme: dark;
+}
+html[data-sky="noite"][data-page="mielina"] body { background: var(--paper) !important; color: var(--ink) !important; }
+html[data-sky="noite"][data-page="mielina"] .face-zone { background: radial-gradient(ellipse 72% 65% at 50% 42%, rgba(70, 92, 150, .38) 0%, rgba(40, 56, 100, .18) 56%, rgba(12, 19, 36, 0) 100%); }
+html[data-sky="noite"][data-page="mielina"] #faceSvg { filter: drop-shadow(0 0 18px rgba(170, 195, 245, .22)); }
+html[data-sky="noite"][data-page="mielina"] .pip { background: rgba(255, 255, 255, .06); border-color: rgba(190, 205, 240, .2); }
+html[data-sky="noite"][data-page="mielina"] .pip.on { background: #1a2644; color: #f4eee2; }
+html[data-sky="noite"][data-page="mielina"] .pip .dot { background: rgba(210, 204, 191, .4); }
+html[data-sky="noite"][data-page="mielina"] .mood-btn { background: rgba(255, 255, 255, .06); border-color: rgba(190, 205, 240, .2); color: var(--ink2); }
+html[data-sky="noite"][data-page="mielina"] .mood-btn.active { background: #e8c27e; color: #1c1608; border-color: #e8c27e; }
+html[data-sky="noite"][data-page="mielina"] .win-ribbon { background: linear-gradient(135deg, rgba(30, 42, 72, .98), rgba(24, 34, 60, .96)); border-color: rgba(232, 194, 126, .5); }
+html[data-sky="noite"][data-page="mielina"] .win-title { color: #f2cf7c; }
+html[data-sky="noite"][data-page="mielina"] .concept-drawer { background: var(--paper2); border-left-color: rgba(190, 205, 240, .2); }
+html[data-sky="noite"][data-page="mielina"] .drawer-head { background: rgba(16, 24, 44, .96); }
+html[data-sky="noite"][data-page="mielina"] .drawer-close { border-color: rgba(190, 205, 240, .28); color: var(--ink2); }
+html[data-sky="noite"][data-page="mielina"] .honest-box { background: rgba(232, 194, 126, .09); border-color: rgba(232, 194, 126, .35); color: #f0dcb0; }
+html[data-sky="noite"][data-page="mielina"] .formula-box { background: #0a1120; }
+
+/* ==========================================================================
+   PAR-61 fixes: stable desktop placement, compact mobile header,
+   brighter zodiac, deeper Ch. I night, themed password gates.
+   ========================================================================== */
+
+/* ---------- Desktop: pin helix + sky switch identically on all 7 pages ---------- */
+@media (min-width: 1101px) {
+  header.bar > nav.books.helix-nav,
+  header.bar .bar-l > nav.books.helix-nav,
+  header.topbar > nav.nav-links.helix-nav {
+    margin: 0 !important;
+  }
+  header .sky-switch {
+    position: absolute !important;
+    top: 50% !important;
+    left: clamp(520px, 42vw, 640px) !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+  header .bar-l { overflow: visible !important; }
+}
+
+/* ---------- Zodiac: all 12 figures, crisper lines, brighter twinkling glints ---------- */
+.zodiac-fig { width: 58px; height: 31px; }
+.zodiac-lines line {
+  stroke: rgba(206, 222, 255, 0.62);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+.zodiac-star {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 1.8px rgba(205, 222, 255, 1)) drop-shadow(0 0 3.4px rgba(150, 180, 255, 0.7));
+  animation: skyStarTwinkle 3.4s ease-in-out infinite;
+}
+.zodiac-star.is-bright {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 2.4px #ffffff) drop-shadow(0 0 5px rgba(255, 226, 160, 0.95));
+}
+@keyframes skyStarTwinkle { 0%, 100% { opacity: 0.5; } 45% { opacity: 1; } 60% { opacity: 0.82; } 75% { opacity: 1; } }
+.sky-amb-star { width: 1.8px; height: 1.8px; background: #f2f6ff; box-shadow: 0 0 3.5px rgba(210, 224, 255, 0.95); }
+
+/* Desktop arrangement (1440): open sky between the helix (ends 346) and the
+   switch (~605), and between the switch (ends ~855) and the right buttons (~1050) */
+.zodiac-aries       { left: 25.0%; top: 3%;  width: 50px; }
+.zodiac-touro       { left: 25.4%; top: 50%; width: 50px; }
+.zodiac-gemeos      { left: 29.2%; top: 3%;  width: 50px; }
+.zodiac-cancer      { left: 29.6%; top: 50%; width: 44px; }
+.zodiac-leao        { left: 33.4%; top: 3%;  width: 50px; }
+.zodiac-virgem      { left: 33.8%; top: 50%; width: 50px; }
+.zodiac-libra       { left: 63.6%; top: 3%;  width: 46px; }
+.zodiac-escorpiao   { left: 63.5%; top: 50%; width: 48px; }
+.zodiac-sagitario   { left: 67.1%; top: 3%;  width: 44px; }
+.zodiac-capricornio { left: 67.1%; top: 50%; width: 44px; }
+.zodiac-aquario     { left: 70.3%; top: 3%;  width: 44px; display: block; }
+.zodiac-peixes      { left: 70.3%; top: 50%; width: 44px; }
+
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .zodiac-libra, .zodiac-sagitario, .zodiac-aquario { top: 2%; }
+  .zodiac-fig { width: 50px; }
+}
+
+/* Tablets: switch returns to flow; keep constellations in the band right of the switch */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .zodiac-aries, .zodiac-gemeos, .zodiac-leao { top: 3%; }
+}
+
+/* ---------- Ch. I & II: deeper midnight-indigo night ---------- */
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) {
+  --bg: #070d24; --bg2: #0f1a3c;
+  --ink: #e6ecfa; --ink2: #c9d4ee; --mute: #93a4cc;
+  --gold: #cfd8f2; --gold2: #eef2ff; --aqua: #9cc0ff; --ember: #e3a27a;
+  --line: rgba(156, 192, 255, .26);
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)).warm {
+  --bg: #0b1129; --bg2: #131c40;
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) { background-color: var(--bg); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .hero::after { background: radial-gradient(ellipse at 50% 40%, rgba(7,13,36,0) 20%, rgba(7,13,36,.55) 70%, var(--bg) 100%), linear-gradient(to bottom, rgba(7,13,36,.35), rgba(7,13,36,0) 30%, rgba(7,13,36,.75) 80%, var(--bg)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(7,13,36,.1) 22%, rgba(7,13,36,.05) 45%, rgba(7,13,36,.78) 78%, var(--bg) 100%); }
+@media (min-width: 761px) {
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.left::after { background: linear-gradient(to right, rgba(7,13,36,.9) 0%, rgba(7,13,36,.65) 35%, rgba(7,13,36,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to left, rgba(7,13,36,.9) 0%, rgba(7,13,36,.65) 35%, rgba(7,13,36,.05) 70%), linear-gradient(to bottom, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+}
+@media (max-width: 760px) {
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.left::after,
+  html[data-sky="noite"] body:has(> header.bar:not(.wip)) .scene.right::after { background: linear-gradient(to bottom, var(--bg) 0%, rgba(7,13,36,.05) 25%, rgba(7,13,36,.2) 48%, rgba(7,13,36,.86) 76%, var(--bg) 100%); }
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(72, 104, 190, .26), rgba(40, 62, 130, .08) 55%, transparent 80%);
+  mix-blend-mode: screen;
+}
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .split .pin { background: radial-gradient(ellipse at center, rgba(24,38,80,.6), var(--bg) 72%); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .end::after { background: radial-gradient(ellipse at center, rgba(7,13,36,.35), rgba(7,13,36,.85) 75%, var(--bg)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .drawer { background: rgba(9,15,38,.97); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .rail a span { background: rgba(7,13,36,.88); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .note { background: linear-gradient(180deg, #14204a, #0b1230); border-color: rgba(156,192,255,.38); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .tx { background: linear-gradient(180deg, rgba(18,30,66,.74), rgba(7,13,36,.48)); border-color: rgba(156,192,255,.24); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .tx pre { color: #b9cefa; }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .mg { background: radial-gradient(ellipse at 50% 0%, rgba(156,192,255,.09), rgba(7,13,36,.78) 65%), linear-gradient(180deg, rgba(17,27,60,.9), rgba(9,14,34,.92)); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .vol { background: rgba(7,13,36,.86); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip)) .soundcue { background: rgba(7,13,36,.4); }
+html[data-sky="noite"] body:has(> header.bar:not(.wip))::after { background: linear-gradient(180deg, rgba(78, 108, 196, .26), rgba(50, 74, 150, .08) 55%, transparent 100%); height: 56vh; }
+/* custodia: keep its right-side controls on the right once the helix no longer pushes them */
+@media (min-width: 1101px) {
+  header.bar > #lockBtn:not([hidden]) { margin-left: auto !important; }
+  header.bar > #lockBtn[hidden] + #warm { margin-left: auto !important; }
+}
+
+/* ---------- Mobile (<= 520px): compact, icon-only secondary controls, zero overflow ---------- */
+@media (max-width: 520px) {
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  body.warm header.bar,
+  header.topbar,
+  header.bar:has(.lang) {
+    padding: 0 6px 0 62px !important;
+    gap: 3px !important;
+  }
+  .meadow-vignette,
+  .sky-corner,
+  header.bar:has(.lang) .meadow-vignette,
+  header.bar:has(.lang) .sky-corner {
+    width: 62px !important;
+    height: var(--meadow-h) !important;
+  }
+  header.bar .bar-l { overflow: visible !important; flex: 0 0 auto !important; gap: 3px; }
+  header.bar .bar-r, header.topbar .top-actions { gap: 3px !important; margin-left: auto !important; }
+
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: 116px !important;
+    min-width: 116px !important;
+    max-width: 116px !important;
+    height: 32px !important;
+    padding: 0 2px !important;
+    margin: 0 !important;
+  }
+  nav.helix-nav a.helix-gene,
+  header.bar:has(.lang) nav.helix-nav a.helix-gene {
+    width: 22px !important;
+    height: 30px !important;
+  }
+  .helix-node,
+  header.bar:has(.lang) .helix-node {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 0.55rem !important;
+  }
+
+  .sky-switch {
+    padding: 2px !important;
+    gap: 1px !important;
+    margin: 0 0 0 3px !important;
+  }
+  .sky-switch .sky-opt-label { display: none !important; }
+  .sky-switch .sky-opt { width: 21px !important; height: 23px !important; padding: 0 !important; }
+  .sky-switch .sky-opt svg { width: 12px !important; height: 12px !important; }
+
+  /* PT | EN stays textual but tight */
+  header.bar .lang,
+  header.bar:has(.lang) .lang {
+    margin-left: auto !important;
+    padding: 0.24rem 0.34rem !important;
+    font-size: 0.58rem !important;
+    gap: 0.14rem !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  /* Sound: keep the equalizer bars, drop the word (aria-label/title untouched) */
+  header.bar .soundbtn .sl { display: none !important; }
+  header.bar .soundbtn,
+  header.bar:has(.lang) .soundbtn,
+  header.bar:has(.lang) .iconbtn.soundbtn {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  /* Icon-only: Luz quente, Capítulos/Índice, Bloquear, Som & Conceito (V) */
+  header #warm,
+  header #menu,
+  header #lockBtn,
+  header.topbar #soundBtn,
+  header.topbar #conceptBtn {
+    position: relative !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    letter-spacing: 0 !important;
+    color: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    flex: 0 0 auto !important;
+  }
+  header #lockBtn[hidden] { display: none !important; }
+  header #warm::before,
+  header #menu::before,
+  header #lockBtn::before,
+  header.topbar #soundBtn::before,
+  header.topbar #conceptBtn::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translate(-50%, -50%);
+    background-color: #1c3138;
+    -webkit-mask: var(--sky-ico) center / contain no-repeat;
+    mask: var(--sky-ico) center / contain no-repeat;
+    pointer-events: none;
+  }
+  header #warm:hover::before, header #menu:hover::before, header #lockBtn:hover::before,
+  header.topbar #soundBtn:hover::before, header.topbar #conceptBtn:hover::before { background-color: #8f530b; }
+  header #warm[aria-pressed="true"]::before { background-color: #b86f10; }
+  html[data-sky="noite"] header #warm::before,
+  html[data-sky="noite"] header #menu::before,
+  html[data-sky="noite"] header #lockBtn::before,
+  html[data-sky="noite"] header.topbar #soundBtn::before,
+  html[data-sky="noite"] header.topbar #conceptBtn::before { background-color: #e6ecfa; }
+  html[data-sky="noite"] header #warm:hover::before,
+  html[data-sky="noite"] header #menu:hover::before,
+  html[data-sky="noite"] header #lockBtn:hover::before { background-color: #f0cf86; }
+
+  header #warm { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm2.2 11.6-.7.5V16.5h-3v-2.4l-.7-.5A5 5 0 1 1 14.2 13.6z'/%3E%3C/svg%3E"); }
+  header #warm[aria-pressed="true"] { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z'/%3E%3C/svg%3E"); }
+  header #menu { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z'/%3E%3C/svg%3E"); }
+  header #lockBtn { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9zm3 4a1.6 1.6 0 0 1 .9 2.92V19h-1.8v-2.08A1.6 1.6 0 0 1 12 14z'/%3E%3C/svg%3E"); }
+  header.topbar #soundBtn { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10h2.5v4H4v-4zm4.5-4H11v12H8.5V6zm4.5 2h2.5v8H13V8zm4.5-3H20v14h-2.5V5z'/%3E%3C/svg%3E"); }
+  header.topbar #conceptBtn { --sky-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8l10 5 8-4v6h2V8L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3-6-3z'/%3E%3C/svg%3E"); }
+
+  /* Zodiac on narrow screens: tiny figures tucked into the open sky strip
+     above the controls and in the gaps, spread across the width */
+  .zodiac-fig, .zodiac-cancer, .zodiac-escorpiao { width: 26px !important; height: 14px !important; }
+}
+@media (max-width: 520px) {
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: 106px !important;
+    min-width: 106px !important;
+    max-width: 106px !important;
+  }
+  nav.helix-nav a.helix-gene,
+  header.bar:has(.lang) nav.helix-nav a.helix-gene { width: 20px !important; }
+  .sky-switch .sky-opt { width: 19px !important; }
+  header #warm, header #menu, header #lockBtn,
+  header.topbar #soundBtn, header.topbar #conceptBtn,
+  header.bar .soundbtn, header.bar:has(.lang) .soundbtn { width: 28px !important; min-width: 28px !important; height: 28px !important; }
+  /* pages that hide Luz quente on small screens keep it hidden */
+  header.bar.wip #warm { display: none !important; }
+}
+@media (max-width: 520px) {
+  header.bar > #lockBtn:not([hidden]) { margin-left: auto !important; }
+  header.bar > #lockBtn[hidden] + #warm { margin-left: auto !important; }
+  header.bar > #lockBtn[hidden] + #warm[style*="display: none"] + #menu { margin-left: auto !important; }
+  header.bar > #warm[hidden] + #menu { margin-left: auto !important; }
+}
+/* Right zodiac group: keep clear of PT|EN on Ch. I & II */
+.zodiac-libra       { left: 63.0%; }
+.zodiac-escorpiao   { left: 62.9%; }
+.zodiac-sagitario   { left: 66.2%; }
+.zodiac-capricornio { left: 66.2%; }
+.zodiac-aquario     { left: 69.1%; }
+.zodiac-peixes      { left: 69.1%; }
+
+/* Mobile: one row of 12 tiny constellations in the open sky strip above the controls */
+@media (max-width: 640px) {
+  .zodiac-fig, .zodiac-cancer, .zodiac-escorpiao { width: 24px !important; height: 12px !important; top: 0 !important; }
+  .zodiac-aries       { left: 15.0% !important; }
+  .zodiac-touro       { left: 21.8% !important; }
+  .zodiac-gemeos      { left: 28.6% !important; }
+  .zodiac-cancer      { left: 35.4% !important; width: 22px !important; }
+  .zodiac-leao        { left: 42.2% !important; }
+  .zodiac-virgem      { left: 49.0% !important; }
+  .zodiac-libra       { left: 55.8% !important; }
+  .zodiac-escorpiao   { left: 62.6% !important; }
+  .zodiac-sagitario   { left: 69.4% !important; }
+  .zodiac-capricornio { left: 76.2% !important; }
+  .zodiac-aquario     { left: 83.0% !important; }
+  .zodiac-peixes      { left: 89.8% !important; }
+  .zodiac-lines line { stroke-width: 0.9; }
+}
+
+/* ==========================================================================
+   Header ↔ chapter conversation: feathered bottom bridge + subtle chapter tint
+   Same meadow, same structure on all 7 pages; only the lower edge and a whisper
+   of tint change with data-page × data-sky, dissolving into each page.
+   ========================================================================== */
+:root { --sky-page-bg: #05080b; --sky-page-bg-rgb: 5, 8, 11; }
+
+/* Ch. I & II */
+html[data-page="home"], html[data-page="casulo"] { --sky-page-bg: #05080b; --sky-page-bg-rgb: 5, 8, 11; }
+html[data-page="home"] body.warm, html[data-page="casulo"] body.warm { --sky-page-bg: #0b0806; --sky-page-bg-rgb: 11, 8, 6; }
+html[data-sky="tarde"][data-page="home"], html[data-sky="tarde"][data-page="casulo"] { --sky-page-bg: #1d0f1c; --sky-page-bg-rgb: 29, 15, 28; }
+html[data-sky="tarde"][data-page="home"] body.warm, html[data-sky="tarde"][data-page="casulo"] body.warm { --sky-page-bg: #24101a; --sky-page-bg-rgb: 36, 16, 26; }
+html[data-sky="noite"][data-page="home"], html[data-sky="noite"][data-page="casulo"] { --sky-page-bg: #070d24; --sky-page-bg-rgb: 7, 13, 36; }
+html[data-sky="noite"][data-page="home"] body.warm, html[data-sky="noite"][data-page="casulo"] body.warm { --sky-page-bg: #0b1129; --sky-page-bg-rgb: 11, 17, 41; }
+
+/* Ch. III */
+html[data-page="jardim"] { --sky-page-bg: #f5f1e8; --sky-page-bg-rgb: 245, 241, 232; }
+html[data-page="jardim"] body.warm { --sky-page-bg: #efe7d8; --sky-page-bg-rgb: 239, 231, 216; }
+html[data-sky="tarde"][data-page="jardim"] { --sky-page-bg: #f5dfce; --sky-page-bg-rgb: 245, 223, 206; }
+html[data-sky="tarde"][data-page="jardim"] body.warm { --sky-page-bg: #f0d3bf; --sky-page-bg-rgb: 240, 211, 191; }
+html[data-sky="noite"][data-page="jardim"] { --sky-page-bg: #0f1629; --sky-page-bg-rgb: 15, 22, 41; }
+html[data-sky="noite"][data-page="jardim"] body.warm { --sky-page-bg: #141a2c; --sky-page-bg-rgb: 20, 26, 44; }
+
+/* Ch. IV: the top of the page carries a coastal mist / twilight glow, so the
+   bridge lands on the colour actually painted just under the header */
+html[data-page="custodia"] { --sky-page-bg: #d9e4e6; --sky-page-bg-rgb: 217, 228, 230; }
+html[data-page="custodia"] body.warm { --sky-page-bg: #ddd6c4; --sky-page-bg-rgb: 221, 214, 196; }
+html[data-sky="tarde"][data-page="custodia"] { --sky-page-bg: #e8bfa4; --sky-page-bg-rgb: 232, 191, 164; }
+html[data-sky="tarde"][data-page="custodia"] body.warm { --sky-page-bg: #e3b697; --sky-page-bg-rgb: 227, 182, 151; }
+html[data-sky="noite"][data-page="custodia"] { --sky-page-bg: #16223c; --sky-page-bg-rgb: 22, 34, 60; }
+html[data-sky="noite"][data-page="custodia"] body.warm { --sky-page-bg: #1b2843; --sky-page-bg-rgb: 27, 40, 67; }
+
+/* Ch. V */
+html[data-page="mielina"] { --sky-page-bg: #f5f2eb; --sky-page-bg-rgb: 245, 242, 235; }
+html[data-sky="tarde"][data-page="mielina"] { --sky-page-bg: #f6dfce; --sky-page-bg-rgb: 246, 223, 206; }
+html[data-sky="noite"][data-page="mielina"] { --sky-page-bg: #0c1324; --sky-page-bg-rgb: 12, 19, 36; }
+
+/* Remove the hard bottom rule; the feathered bridge replaces it */
+header.bar, header.bar.solid, header.bar.wip,
+body.warm header.bar, body.warm header.bar.wip, header.topbar,
+html[data-sky="tarde"] header.bar, html[data-sky="tarde"] header.topbar,
+html[data-sky="noite"] header.bar, html[data-sky="noite"] header.topbar {
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Feathered bridge: starts inside the grass strip, extends ~22px below the header */
+header.bar::after,
+header.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 9px);
+  height: 32px;
+  pointer-events: none !important;
+  z-index: 3;
+  background: linear-gradient(to bottom,
+    rgba(var(--sky-page-bg-rgb), 0) 0%,
+    rgba(var(--sky-page-bg-rgb), 0.28) 22%,
+    rgba(var(--sky-page-bg-rgb), 0.68) 46%,
+    rgba(var(--sky-page-bg-rgb), 0.92) 70%,
+    rgba(var(--sky-page-bg-rgb), 1) 100%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 72%, transparent 100%);
+  transition: background 0.45s ease;
+}
+/* Scrolled: a slightly stronger veil so prose sliding under the edge stays soft */
+html[data-sky-scrolled="1"] header.bar::after,
+html[data-sky-scrolled="1"] header.topbar::after {
+  -webkit-backdrop-filter: blur(9px) saturate(1.05);
+  backdrop-filter: blur(9px) saturate(1.05);
+  background: linear-gradient(to bottom,
+    rgba(var(--sky-page-bg-rgb), 0) 0%,
+    rgba(var(--sky-page-bg-rgb), 0.36) 20%,
+    rgba(var(--sky-page-bg-rgb), 0.78) 44%,
+    rgba(var(--sky-page-bg-rgb), 0.96) 68%,
+    rgba(var(--sky-page-bg-rgb), 1) 100%);
+}
+
+/* Chapter-harmonic whisper along the lower meadow edge */
+.meadow-scene::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+html[data-page="home"] .meadow-scene::after,
+html[data-page="casulo"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(22, 40, 62, 0.34), rgba(48, 40, 78, 0.14) 60%, transparent 100%);
+}
+html[data-sky="tarde"][data-page="home"] .meadow-scene::after,
+html[data-sky="tarde"][data-page="casulo"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(92, 40, 62, 0.30), rgba(140, 70, 80, 0.10) 60%, transparent 100%);
+}
+html[data-sky="noite"][data-page="home"] .meadow-scene::after,
+html[data-sky="noite"][data-page="casulo"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(10, 18, 44, 0.42), rgba(30, 40, 90, 0.16) 60%, transparent 100%);
+}
+html[data-page="jardim"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(236, 226, 204, 0.34), rgba(236, 226, 204, 0.10) 60%, transparent 100%);
+}
+html[data-sky="tarde"][data-page="jardim"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(244, 206, 176, 0.34), rgba(244, 206, 176, 0.10) 60%, transparent 100%);
+}
+html[data-sky="noite"][data-page="jardim"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(26, 34, 62, 0.40), rgba(60, 70, 110, 0.12) 60%, transparent 100%);
+}
+html[data-page="custodia"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(214, 226, 214, 0.30), rgba(150, 196, 210, 0.20) 55%, transparent 100%);
+}
+html[data-sky="tarde"][data-page="custodia"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(240, 206, 170, 0.32), rgba(160, 120, 150, 0.14) 55%, transparent 100%);
+}
+html[data-sky="noite"][data-page="custodia"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(20, 36, 66, 0.42), rgba(60, 100, 140, 0.16) 55%, transparent 100%);
+}
+html[data-page="mielina"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(250, 232, 180, 0.34), rgba(250, 236, 196, 0.12) 60%, transparent 100%);
+}
+html[data-sky="tarde"][data-page="mielina"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(255, 206, 150, 0.34), rgba(255, 180, 140, 0.12) 60%, transparent 100%);
+}
+html[data-sky="noite"][data-page="mielina"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(40, 52, 96, 0.36), rgba(232, 210, 150, 0.10) 60%, transparent 100%);
+}
+
+
+/* ==========================================================================
+   Painel (/painel/) — Feathered meadow bridge + discrete utility link
+   ========================================================================== */
+html[data-page="painel"] { --sky-page-bg: #f3f1ec; --sky-page-bg-rgb: 243, 241, 236; }
+html[data-sky="tarde"][data-page="painel"] { --sky-page-bg: #f5dfce; --sky-page-bg-rgb: 245, 223, 206; }
+html[data-sky="noite"][data-page="painel"] { --sky-page-bg: #0c1322; --sky-page-bg-rgb: 12, 19, 34; }
+
+html[data-page="painel"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(226, 230, 224, 0.34), rgba(180, 204, 210, 0.14) 60%, transparent 100%);
+}
+html[data-sky="tarde"][data-page="painel"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(244, 206, 176, 0.34), rgba(180, 130, 140, 0.12) 60%, transparent 100%);
+}
+html[data-sky="noite"][data-page="painel"] .meadow-scene::after {
+  background: linear-gradient(to top, rgba(16, 26, 48, 0.44), rgba(66, 98, 142, 0.16) 60%, transparent 100%);
+}
+
+/* Discrete Painel utility link — strictly outside nav.helix-nav */
+.painel-util-link {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 49, 56, 0.24);
+  background: rgba(255, 253, 248, 0.72);
+  color: #1c3138;
+  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.painel-util-link:hover {
+  border-color: rgba(31, 90, 110, 0.55);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f5a6e;
+}
+.painel-util-link.is-active {
+  border-color: #1f5a6e;
+  background: #1f5a6e;
+  color: #f8f7f3;
+}
+.painel-util-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+html[data-sky="tarde"] .painel-util-link {
+  border-color: rgba(96, 42, 34, 0.28);
+  background: rgba(255, 244, 234, 0.76);
+  color: #4c221d;
+}
+html[data-sky="tarde"] .painel-util-link:hover {
+  border-color: #9a3b2e;
+  color: #9a3b2e;
+  background: rgba(255, 248, 242, 0.95);
+}
+html[data-sky="tarde"] .painel-util-link.is-active {
+  border-color: #9a3b2e;
+  background: #9a3b2e;
+  color: #fff6f0;
+}
+
+html[data-sky="noite"] .painel-util-link {
+  border-color: rgba(186, 208, 244, 0.28);
+  background: rgba(16, 26, 52, 0.72);
+  color: #e4ecfa;
+}
+html[data-sky="noite"] .painel-util-link:hover {
+  border-color: rgba(232, 196, 126, 0.65);
+  color: #f0cf86;
+  background: rgba(22, 34, 66, 0.92);
+}
+html[data-sky="noite"] .painel-util-link.is-active {
+  border-color: #e8c47e;
+  background: #e8c47e;
+  color: #0c1322;
+}
+
+/* Custodia direct-child alignment on desktop & mobile */
+@media (min-width: 1101px) {
+  header.bar:not(:has(.lang)) > .painel-util-link { margin-left: auto !important; }
+  header.bar > .painel-util-link + #lockBtn:not([hidden]) { margin-left: 0 !important; }
+  header.bar > .painel-util-link + #lockBtn[hidden] + #warm { margin-left: 0 !important; }
+}
+
+@media (max-width: 520px) {
+  header.bar:not(:has(.lang)) > .painel-util-link { margin-left: auto !important; }
+  header.bar > .painel-util-link + #lockBtn:not([hidden]),
+  header.bar > .painel-util-link + #lockBtn[hidden] + #warm,
+  header.bar > .painel-util-link + #lockBtn[hidden] + #warm[style*="display: none"] + #menu {
+    margin-left: 0 !important;
+  }
+  .painel-util-link {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  .painel-util-lbl { display: none !important; }
+  .painel-util-ico { width: 13px !important; height: 13px !important; }
+}
+
+/* Extra breathing room on 390px viewports with PT|EN + 4 buttons */
+@media (max-width: 420px) {
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  body.warm header.bar,
+  header.topbar,
+  header.bar:has(.lang) {
+    padding: 0 5px 0 56px !important;
+    gap: 2px !important;
+  }
+  .meadow-vignette,
+  .sky-corner,
+  header.bar:has(.lang) .meadow-vignette,
+  header.bar:has(.lang) .sky-corner {
+    width: 56px !important;
+  }
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: 98px !important;
+    min-width: 98px !important;
+    max-width: 98px !important;
+  }
+  nav.helix-nav a.helix-gene,
+  header.bar:has(.lang) nav.helix-nav a.helix-gene { width: 18px !important; }
+  .helix-node,
+  header.bar:has(.lang) .helix-node { width: 17px !important; height: 17px !important; font-size: 0.52rem !important; }
+  .sky-switch .sky-opt { width: 18px !important; height: 22px !important; }
+  header #warm, header #menu, header #lockBtn,
+  header.topbar #soundBtn, header.topbar #conceptBtn,
+  header.bar .soundbtn, header.bar:has(.lang) .soundbtn {
+    width: 26px !important; min-width: 26px !important; height: 26px !important;
+  }
+  header.bar .bar-r, header.topbar .top-actions { gap: 2px !important; }
+}

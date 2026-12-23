@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var m="manha";try{var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}catch(e){}document.documentElement.setAttribute("data-sky",m);var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo")?p:"home";document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F4EE">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>O Fôlego do Horizonte — Em construção · Um Jardim para Dois</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+/* ==========================================================================
+   Capítulo IV · O Fôlego do Horizonte — Sal, areia seca e horizonte aberto
+   Tema claro mineral isolado nesta página (sem alterar style.css compartilhado)
+   ========================================================================== */
+:root{
+  --sand:#F6F4EE;
+  --sand2:#EFECE3;
+  --well:#EAE6DC;
+  --ink:#22272B;
+  --ink2:#364148;
+  --mute:#546068;
+  --sea:#1D5A73;
+  --sea2:#2A728A;
+  --coral:#A3533B;
+  --gold:#1D5A73;
+  --gold2:#2A728A;
+  --aqua:#1D5A73;
+  --line:rgba(34,39,43,.13);
+  --line-strong:rgba(34,39,43,.22);
+}
+body.warm{
+  --sand:#EFE8D8;
+  --sand2:#E7DEC9;
+  --well:#E3DAC5;
+  --ink:#232422;
+  --ink2:#3B3D38;
+  --mute:#5B5C55;
+  --sea:#1C5368;
+  --sea2:#28687F;
+  --coral:#9A4B33;
+  --line:rgba(35,36,34,.14);
+  --line-strong:rgba(35,36,34,.24);
+}
+[hidden]{display:none!important}
+html,body{
+  background:var(--sand)!important;
+  color:var(--ink)!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse 115% 42% at 50% 0%, rgba(173,205,217,.36), rgba(173,205,217,.08) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(226,238,243,.68) 0%, rgba(246,244,238,0) 420px)!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+  transition:background-color .35s ease,color .35s ease;
+}
+body.warm{
+  background-image:
+    radial-gradient(ellipse 115% 42% at 50% 0%, rgba(212,188,154,.30), rgba(212,188,154,.07) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(229,215,193,.55) 0%, rgba(239,232,216,0) 420px)!important;
+}
+/* Dry mineral grain overlay (sand / chalk feel, non-interactive) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.026;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* Progress bar */
+#progress{background:linear-gradient(90deg,var(--sea),var(--coral))!important;opacity:.85}
+
+/* Top bar */
+.bar,.bar.solid,.bar.wip{
+  background:rgba(246,244,238,.86)!important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)!important;
+  color:var(--ink)!important;
+}
+body.warm .bar.wip{background:rgba(239,232,216,.88)!important}
+.bar .brand{color:var(--ink)!important}
+.bar .books a,.bar .books span{
+  color:var(--mute)!important;
+  border-color:transparent;
+}
+.bar .books a:hover{color:var(--sea)!important;background:rgba(29,90,115,.07)!important}
+.bar .books .on{
+  color:var(--sea)!important;
+  background:rgba(29,90,115,.11)!important;
+  border:1px solid rgba(29,90,115,.26)!important;
+}
+.bar .iconbtn{
+  color:var(--ink2)!important;
+  border:1px solid var(--line-strong)!important;
+  background:rgba(255,255,255,.45)!important;
+}
+.bar .iconbtn:hover{
+  color:var(--sea)!important;
+  border-color:rgba(29,90,115,.42)!important;
+  background:rgba(29,90,115,.08)!important;
+}
+.wip-pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--sans);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sea);
+  border:1px dashed rgba(29,90,115,.46);
+  border-radius:999px;padding:.28rem .68rem;white-space:nowrap;
+  background:rgba(29,90,115,.06);
+}
+.wip-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sea);opacity:.85}
+#lockBtn{white-space:nowrap}
+
+/* Drawer */
+.scrim{background:rgba(24,32,38,.36)!important}
+.drawer{
+  background:var(--sand)!important;
+  color:var(--ink)!important;
+  border-left:1px solid var(--line-strong)!important;
+  box-shadow:-18px 0 48px rgba(24,32,38,.12)!important;
+}
+.drawer h2{color:var(--mute)!important;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.drawer .iconbtn.close{
+  color:var(--ink2)!important;
+  border:1px solid var(--line-strong)!important;
+  background:var(--well)!important;
+}
+.drawer-books a,.drawer-books span{
+  color:var(--ink2)!important;
+  border:1px solid var(--line)!important;
+  background:rgba(255,255,255,.4)!important;
+}
+.drawer-books .on{
+  color:var(--sea)!important;
+  border-color:rgba(29,90,115,.4)!important;
+  background:rgba(29,90,115,.09)!important;
+}
+.drawer ol a{color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.drawer ol a b{color:var(--sea)!important}
+.drawer ol a:hover{color:var(--sea)!important;background:rgba(29,90,115,.05)}
+
+/* Password gate */
+.gate{
+  position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;
+  padding:6rem 1rem 3rem;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 18%, rgba(173,205,217,.38), transparent 65%),
+    radial-gradient(ellipse 80% 40% at 50% 88%, rgba(163,83,59,.08), transparent 60%);
+}
+.gate-card{
+  width:min(420px,94vw);text-align:center;padding:2.6rem 2rem 2.2rem;border-radius:16px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(180deg,rgba(252,250,246,.94),rgba(244,240,232,.96));
+  box-shadow:0 24px 60px rgba(34,39,43,.10),inset 0 1px 0 rgba(255,255,255,.85);
+}
+body.warm .gate-card{
+  background:linear-gradient(180deg,rgba(245,239,226,.95),rgba(236,227,209,.97));
+}
+.gate-lock{
+  width:52px;height:52px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(29,90,115,.28);color:var(--sea);background:rgba(29,90,115,.07);
+}
+.gate-lock svg{width:24px;height:24px}
+.gate-badge{display:inline-block;margin-bottom:1rem}
+.gate-card h1{font-weight:360;font-size:clamp(1.9rem,6vw,2.45rem);line-height:1.08;margin:0 0 .55rem;color:var(--ink)}
+.gate-card .gate-sub{font-family:var(--sans);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 1.8rem}
+.gate-form{display:grid;gap:.8rem}
+.gate-form label{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);text-align:left}
+.gate-form input{
+  width:100%;font-family:var(--mono);font-size:1.3rem;letter-spacing:.4em;text-align:center;
+  color:var(--ink);background:#FFFFFF;border:1px solid var(--line-strong);border-radius:10px;
+  padding:.75rem .8rem;outline:none;transition:border-color .25s,box-shadow .25s;
+}
+.gate-form input:focus{border-color:var(--sea);box-shadow:0 0 0 3px rgba(29,90,115,.16)}
+.gate-form button{
+  font-family:var(--sans);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#F6F4EE;background:linear-gradient(180deg,var(--sea2),var(--sea));
+  border:none;border-radius:999px;padding:.78rem 1rem;cursor:pointer;
+  transition:filter .2s,transform .2s;
+}
+.gate-form button:hover{filter:brightness(1.07)}
+.gate-err{min-height:1.4em;margin:.9rem 0 0;font-family:var(--sans);font-size:.85rem;color:var(--coral)}
+.gate-card.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.gate-back{display:inline-block;margin-top:1.2rem;font-family:var(--sans);font-size:.74rem;letter-spacing:.1em;color:var(--mute);text-decoration:none}
+.gate-back:hover{color:var(--sea)}
+
+/* Main content */
+.wip-main{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:clamp(5.6rem,10vh,7.2rem) clamp(1rem,3vw,2.6rem) 4.5rem}
+.wip-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 1.8rem;margin-bottom:2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.wip-top .kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sea);margin:0 0 .55rem}
+.wip-top h2{font-weight:340;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;margin:0;color:var(--ink)}
+.wip-top h2 em{font-style:italic;color:var(--coral)}
+.wip-top .sub{font-family:var(--sans);font-size:.88rem;line-height:1.55;color:var(--mute);margin:.55rem 0 0;max-width:60ch}
+
+/* Viewbar (dry-sand & slate-blue pill switcher) */
+.viewbar{
+  display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.28rem;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--well);
+}
+.viewbar button{
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink2);background:transparent;border:none;border-radius:999px;
+  padding:.5rem .92rem;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;
+}
+.viewbar button:hover{color:var(--sea)}
+.viewbar button[aria-pressed="true"]{
+  color:#F6F4EE;background:var(--sea);
+  box-shadow:0 2px 8px rgba(29,90,115,.22);
+}
+
+/* Two-column reading layout — generous airy breathing room */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(1.8rem,3.4vw,3.4rem);align-items:start}
+.cols.only-story{grid-template-columns:minmax(0,780px);justify-content:center}
+.cols.only-story .col-spec{display:none}
+.cols.only-spec{grid-template-columns:minmax(0,920px);justify-content:center}
+.cols.only-spec .col-story{display:none}
+
+.panel{
+  border:none;border-radius:0;background:transparent;box-shadow:none;min-width:0;
+}
+.col-spec{
+  border-left:1px solid var(--line);
+  padding-left:clamp(1.4rem,2.8vw,2.8rem);
+}
+.cols.only-spec .col-spec{border-left:none;padding-left:0}
+.panel-tag{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  padding:0 0 .85rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line);
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+}
+.panel-tag b{color:var(--sea);font-weight:600}
+.col-story .panel-tag b{color:var(--coral)}
+.panel-in{padding:0}
+
+/* Left column: Story typography — dry salt-sand openness */
+.story .kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--coral);margin:0 0 .7rem}
+.story h1{font-weight:320;font-size:clamp(2.25rem,4.6vw,3.45rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 1rem;color:var(--ink)}
+.story h1 em{font-style:italic;color:var(--sea)}
+.story .deck{font-size:1.12rem;line-height:1.68;color:var(--mute);margin:0 0 2.4rem;padding-bottom:1.8rem;border-bottom:1px solid var(--line)}
+.story h2{
+  font-weight:420;font-size:clamp(1.36rem,2.3vw,1.72rem);line-height:1.25;
+  color:var(--ink);margin:3.2rem 0 1.15rem;padding-top:1.4rem;
+  border-top:1px solid var(--line);
+}
+.story h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.story h2 span{color:var(--sea);font-family:var(--sans);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-right:.55rem;vertical-align:.12em}
+.story p{font-size:1.08rem;line-height:1.84;color:var(--ink);margin:0 0 1.25rem}
+.story p.fala{padding-left:1.15rem;border-left:2px solid rgba(163,83,59,.42);color:var(--ink2);font-style:italic}
+.story em{color:var(--ink2)}
+.story strong{color:var(--ink);font-weight:600}
+.story blockquote.pull-story{
+  margin:2.6rem 0 1rem;padding:1.35rem 1.55rem;
+  border-left:3px solid var(--sea);
+  background:rgba(29,90,115,.05);
+  border-radius:0 10px 10px 0;
+}
+.story blockquote.pull-story p{font-size:1.12rem;line-height:1.75;color:var(--ink);margin:0;font-style:italic}
+
+/* Right column: Technical specification typography */
+.spec{font-family:var(--sans);font-size:.94rem;line-height:1.7;color:var(--ink2)}
+.spec h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.48rem,2.5vw,1.95rem);line-height:1.2;color:var(--ink);margin:0 0 1rem}
+.spec h2{
+  font-family:var(--serif);font-weight:500;font-size:1.28rem;line-height:1.3;
+  color:var(--sea);margin:2.3rem 0 .85rem;padding-top:1.2rem;border-top:1px solid var(--line);
+}
+.spec h3{font-family:var(--sans);font-weight:600;font-size:.96rem;color:var(--ink);margin:1.5rem 0 .55rem;letter-spacing:.01em}
+.spec p{margin:0 0 .95rem;color:var(--ink2)}
+.spec strong{color:var(--ink);font-weight:600}
+.spec em{color:var(--ink)}
+.spec ul,.spec ol{margin:.4rem 0 1.15rem;padding-left:1.35rem}
+.spec li{margin:.32rem 0}
+.spec hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
+.spec blockquote{
+  margin:1.25rem 0;padding:.95rem 1.2rem;
+  border-left:3px solid var(--coral);
+  background:rgba(163,83,59,.06);
+  border-radius:0 8px 8px 0;color:var(--ink);
+}
+.spec blockquote p:last-child{margin-bottom:0}
+.spec code{
+  font-family:var(--mono);font-size:.84em;
+  background:var(--well);color:var(--ink);
+  padding:.12em .38em;border-radius:4px;border:1px solid var(--line);
+}
+.spec .codewrap,.spec pre{
+  margin:1rem 0 1.25rem;padding:.95rem 1.05rem;
+  background:var(--well);border:1px solid var(--line);border-radius:9px;
+  overflow-x:auto;max-width:100%;box-sizing:border-box;
+}
+.spec .codewrap pre{margin:0;padding:0;background:transparent;border:none;border-radius:0}
+.spec pre code{
+  background:transparent;border:none;padding:0;font-size:.82rem;line-height:1.55;color:var(--ink);
+  white-space:pre;
+}
+
+/* Tables */
+.spec .table-wrap{overflow-x:auto;margin:1rem 0 1.35rem;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.45)}
+.spec table{display:block;overflow-x:auto;max-width:100%;width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.48;margin:1rem 0 1.35rem;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.45)}
+.spec .table-wrap table{display:table;width:100%;margin:0;border:none;border-radius:0;background:transparent}
+.spec th,.spec td{padding:.58rem .72rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{
+  font-weight:600;color:var(--sea);background:var(--well);
+  font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;
+}
+.spec tr:last-child td{border-bottom:none}
+.spec tbody tr:nth-child(even) td{background:rgba(34,39,43,.02)}
+
+/* CRITICAL diagram fix: white-on-transparent organizacao-conjunta-5k.webp on deep-sea-slate matte */
+.spec figure.spec-fig{margin:1.35rem 0 1.65rem}
+.spec .spec-fig-matte{
+  background:#0E161C;
+  border-radius:10px;
+  padding:14px;
+  border:1px solid rgba(34,39,43,.16);
+  box-shadow:0 8px 24px rgba(14,22,28,.12);
+}
+.spec .spec-fig-matte img{
+  display:block;width:100%;height:auto;border-radius:6px;
+}
+.spec figure.spec-fig figcaption{
+  margin-top:.65rem;font-size:.82rem;line-height:1.5;color:var(--mute);text-align:center;
+}
+
+/* Part VIII special boxes */
+.omega-rule{
+  margin:1.1rem 0 1.35rem;padding:1.15rem 1.3rem;
+  border-radius:10px;border:1px solid rgba(29,90,115,.28);
+  background:linear-gradient(180deg,rgba(29,90,115,.07),rgba(29,90,115,.03));
+  text-align:center;
+}
+.omega-eq code{
+  display:inline-block;margin:.22rem 0;padding:.3rem .7rem;
+  font-size:.92rem;font-weight:600;color:var(--sea);
+  background:rgba(255,255,255,.78);border:1px solid rgba(29,90,115,.24);
+}
+.omega-note{margin:.65rem 0 0!important;font-size:.8rem;letter-spacing:.04em;color:var(--mute)!important}
+
+.status-callout{
+  margin:1.5rem 0 1rem;padding:1.15rem 1.3rem;
+  border-radius:10px;
+  border:1px solid rgba(163,83,59,.35);
+  border-left:4px solid var(--coral);
+  background:rgba(163,83,59,.07);
+}
+.status-callout .status-head{
+  font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--coral);margin:0 0 .65rem;
+}
+.status-callout ul{margin:0;padding-left:1.2rem}
+.status-callout li{margin:.38rem 0;color:var(--ink)}
+
+/* Footer */
+.wip-foot{
+  position:relative;z-index:1;max-width:1480px;margin:0 auto;
+  padding:1.8rem clamp(1rem,3vw,2.6rem) 3.4rem;
+  border-top:1px solid var(--line);text-align:center;
+  font-family:var(--sans);font-size:.82rem;line-height:1.7;color:var(--mute);
+}
+.wip-foot a{color:var(--sea);text-decoration:none;border-bottom:1px solid rgba(29,90,115,.3)}
+.wip-foot a:hover{color:var(--coral);border-bottom-color:var(--coral)}
+
+/* Ambient dust canvas */
+#dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* Responsive layout & crisp unclipped mobile header (390x844) */
+@media (max-width:1020px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .col-spec{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:2rem;margin-top:1.2rem}
+}
+@media (max-width:960px){
+  .bar .barpill{display:none!important}
+}
+@media (max-width:768px){
+  .wip-top{flex-direction:column;align-items:flex-start}
+  .viewbar{width:100%;justify-content:center}
+}
+@media (max-width:640px){
+  .bar{padding:.48rem .5rem!important;gap:.26rem!important;flex-wrap:nowrap!important}
+  .bar .brand{font-size:0!important;gap:0!important;padding-right:.15rem!important;flex-shrink:0!important}
+  .bar .brand img{width:24px!important;height:24px!important}
+  .bar .books{
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    scrollbar-width:none;gap:.12rem!important;min-width:0;flex:1 1 auto;
+  }
+  .bar .books::-webkit-scrollbar{display:none}
+  .bar .books a,.bar .books span{
+    padding:.24rem .36rem!important;font-size:.62rem!important;letter-spacing:.04em!important;
+    white-space:nowrap!important;flex-shrink:0!important;
+  }
+  .bar .books .full,.bar .books .short{display:none!important}
+  .bar .books .tiny{display:inline!important}
+  .bar .now{display:none!important}
+  .bar .iconbtn{
+    padding:.26rem .46rem!important;font-size:.58rem!important;letter-spacing:.05em!important;
+    white-space:nowrap!important;flex-shrink:0!important;
+  }
+  #warm{display:none!important}
+  .viewbar{flex-wrap:nowrap;padding:.22rem;gap:.14rem}
+  .viewbar button{font-size:.62rem;letter-spacing:.06em;padding:.44rem .62rem;white-space:nowrap}
+  .story p{font-size:1.02rem;line-height:1.8}
+  .spec .spec-fig-matte{padding:10px}
+}
+
+/* ===== Capítulo IV · pranchas de aquarela da praia (integradas ao papel) ===== */
+.story .art-plate{
+  margin:2rem -1.5% 2.2rem;padding:0;border:none;background:transparent;box-shadow:none;border-radius:0;
+}
+.story .art-plate img{
+  display:block;width:100%;height:auto;border:none;border-radius:0;box-shadow:none;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite:intersect;
+}
+/* main.wip-main cria um contexto de empilhamento (z-index:1): sem fundo próprio, o multiply
+   das aquarelas não alcançava o papel da página. Repetir aqui o mesmo fundo do body
+   (mesma origem, já que o main começa no topo) dá ao multiply a superfície real da página. */
+html[data-page="custodia"] main.wip-main{
+  background-color:var(--sand);
+  background-image:
+    radial-gradient(ellipse 115% 42% at 50% 0%, rgba(173,205,217,.36), rgba(173,205,217,.08) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(226,238,243,.68) 0%, rgba(246,244,238,0) 420px);
+  background-repeat:no-repeat;
+}
+html[data-page="custodia"] body.warm main.wip-main{
+  background-image:
+    radial-gradient(ellipse 115% 42% at 50% 0%, rgba(212,188,154,.30), rgba(212,188,154,.07) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(229,215,193,.55) 0%, rgba(239,232,216,0) 420px);
+}
+html[data-sky="tarde"][data-page="custodia"] main.wip-main{
+  background-color:var(--sand);
+  background-image:radial-gradient(ellipse 115% 42% at 50% 0%, rgba(232, 117, 62, .26), rgba(232, 117, 62, .06) 52%, transparent 78%), linear-gradient(180deg, rgba(244, 196, 150, .55) 0%, rgba(243, 221, 209, 0) 420px);
+}
+html[data-sky="tarde"][data-page="custodia"] body.warm main.wip-main{
+  background-color:#f1d3c0;
+  background-image:radial-gradient(ellipse 115% 42% at 50% 0%, rgba(214, 110, 70, .28), rgba(214, 110, 70, .07) 52%, transparent 78%), linear-gradient(180deg, rgba(236, 176, 130, .55) 0%, rgba(241, 211, 192, 0) 420px);
+}
+/* GIF da Seção I: o papel do quadro é levemente acinzentado; clareia só o bastante para sumir no multiply */
+.story .art-plate.art-anim img{filter:brightness(1.05)}
+.story .art-plate figcaption{
+  margin:.35rem 6% 0;text-align:center;font-family:var(--serif);font-style:italic;
+  font-size:.9rem;line-height:1.55;color:#56656c;
+}
+html[data-sky="tarde"][data-page="custodia"] .story .art-plate img{mix-blend-mode:multiply}
+html[data-sky="tarde"][data-page="custodia"] .story .art-plate figcaption{color:#6e4f55}
+/* Noite: pranchas de pergaminho ao luar (multiply escureceria tudo) */
+html[data-sky="noite"][data-page="custodia"] .story .art-plate{margin-left:0;margin-right:0;background:transparent;isolation:auto}
+html[data-sky="noite"][data-page="custodia"] .story .art-plate img,
+html[data-sky="noite"][data-page="custodia"] .story .art-plate.art-anim img{
+  mix-blend-mode:normal;
+  filter:brightness(0.84) contrast(1.03) saturate(0.92) sepia(0.05);
+  border-radius:12px;
+  box-shadow:0 0 0 1px rgba(214,190,146,.22),0 18px 44px rgba(0,0,0,.45);
+  -webkit-mask-image:radial-gradient(ellipse 80% 84% at 50% 50%, #000 64%, rgba(0,0,0,.86) 84%, transparent 100%);
+  mask-image:radial-gradient(ellipse 80% 84% at 50% 50%, #000 64%, rgba(0,0,0,.86) 84%, transparent 100%);
+}
+html[data-sky="noite"][data-page="custodia"] .story .art-plate figcaption{color:#bdb7a8}
+@media (max-width:640px){
+  .story .art-plate{margin:1.6rem -2% 1.8rem}
+  .story .art-plate figcaption{font-size:.84rem;margin-left:2%;margin-right:2%}
+}
+</style>
+<link rel="stylesheet" href="../assets/helix-nav.css?v=painel1">
+<script src="../assets/helix-nav.js?v=painel1" defer></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="bar wip" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">O Jardim que Fica</a>
+  <nav class="books helix-nav" data-helix-theme="horizon" data-helix-active="IV" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="./index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" aria-current="page" class="helix-gene is-active"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a></nav>
+  <span class="wip-pill barpill">Em construção</span>
+  <span class="now" id="now" style="margin-left:auto"></span>
+  <button class="iconbtn" id="lockBtn" type="button" hidden title="Bloquear esta página">🔒 Bloquear</button>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a class="wip-link" href="../jardim/index.html">III · O Jardim 🔒</a><span class="on">IV · O Horizonte 🔒</span><a href="../mielina/index.html">V · Mielina</a></div>
+  <h2>Quarta travessia · O Fôlego do Horizonte</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<!-- ===== password gate ===== -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
+    <span class="wip-pill gate-badge">Em construção</span>
+    <h1 id="gateTitle">O Fôlego do Horizonte</h1>
+    <p class="gate-sub">Quarta travessia · acesso restrito</p>
+    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
+      <label for="pw">Senha</label>
+      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" autofocus required aria-describedby="gateErr">
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+    <a class="gate-back" href="../jardim/index.html">← Voltar para O Jardim que Fica</a>
+  </div>
+</section>
+
+<!-- content is kept in an inert <template>; it is only cloned into the page after unlocking -->
+<template id="wipContent">
+<main class="wip-main" id="wipMain">
+  <div class="wip-top">
+    <div>
+      <p class="kicker">Quarta travessia · respirar <span class="wip-pill" style="margin-left:.6rem;vertical-align:middle">Em construção</span></p>
+      <h2>O Fôlego do <em>Horizonte</em></h2>
+      <p class="sub">História em metáfora e especificação formal, lado a lado: a praia, o pulmão e a alternância sem relógio junto à matemática completa.</p>
+    </div>
+    <div class="viewbar" role="group" aria-label="Modo de leitura">
+      <button type="button" data-view="both" aria-pressed="true">Lado a lado</button>
+      <button type="button" data-view="story" aria-pressed="false">Só história</button>
+      <button type="button" data-view="spec" aria-pressed="false">Só especificação</button>
+    </div>
+  </div>
+
+  <div class="cols" id="cols">
+    <article class="panel col-story" aria-label="História: O Fôlego do Horizonte">
+      <div class="panel-tag"><b>História</b><span>versão literária</span></div>
+      <div class="panel-in story">
+<p class="kicker">Quarta travessia · respirar</p>
+<h1>O Fôlego<br><em>do Horizonte</em></h1>
+<p class="deck">Da terra molhada ao vento salgado: duas faixas de areia, a membrana que separa sem partir, dois olhos que viram pulmão e o que a linha do horizonte consegue provar.</p>
+
+<h2><span>I ·</span> Da terra úmida ao vento salgado</h2>
+<p>Deixaram para trás o jardim de papel molhado onde a chuva ainda desenhava manchas no chão e as raízes se seguravam debaixo do muro. A saída do casulo tinha levado os dois do fundo escuro para o barro; agora o barro terminava, e os arbustos escuros e úmidos da margem iam ficando para trás enquanto a grama cedia lugar à areia seca e o vento trazia um cheiro limpo de sal.</p>
+<figure class="art-plate art-anim" data-anim="1">
+  <img src="../assets/img/cap4/01-saida-pulmao-vento.webp" width="640" height="360" loading="lazy" decoding="async" alt="Aquarela animada: saindo dos arbustos escuros e úmidos do jardim, ele e ela caminham de mãos dadas pela areia clara em direção ao mar, enquanto o vento desenha no céu um ramo azul-petróleo que se abre como um pulmão.">
+  <figcaption>De mãos dadas, deixaram a sombra úmida dos arbustos — e o vento, sobre o mar reto, abriu um pulmão de ramos claros.</figcaption>
+</figure>
+
+<p>Pisando devagar onde a areia ainda guardava a última umidade, seguiram lado a lado pela faixa clara: ele, de pés inteiros no chão, carregando o peso da terra e a leitura da altura num mesmo corpo; ela, serena e atenta, espelhando a própria clareza sem pressa nem enfeite. Antes de virar a última duna, ainda guardavam na lembrança a ponte que não fingia fechar no meio do giro e os dois olhos desenhados no alto da margem anterior.</p>
+<p>Acima deles, o vento levantava no céu um ramo azul-petróleo, fino e transparente, que se abria em galhos cada vez menores, como um pulmão desenhado no ar; conforme caminhavam, o ramo respirava com a brisa, abria-se e se fechava sobre a linha reta do mar. Na faixa onde a maré recua e deixa a areia porosa secar ao sol, a água finalmente evaporava. O que antes nadava no escuro e depois se arrastou pela terra úmida encontrava agora o espaço aberto do ar. Não bastava mais ficar de pé fora d’água: era preciso criar pulmão — aprender a puxar o vento seco para dentro, sustentar o fôlego e devolvê-lo sem afogar o peito nem rasgar a pele fina que separa o ar da maré.</p>
+<p class="fala">— No jardim ainda havia água em quase tudo — disse ele, olhando a linha reta onde o mar encontrava o céu.</p>
+<p class="fala">— Aqui o ar entra inteiro — respondeu ela. — E quem respira fora d’água precisa de ritmo próprio, sem ninguém soprando de fora.</p>
+
+<h2><span>II ·</span> A membrana fina e o compasso preso</h2>
+<p>A praia se abria em duas enseadas gêmeas, separadas por um cordão estreito de areia porosa e conchas calcárias que deixava o ar atravessar sem deixar a água de um lado invadir o outro. Pelo meio dessa membrana, um canal raso separava as duas areias, e sobre ele corria uma única corda de sargaço esticada entre duas estacas baixas de amarração, uma fincada em cada margem; cada um só alcançava a estaca curta que dava para a sua enseada.</p>
+<p>Em cada faixa de areia havia três estacas de madeira clara fincadas em linha, e cada estaca podia ficar voltada para o mar ou para a duna. Três estacas, três escolhas de cada lado. Mas a membrana impunha uma regra simples: a diferença entre a estaca mais próxima da água e a estaca do meio, numa enseada, tinha de ser exatamente igual à diferença na outra. Quando um girava a estaca da beira, a corda de sargaço retesava entre as duas amarras sobre o canal e a ponta da outra enseada respondia.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap4/02-duas-enseadas-corda.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: duas enseadas gêmeas de areia clara separadas por um canal raso; em cada margem, três estacas de madeira clara em linha, e sobre o canal uma única corda esticada entre duas estacas baixas de amarração.">
+  <figcaption>Duas enseadas, três estacas em cada margem — e uma só corda presa entre duas amarras baixas sobre o canal.</figcaption>
+</figure>
+
+
+<p>No começo, os dois imaginaram que a praia inteira tinha seis liberdades, três em cada enseada. Logo perceberam que o vínculo da membrana cobrava uma delas. Não sobravam seis, nem ficavam só três, como se uma enseada tivesse engolido a outra. Sobravam cinco: a posição da corda no canal, a estaca do meio de cada lado e a estaca mais funda de cada lado. O fôlego pagava exatamente uma folga para manter a troca entre as duas câmaras, e nenhum dos dois lados deixava de ser inteiro.</p>
+<p>Havia ainda três coisas que nunca se moviam. Por mais que ele forçasse o vento ou puxasse a corda, a estaca mais funda da sua enseada permanecia onde estava. A dela também. E havia um terceiro laço silencioso, que nenhum dos dois enxergava sozinho: ele prendia o canal do meio às duas estacas centrais e só aparecia quando se olhavam as duas enseadas juntas.</p>
+<p class="fala">— Se essas três coisas não cedem — disse ele —, estamos presos nesta faixa de areia.</p>
+<p class="fala">— Presos dentro de uma câmara de ar — respondeu ela. — Aqui dentro podemos respirar e trocar de posição para sempre, e cada desenho volta a aparecer. Mas nenhum puxão nosso salta para outra câmara. É como se o mesmo litoral guardasse muitas praias empilhadas, cada uma selada pelas suas três âncoras, e nós só habitássemos uma delas.</p>
+
+<h2><span>III ·</span> Pegadas na areia sem assinatura</h2>
+<p>Nas primeiras marés, fincaram um pedaço de madeira na crista da membrana para riscar um nome depois de cada movimento: <em>foi ele</em> ou <em>foi ela</em>, para que a maré seguinte soubesse de onde viera o último empurrão.</p>
+<p>Numa manhã de maré baixa, ela reparou que a madeira repetia o que a própria areia já contava. Perto da água, duas crostas finas de sal branco secavam sobre a areia úmida, e cada uma guardava, no meio, o sulco reto de uma estaca; dali, pegadas limpas subiam a praia sem nenhum nome escrito ao lado. Cada enseada guardava, numa pequena concha seca, o molde da estaca da beira <em>da outra</em> enseada no fim da maré anterior. Bastava comparar a estaca de agora com aquele molde: se a estaca dele tinha mudado e a dela não, o movimento tinha partido dele, e a distância entre o antes e o depois dizia exatamente quanto ele puxara. Se era o contrário, partira dela. Quando a areia realmente se deslocava, ninguém precisava assinar.</p>
+<p>A marca auxiliar, porém, não era inútil. Ela só fazia falta quando a corda não se mexia. Porque havia três silêncios diferentes na beira d’água, e a areia lisa, sozinha, não distinguia nenhum deles: ninguém tentou nada; ele tentou e esbarrou na crista; ela tentou e esbarrou na crista. Para esses três silêncios reservaram três posições de uma pequena concha articulada, deixando a quarta posição para quando houvesse movimento verdadeiro.</p>
+<p class="fala">— Então a concha não diz quem moveu — disse ele.</p>
+<p class="fala">— Diz qual foi o silêncio — respondeu ela. — Quando há passo na areia, a própria pegada assina.</p>
+
+<h2><span>IV ·</span> As testemunhas de sal e a fraqueza do espelho</h2>
+<figure class="art-plate">
+  <img src="../assets/img/cap4/03-crostas-sal-pegadas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: na areia úmida da maré baixa, duas crostas brancas de sal, cada uma com o sulco reto de uma estaca; pegadas limpas sobem a praia, e o vento sopra um pó dourado de sal sobre a crosta da frente, que começa a esfarelar ao lado de uma concha nervurada.">
+  <figcaption>Duas crostas de sal, cada uma com o sulco reto de uma estaca; pegadas sem assinatura sobem a praia, e o vento leva o pó dourado da crosta que esfarela junto à concha nervurada.</figcaption>
+</figure>
+
+<p>Antes de chegarem a esse arranjo, testaram atalhos ao longo da faixa de sal.</p>
+<p>O primeiro foi deixar com ela apenas a marca antiga do canal central. Era leve de carregar, mas, comparando a marca antiga com a corda de agora, ela descobria exatamente quanto ele tinha puxado, mesmo sem saber quem começara. A simetria da praia se quebrava: uma enseada passava a enxergar o esforço da outra.</p>
+<p>O segundo foi guardar, de cada lado, a soma das duas estacas da beira. A soma escondia quem tinha dado o primeiro passo, como um espelho plano que devolve o mesmo brilho dos dois lados. Só que, quando o vento raspava uma das crostas de sal e levava embora, num pó dourado, a borda que começava a esfarelar junto à concha nervurada pousada ali perto, o espelho confundia o movimento de um com o do outro, e certas alterações passavam sem despertar alarme.</p>
+<p>O terceiro foi jogar por cima da crista bilhetes de concha dizendo apenas quanto se tinha andado entre o antes e o depois. Os bilhetes contavam a largura do salto, mas não diziam de onde a maré tinha partido. Qualquer ponto da praia aceitava o mesmo bilhete.</p>
+<p>Ficaram com a guarda mais equilibrada: ao fim de cada movimento, cada enseada moldava na crosta de sal a estaca da beira da enseada vizinha, junto com a pequena concha de quatro posições. Ele guardava a marca dela; ela guardava a marca dele. Nenhum dos dois precisava espiar para dentro da outra enseada, e nenhum carregava mais peso do que o outro.</p>
+<p>Numa tarde de vento forte, a crosta de sal dele esfarelou durante uma maré em que nada se mexera do seu lado. Ele poderia ter escolhido uma das marcas prováveis e seguido adiante. Em vez disso, contou todas as marcas anteriores que ainda combinavam com o que restara na areia: num arco de oito entalhes, duzentas e cinquenta e cinco. Riscou o número no chão seco e não escolheu nenhuma.</p>
+<p class="fala">— Duzentas e cinquenta e cinco não é uma resposta — disse ele.</p>
+<p class="fala">— É uma resposta limpa — disse ela. — Mostra o tamanho exato do que não sabemos.</p>
+
+<h2><span>V ·</span> Duas mãos na comportinha da maré</h2>
+<p>Entre as duas enseadas havia uma pequena comportinha de madeira feita à mão que deixava a água rasa circular de uma câmara à outra. Naquela tarde estava fechada entre duas poças claras: de um lado, a água parada refletia o céu; do outro, a areia se acumulava junto à fresta; e, em cada margem, uma tábua lavada pela maré descansava deitada na areia.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap4/04-comportinha-tabuas.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: uma comportinha de madeira feita à mão, fechada, entre duas poças rasas de água clara; uma tábua lavada pela maré descansa deitada em cada margem, a água de um lado reflete o céu e há areia acumulada junto à fresta.">
+  <figcaption>A comportinha fechada entre duas poças claras, uma tábua em cada margem — e o mesmo silêncio de “não abriu” para marés muito diferentes.</figcaption>
+</figure>
+
+<p>Um vigia distraído anotava num pedaço de casca apenas se a comportinha tinha aberto ou não. Ao reler as anotações de um mês inteiro, ele encontrou o mesmo risco — <em>não abriu</em> — para quatro marés completamente diferentes.</p>
+<p>Numa delas, ninguém sequer caminhara até a comportinha. Noutra, alguém chegara e encontrara a madeira entupida de areia úmida. Noutra, a tranca estava solta e livre, e a pessoa escolheu deixá-la fechada. E havia ainda a maré em que alguém realmente abrira a passagem, riscada por engano na mesma coluna. O vigia tratava as quatro como uma única ausência.</p>
+<p>Ela separou os quatro casos em quatro marcas claras: nada tentado; tentado e impedido; livre e recusado; realizado. A partir dali, <em>não abriu</em> deixou de servir como explicação.</p>
+<p>Havia um segundo vício ainda mais enganoso. Às vezes, uma única mão escrevia nas duas tábuas — a da sua enseada e a da vizinha — que a passagem tinha sido aberta em comum acordo. As duas tábuas ficavam idênticas, e quem passasse depois diria que tudo combinava.</p>
+<p class="fala">— As duas tábuas batem — observou ele.</p>
+<p class="fala">— Bater não é concordar — respondeu ela. — Uma travessia conjunta só existe quando cada enseada levanta a própria tranca, do seu próprio lado, no mesmo encontro, sabendo que poderia não levantar. Se uma mão escreve o nome da outra enquanto a areia ainda está molhada, há duas marcas e uma vontade só.</p>
+
+<h2><span>VI ·</span> Dois olhos, um pulmão: alternar sem apito</h2>
+<p>Quando o vento firmou sobre a praia, voltou a pergunta que os acompanhava desde o fim do jardim: como duas metades inteiras revezam o fôlego sem colocar um vigia na duna soprando um apito e gritando de quem é a vez?</p>
+<p>Ela olhou para o horizonte e se lembrou dos dois olhos que tinham ficado no alto da página anterior. Na beira do mar, aqueles dois olhos se tornaram o próprio pulmão. Pareciam pousados bem sobre a linha reta onde a água encontra o céu: à esquerda, um olho aberto, de um azul-petróleo frio como o mar de manhã, deixando entrar a luz e a brisa; à direita, um olho fechado, de um coral quente como areia ao sol, recolhido em repouso. Entre os dois corria uma única onda lisa de sopro, que saía de um e chegava ao outro sem apito e sem relógio.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap4/05-dois-olhos-sopro.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: dois olhos pousados sobre a linha reta do horizonte do mar — à esquerda, um olho aberto em azul-petróleo frio; à direita, um olho fechado em coral quente —, ligados por uma onda lisa de sopro.">
+  <figcaption>Um olho aberto em azul de mar, um olho fechado em coral — e uma só onda de sopro atravessando o horizonte entre eles.</figcaption>
+</figure>
+
+
+<p>A regra era a mais enxuta possível: sempre um aberto e o outro fechado. Nunca os dois abertos ao mesmo tempo; nunca entregues a um relógio na areia mandando piscar a cada tantos segundos ou depois de tantas ondas. E também não bastava piscar só porque o outro piscou — isso seria apenas um brinquedo balançando na maré, sem trabalho nenhum por dentro.</p>
+<p>O fechar tinha de estar preso ao fim de uma tarefa verdadeira. Enquanto um lado ficava aberto, recebia o ar de fora, sondava o terreno, experimentava o vento e manifestava o que encontrara. Enquanto isso, o outro lado ficava fechado, longe do ruído da espuma, consolidando o que já tinha chegado, conferindo os moldes, preservando o lastro e preparando o passo seguinte.</p>
+<p>Quando o lado aberto terminava de verdade o seu trabalho, ele se fechava — e esse fechamento, por si só, habilitava o outro a abrir. Ao trocarem de estado, trocavam também de ofício. Ninguém precisava fazer tudo ao mesmo tempo, e ninguém precisava adivinhar quanto o outro iria demorar.</p>
+<p class="fala">— Não precisamos marcar o tempo para criar uma sucessão — disse ele, acompanhando o vai-e-vem lento do próprio peito. — Basta que o fim de um fôlego prepare o começo do próximo.</p>
+
+<h2><span>VII ·</span> A pausa curta com os dois fechados</h2>
+<p>Mas a praia não aceitava truques de imaginação. Se cada um só podia mexer na própria pálpebra e no próprio peito, ninguém conseguia saltar direto de <em>ele aberto e ela fechada</em> para <em>ele fechado e ela aberta</em> no mesmo instante exato. Duas mudanças separadas no mundo nunca acontecem ao mesmo tempo sem deixar um intervalo no meio.</p>
+<p>Se o sopro que ligava os dois olhos no horizonte parasse no meio do caminho, era ali, nesse intervalo, que ele ficaria suspenso. Havia apenas duas pontes possíveis para esse intervalo. Numa delas, os dois ficavam abertos juntos por um instante curto — tempo suficiente para ambos acharem que tinham a palavra, puxarem o mesmo ar e se chocarem na mesma passagem. Na outra ponte, passavam por um instante de <strong>dois olhos fechados</strong>: aquela suspensão quieta no alto da respiração, entre o fim de inspirar e o começo de soltar o ar, quando nenhum dos dois lados assume o comando ao mesmo tempo.</p>
+<p>Escolheram olhar primeiro para a pausa fechada, porque ela impedia a disputa. Só que a pausa trazia uma pergunta inevitável: se os dois estão fechados no silêncio desse intervalo, como saber qual lado deve abrir agora, sem inventar um caderno numerado dizendo de quem é a rodada?</p>
+<p>A resposta já estava guardada na faixa de sal que tinham trazido da ponte anterior: a marca do antecessor. Bastava consultar qual dos dois lados tinha concluído o último movimento preservado. Se o último fôlego completo fora o dele, a pausa abria para ela; se fora o dela, abria para ele. A condição anterior, guardada sem exagero, apontava a próxima abertura — sem apito, sem relógio e sem contador de turnos.</p>
+
+<h2><span>VIII ·</span> Calar o grito no vento e aprender os dois lados</h2>
+<p>Antes dessa alternância, quase metade da força se perdia apenas em tentar combinar o passo. Sem a pálpebra do outro como sinal claro, quem estava à espera passava a tarde gritando contra o vento: <em>“Já terminou? Já terminou? E agora?”</em>. Gastava fôlego em perguntas repetidas, vigílias tensas, conferências feitas cem vezes e, não raro, os dois acabavam carregando o mesmo balde de areia sem saber que o outro já o levara.</p>
+<p>Com os dois lados se alternando pelo fim real de cada tarefa, o silêncio voltava a render. Quem fechava podia descansar do vento e consolidar com calma; quem aguardava não precisava gritar para o outro lado da duna, porque o próprio fechamento avisava que a passagem estava livre. A cooperação deixava de valer apenas pelo que se juntava de informação e passava a valer também pelo esforço que se deixava de desperdiçar.</p>
+<p>E havia uma esperança ainda mais silenciosa naquele revezamento. Depois de muitas marés trocando de papel, o lado que só sabia colher ar e explorar aprenderia a guardar e conferir com mais firmeza? E o lado que só sabia preservar aprenderia a sair para o vento com olhos mais limpos? Respirar em dois tempos não servia apenas para não se atropelarem: servia para testar se cada metade podia aprender os dois ofícios inteiros.</p>
+
+<h2><span>IX ·</span> A concha trocada, a onda cortada e a câmara cheia</h2>
+<p>Nem por isso a praia deixava de cobrar cuidado nos detalhes mais secos. Na margem de lá do canal, mantinham cestos trançados de fibra clara para as colheitas da maré, alinhados na areia e cheios de conchas pálidas: cada colheita ativa colocava uma concha em cada bandeja da sua lista, e nenhuma bandeja comportava mais de duzentas e cinquenta e cinco conchas.</p>
+<p>O encarregado dos cestos era metódico e pontual. Nunca registrava o mesmo número duas vezes nem encerrava o que já estava fechado. Mesmo assim, numa tarde distraída, alguém lhe entregou o número de recibo dele amarrado à lista de colheita dela. O encarregado conferiu se o número era inédito, conferiu se a bandeja tinha espaço, carimbou na hora certa — e moveu as conchas da colheita errada. Desde aquele dia, nenhuma lista trazida de fora passou a valer solta: o arquivo interno guardava a lista lacrada junto ao número e à versão, e toda mudança abria uma versão nova sem apagar a anterior. Também firmaram a regra do limite: se uma bandeja já estivesse em duzentas e cinquenta e cinco conchas — ou vazia no momento de encerrar —, a colheita inteira era recusada antes de tocar qualquer bandeja, sem deixar concha de fora em silêncio nem zerar a contagem por transbordamento.</p>
+<figure class="art-plate">
+  <img src="../assets/img/cap4/06-cestos-concha-entalhe.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: cestos trançados cheios de conchas pálidas alinhados na margem de lá do canal; uma onda branca de ressaca sobe pelo canal raso, e em primeiro plano uma concha clara fica erguida num poste de madeira entalhado.">
+  <figcaption>Os cestos cheios de conchas na margem de lá, a ressaca subindo pelo canal — e, à frente, a concha erguida no entalhe, esperando a espuma baixar.</figcaption>
+</figure>
+
+<p>Noutra noite, uma onda de ressaca cortou o canal exatamente depois que as estacas tinham sido giradas e antes que as novas crostas de sal secassem sobre a membrana. Quando a espuma baixou, ele tinha movido a mesma estaca duas vezes, em alcances diferentes. A crosta antiga comparou o fim com o começo e enxergou uma diferença limpa, aceitando os dois movimentos como se fossem um único passo; a hora do meio simplesmente sumiu. Num arco de oito entalhes, contaram todos os pares possíveis de dois passos seguidos: duzentos e sessenta mil e cem. Em cento e vinte e nove mil quinhentos e quarenta deles — quase metade — a crosta antiga tomava dois movimentos por um só. Num arco de um único entalhe, isso não aparecia, porque dois giros iguais devolviam a estaca ao lugar de partida.</p>
+<p class="fala">— Fizemos tudo na ordem certa — disse ele.</p>
+<p class="fala">— Ordem não é o mesmo que não poder partir no meio — respondeu ela. — Em mar calmo, a ordem basta. Quando a onda corta a travessia, o que importa é se alguém consegue encontrar a praia aberta entre um gesto e o outro.</p>
+<p>Talharam então um entalhe de <em>preparação</em> num pequeno poste de madeira fincado na beira do canal e apoiaram nele a concha clara da membrana, erguida de pé. Antes de mexer nas estacas, a concha subia para esse entalhe e só descia quando as duas crostas novas já estavam firmes; até lá, ficava ali, esperando em silêncio que a espuma baixasse. Enquanto permanecesse levantada, qualquer conferência recusava a leitura. Ainda assim, sabiam que o último gesto — o de baixar a concha — dependia de uma mão que não pudesse ser cortada ao meio pela onda, algo que a areia sozinha não prometia.</p>
+
+<h2><span>X ·</span> A linha do horizonte</h2>
+<p>No fim da tarde, ficaram parados, de mãos dadas, diante da linha reta e larga onde o mar encosta no céu, enquanto o vento desenhava ondulações finas na areia seca, e puseram por escrito o que a praia inteira se recusava a fingir.</p>
+
+<figure class="art-plate">
+  <img src="../assets/img/cap4/07-horizonte-palpebras.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Aquarela: de costas, ele e ela de mãos dadas diante do mar aberto no fim da tarde; acima do horizonte, no céu claro, duas grandes pálpebras serenas repousam fechadas, cheias de luz.">
+  <figcaption>De mãos dadas diante da linha reta do mar — e, acima da água, duas pálpebras fechadas repousando sobre o espaço entre elas.</figcaption>
+</figure>
+
+
+<p>Uma crosta de sal alcançava exatamente uma maré para trás. Se alguém puxava a estaca e depois a empurrava de volta com a mesma força, a praia retornava ao mesmo desenho e a crosta via areia intocada, sem saber dos dois movimentos. Num arco de um único entalhe, havia sessenta e quatro caminhos de ir e voltar e outros sessenta e quatro de terminar do outro lado; se os puxões se alternassem num alcance fixo, a enseada ficava presa para sempre em metade das posições, como uma onda curta que nunca alcança o resto da areia.</p>
+<p>As estacas mais fundas, aquelas que nunca se mexiam, não deixavam marca nenhuma na crosta da beira; quem as alterasse por baixo da duna passava sem alarme. E se alguém, durante a madrugada, reescrevesse as duas enseadas e as duas crostas de uma vez só, fazendo tudo combinar entre si, nenhuma conferência de dentro da praia saberia denunciar.</p>
+<p>Com a mesma sobriedade, olharam para o novo ritmo das pálpebras e do pulmão que acabavam de desenhar na areia. Bem acima do mar, no céu claro do fim do dia, duas grandes pálpebras repousavam fechadas, serenas e cheias de luz, guardando entre si um espaço quieto que nenhum dos dois ainda sabia ler. A ideia estava limpa diante dos olhos, mas ainda não tinha atravessado a ressaca. Ainda faltava provar na prática que os dois lados nunca ficam presos para sempre na pausa fechada, que nunca abrem juntos por engano e que a marca do antecessor não deixa sombra na hora da troca. Não fingiram que um desenho feito na areia seca já tivesse cruzado o mar.</p>
+<p class="fala">— Então o horizonte é curto — disse ele.</p>
+<p class="fala">— É exato — respondeu ela. — Alcança um fôlego inteiro, dá nome a cada silêncio e diz onde a vista termina. A praia não nos ensina a prometer certeza impossível: ensina a respirar sem confundir silêncio, palpite e prova.</p>
+<p>Ficaram ali, de mãos dadas, até a luz baixar. Acima da linha do mar, as duas pálpebras continuavam fechadas, e o espaço quieto entre elas parecia esperar a próxima travessia.</p>
+
+<blockquote class="pull-story"><p>Uma membrana que cobra uma liberdade sem engolir nenhuma enseada, dois olhos que viram pulmão e se revezam sem apito, uma pausa curta que não finge simultaneidade e um horizonte que declara até onde enxerga são a mesma disciplina do ar: respirar por conta própria sem inventar o que a areia não pode provar.</p></blockquote>
+
+      </div>
+    </article>
+
+    <article class="panel col-spec" aria-label="Especificação técnica">
+      <div class="panel-tag"><b>Especificação</b><span>matemática formal · Partes I–VIII</span></div>
+      <div class="panel-in spec">
+<h1><strong>CUSTÓDIA CRUZADA DE UM PASSO: INVARIANTES 5k, DEDUÇÃO DO INICIADOR, TESTEMUNHAS RELACIONAIS E LIMITES DE VERIFICAÇÃO</strong></h1>
+<p class="spec-sub"><em>Síntese técnica da constituição S_XY acoplada por b = B_X = B_Y, da testemunha mínima de Arquitetura A com etiquetas de 2 bits, da publicação interrompida e das fronteiras que permanecem indistinguíveis</em></p>
+<hr>
+<p>Dois lados, <strong>X</strong> e <strong>Y</strong>, têm cada um constituição <strong>L(a, c, e) = (a, a ⊕ c, c, c ⊕ e, e, e ⊕ a)</strong> sobre <strong>𝔽₂ᵏ</strong> e são acoplados pela fronteira <strong>b := B_X = B_Y = a_X ⊕ c_X = a_Y ⊕ c_Y</strong>. A pergunta é qual é a menor testemunha capaz de reconstruir o estado anterior <strong>S₀</strong> após um passo, dizer quem o iniciou, separar os três tipos de passo sem efeito material e reconhecer quando a informação não basta — sem fingir detectar o que a constituição não registra.</p>
+<hr>
+
+<h2><strong>I. Constituição S_XY, coordenadas 5k e invariantes (I₁, I₂, I₃)</strong></h2>
+<h3><strong>1. Coordenadas independentes</strong></h3>
+<p>Com a fronteira identificada, o estado conjunto não tem 6k graus livres nem 3k: tem <strong>5k</strong>, descritos por</p>
+<div class="codewrap"><pre><code>(b, c_X, c_Y, e_X, e_Y) ∈ (𝔽₂ᵏ)⁵
+a_X = b ⊕ c_X        a_Y = b ⊕ c_Y</code></pre></div>
+<figure class="spec-fig"><div class="spec-fig-matte"><img src="../assets/img/organizacao-conjunta-5k.webp" width="2276" height="1506" alt="Dois sistemas, α em âmbar e β em ciano, cada um com 3k graus de liberdade, ligados pela restrição de fronteira Bα = Bβ; embaixo, organização conjunta com 5k graus de liberdade" loading="lazy" decoding="async"></div><figcaption>Dois lados de 3k unidos por uma fronteira: 5k graus de liberdade, sem fusão e sem separação</figcaption></figure>
+<h3><strong>2. Dinâmica de um passo</strong></h3>
+<div class="codewrap"><pre><code>τ_X(δ): (b, c_X, c_Y, e_X, e_Y) ↦ (b ⊕ δ, c_X,     c_Y ⊕ δ, e_X, e_Y)
+τ_Y(δ): (b, c_X, c_Y, e_X, e_Y) ↦ (b ⊕ δ, c_X ⊕ δ, c_Y,     e_X, e_Y)
+δ = 0 é permitido e não altera o estado material.</code></pre></div>
+<h3><strong>3. Três invariantes</strong></h3>
+<div class="codewrap"><pre><code>I₁ = e_X
+I₂ = e_Y
+I₃ = b ⊕ c_X ⊕ c_Y
+
+Identidades:  a_X ⊕ a_Y = c_X ⊕ c_Y = b ⊕ I₃
+              I₃ = I₁ ⊕ I₂ ⊕ F_X ⊕ D_Y = I₁ ⊕ I₂ ⊕ D_X ⊕ F_Y
+   onde, em L: D = c ⊕ e,  F = e ⊕ a.</code></pre></div>
+<ul>
+<li><strong>Invariância.</strong> Sob τ_X(δ): I₃′ = (b ⊕ δ) ⊕ c_X ⊕ (c_Y ⊕ δ) = I₃. Sob τ_Y(δ): I₃′ = (b ⊕ δ) ⊕ (c_X ⊕ δ) ⊕ c_Y = I₃. I₁ e I₂ não são tocados por nenhum passo.</li>
+<li><strong>Independência.</strong> Na base (b, c_X, c_Y, e_X, e_Y), a matriz de Φ = (I₁, I₂, I₃) em blocos de k bits é
+<div class="codewrap"><pre><code>        b   c_X  c_Y  e_X  e_Y
+I₁  [   0    0    0    I    0  ]
+I₂  [   0    0    0    0    I  ]
+I₃  [   I    I    I    0    0  ]      posto = 3k</code></pre></div></li>
+</ul>
+<h3><strong>4. Base dinâmica e órbitas</strong></h3>
+<div class="codewrap"><pre><code>u := a_X = b ⊕ c_X      v := c_X
+inversa:  b = u ⊕ v,  c_X = v,  c_Y = I₃ ⊕ u,  e_X = I₁,  e_Y = I₂
+          a_Y = I₃ ⊕ v
+
+τ_X(δ): (u, v) ↦ (u ⊕ δ, v)
+τ_Y(δ): (u, v) ↦ (u, v ⊕ δ)</code></pre></div>
+<p>Os dois geradores transladam coordenadas independentes. Logo S e S′ estão na mesma órbita de ⟨τ_X, τ_Y⟩ se e somente se Φ(S) = Φ(S′): os invariantes separam exatamente <strong>2^(3k) órbitas</strong>, cada uma com <strong>2^(2k) estados</strong>.</p>
+<div class="tblwrap"><table><thead><tr><th>k</th><th>Estados |S_XY| = 2^(5k)</th><th>Órbitas 2^(3k)</th><th>Estados por órbita 2^(2k)</th></tr></thead><tbody>
+<tr><td>1</td><td>32</td><td>8</td><td>4</td></tr>
+<tr><td>8</td><td>1.099.511.627.776</td><td>16.777.216</td><td>65.536</td></tr>
+</tbody></table></div>
+<p>Verificação por enumeração: para k = 1, 2 e 3, os três funcionais ficam constantes sob τ_X e τ_Y, as identidades valem em todos os estados, a base (u, v) é bijetiva, Φ tem posto 3k e as componentes conexas coincidem com as classes de Φ (k = 1: 8 órbitas de 4; k = 2: 64 de 16; k = 3: 512 de 64).</p>
+<hr>
+
+<h2><strong>II. Dedução do iniciador sem etiqueta</strong></h2>
+<h3><strong>1. Diferenças observadas</strong></h3>
+<p>Com custódia cruzada, cada lado guarda a manifestação anterior do outro: <strong>R_X = a_(Y,0)</strong> e <strong>R_Y = a_(X,0)</strong>. A partir do estado atual:</p>
+<div class="codewrap"><pre><code>d_X = a_(X,1) ⊕ R_Y = a_(X,1) ⊕ a_(X,0) = Δu
+d_Y = a_(Y,1) ⊕ R_X = a_(Y,1) ⊕ a_(Y,0) = Δv</code></pre></div>
+<p>Como I₃ é o mesmo antes e depois, ele se cancela nas duas diferenças, e (d_X, d_Y) lê diretamente os deslocamentos do passo.</p>
+<div class="tblwrap"><table><thead><tr><th>d_X</th><th>d_Y</th><th>Classificação sem etiqueta de iniciador</th><th>Reconstrução de S₀</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>Nenhuma alteração material (NO_OP, NULL_X ou NULL_Y)</td><td>S₀ = S₁</td></tr>
+<tr><td>δ ≠ 0</td><td>0</td><td>Passo material iniciado por X, diferencial δ = d_X</td><td>u₀ = R_Y, v₀ = v₁; S₀ = τ_X(d_X)(S₁)</td></tr>
+<tr><td>0</td><td>δ ≠ 0</td><td>Passo material iniciado por Y, diferencial δ = d_Y</td><td>u₀ = u₁, v₀ = I₃ ⊕ R_X; S₀ = τ_Y(d_Y)(S₁)</td></tr>
+<tr><td>≠ 0</td><td>≠ 0</td><td>Incompatível com um único passo admissível (CONTRADITÓRIO)</td><td>Rejeitado: adulteração ou ≥ 2 passos sem atualizar R</td></tr>
+</tbody></table></div>
+<h3><strong>2. O que ainda precisa de etiqueta</strong></h3>
+<p>Quando (d_X, d_Y) ≠ (0, 0), iniciador e δ saem de graça: guardar um bit de iniciador nos passos materiais é redundante. Quando (d_X, d_Y) = (0, 0), restam três acontecimentos materialmente idênticos: <strong>NO_OP</strong>, <strong>NULL_X</strong> e <strong>NULL_Y</strong>. Há 1 + 2^(k+1) eventos por estado: 3 nulos e 2·(2ᵏ − 1) materiais.</p>
+<ul>
+<li><strong>Código de comprimento variável:</strong> 0 bit extra se houve passo material; 1 bit (0) para NO_OP; 2 bits (10, 11) para NULL_X e NULL_Y. Sob distribuição uniforme, H(tag | d_X, d_Y) = 3/(1 + 2^(k+1)) · log₂ 3 = <strong>0,9510 bit</strong> em k = 1 e <strong>0,00927 bit</strong> em k = 8.</li>
+<li><strong>Código de largura fixa:</strong> mínimo ⌈log₂ 3⌉ = <strong>2 bits</strong>, com a quarta palavra reservada ao passo material:
+<div class="codewrap"><pre><code>t_X, t_Y ∈ { 00 = NO_OP,  01 = NULL_X,  10 = NULL_Y,  11 = MATERIAL_TX }</code></pre></div>
+Reservar 11 para todo passo material dispensa o bit de iniciador e torna a etiqueta um invariante extra de verificação, cruzado com (d_X, d_Y) ≠ (0, 0).</li>
+</ul>
+<hr>
+
+<h2><strong>III. Testemunhas relacionais: A, B1, B2, C1, C2, D1–D3, E</strong></h2>
+<h3><strong>1. Condição de posto</strong></h3>
+<p>Qualquer testemunha linear de um passo construída sobre (X₀, Y₀), módulo (I₁, I₂, I₃), age como matriz 2k × 2k sobre (u₀, v₀). Reconstruir S₀ de forma única em todo passo admissível exige <strong>posto completo 2k</strong>.</p>
+<h3><strong>2. Por que a simetria pura falha em 𝔽₂</strong></h3>
+<p>Os únicos funcionais lineares não nulos de (u₀, v₀) são u₀, v₀ e u₀ ⊕ v₀. A troca X ↔ Y permuta u₀ ↔ v₀ (módulo I₃), então o único funcional linear simétrico não nulo é u₀ ⊕ v₀ = b₀; e a_(X,0) ⊕ a_(Y,0) = b₀ ⊕ I₃ depende do mesmo b₀. O par (b₀, a_(X,0) ⊕ a_(Y,0)) tem <strong>posto 1k</strong>: recupera δ = b₁ ⊕ b₀, mas perde o iniciador.</p>
+<p>Misturar bits por deslocamento cíclico em k = 8, com R_X = u₀ ⊕ ROL_s(v₀) e R_Y = v₀ ⊕ ROL_s(u₀), continua singular: <strong>posto 14/16</strong> para s ∈ {1, 3} e <strong>12/16</strong> para s = 2 (e também 8/16 para s ∈ {0, 4}, quando o deslocamento é a identidade ou meia volta). Com deslocamentos assimétricos, (0, 1) e (1, 2) chegam a <strong>15/16</strong> e (1, 3) fica em <strong>12/16</strong>. Posto 16/16 com duas combinações cruzadas exige outra álgebra, como multiplicação em 𝔽₂ᵏ com αβ ≠ 1, que não economiza bits e aumenta o custo.</p>
+<div class="tblwrap"><table><thead><tr><th>Arquitetura (+ etiqueta de 2 bits)</th><th>(R_X, R_Y)</th><th>Bits</th><th>Posto / info. independente</th><th>Vista local</th><th>Perda de um R</th></tr></thead><tbody>
+<tr><td><strong>A.</strong> Manifestações cruzadas</td><td>a_(Y,0) ; a_(X,0)</td><td>2k + 2</td><td>2k + 2</td><td>Zero vazamento dos dois lados</td><td>d do lado perdido ≠ 0 → único; = 0 → 2ᵏ − 1 candidatos</td></tr>
+<tr><td><strong>B1.</strong> Manifestação + b₀</td><td>a_(Y,0) ; b₀</td><td>2k + 2</td><td>2k + 2</td><td>Y vê δ (b₁ ⊕ b₀)</td><td>Perda de R_X: sabe δ, 1 bit ambíguo (X vs Y)</td></tr>
+<tr><td><strong>B2.</strong> Manifestação + a_X ⊕ a_Y</td><td>a_(Y,0) ; a_(X,0) ⊕ a_(Y,0)</td><td>2k + 2</td><td>2k + 2</td><td>Zero vazamento (Y não vê I₃)</td><td>Como B1; flip em R_X detectado em 96/160 (k = 1)</td></tr>
+<tr><td><strong>C1.</strong> Duas relacionais em 𝔽₂</td><td>b₀ ; a_(X,0) ⊕ a_(Y,0)</td><td>2k + 2</td><td>1k + 2 (singular)</td><td>Vaza δ para X</td><td>Não reconstrói o iniciador</td></tr>
+<tr><td><strong>C2.</strong> Duas relacionais em 𝔽₂ᵏ</td><td>u₀ ⊕ αv₀ ; v₀ ⊕ βu₀, αβ ≠ 1</td><td>2k + 2</td><td>2k + 2</td><td>Depende de α, β</td><td>Recupera uma equação; 2ᵏ − 1 em aberto</td></tr>
+<tr><td><strong>D1.</strong> Diferencial dividido</td><td>δ_alto ; δ_baixo + iniciador</td><td>k + 2</td><td>k + 2</td><td>Vaza parte de δ</td><td>2^(k/2) candidatos de δ</td></tr>
+<tr><td><strong>D2.</strong> Diferencial em par</td><td>d_X ; d_Y</td><td>2k + 2</td><td>2k + 2</td><td>Expõe d_X e d_Y</td><td>Como A, mas sem âncora em S₀</td></tr>
+<tr><td><strong>D3.</strong> Partilha XOR mascarada</td><td>m ; m ⊕ δ</td><td>2k + 3 (+ k + 1 aleatórios)</td><td>k + 2</td><td>Zero vazamento</td><td>Ambiguidade total: 2^(k+1) − 1 estados S₀</td></tr>
+<tr><td><strong>E.</strong> Diferencial integral (controle)</td><td>(iniciador, δ) + houve passo</td><td>k + 2</td><td>k + 2</td><td>Centralizado</td><td>Perda total se ausente</td></tr>
+</tbody></table></div>
+<h3><strong>3. Perda de R_Y (S4 e S5)</strong></h3>
+<p>Em k = 1 há 5 eventos × 32 estados = <strong>160</strong> cenários, e os 160 geram tuplas (S₁, R_X, R_Y, etiqueta) distintas.</p>
+<div class="tblwrap"><table><thead><tr><th>Vista disponível</th><th>Vistas distintas</th><th>Eventos por vista</th><th>S₀ por vista</th><th>Leitura</th></tr></thead><tbody>
+<tr><td>S4 · vista X (X₁, R_X, etiqueta), k = 1</td><td>64</td><td>1 em 48 vistas (nulas); 2 em 16 (materiais)</td><td>2 em 48; 4 em 16</td><td>e_Y oculto dobra os S₀</td></tr>
+<tr><td>S4 · vista X sem etiqueta (X₁, R_X), k = 1</td><td>16</td><td>4</td><td>6</td><td>Zero vazamento de (iniciador, δ)</td></tr>
+<tr><td>S4 · vista conjunta, k = 1</td><td>160</td><td>1</td><td>1</td><td>H = 0</td></tr>
+<tr><td>S5 · perda de R_Y com etiqueta, k = 1</td><td>160</td><td>1</td><td>1</td><td>Artefato de k = 1</td></tr>
+<tr><td>S5 · perda de R_Y com etiqueta, k = 8</td><td>—</td><td>—</td><td>etiqueta = 11 e d_Y = 0 → <strong>255</strong></td><td>H = log₂ 255 = <strong>7,9944 bits</strong></td></tr>
+<tr><td>S5 · perda de R_Y sem etiqueta, k = 1, d_Y = 0</td><td>32</td><td>3</td><td>2</td><td>P(S₁) = 2/3 → H = 0,9183 bit</td></tr>
+<tr><td>S5 · perda de R_Y sem etiqueta, k = 8, d_Y = 0</td><td>—</td><td>257</td><td>256</td><td>P(S₁) = 2/257 → H = 7,9978 bits</td></tr>
+</tbody></table></div>
+<p>A ambiguidade de 255 em k = 8 é <strong>reconhecível</strong>: a própria vista mostra etiqueta = 11 e d_Y = 0, então o verificador sabe que lhe falta R_Y e quantos passados restam, em vez de escolher um.</p>
+<p class="note">Nota de contagem: sem etiqueta, incluir NO_OP junto de NULL_X e NULL_Y acrescenta um evento que também deixa S₀ = S₁. Nesse caso, em k = 1 (d_Y = 0) ficam 4 eventos, P(S₁) = 3/4 e H = 0,8113 bit; em k = 8, 258 eventos e 256 estados. Os valores 0,9183 e 7,9978 correspondem ao alfabeto sem NO_OP.</p>
+<h3><strong>4. Por que A</strong></h3>
+<p>A, B1, B2 e D2 usam todos <strong>2k + 2 bits</strong>. Não há compressão frente a E (k + 2 bits): pagam-se k bits a mais pela custódia cruzada e pela ancoragem ao estado anterior S₀. Essa ancoragem é o que separa A de D e E na publicação interrompida, porque um diferencial puro se aplica legalmente a qualquer estado válido. B1 vaza δ para Y; B2 evita esse vazamento, mas custa 2 XOR a mais e, em k = 1, detecta flip em R_X em apenas <strong>96/160</strong> casos, contra <strong>160/160</strong> em A.</p>
+<hr>
+
+<h2><strong>IV. Taxonomia da escolha e constituição bilateral</strong></h2>
+<h3><strong>1. Quatro acontecimentos, duas posições de etiqueta</strong></h3>
+<div class="tblwrap"><table><thead><tr><th>Etiqueta</th><th>Acontecimento</th><th>Estado material</th><th>O que a ausência significa</th></tr></thead><tbody>
+<tr><td>00</td><td>NO_OP: nada foi tentado</td><td>inalterado</td><td>Ausência de tentativa</td></tr>
+<tr><td>01</td><td>NULL_X: X tentou e foi impedido</td><td>inalterado</td><td>Tentativa bloqueada</td></tr>
+<tr><td>10</td><td>NULL_Y: Y tentou e foi impedido</td><td>inalterado</td><td>Tentativa bloqueada</td></tr>
+<tr><td>11 com δ ≠ 0</td><td>Passo material realizado</td><td>alterado</td><td>—</td></tr>
+<tr><td>11 com (d_X, d_Y) = (0, 0)</td><td>Incompatível</td><td>—</td><td>Rejeitado</td></tr>
+</tbody></table></div>
+<p>Um único rótulo de “não aconteceu” apagaria a diferença entre não tentar, tentar e esbarrar, e poder fazer e não fazer. A etiqueta de 2 bits mantém essas diferenças mesmo quando o material é idêntico.</p>
+<h3><strong>2. Escrita bilateral não é participação bilateral</strong></h3>
+<p>Na constituição relacional, um vínculo entre A e B só é relação real quando</p>
+<div class="codewrap"><pre><code>R_AB = G_AB ∧ L_A ∧ L_B ∧ C_A ∧ C_B
+
+G_AB  geometria/contato admissível entre A e B
+L_A, L_B  cada lado está livre para vincular ou não
+C_A, C_B  cada lado consente/participa a partir do próprio estado</code></pre></div>
+<p>Dois registros iguais provam apenas <strong>consistência de escrita</strong>. Se um lado grava o campo do outro, o registro pode ficar coerente sem que o outro lado tenha participado. A participação bilateral exige que L e C sejam lidos do estado de cada lado, e que nenhum lado possa fixar sozinho o vínculo do outro. É a mesma distinção da custódia cruzada: cada lado guarda a manifestação do outro, mas nenhum escreve no lugar do outro.</p>
+<hr>
+
+<h2><strong>V. Identidade causal e contadores de alegações</strong></h2>
+<h3><strong>1. O par livre (índice, máscara)</strong></h3>
+<p>Uma operação de ativação/desativação idempotente pode receber separadamente um índice e uma máscara:</p>
+<div class="codewrap"><pre><code>set_claim_state(excl[256], active[n], claim[4], idx, new_state, n)</code></pre></div>
+<p>Idempotência, rejeição de overflow e repetição inofensiva continuam valendo mesmo se a máscara de C₂ chegar com o índice de C₁: todas as verificações passam, e os contadores errados mudam. A correção é fazer o núcleo localizar a máscara pela identidade preservada:</p>
+<div class="codewrap"><pre><code>kernel_set_claim_state(state_ctx, claim_id, expected_ver, new_state)
+  state_ctx    contém excl[256], active[n], claims[n], versions[n]
+  claim_id     0 ≤ claim_id &lt; n; a máscara vem de claims[claim_id]
+  expected_ver rejeita comando defasado (reuso de índice / retorno ABA)
+  new_state    estritamente 0 ou 1</code></pre></div>
+<p>O armazenamento é <strong>append-only</strong>: uma alegação alterada não sobrescreve a versão anterior; cria nova versão e mantém a antiga congelada para contrafactuais e auditoria.</p>
+<h3><strong>2. Pré-validação simétrica</strong></h3>
+<p>A invariante fundamental é c[x] = Σᵢ a[i] · 1[x ∈ Mᵢ].</p>
+<div class="codewrap"><pre><code>Ativação   0 → 1: active[id] = 0, new_state = 1, ∀x ∈ M_id: c[x] &lt; 255
+Desativação 1 → 0: active[id] = 1, new_state = 0, ∀x ∈ M_id: c[x] ≥ 1
+active[id] ∉ {0, 1}: rejeitar (não tratar "não zero" como verdadeiro)
+Qualquer falha: abortar antes da primeira escrita, sem mutação parcial.</code></pre></div>
+<h3><strong>3. Três tratamentos de capacidade</strong></h3>
+<div class="tblwrap"><table><thead><tr><th>Tratamento ao exceder</th><th>Efeito</th><th>Consequência posterior</th></tr></thead><tbody>
+<tr><td>Saturação (min(255, c + 1))</td><td>Perde a informação do excedente em silêncio</td><td>A desativação subtrai uma unidade que nunca entrou</td></tr>
+<tr><td>Volta modular (255 + 1 = 0)</td><td>Contador reinicia</td><td>Ressuscita alegações canceladas</td></tr>
+<tr><td><strong>Rejeição preventiva</strong></td><td>Operação recusada antes de escrever</td><td>Invariante preservada; erro explícito</td></tr>
+</tbody></table></div>
+<p>Se em vez de rejeitar for preciso representar contagens até N sem perda, são necessários ⌈log₂(N + 1)⌉ bits por contador; a rejeição preventiva mantém a largura fixa e transfere o excesso para um erro explícito.</p>
+<hr>
+
+<h2><strong>VI. Publicação interrompida (S14)</strong></h2>
+<h3><strong>1. Modelo</strong></h3>
+<p>Registro publicado: (X, Y, R_X, R_Y, t_X, t_Y), com t_X = t_Y, e rejeição quando t_X ≠ t_Y. Ordem de escrita estado-primeiro: <strong>[X, Y, R_X, R_Y, t_X, t_Y]</strong>. Transição de P₀ (gerado por ev₁) para P₁ (gerado por ev₂).</p>
+<div class="tblwrap"><table><thead><tr><th>Corte</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Antes da primeira escrita</td><td>Coincide com P₀; a tentativa se perde em silêncio sem registro externo</td></tr>
+<tr><td>Após [X]</td><td>Em passo material, B_X ≠ B_Y: detectado. Em NO_OP/NULL, idêntico a P₀</td></tr>
+<tr><td>Após [X, Y]</td><td>MAT_X(d₁) → MAT_X(d₂ ≠ d₁): d_X = d₁ ⊕ d₂ ≠ 0, d_Y = 0, etiqueta 11. <strong>Aceito</strong>, forjando salto único S₀ → S₂ que apaga S₁. Idem para Y</td></tr>
+<tr><td>Após [X, Y, R_X]</td><td>MAT_X → MAT_X (d₂ ≠ d₁): R_X não muda e R_Y ainda é antigo; estado intermediário aceito</td></tr>
+<tr><td>Após [X, Y, R_X, R_Y]</td><td>MAT → NULL ou NULL → MAT: detectado pela etiqueta. MAT → MAT: já coincide com P₁</td></tr>
+<tr><td>Após [X, Y, R_X, R_Y, t_X]</td><td>Se t_X mudou, t_X ≠ t_Y: detectado</td></tr>
+<tr><td>Só uma família [X, R_X, t_X]</td><td>Material: B_X ≠ B_Y. NULL_X → NULL_Y: detectado só por t_X ≠ t_Y</td></tr>
+</tbody></table></div>
+<h3><strong>2. Contagem em k = 8</strong></h3>
+<div class="tblwrap"><table><thead><tr><th>Testemunha / corte</th><th>Falsas aceitações</th><th>Fração</th></tr></thead><tbody>
+<tr><td>A, estado-primeiro, após [X, Y]</td><td><strong>129.540</strong> / 260.100</td><td>49,80%</td></tr>
+<tr><td>A, estado-primeiro, após [X, Y, R_X]</td><td><strong>64.770</strong> / 260.100</td><td>24,90%</td></tr>
+<tr><td>D/E, diferencial puro, após [X, Y]</td><td>260.100 / 260.100</td><td>100%</td></tr>
+<tr><td>A, k = 1, após [X, Y]</td><td>0</td><td>0%: d₁ = d₂ = 1 ⇒ d₁ ⊕ d₂ = 0, rejeitado</td></tr>
+</tbody></table></div>
+<p>260.100 = 510² pares de passos materiais não nulos. As 129.540 são 2 × 255 × 254: dois iniciadores, 255 valores de d₁ e 254 de d₂ ≠ d₁. As 64.770 são a metade correspondente a MAT_X; na ordem [X, Y, R_Y, R_X, t_X, t_Y], a mesma contagem aparece para MAT_Y. B1 e B2 sofrem a mesma falsa aceitação que A. Enumeração direta confirma 129.540, 64.770 e 0 após [X, Y, R_X, R_Y].</p>
+<h3><strong>3. Preparação explícita e limite físico</strong></h3>
+<p>Com t_X e t_Y num único byte escrito bit a bit de forma não atômica, transições como 00 → 11 passando por 01, ou 01 → 10 passando por 00, podem ser aceitas com X e Y antigos. Separadas e atômicas por campo, a interrupção entre elas é capturada por t_X ≠ t_Y.</p>
+<p>Um código explícito <strong>STAGING</strong> (3 bits por lado), levantado antes de tocar X, Y ou R e retirado só no fim, faz qualquer corte intermediário mostrar preparação e ser rejeitado, fechando as 129.540 falsas aceitações sem contador global, identificador único ou hash. Ainda assim, a última escrita que limpa STAGING, e a consistência contra reversão total, dependem de atomicidade física fora do modelo algébrico. Execução serializada protege contra outras rotinas intercaladas, não contra queda de energia, sinal ou falha de hardware no meio das escritas.</p>
+<hr>
+
+<h2><strong>VII. Correções e limites estruturais</strong></h2>
+<h3><strong>1. S9 — dois passos em k = 1, δ = 1</strong></h3>
+<p>Há 32 × 2 × 2 = <strong>128</strong> trajetórias de dois passos. <strong>64</strong> são inversas (S₂ = S₀): (X,1)→(X,1) e (Y,1)→(Y,1). As outras <strong>64</strong> trocam de iniciador e terminam no estado oposto da órbita. O valor 128 contava as duas classes juntas.</p>
+<h3><strong>2. S12 — suporte alcançável com comprimento fixo m</strong></h3>
+<p>Em k = 1 com δ = 1, cada passo soma 1 a exatamente uma coordenada dinâmica, então Σ_X ⊕ Σ_Y ≡ m (mod 2). O suporte tem <strong>2 dos 4</strong> estados da órbita, com H = 1 bit e 2^(m−1) sequências por estado alcançável (m = 1 → 1, m = 2 → 2, m = 4 → 8, m = 8 → 128).</p>
+<p>Permitindo δ = 0 em k = 1: m = 1 alcança 3/4 estados (2, 1, 1), H = 1,5000; m = 2 alcança 4/4 (6, 4, 4, 2), H = 1,9056; m = 3 alcança 4/4 (20, 16, 16, 12), H = 1,9772 bit.</p>
+<div class="tblwrap"><table><thead><tr><th>m (k = 8, δ ≠ 0)</th><th>Sequências 510ᵐ</th><th>Alcançáveis / 65.536</th><th>(0,0)</th><th>(nz,0) e (0,nz)</th><th>(nz,nz)</th><th>H(S_m)</th><th>H(seq | S_m)</th></tr></thead><tbody>
+<tr><td>1</td><td>510</td><td>510</td><td>0</td><td>1</td><td>0</td><td>8,9944</td><td>0,0000</td></tr>
+<tr><td>2</td><td>260.100</td><td>65.536</td><td>510</td><td>254</td><td>2</td><td><strong>13,4924</strong></td><td>4,4963</td></tr>
+<tr><td>3</td><td>132.651.000</td><td>65.536</td><td>129.540</td><td>65.536</td><td>1.524</td><td>15,0359</td><td>11,9472</td></tr>
+<tr><td>4</td><td>67.652.010.000</td><td>65.536</td><td>33.423.360</td><td>17.164.304</td><td>905.264</td><td>15,6376</td><td>20,3398</td></tr>
+<tr><td>5</td><td>3,45 × 10¹³</td><td>65.536</td><td>8,75 × 10⁹</td><td>4,62 × 10⁹</td><td>4,94 × 10⁸</td><td>15,8697</td><td>29,1021</td></tr>
+</tbody></table></div>
+<p>Em k = 8 a paridade binária deixa de travar para m ≥ 2, mas a distribuição continua muito desigual. Em m = 2, todos os 65.536 estados são alcançáveis, e ainda assim H = 13,4924 bits contra log₂ 65.536 = 16: cardinalidade de suporte não substitui entropia.</p>
+<h3><strong>3. S6 — detecção de adulteração (A + etiqueta)</strong></h3>
+<div class="tblwrap"><table><thead><tr><th>Adulteração</th><th>k = 1</th><th>k = 8</th></tr></thead><tbody>
+<tr><td>Flip de 1 bit em X ou Y</td><td>160/160</td><td>todos detectados (quebram a constituição L ou B_X = B_Y)</td></tr>
+<tr><td>Flip de 1 bit em R_X ou R_Y</td><td>160/160 (artefato: 1 ⊕ 1 = 0 leva MAT a (0,0))</td><td>em média por posição de bit: 3 + 255 + 8/255 ≈ 258,03 de 513 (50,30%); escapam ≈ 254,97</td></tr>
+<tr><td>Flip de 1 bit na etiqueta</td><td>96/160 detectados, 64/160 escapam</td><td>—</td></tr>
+<tr><td>X ⊕ L(0,1,0), L(0,1,1), L(1,0,0), L(1,0,1)</td><td>160/160 (quebram B_X = B_Y)</td><td>513/513</td></tr>
+<tr><td>X ⊕ L(1,1,0), L(1,1,1)</td><td>160/160</td><td><strong>259/513</strong> detectados, 254/513 escapam</td></tr>
+<tr><td>L(0,0,1): alteração de e_X ou e_Y</td><td><strong>0/160</strong></td><td>0/513</td></tr>
+</tbody></table></div>
+<p class="note">Nota de contagem: a fonte registra 266/513 detectados e 247/513 escapados para flip em R_X/R_Y em k = 8, somando “3 + 255 + 8/255” como se 8/255 fosse 8. O 8/255 é a fração de MAT_Y detectada (os δ de um só bit, um por posição), e a soma correta é ≈ 258,03/513. Os demais números desta tabela foram reproduzidos por enumeração.</p>
+<h3><strong>4. S7 e S11 — indistinguíveis por dentro</strong></h3>
+<ul>
+<li><strong>S7:</strong> alterar (X₁, Y₁) por τ(δ) junto com (R_X, R_Y), de modo consistente, escapa de qualquer verificador puramente interno sem âncora externa; o mesmo vale para L(0,0,1).</li>
+<li><strong>S11:</strong> substituir o registro por um clone equivalente é indistinguível internamente.</li>
+<li><strong>Capacidade de um passo:</strong> a testemunha não preserva S₀ depois de dois passos (S9, S12).</li>
+<li><strong>Alternância de fase:</strong> um bit de fase sozinho não invalida autorizações antigas; isso só ocorre se cada operação trouxer a fase esperada e rejeitar defasagem, e mesmo assim há colisão após 2 ciclos.</li>
+</ul>
+<hr>
+<blockquote><p><em>"Uma testemunha de um passo reconstrói o passado de um turno, deduz quem o iniciou quando houve movimento e dá nome aos silêncios; ela não alcança dois passos, não vê os invariantes internos e não distingue uma reescrita consistente. O rigor está em declarar essa fronteira, não em atravessá-la."</em></p></blockquote>
+
+<hr id="spec-omega008">
+<h2><strong>VIII. Ω 008: Complementaridade das Pálpebras e Alternância Causal Sem Relógio</strong></h2>
+<p>Em continuidade direta à custódia bilateral das Partes I–VII e à testemunha do predecessor já presente em <strong>Fidelitas</strong> (Capítulo III, Parte VI), a proposta <strong>Ω 008</strong> investiga um mecanismo de alternância operacional entre dois indivíduos <strong>A</strong> e <strong>B</strong> sem relógio lógico, sem contador de rodadas e sem alternador central persistente. Em vez de dois atores sondarem continuamente quando devem agir, cada um encontra no estado do outro a condição necessária para operar.</p>
+
+<h3><strong>1. Invariante de complementaridade e troca funcional</strong></h3>
+<p>Cada lado possui dois estados binários: <strong>1 = aberto (receptivo)</strong> e <strong>0 = fechado (não receptivo)</strong>. A condição estável do par é:</p>
+<div class="codewrap"><pre><code>a + b = 1    (equivalentemente: a ⊕ b = 1)</code></pre></div>
+<p>Não existe intervalo temporal predeterminado (nem por milissegundos nem por contagem fixa de instruções): <strong>A</strong> permanece aberto enquanto sua operação útil não estiver concluída; ao concluir, fecha, e esse fechamento habilita <strong>B</strong>. Não se trata de fazê-los piscar em reação mecânica um ao outro (o que produziria apenas um oscilador), mas de vincular o fechamento à conclusão de trabalho efetivo — aproximando o par de <strong>circuitos assíncronos orientados por eventos</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Olho aberto (1 · receptivo)</th><th>Olho fechado (0 · não receptivo)</th></tr></thead>
+<tbody>
+<tr><td>Recebe informação</td><td>Consolida informação</td></tr>
+<tr><td>Investiga</td><td>Verifica</td></tr>
+<tr><td>Experimenta</td><td>Preserva</td></tr>
+<tr><td>Manifesta</td><td>Prepara</td></tr>
+</tbody>
+</table></div>
+<p>Quando trocam de estado, trocam também de função. Assim, nenhum indivíduo precisa desempenhar simultaneamente todas as funções nem conhecer de antemão a duração da operação do outro.</p>
+
+<h3><strong>2. Transição intermediária e testemunha do predecessor</strong></h3>
+<p>Se cada indivíduo só pode alterar o próprio estado, duas mudanças físicas independentes não são simultâneas. Logo, a passagem <code>(1, 0) → (0, 1)</code> atravessa necessariamente um estado intermediário:</p>
+<div class="codewrap"><pre><code>Caminho 1 (prioritário):  (1, 0) → (0, 0) → (0, 1)   [ambos fechados no intervalo]
+Caminho 2 (risco):        (1, 0) → (1, 1) → (0, 1)   [ambos abertos simultaneamente]</code></pre></div>
+<p>O caminho via <strong><code>(0, 0)</code></strong> é o escolhido para investigação prioritária porque impede que ambos os lados assumam autorização simultânea (o conflito de <code>(1, 1)</code>). A dificuldade imediata — com ambos fechados em <code>(0, 0)</code>, como determinar qual lado deve abrir — aponta diretamente para a <strong>testemunha do predecessor</strong> que <em>Fidelitas</em> já conserva: investigar se a condição anterior preservada permite determinar a próxima abertura sem criar um marcador externo de turno nem contador de rodadas.</p>
+
+<h3><strong>3. Economia de coordenação e aprendizagem cruzada (AUTONOMIA)</strong></h3>
+<p>Enquanto investigações anteriores buscavam vantagem cooperativa principalmente no ganho informacional, a complementaridade operacional introduz uma segunda via — <strong>economia de coordenação</strong>. Com sinalização direta pelo fechamento do parceiro, investiga-se a redução de:</p>
+<ul>
+<li><strong>Sondagens redundantes</strong> (perguntar continuamente se o outro concluiu);</li>
+<li><strong>Esperas ativas</strong> (consumo de ciclos aguardando sem trabalho útil);</li>
+<li><strong>Verificações repetidas</strong> da mesma condição;</li>
+<li><strong>Duplicação de trabalho</strong> entre os dois lados.</li>
+</ul>
+<p>Além disso, a alternância contínua abre uma hipótese mensurável de aprendizagem: testar se, após sucessivas trocas de estado, cada indivíduo aprende a desempenhar melhor <strong>ambas as funções</strong> (receber/investigar quando aberto e consolidar/verificar quando fechado).</p>
+
+<h3><strong>4. Regra fundamental do experimento proposto</strong></h3>
+<div class="omega-rule">
+  <div class="omega-eq"><code>Conclusão de A  ⇒  Habilitação de B</code><br><code>Conclusão de B  ⇒  Habilitação de A</code></div>
+  <p class="omega-note">Sem relógio lógico · sem contador de rodadas · sem alternador central persistente.</p>
+</div>
+<blockquote><p><em>"Não precisamos representar o tempo para estabelecer uma sucessão de acontecimentos. Podemos fazer com que cada acontecimento produza a condição necessária para o seguinte."</em></p></blockquote>
+
+<div class="status-callout" role="note" aria-label="Estado atual do experimento Ω 008">
+  <div class="status-head">Status honesto · Ω 008 (proposto, ainda não executado)</div>
+  <ul>
+    <li><strong>Ainda não executado em código:</strong> nenhum teste do mecanismo de pálpebras foi rodado até o momento.</li>
+    <li><strong>Fidelitas inalterado:</strong> o artefato auditado no Capítulo III (Parte VI) permanece intacto e sem modificações.</li>
+    <li><strong>Três demonstrações pendentes:</strong> (1) ausência de bloqueio permanente em <code>(0, 0)</code>; (2) ausência de abertura simultânea indevida em <code>(1, 1)</code>; e (3) ausência de ambiguidade durante a transição ao consultar a testemunha do predecessor.</li>
+    <li><strong>Esclarecimento sobre o clock físico:</strong> eliminar o relógio lógico <strong>não elimina o clock físico do processador</strong>; o que se retira é a dependência dele como referência lógica de coordenação entre os dois atores.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="wip-foot">
+  Quarta travessia de <em>Um Jardim para Dois</em> · página em construção.<br>
+  <a href="../jardim/index.html">← III · O Jardim que Fica</a> · <a href="../mielina/index.html">V · O Espaço Entre os Olhos →</a>
+</footer>
+</template>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<script>
+(() => {
+"use strict";
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const KEY = "custodia_wip_unlocked", PASS = "01234";
+const gate = $("#gate"), card = $("#gateCard"), form = $("#gateForm"), pw = $("#pw"), err = $("#gateErr"), lockBtn = $("#lockBtn");
+const tpl = $("#wipContent");
+let mounted = null;
+
+const chapters = [
+  ["s1","I","Da terra úmida ao vento salgado"],
+  ["s2","II","A membrana fina e o compasso preso"],
+  ["s3","III","Pegadas na areia sem assinatura"],
+  ["s4","IV","As testemunhas de sal e a fraqueza do espelho"],
+  ["s5","V","Duas mãos na comportinha da maré"],
+  ["s6","VI","Dois olhos, um pulmão: alternar sem apito"],
+  ["s7","VII","A pausa curta com os dois fechados"],
+  ["s8","VIII","Calar o grito no vento e aprender os dois lados"],
+  ["s9","IX","A concha trocada, a onda cortada e a câmara cheia"],
+  ["s10","X","A linha do horizonte"]
+];
+
+function setView(v){
+  const cols = $("#cols"); if (!cols) return;
+  cols.classList.toggle("only-story", v === "story");
+  cols.classList.toggle("only-spec", v === "spec");
+  $$(".viewbar button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  try { sessionStorage.setItem("custodia_wip_view", v); } catch {}
+}
+
+function mount(){
+  if (mounted) return;
+  mounted = tpl.content.cloneNode(true);
+  document.body.insertBefore(mounted, $("#dust"));
+  const heads = $$(".story h2");
+  heads.forEach((h, i) => { if (chapters[i]) h.id = chapters[i][0]; });
+  const toc = $("#toc");
+  const storyItems = chapters.map(c => '<li><a href="#'+c[0]+'"><b>'+c[1]+'</b><span style="grid-column:2;font-family:var(--serif);font-size:1.12rem;color:inherit">'+c[2]+'</span></a></li>').join("");
+  const specItem = '<li style="margin-top:.6rem"><a href="#spec-omega008" data-jump-spec="1"><b>VIII · Ω</b><span style="grid-column:2;font-family:var(--sans);font-size:.9rem;color:inherit">Especificação · Ω 008 (Pálpebras)</span></a></li>';
+  toc.innerHTML = storyItems + specItem;
+  $$(".viewbar button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  toc.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    if (a.dataset.jumpSpec) {
+      if ($("#cols").classList.contains("only-story")) setView("both");
+    } else {
+      if ($("#cols").classList.contains("only-spec")) setView("both");
+    }
+    closeDrawer();
+  });
+  let v = "both"; try { v = sessionStorage.getItem("custodia_wip_view") || "both"; } catch {}
+  setView(v);
+}
+function unmount(){
+  $$("#wipMain, .wip-foot").forEach(el => el.remove());
+  mounted = null;
+  $("#toc").innerHTML = '<li style="font-family:var(--sans);font-size:.85rem;color:var(--mute)">Desbloqueie a página para ver o índice.</li>';
+}
+function unlock(){
+  gate.hidden = true; lockBtn.hidden = false;
+  mount();
+  document.title = "O Fôlego do Horizonte — Em construção · Um Jardim para Dois";
+  scrollTo(0, 0);
+}
+function lock(){
+  try { sessionStorage.removeItem(KEY); } catch {}
+  unmount();
+  lockBtn.hidden = true; gate.hidden = false;
+  pw.value = ""; err.textContent = "";
+  closeDrawer(); scrollTo(0, 0);
+  setTimeout(() => pw.focus(), 50);
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (pw.value.trim() === PASS) {
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
+    err.textContent = "";
+    unlock();
+  } else {
+    err.textContent = "Senha incorreta.";
+    pw.value = "";
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    pw.focus();
+  }
+});
+lockBtn.addEventListener("click", lock);
+
+/* drawer */
+const drawer = $("#drawer"), scrim = $("#scrim"), menu = $("#menu");
+function openDrawer(){ drawer.classList.add("open"); scrim.classList.add("open"); menu.setAttribute("aria-expanded","true"); }
+function closeDrawer(){ drawer.classList.remove("open"); scrim.classList.remove("open"); menu.setAttribute("aria-expanded","false"); }
+menu.addEventListener("click", () => drawer.classList.contains("open") ? closeDrawer() : openDrawer());
+$("#closeDrawer").addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* warm light (duna de fim de tarde vs papel claro de sal) */
+const warmBtn = $("#warm");
+const setWarm = on => {
+  document.body.classList.toggle("warm", on);
+  warmBtn.setAttribute("aria-pressed", String(on));
+  warmBtn.textContent = on ? "Luz clara" : "Luz quente";
+  try{localStorage.setItem("agua-luz-v2", on ? "1" : "0"); localStorage.setItem("jardim-luz", on ? "1" : "0")}catch{}
+};
+setWarm((localStorage.getItem("agua-luz-v2") ?? localStorage.getItem("jardim-luz")) === "1");
+warmBtn.addEventListener("click", () => setWarm(!document.body.classList.contains("warm")));
+
+/* progress */
+const prog = $("#progress");
+addEventListener("scroll", () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = "scaleX("+(max>0?Math.min(1,y/max):0)+")";
+}, {passive:true});
+
+/* subtle floating dry salt & sand motes */
+const cvs = $("#dust"), ctx = cvs.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, pts = [];
+function init(){
+  W = cvs.width = innerWidth; H = cvs.height = innerHeight;
+  const n = Math.min(34, Math.max(14, Math.floor(W*H/48000)));
+  pts = Array.from({length:n}, () => ({
+    x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.3,
+    vx:(Math.random()-.5)*.12, vy:-.04-Math.random()*.12,
+    a:.08+Math.random()*.14,
+    hue:Math.random()<.55?"42,114,138":"163,83,59"
+  }));
+}
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  for (const p of pts){
+    p.x += p.vx; p.y += p.vy;
+    if (p.y < -5) { p.y = H+5; p.x = Math.random()*W; }
+    if (p.x < -5) p.x = W+5; if (p.x > W+5) p.x = -5;
+    ctx.beginPath(); ctx.fillStyle = "rgba("+p.hue+","+p.a+")"; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+addEventListener("resize", init); init(); frame();
+
+/* initial state */
+let unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch {}
+if (unlocked) unlock(); else { unmount(); setTimeout(() => pw.focus(), 80); }
+})();
+</script>
+</body>
+</html>

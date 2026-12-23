@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="manha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ressonância · O Universo Entre as Fitas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg-deep: #0B0E11;
+    --bg-mid: #11161A;
+    --panel-bg: rgba(22, 24, 26, 0.88);
+    --panel-border: rgba(255, 255, 255, 0.085);
+    --gold: #D6A954;
+    --gold-glow: rgba(214, 169, 84, 0.55);
+    --jade: #34A899;
+    --jade-glow: rgba(52, 168, 153, 0.58);
+    --violet: #8E84C9;
+    --violet-glow: rgba(142, 132, 201, 0.55);
+    --text: #ECEEF0;
+    --text-muted: #9AA3AB;
+    --text-dim: #6C7680;
+    --pill-active: #272B30;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+  html[data-sky="manha"] { --bg-deep: #0B0F15; --bg-mid: #121822; }
+  html[data-sky="tarde"] { --bg-deep: #110D12; --bg-mid: #1A1318; }
+  html[data-sky="noite"] { --bg-deep: #080A0D; --bg-mid: #0E1216; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg-deep); color: var(--text);
+    font-family: var(--font-sans); overflow-x: hidden; line-height: 1.45;
+  }
+  #cosmos-bg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .app-shell {
+    position: relative; z-index: 1; min-height: 100vh;
+    display: flex; flex-direction: column;
+    padding: 10px 16px 26px; max-width: 1180px; margin: 0 auto; gap: 12px;
+  }
+  body.full-universe .app-shell { max-width: 1380px; }
+  body.full-universe .quadro { display: none; }
+  body.full-universe .universe-stage { height: calc(100vh - 96px); min-height: 520px; }
+
+  /* Top bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding: 8px 14px;
+    background: rgba(16, 19, 22, 0.78); backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border); border-radius: 14px;
+  }
+  .back-link {
+    color: var(--text-muted); text-decoration: none; font-size: 0.84rem;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 9px; border-radius: 9px; transition: color 0.18s, background 0.18s;
+  }
+  .back-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand-title {
+    font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600;
+    letter-spacing: 0.02em; color: var(--text); margin: 0;
+  }
+  .brand-sub { font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.03em; }
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .seg-group {
+    display: inline-flex; background: rgba(255,255,255,0.045);
+    border: 1px solid var(--panel-border); border-radius: 10px; padding: 2.5px; gap: 2px;
+  }
+  .seg-btn {
+    appearance: none; border: 0; background: transparent; color: var(--text-muted);
+    font-size: 0.78rem; font-weight: 500; padding: 5px 10px; border-radius: 7px;
+    cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--pill-active); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .icon-btn {
+    appearance: none; border: 1px solid var(--panel-border);
+    background: rgba(255,255,255,0.04); color: var(--text-muted);
+    font-size: 0.78rem; font-weight: 500; padding: 5px 10px; border-radius: 9px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.16s ease; font-family: inherit;
+  }
+  .icon-btn:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+  .icon-btn.on {
+    border-color: rgba(52,168,153,0.55); color: #8FE4D8; background: rgba(52,168,153,0.14);
+  }
+  .icon-btn.violet-on {
+    border-color: rgba(142,132,201,0.6); color: #D4CEF5; background: rgba(142,132,201,0.16);
+  }
+
+  /* Hero 3D Atom-Planet-DNA Universe Stage */
+  .universe-stage {
+    position: relative; height: 320px; border-radius: 18px;
+    border: 1px solid var(--panel-border);
+    background: radial-gradient(ellipse at 32% 45%, rgba(214,169,84,0.07), transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(52,168,153,0.07), transparent 55%),
+                radial-gradient(ellipse at 55% 22%, rgba(142,132,201,0.08), transparent 50%),
+                rgba(18, 20, 23, 0.88);
+    overflow: hidden; box-shadow: 0 16px 46px rgba(0,0,0,0.48);
+    transition: height 0.25s ease, border-color 0.3s ease;
+  }
+  .universe-stage.is-locked { border-color: rgba(214,169,84,0.42); }
+  #universe-canvas {
+    width: 100%; height: 100%; display: block; cursor: grab; touch-action: none;
+  }
+  #universe-canvas:active { cursor: grabbing; }
+
+  .uni-hud-top {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; flex-wrap: wrap; pointer-events: none;
+  }
+  .uni-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .uni-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 0.71rem;
+    letter-spacing: 0.03em; background: rgba(11,14,17,0.72);
+    border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted);
+    backdrop-filter: blur(6px);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .dot.gold { background: var(--gold); box-shadow: 0 0 8px var(--gold-glow); }
+  .dot.jade { background: var(--jade); box-shadow: 0 0 8px var(--jade-glow); }
+  .dot.violet { background: var(--violet); box-shadow: 0 0 8px var(--violet-glow); }
+
+  .uni-caption {
+    position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%);
+    font-size: 0.88rem; font-weight: 500; color: rgba(236,238,240,0.92);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85); pointer-events: none;
+    white-space: nowrap; text-align: center;
+  }
+  .uni-hud-bottom {
+    position: absolute; left: 10px; right: 10px; bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding: 6px 10px;
+    border-radius: 11px; background: rgba(12,14,17,0.74);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.075);
+  }
+  .uni-sliders { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mini-ctrl { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-muted); }
+  .mini-ctrl input[type="range"] { width: 78px; height: 8px; }
+  .uni-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    appearance: none; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04); color: var(--text-muted);
+    font-size: 0.71rem; padding: 4px 8px; border-radius: 7px;
+    cursor: pointer; font-family: inherit; transition: all 0.16s;
+  }
+  .mini-btn:hover { color: var(--text); background: rgba(255,255,255,0.09); }
+  .mini-btn.active { border-color: rgba(214,169,84,0.55); color: #F5DDA4; background: rgba(214,169,84,0.14); }
+
+  /* Main Quadro Panel */
+  .quadro {
+    background: var(--panel-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--panel-border); border-radius: 18px;
+    padding: 15px 18px 16px; box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column; gap: 12px;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .quadro.is-locked {
+    border-color: rgba(214,169,84,0.4);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.5), 0 0 32px rgba(52,168,153,0.12);
+  }
+
+  /* Jornada Mission Bar */
+  .jornada-bar {
+    display: flex; flex-direction: column; gap: 9px; padding: 11px 13px;
+    border-radius: 13px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.065);
+  }
+  .jornada-bar.hidden { display: none; }
+  .constellation-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .stars-track { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .star-node {
+    appearance: none; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03); color: var(--text-muted);
+    font-size: 0.73rem; padding: 4px 10px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.2s ease; font-family: inherit;
+  }
+  .star-node:hover { border-color: rgba(255,255,255,0.22); color: var(--text); }
+  .star-node.active { border-color: rgba(214,169,84,0.6); background: rgba(214,169,84,0.14); color: #F6DFA5; }
+  .star-node.done { border-color: rgba(52,168,153,0.55); background: rgba(52,168,153,0.14); color: #8FE4D8; }
+  .mission-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mission-text { flex: 1 1 340px; }
+  .mission-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--text); margin: 0 0 2px; }
+  .mission-clue { margin: 0; font-size: 0.83rem; color: var(--text-muted); }
+  .mission-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lock-meter {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.77rem;
+    color: var(--text-muted); padding: 5px 10px; border-radius: 9px;
+    background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.07);
+  }
+  .meter-bar { width: 64px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--jade), var(--violet)); transition: width 0.08s linear; }
+  .primary-btn {
+    appearance: none; border: 1px solid rgba(214,169,84,0.55);
+    background: linear-gradient(135deg, rgba(214,169,84,0.22), rgba(52,168,153,0.22));
+    color: var(--text); font-size: 0.81rem; font-weight: 600;
+    padding: 6px 13px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+  }
+  .primary-btn:hover:not(:disabled) { border-color: rgba(214,169,84,0.9); transform: translateY(-1px); }
+  .primary-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .primary-btn.ready {
+    border-color: var(--jade);
+    background: linear-gradient(135deg, rgba(52,168,153,0.35), rgba(214,169,84,0.3));
+    box-shadow: 0 0 18px rgba(52,168,153,0.28);
+  }
+  .ghost-btn {
+    appearance: none; border: 1px solid rgba(255,255,255,0.1); background: transparent;
+    color: var(--text-muted); font-size: 0.75rem; padding: 4px 9px; border-radius: 8px; cursor: pointer; font-family: inherit;
+  }
+  .ghost-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+  .lock-banner {
+    display: none; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; padding: 11px 15px; border-radius: 12px;
+    background: linear-gradient(90deg, rgba(214,169,84,0.15), rgba(52,168,153,0.15), rgba(142,132,201,0.14));
+    border: 1px solid rgba(214,169,84,0.45);
+  }
+  .lock-banner.show { display: flex; }
+  .lock-banner-text { font-size: 0.85rem; color: var(--text); }
+  .lock-banner-text strong { color: #F5DDA4; }
+
+  /* Quadro Top Controls */
+  .quadro-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ratio-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .ratio-pill {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--text-muted); font-size: 0.86rem; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+  }
+  .ratio-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .ratio-pill.active { background: var(--pill-active); color: #FFFFFF; border-color: rgba(255,255,255,0.12); }
+  .right-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Wave Oscilloscope */
+  .wave-wrap {
+    position: relative; width: 100%; height: 186px; border-radius: 12px;
+    background: rgba(10,12,14,0.46); border: 1px solid rgba(255,255,255,0.045); overflow: hidden;
+  }
+  #wave-canvas { width: 100%; height: 100%; display: block; }
+
+  /* Phase Circle(s) + Dials */
+  .interaction-grid {
+    display: grid; grid-template-columns: 175px 1fr 175px;
+    align-items: center; gap: 14px; padding: 2px 0;
+  }
+  .phase-stage { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .phase-canvas-wrap {
+    width: 100%; max-width: 440px; height: 184px; position: relative;
+    cursor: grab; touch-action: none;
+  }
+  .phase-canvas-wrap:active { cursor: grabbing; }
+  #phase-canvas { width: 100%; height: 100%; display: block; }
+  .phase-caption { font-size: 0.94rem; font-weight: 500; color: var(--text); text-align: center; margin: 0; }
+  .readout-badges { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+  .badge {
+    font-family: var(--font-mono); font-size: 0.76rem; padding: 4px 10px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.04); color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge.jade { border-color: rgba(52,168,153,0.35); color: #8DE5D9; }
+  .badge.gold { border-color: rgba(214,169,84,0.35); color: #F2D79B; }
+  .badge.exact { border-color: rgba(52,168,153,0.55); background: rgba(52,168,153,0.14); color: #9BF0E3; }
+  .badge.approx { border-color: rgba(217,138,95,0.45); background: rgba(217,138,95,0.12); color: #F2BE9E; }
+
+  .dial-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 11px 9px; border-radius: 14px; background: rgba(255,255,255,0.028);
+    border: 1px solid rgba(255,255,255,0.065); user-select: none;
+  }
+  .dial-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); text-align: center; }
+  .dial-knob { width: 106px; height: 106px; border-radius: 50%; position: relative; cursor: grab; touch-action: none; outline: none; }
+  .dial-knob:active { cursor: grabbing; }
+  .dial-knob:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+  .dial-knob svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .dial-value { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .dial-hint { font-size: 0.68rem; color: var(--text-dim); text-align: center; }
+
+  /* Sliders */
+  .sliders-stack { display: flex; flex-direction: column; gap: 9px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .slider-row { display: grid; grid-template-columns: 112px 1fr 62px; align-items: center; gap: 12px; }
+  .slider-label { font-size: 0.81rem; color: var(--text-muted); white-space: nowrap; }
+  .slider-val { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); text-align: right; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 13px;
+    border-radius: 999px; background: #23262A; outline: none; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 17px; height: 17px;
+    border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 6px rgba(0,0,0,0.55); cursor: grab;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 17px; height: 17px; border: 0; border-radius: 50%; background: #FFFFFF; cursor: grab;
+  }
+
+  .quadro-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); }
+  .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .kbd-hint { font-size: 0.71rem; color: var(--text-dim); }
+
+  /* Concept Drawer */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(5,7,10,0.72); backdrop-filter: blur(6px);
+    z-index: 40; display: none; align-items: center; justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: min(440px, 94vw); height: 100%; background: #14171A;
+    border-left: 1px solid var(--panel-border); padding: 20px 20px 30px;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 13px;
+    box-shadow: -12px 0 40px rgba(0,0,0,0.55);
+  }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 11px; }
+  .drawer h2 { margin: 0; font-family: var(--font-serif); font-size: 1.12rem; color: var(--text); }
+  .drawer h3 { margin: 6px 0 3px; font-size: 0.91rem; color: #F2D79B; }
+  .drawer p { margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; }
+  .drawer code { font-family: var(--font-mono); font-size: 0.8rem; color: #9BF0E3; background: rgba(255,255,255,0.05); padding: 1px 5px; border-radius: 5px; }
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 4px; }
+  .mini-table th, .mini-table td { border-bottom: 1px solid rgba(255,255,255,0.07); padding: 6px 8px; text-align: left; }
+  .mini-table th { color: var(--text-muted); font-weight: 500; }
+  .mini-table td { font-family: var(--font-mono); color: var(--text); }
+
+  @media (max-width: 860px) {
+    .interaction-grid { grid-template-columns: 1fr 1fr; }
+    .phase-stage { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 560px) {
+    .app-shell { padding: 8px 10px 22px; gap: 9px; }
+    .topbar { padding: 8px 10px; gap: 7px; }
+    .brand-title { font-size: 0.98rem; }
+    .brand-sub { display: none; }
+    .universe-stage { height: auto; display: flex; flex-direction: column; }
+    body.full-universe .universe-stage { height: auto; min-height: 0; }
+    #universe-canvas { height: 250px; }
+    body.full-universe #universe-canvas { height: 58vh; min-height: 320px; }
+    .uni-hud-top { position: static; padding: 8px 10px 0; order: -1; }
+    .uni-caption { position: static; transform: none; padding: 2px 10px 6px; font-size: 0.8rem; }
+    .uni-hud-bottom { position: static; margin: 0 8px 8px; }
+    .mini-ctrl input[type="range"] { width: 58px; }
+    .quadro { padding: 12px 12px 14px; border-radius: 15px; }
+    .wave-wrap { height: 162px; }
+    .phase-canvas-wrap { height: 168px; }
+    .dial-knob { width: 88px; height: 88px; }
+    .slider-row { grid-template-columns: 88px 1fr 54px; gap: 8px; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cosmos-bg" aria-hidden="true"></canvas>
+
+<div class="app-shell">
+  <header class="topbar">
+    <a class="back-link" href="/" aria-label="Voltar ao Jardim">← Voltar ao Jardim</a>
+    <div class="brand">
+      <h1 class="brand-title">Ressonância</h1>
+      <span class="brand-sub">O Universo Entre as Fitas</span>
+    </div>
+    <div class="top-actions">
+      <div class="seg-group" role="tablist" aria-label="Modo de uso">
+        <button id="mode-jornada" class="seg-btn active" role="tab" aria-selected="true">Jornada</button>
+        <button id="mode-lab" class="seg-btn" role="tab" aria-selected="false">Laboratório</button>
+      </div>
+      <button id="btn-full-uni" class="icon-btn" aria-pressed="false" title="Expandir o universo 3D em tela cheia">✦ Universo</button>
+      <button id="btn-sound" class="icon-btn" aria-pressed="false" title="Ativar som espacial opcional">
+        <span id="sound-icon">🔇</span><span>Som</span>
+      </button>
+      <button id="btn-concept" class="icon-btn" title="Entender a recorrência bilateral">Conceito</button>
+    </div>
+  </header>
+
+  <!-- Hero 3D Atom-Planet-DNA Universe (Moving Golden Center + Multi-Plane Orbits) -->
+  <section id="universe-stage" class="universe-stage" aria-label="Universo 3D de órbitas em múltiplos planos, alturas, cores e sons">
+    <canvas id="universe-canvas"></canvas>
+    <div class="uni-hud-top">
+      <div class="uni-tags">
+        <span class="uni-tag"><span class="dot gold"></span>Centro móvel (X)</span>
+        <span class="uni-tag"><span class="dot jade"></span>Fita / Órbita Y</span>
+        <span class="uni-tag"><span class="dot violet"></span>Plano harmônico Z</span>
+      </div>
+      <span id="uni-status-tag" class="uni-tag">Arraste o espaço para girar em 3D</span>
+    </div>
+    <div id="uni-caption" class="uni-caption">O centro também percorre uma trajetória.</div>
+    <div class="uni-hud-bottom">
+      <div class="uni-sliders">
+        <label class="mini-ctrl">Plano<input id="slider-tilt" type="range" min="0" max="85" step="1" value="42"></label>
+        <label class="mini-ctrl">Órbita do centro<input id="slider-center" type="range" min="0" max="100" step="1" value="65"></label>
+        <label class="mini-ctrl">Altura Z<input id="slider-height" type="range" min="0" max="100" step="1" value="72"></label>
+      </div>
+      <div class="uni-actions">
+        <button id="btn-palette" class="mini-btn">Cores: Clássica</button>
+        <button id="btn-dna-links" class="mini-btn active">Pontes DNA</button>
+        <button id="btn-autorotate" class="mini-btn active">Auto-giro</button>
+        <button id="btn-reset-cam" class="mini-btn" title="Centralizar câmera">Resetar 3D</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recurrence Quadro -->
+  <main id="quadro" class="quadro">
+    <section id="jornada-bar" class="jornada-bar" aria-label="Progresso da Jornada">
+      <div class="constellation-row">
+        <div id="stars-track" class="stars-track"></div>
+        <button id="btn-reset-progress" class="ghost-btn" title="Reiniciar jornada">Reiniciar</button>
+      </div>
+      <div class="mission-main">
+        <div class="mission-text">
+          <h2 id="mission-title" class="mission-title">Estrela I · Uníssono</h2>
+          <p id="mission-clue" class="mission-clue">Rode a razão até que os encontros fechem em (1, 1).</p>
+        </div>
+        <div class="mission-actions">
+          <div class="lock-meter" title="Proximidade da ressonância">
+            <span>Sintonização</span>
+            <div class="meter-bar"><div id="meter-fill" class="meter-fill"></div></div>
+          </div>
+          <button id="btn-lock" class="primary-btn" disabled>Travar ressonância</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="lock-banner" class="lock-banner" role="status" aria-live="polite">
+      <div id="lock-banner-text" class="lock-banner-text"></div>
+      <button id="btn-next-stage" class="primary-btn ready">Próxima estrela →</button>
+    </div>
+
+    <div class="quadro-controls">
+      <div id="ratio-pills" class="ratio-pills" aria-label="Razões de referência">
+        <button class="ratio-pill" data-key="1:1">1:1</button>
+        <button class="ratio-pill" data-key="2:1">2:1</button>
+        <button class="ratio-pill active" data-key="3:2">3:2</button>
+        <button class="ratio-pill" data-key="4:3">4:3</button>
+        <button class="ratio-pill" data-key="5:2">5:2</button>
+        <button class="ratio-pill" data-key="sqrt2">√2</button>
+      </div>
+      <div class="right-controls">
+        <div class="seg-group" aria-label="Direção da observação">
+          <button class="seg-btn" data-dir="xy">X → Y</button>
+          <button class="seg-btn" data-dir="yx">Y → X</button>
+          <button class="seg-btn active" data-dir="both">Ambos</button>
+        </div>
+        <div id="passages-group" class="seg-group" aria-label="Número de passagens">
+          <button class="seg-btn active" data-pass="12">12</button>
+          <button class="seg-btn" data-pass="24">24</button>
+          <button class="seg-btn" data-pass="36">36</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wave-wrap"><canvas id="wave-canvas"></canvas></div>
+
+    <div class="interaction-grid">
+      <div class="dial-card">
+        <div class="dial-title">Razão entre fitas</div>
+        <div id="dial-ratio" class="dial-knob" tabindex="0" role="slider" aria-label="Girar razão entre as fitas" aria-valuemin="0.5" aria-valuemax="3.2" aria-valuenow="1.5">
+          <svg viewBox="-60 -60 120 120">
+            <circle cx="0" cy="0" r="52" fill="rgba(12,15,18,0.85)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="44" fill="none" stroke="rgba(214,169,84,0.2)" stroke-width="1" stroke-dasharray="3 5"/>
+            <g id="dial-ratio-ticks"></g>
+            <g id="dial-ratio-pointer">
+              <line x1="0" y1="0" x2="0" y2="-40" stroke="#D6A954" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="0" cy="-42" r="5.5" fill="#D6A954" stroke="#0B0E11" stroke-width="1.5"/>
+            </g>
+            <circle cx="0" cy="0" r="7" fill="#1E2226" stroke="#D6A954" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div id="dial-ratio-val" class="dial-value">3:2 (1.500)</div>
+        <div class="dial-hint">Arraste, role ou ← →</div>
+      </div>
+
+      <div class="phase-stage">
+        <div id="phase-wrap" class="phase-canvas-wrap" title="Arraste no círculo para girar a fase inicial">
+          <canvas id="phase-canvas"></canvas>
+        </div>
+        <p id="phase-caption" class="phase-caption">Orientações encontradas durante 12 passagens</p>
+        <div class="readout-badges">
+          <span id="badge-xy" class="badge jade">X → Y: 2</span>
+          <span id="badge-yx" class="badge gold">Y → X: 3</span>
+          <span id="badge-status" class="badge exact">Recorrência fechada (2, 3)</span>
+        </div>
+      </div>
+
+      <div class="dial-card">
+        <div class="dial-title">Fase inicial φ</div>
+        <div id="dial-phase" class="dial-knob" tabindex="0" role="slider" aria-label="Girar fase inicial em graus" aria-valuemin="0" aria-valuemax="360" aria-valuenow="75">
+          <svg viewBox="-60 -60 120 120">
+            <circle cx="0" cy="0" r="52" fill="rgba(12,15,18,0.85)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="44" fill="none" stroke="rgba(52,168,153,0.22)" stroke-width="1" stroke-dasharray="3 5"/>
+            <g id="dial-phase-ticks"></g>
+            <g id="dial-phase-pointer">
+              <line x1="0" y1="0" x2="0" y2="-40" stroke="#34A899" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="0" cy="-42" r="5.5" fill="#34A899" stroke="#0B0E11" stroke-width="1.5"/>
+            </g>
+            <circle cx="0" cy="0" r="7" fill="#1E2226" stroke="#34A899" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div id="dial-phase-val" class="dial-value">75°</div>
+        <div class="dial-hint">Gira o anel sem mudar N</div>
+      </div>
+    </div>
+
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-label" for="slider-ratio">Razão f_y / f_x</label>
+        <input id="slider-ratio" type="range" min="0.50" max="3.20" step="0.001" value="1.500">
+        <span id="slider-ratio-val" class="slider-val">1.500</span>
+      </div>
+      <div class="slider-row">
+        <label class="slider-label" for="slider-phase">Fase inicial</label>
+        <input id="slider-phase" type="range" min="0" max="360" step="1" value="75">
+        <span id="slider-phase-val" class="slider-val">75°</span>
+      </div>
+    </div>
+
+    <div class="quadro-footer">
+      <div class="legend">
+        <span class="legend-item"><span class="dot gold"></span>Sinal de referência (Fita A)</span>
+        <span class="legend-item"><span class="dot jade"></span>Sinal encontrado (Fita B)</span>
+        <span class="legend-item"><span class="dot violet"></span>Plano acoplado (Z)</span>
+      </div>
+      <span class="kbd-hint">Teclado: ← / → ajusta razão · Shift + ← / → ajuste fino</span>
+    </div>
+  </main>
+</div>
+
+<div id="drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Recorrência Bilateral &amp; Centro Móvel</h2>
+      <button id="btn-close-drawer" class="icon-btn">Fechar ✕</button>
+    </div>
+    <p>Não precisamos de um relógio absoluto nem de perguntar quantas vezes cada sinal oscila por segundo. Um sinal serve de referência temporal para o outro — e o próprio centro também percorre uma trajetória.</p>
+    <h3>1. Encontros nas passagens ascendentes</h3>
+    <p>Sempre que a Fita A (<code>x(t) = sin(2π f_x t)</code>) atravessa o zero subindo, registramos a orientação da Fita B (<code>y(t) = sin(2π f_y t + φ)</code>): <code>y(t_n) = sin(2π n (f_y / f_x) + φ)</code>. A frequência absoluta desaparece; resta a razão. Mudar <code>φ</code> apenas gira os pontos no círculo sem alterar a contagem.</p>
+    <h3>2. A obstrução unilateral (3:2 vs 5:2)</h3>
+    <p>Olhando só <code>X → Y</code>, somar um inteiro à razão produz os mesmos ângulos no círculo. Assim, <code>3:2</code> e <code>5:2</code> geram ambos exatamente <strong>2</strong> orientações em <code>X → Y</code>.</p>
+    <h3>3. Complementaridade bilateral</h3>
+    <p>Fazendo a Fita B também observar a Fita A (<code>Y → X</code>), para qualquer razão irredutível <code>m / n</code> obtemos <code>(N_{x→y}, N_{y→x}) = (n, m)</code> sem nenhum contador externo de ciclos.</p>
+    <table class="mini-table">
+      <thead><tr><th>Relação</th><th>X → Y (n)</th><th>Y → X (m)</th></tr></thead>
+      <tbody>
+        <tr><td>1:1</td><td>1</td><td>1</td></tr>
+        <tr><td>2:1</td><td>1</td><td>2</td></tr>
+        <tr><td>3:2</td><td>2</td><td>3</td></tr>
+        <tr><td>4:3</td><td>3</td><td>4</td></tr>
+        <tr><td>5:2</td><td>2</td><td>5</td></tr>
+        <tr><td>√2</td><td>não fecha</td><td>não fecha</td></tr>
+      </tbody>
+    </table>
+    <h3>4. Planeta, átomo e fitas em todas as direções</h3>
+    <p>No espaço 3D acima, o núcleo dourado percorre sua própria órbita tracejada enquanto o corpo jade e o plano harmônico lavanda giram em inclinações e alturas diferentes. Quando a razão fecha em um par inteiro <code>(n, m)</code>, os laços se cristalizam em geometria recorrente e o som converge para um acorde limpo.</p>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+  try {
+    var savedSky = localStorage.getItem("jardim_sky_mode") || "manha";
+    if (savedSky === "manha" || savedSky === "tarde" || savedSky === "noite") {
+      document.documentElement.dataset.sky = savedSky;
+    }
+  } catch (e) {}
+
+  var TWO_PI = Math.PI * 2;
+  var RATIO_MIN = 0.50;
+  var RATIO_MAX = 3.20;
+  var STORAGE_KEY = "jardim_ressonancia_done_v1";
+
+  var PRESETS = [
+    { key: "1:1", label: "1:1", name: "Uníssono", r: 1, n: 1, m: 1 },
+    { key: "2:1", label: "2:1", name: "Oitava", r: 2, n: 1, m: 2 },
+    { key: "3:2", label: "3:2", name: "Quinta", r: 1.5, n: 2, m: 3 },
+    { key: "4:3", label: "4:3", name: "Quarta", r: 4 / 3, n: 3, m: 4 },
+    { key: "5:2", label: "5:2", name: "Complementaridade", r: 2.5, n: 2, m: 5 },
+    { key: "sqrt2", label: "√2", name: "Irracional", r: Math.SQRT2, n: null, m: null }
+  ];
+
+  var STAGES = [
+    {
+      id: 0, roman: "I", title: "Estrela I · Uníssono",
+      clue: "Rode a razão até que os encontros fechem em (1, 1): 1 orientação em X → Y e 1 em Y → X.",
+      target: 1.0, tol: 0.018, startRatio: 0.72, startPhase: 35,
+      exactLabel: "1:1 · Uníssono", pair: "(1, 1)", irrational: false,
+      reward: "As duas fitas respiram no mesmo pulso: cada passagem cai sempre no mesmo ponto."
+    },
+    {
+      id: 1, roman: "II", title: "Estrela II · Oitava",
+      clue: "Busque a primeira assimetria: (1, 2) — 1 orientação em X → Y e 2 em Y → X.",
+      target: 2.0, tol: 0.02, startRatio: 1.62, startPhase: 50,
+      exactLabel: "2:1 · Oitava", pair: "(1, 2)", irrational: false,
+      reward: "X → Y vê apenas 1 ponto, igual ao uníssono — é Y → X quem revela o dobro."
+    },
+    {
+      id: 2, roman: "III", title: "Estrela III · Quinta",
+      clue: "Encontre o equilíbrio do quadro de referência: (2, 3) — 2 pontos em X → Y e 3 em Y → X.",
+      target: 1.5, tol: 0.018, startRatio: 1.18, startPhase: 75,
+      exactLabel: "3:2 · Quinta", pair: "(2, 3)", irrational: false,
+      reward: "Duas orientações opostas em X → Y e um triângulo perfeito em Y → X."
+    },
+    {
+      id: 3, roman: "IV", title: "Estrela IV · Quarta",
+      clue: "Tecido mais denso: sintonize (3, 4) — 3 orientações em X → Y e 4 em Y → X.",
+      target: 4 / 3, tol: 0.015, startRatio: 1.78, startPhase: 40,
+      exactLabel: "4:3 · Quarta", pair: "(3, 4)", irrational: false,
+      reward: "Três pontos de um lado, quatro do outro: as órbitas 3D travam em malha fechada."
+    },
+    {
+      id: 4, roman: "V", title: "Estrela V · A Armadilha Bilateral",
+      clue: "X → Y mostra 2 pontos, igual à Quinta (3:2). Continue rodando até Y → X revelar 5 pontos: (2, 5).",
+      target: 2.5, tol: 0.02, startRatio: 1.5, startPhase: 75,
+      exactLabel: "5:2 · Complementaridade", pair: "(2, 5)", irrational: false,
+      reward: "A obstrução unilateral foi vencida sem contador de ciclos: cada sinal revelou o que o outro perdia."
+    },
+    {
+      id: 5, roman: "VI", title: "Estrela VI · O Eco Sem Fim",
+      clue: "Observe uma razão irracional (√2 ≈ 1,414) e gire a fase inicial: o círculo se enche sem nunca fechar.",
+      target: Math.SQRT2, tol: 0.025, startRatio: 1.41421356, startPhase: 75,
+      exactLabel: "√2 · Irracional", pair: "(∞, ∞)", irrational: true,
+      reward: "Jornada concluída! Quando a razão é irracional, as órbitas seguem abertas pelo universo."
+    }
+  ];
+
+  var state = {
+    mode: "jornada",
+    stageIdx: 0,
+    doneStages: new Set(),
+    ratio: 0.72,
+    phaseDeg: 35,
+    dir: "both",
+    passages: 12,
+    soundOn: false,
+    fullUniverse: false,
+    stageLocked: false,
+    holdTime: 0,
+    shockwave: 0,
+    time: 0,
+    // 3D universe parameters
+    camYaw: -0.58,
+    camPitch: 0.56,
+    camZoom: 1.0,
+    autoRotate: true,
+    planeTiltDeg: 42,
+    centerOrbitAmp: 0.65,
+    heightAmp: 0.72,
+    spectralColors: false,
+    showDnaLinks: true,
+    lastCrossX: 0,
+    lastCrossY: 0
+  };
+
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { JSON.parse(raw).forEach(function(id) { state.doneStages.add(id); }); }
+  } catch (e) {}
+
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.doneStages))); } catch (e) {}
+  }
+
+  var els = {
+    cosmosBg: document.getElementById("cosmos-bg"),
+    uniStage: document.getElementById("universe-stage"),
+    uniCanvas: document.getElementById("universe-canvas"),
+    uniCaption: document.getElementById("uni-caption"),
+    uniStatusTag: document.getElementById("uni-status-tag"),
+    wave: document.getElementById("wave-canvas"),
+    phase: document.getElementById("phase-canvas"),
+    phaseWrap: document.getElementById("phase-wrap"),
+    quadro: document.getElementById("quadro"),
+    modeJornada: document.getElementById("mode-jornada"),
+    modeLab: document.getElementById("mode-lab"),
+    btnFullUni: document.getElementById("btn-full-uni"),
+    btnSound: document.getElementById("btn-sound"),
+    soundIcon: document.getElementById("sound-icon"),
+    btnConcept: document.getElementById("btn-concept"),
+    drawerBackdrop: document.getElementById("drawer-backdrop"),
+    btnCloseDrawer: document.getElementById("btn-close-drawer"),
+    sliderTilt: document.getElementById("slider-tilt"),
+    sliderCenter: document.getElementById("slider-center"),
+    sliderHeight: document.getElementById("slider-height"),
+    btnPalette: document.getElementById("btn-palette"),
+    btnDnaLinks: document.getElementById("btn-dna-links"),
+    btnAutoRotate: document.getElementById("btn-autorotate"),
+    btnResetCam: document.getElementById("btn-reset-cam"),
+    jornadaBar: document.getElementById("jornada-bar"),
+    starsTrack: document.getElementById("stars-track"),
+    btnReset: document.getElementById("btn-reset-progress"),
+    missionTitle: document.getElementById("mission-title"),
+    missionClue: document.getElementById("mission-clue"),
+    meterFill: document.getElementById("meter-fill"),
+    btnLock: document.getElementById("btn-lock"),
+    lockBanner: document.getElementById("lock-banner"),
+    lockBannerText: document.getElementById("lock-banner-text"),
+    btnNextStage: document.getElementById("btn-next-stage"),
+    ratioPills: document.getElementById("ratio-pills"),
+    passagesGroup: document.getElementById("passages-group"),
+    dialRatio: document.getElementById("dial-ratio"),
+    dialRatioPointer: document.getElementById("dial-ratio-pointer"),
+    dialRatioVal: document.getElementById("dial-ratio-val"),
+    dialPhase: document.getElementById("dial-phase"),
+    dialPhasePointer: document.getElementById("dial-phase-pointer"),
+    dialPhaseVal: document.getElementById("dial-phase-val"),
+    sliderRatio: document.getElementById("slider-ratio"),
+    sliderRatioVal: document.getElementById("slider-ratio-val"),
+    sliderPhase: document.getElementById("slider-phase"),
+    sliderPhaseVal: document.getElementById("slider-phase-val"),
+    phaseCaption: document.getElementById("phase-caption"),
+    badgeXY: document.getElementById("badge-xy"),
+    badgeYX: document.getElementById("badge-yx"),
+    badgeStatus: document.getElementById("badge-status")
+  };
+
+  function buildTicks(groupId, count, color) {
+    var g = document.getElementById(groupId);
+    for (var i = 0; i < count; i++) {
+      var ang = (i / count) * TWO_PI;
+      var major = i % 6 === 0;
+      var r1 = major ? 47 : 49;
+      var r2 = 52;
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", (Math.sin(ang) * r1).toFixed(2));
+      line.setAttribute("y1", (-Math.cos(ang) * r1).toFixed(2));
+      line.setAttribute("x2", (Math.sin(ang) * r2).toFixed(2));
+      line.setAttribute("y2", (-Math.cos(ang) * r2).toFixed(2));
+      line.setAttribute("stroke", major ? color : "rgba(255,255,255,0.18)");
+      line.setAttribute("stroke-width", major ? "1.6" : "1");
+      g.appendChild(line);
+    }
+  }
+  buildTicks("dial-ratio-ticks", 36, "rgba(214,169,84,0.65)");
+  buildTicks("dial-phase-ticks", 36, "rgba(52,168,153,0.65)");
+
+  // --- Exact Mathematics ---
+  function normalizeAngle(a) { return ((a % TWO_PI) + TWO_PI) % TWO_PI; }
+
+  function computeAnglesXY(r, phiRad, passages) {
+    var out = [];
+    for (var n = 0; n < passages; n++) { out.push(normalizeAngle(TWO_PI * n * r + phiRad)); }
+    return out;
+  }
+
+  function computeAnglesYX(r, phiRad, passages) {
+    var out = [];
+    for (var m = 0; m < passages; m++) { out.push(normalizeAngle((TWO_PI * m - phiRad) / r)); }
+    return out;
+  }
+
+  function clusterAngles(angles, tolRad) {
+    var tol = tolRad || 0.065;
+    var clusters = [];
+    for (var i = 0; i < angles.length; i++) {
+      var a = angles[i];
+      var matched = null;
+      for (var j = 0; j < clusters.length; j++) {
+        var c = clusters[j];
+        var d = Math.abs(a - c.mean);
+        if (d > Math.PI) d = TWO_PI - d;
+        if (d <= tol) { matched = c; break; }
+      }
+      if (matched) {
+        matched.sinSum += Math.sin(a);
+        matched.cosSum += Math.cos(a);
+        matched.count++;
+        matched.mean = normalizeAngle(Math.atan2(matched.sinSum, matched.cosSum));
+      } else {
+        clusters.push({ sinSum: Math.sin(a), cosSum: Math.cos(a), count: 1, mean: a });
+      }
+    }
+    return clusters;
+  }
+
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+  function detectSimpleRational(r, tol) {
+    var eps = tol || 0.008;
+    var best = null;
+    for (var n = 1; n <= 7; n++) {
+      for (var m = 1; m <= 12; m++) {
+        if (gcd(m, n) !== 1) continue;
+        var val = m / n;
+        var err = Math.abs(r - val);
+        if (err <= eps && (!best || err < best.err)) {
+          best = { m: m, n: n, val: val, err: err, label: m + ":" + n };
+        }
+      }
+    }
+    return best;
+  }
+
+  function analyzeRecurrence(r, phaseDeg, passages) {
+    var phiRad = (phaseDeg * Math.PI) / 180;
+    var anglesXY = computeAnglesXY(r, phiRad, passages);
+    var anglesYX = computeAnglesYX(r, phiRad, passages);
+    var clustersXY = clusterAngles(anglesXY, 0.065);
+    var clustersYX = clusterAngles(anglesYX, 0.065);
+    var rational = detectSimpleRational(r, 0.008);
+    var isExact = Boolean(rational && clustersXY.length === rational.n && clustersYX.length === rational.m);
+    return {
+      phiRad: phiRad, anglesXY: anglesXY, anglesYX: anglesYX,
+      clustersXY: clustersXY, clustersYX: clustersYX,
+      nXY: clustersXY.length, nYX: clustersYX.length,
+      rational: rational, isExact: isExact
+    };
+  }
+
+  // --- Spatial Web Audio (3 voices + crossing pings) ---
+  var audioCtx = null, oscA = null, oscB = null, oscC = null;
+  var panA = null, panB = null, panC = null, gainMaster = null;
+
+  function ensureAudio() {
+    if (audioCtx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    gainMaster = audioCtx.createGain();
+    gainMaster.gain.value = 0.0001;
+    var filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 1250;
+    filter.connect(gainMaster).connect(audioCtx.destination);
+
+    function makeVoice(type, gainVal) {
+      var o = audioCtx.createOscillator();
+      o.type = type;
+      var g = audioCtx.createGain();
+      g.gain.value = gainVal;
+      var p = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+      if (p) { o.connect(g).connect(p).connect(filter); } else { o.connect(g).connect(filter); }
+      o.start();
+      return { o: o, p: p };
+    }
+    var vA = makeVoice("sine", 0.42); oscA = vA.o; panA = vA.p;
+    var vB = makeVoice("sine", 0.36); oscB = vB.o; panB = vB.p;
+    var vC = makeVoice("triangle", 0.16); oscC = vC.o; panC = vC.p;
+  }
+
+  function updateAudio(panXCenter, panXJade, panXViolet) {
+    if (!audioCtx || !gainMaster) return;
+    var now = audioCtx.currentTime;
+    var base = 196;
+    oscA.frequency.setTargetAtTime(base, now, 0.04);
+    oscB.frequency.setTargetAtTime(base * state.ratio, now, 0.04);
+    oscC.frequency.setTargetAtTime(base * (0.5 + 0.5 * state.ratio), now, 0.05);
+    if (panA && typeof panXCenter === "number") panA.pan.setTargetAtTime(Math.max(-0.7, Math.min(0.7, panXCenter)), now, 0.06);
+    if (panB && typeof panXJade === "number") panB.pan.setTargetAtTime(Math.max(-0.85, Math.min(0.85, panXJade)), now, 0.06);
+    if (panC && typeof panXViolet === "number") panC.pan.setTargetAtTime(Math.max(-0.85, Math.min(0.85, panXViolet)), now, 0.06);
+    gainMaster.gain.setTargetAtTime(state.soundOn ? 0.085 : 0.0001, now, 0.06);
+  }
+
+  function playCrossingPing(freq) {
+    if (!state.soundOn || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var o = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    o.type = "sine";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.028, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(now);
+    o.stop(now + 0.3);
+  }
+
+  function playLockChime() {
+    if (!state.soundOn || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var freqs = [196, 196 * state.ratio, 392, 392 * (0.5 + 0.5 * state.ratio)];
+    for (var i = 0; i < freqs.length; i++) {
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.value = freqs[i];
+      var t0 = now + i * 0.05;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.065, t0 + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t0);
+      o.stop(t0 + 0.95);
+    }
+  }
+
+  // --- State helpers ---
+  function clampRatio(v) { return Math.max(RATIO_MIN, Math.min(RATIO_MAX, v)); }
+
+  function setRatio(v, opts) {
+    var r = clampRatio(v);
+    if (state.mode === "lab" && opts && opts.magnetic) {
+      for (var i = 0; i < PRESETS.length; i++) {
+        if (Math.abs(r - PRESETS[i].r) < 0.012) { r = PRESETS[i].r; break; }
+      }
+    }
+    state.ratio = r;
+    syncUI();
+  }
+
+  function setPhase(deg) {
+    state.phaseDeg = ((Math.round(deg) % 360) + 360) % 360;
+    syncUI();
+  }
+
+  function getProximity() {
+    if (state.mode !== "jornada") {
+      var a = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+      return a.isExact ? 1 : 0.3;
+    }
+    var stage = STAGES[state.stageIdx];
+    var diff = Math.abs(state.ratio - stage.target);
+    if (stage.irrational) {
+      var an = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+      var open = an.nXY >= Math.min(9, state.passages - 2) && an.nYX >= Math.min(9, state.passages - 2);
+      return open ? Math.max(0.78, 1 - diff * 1.4) : Math.max(0, 1 - diff * 2.4);
+    }
+    if (diff <= stage.tol) return 1;
+    return Math.max(0, 1 - (diff - stage.tol) / 0.35);
+  }
+
+  function isWithinStageTarget() {
+    if (state.mode !== "jornada") return false;
+    var stage = STAGES[state.stageIdx];
+    if (stage.irrational) {
+      var an = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+      return an.nXY >= Math.min(9, state.passages - 2) && an.nYX >= Math.min(9, state.passages - 2);
+    }
+    return Math.abs(state.ratio - stage.target) <= stage.tol;
+  }
+
+  function lockCurrentStage() {
+    if (state.mode !== "jornada" || state.stageLocked) return;
+    var stage = STAGES[state.stageIdx];
+    state.stageLocked = true;
+    if (!stage.irrational) state.ratio = stage.target;
+    state.doneStages.add(stage.id);
+    state.shockwave = 1.0;
+    saveProgress();
+    playLockChime();
+    syncUI();
+  }
+
+  function loadStage(idx) {
+    state.stageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
+    var stage = STAGES[state.stageIdx];
+    state.ratio = stage.startRatio;
+    state.phaseDeg = stage.startPhase;
+    state.stageLocked = false;
+    state.holdTime = 0;
+    state.dir = "both";
+    state.passages = 12;
+    syncUI();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    if (mode === "lab") {
+      state.stageLocked = false;
+      state.ratio = 1.5;
+      state.phaseDeg = 75;
+      state.dir = "xy";
+      state.passages = 12;
+    } else {
+      loadStage(state.stageIdx);
+    }
+    syncUI();
+  }
+
+  function renderStars() {
+    els.starsTrack.innerHTML = "";
+    for (var i = 0; i < STAGES.length; i++) {
+      (function(idx) {
+        var st = STAGES[idx];
+        var btn = document.createElement("button");
+        btn.className = "star-node" + (idx === state.stageIdx ? " active" : "") + (state.doneStages.has(st.id) ? " done" : "");
+        var icon = state.doneStages.has(st.id) ? "★" : (idx === state.stageIdx ? "✦" : "☆");
+        btn.textContent = icon + " " + st.roman;
+        btn.title = st.title;
+        btn.addEventListener("click", function() { loadStage(idx); });
+        els.starsTrack.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function syncUI() {
+    var analysis = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+    var isJornada = state.mode === "jornada";
+    var stage = STAGES[state.stageIdx];
+
+    els.modeJornada.classList.toggle("active", isJornada);
+    els.modeJornada.setAttribute("aria-selected", String(isJornada));
+    els.modeLab.classList.toggle("active", !isJornada);
+    els.modeLab.setAttribute("aria-selected", String(!isJornada));
+    els.jornadaBar.classList.toggle("hidden", !isJornada);
+    els.ratioPills.style.display = isJornada ? "none" : "flex";
+    els.passagesGroup.style.display = isJornada ? "none" : "inline-flex";
+
+    document.querySelectorAll("[data-dir]").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.dir === state.dir);
+    });
+    document.querySelectorAll("[data-pass]").forEach(function(b) {
+      b.classList.toggle("active", Number(b.dataset.pass) === state.passages);
+    });
+    document.querySelectorAll(".ratio-pill").forEach(function(b) {
+      var p = PRESETS.find(function(x) { return x.key === b.dataset.key; });
+      b.classList.toggle("active", Boolean(p && Math.abs(state.ratio - p.r) < 0.005));
+    });
+
+    var ratioFrac = (state.ratio - RATIO_MIN) / (RATIO_MAX - RATIO_MIN);
+    var ratioDialDeg = -135 + ratioFrac * 270;
+    els.dialRatioPointer.setAttribute("transform", "rotate(" + ratioDialDeg.toFixed(1) + ")");
+    els.dialRatio.setAttribute("aria-valuenow", state.ratio.toFixed(3));
+    els.sliderRatio.value = state.ratio.toFixed(3);
+
+    var hideSpoiler = isJornada && !state.stageLocked && !stage.irrational;
+    if (hideSpoiler) {
+      els.dialRatioVal.textContent = "? : ?";
+      els.sliderRatioVal.textContent = "•••";
+    } else {
+      var nice = state.ratio.toFixed(3);
+      if (Math.abs(state.ratio - Math.SQRT2) < 0.004) nice = "√2 (1.414)";
+      else if (analysis.rational) nice = analysis.rational.label + " (" + state.ratio.toFixed(3) + ")";
+      els.dialRatioVal.textContent = nice;
+      els.sliderRatioVal.textContent = state.ratio.toFixed(3);
+    }
+
+    els.dialPhasePointer.setAttribute("transform", "rotate(" + state.phaseDeg + ")");
+    els.dialPhase.setAttribute("aria-valuenow", String(state.phaseDeg));
+    els.dialPhaseVal.textContent = state.phaseDeg + "°";
+    els.sliderPhase.value = String(state.phaseDeg);
+    els.sliderPhaseVal.textContent = state.phaseDeg + "°";
+
+    els.phaseCaption.textContent = "Orientações encontradas durante " + state.passages + " passagens";
+    var xyOpen = analysis.nXY >= state.passages - 1;
+    var yxOpen = analysis.nYX >= state.passages - 1;
+    els.badgeXY.textContent = "X → Y: " + (xyOpen ? analysis.nXY + "+" : analysis.nXY);
+    els.badgeYX.textContent = "Y → X: " + (yxOpen ? analysis.nYX + "+" : analysis.nYX);
+
+    if (analysis.isExact) {
+      els.badgeStatus.className = "badge exact";
+      els.badgeStatus.textContent = (hideSpoiler ? "Recorrência fechada (" : "Recorrência exata (") + analysis.nXY + ", " + analysis.nYX + ")";
+    } else if (xyOpen || yxOpen) {
+      els.badgeStatus.className = "badge approx";
+      els.badgeStatus.textContent = "Não fecha · Órbita aberta";
+    } else {
+      els.badgeStatus.className = "badge approx";
+      els.badgeStatus.textContent = "Aproximada / Instável";
+    }
+
+    var lockedVisual = isJornada ? state.stageLocked : analysis.isExact;
+    els.quadro.classList.toggle("is-locked", lockedVisual);
+    els.uniStage.classList.toggle("is-locked", lockedVisual);
+
+    if (lockedVisual) {
+      els.uniStatusTag.textContent = isJornada
+        ? "✦ Travado · " + stage.exactLabel + " " + stage.pair
+        : "✦ Órbita fechada · " + analysis.rational.label + " (" + analysis.nXY + ", " + analysis.nYX + ")";
+    } else {
+      els.uniStatusTag.textContent = "Arraste o espaço para girar em 3D";
+    }
+
+    if (isJornada) {
+      renderStars();
+      els.missionTitle.textContent = stage.title;
+      els.missionClue.textContent = stage.clue;
+      els.meterFill.style.width = Math.round(getProximity() * 100) + "%";
+      var ready = isWithinStageTarget() && !state.stageLocked;
+      els.btnLock.disabled = !ready;
+      els.btnLock.classList.toggle("ready", ready);
+      els.btnLock.textContent = stage.irrational ? "Confirmar observação" : "Travar ressonância";
+      els.lockBanner.classList.toggle("show", state.stageLocked);
+      if (state.stageLocked) {
+        els.lockBannerText.innerHTML = "<strong>" + stage.exactLabel + " " + stage.pair + "</strong> — " + stage.reward;
+        els.btnNextStage.textContent = (state.stageIdx === STAGES.length - 1) ? "Abrir Laboratório Livre →" : "Próxima estrela →";
+      }
+    } else {
+      els.lockBanner.classList.remove("show");
+    }
+
+    updateAudio();
+    drawWaves(analysis);
+    drawPhase(analysis);
+  }
+
+  // --- HiDPI Canvas helper ---
+  function setupHiDPI(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.floor(rect.width));
+    var h = Math.max(1, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  // --- 3D Projection & Multi-Plane Moving-Center Universe ---
+  function project3D(x, y, z, w, h) {
+    var cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+    var cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+    // Rotate around Y (yaw)
+    var x1 = x * cy - z * sy;
+    var z1 = x * sy + z * cy;
+    // Rotate around X (pitch)
+    var y2 = y * cp - z1 * sp;
+    var z2 = y * sp + z1 * cp;
+    var fov = Math.min(w, h) * 1.42 * state.camZoom;
+    var camDist = 6.2;
+    var persp = fov / (camDist + z2);
+    return { sx: w * 0.5 + x1 * persp, sy: h * 0.49 - y2 * persp, depth: z2, scale: persp };
+  }
+
+  // Compute moving golden center position at parameter u
+  function getCenterPos(u) {
+    var amp = state.centerOrbitAmp;
+    // Double-loop tilted elliptical center trajectory matching the reference diagram
+    var cx = Math.cos(u * 0.85) * 0.72 * amp + Math.sin(u * 1.7) * 0.18 * amp;
+    var cz = Math.sin(u * 0.85) * 0.58 * amp;
+    var cy = Math.sin(u * 1.7) * 0.16 * amp * state.heightAmp;
+    return { x: cx, y: cy, z: cz };
+  }
+
+  // Compute Jade body (Fita Y) relative to moving center
+  function getJadePos(u, phiRad) {
+    var c = getCenterPos(u);
+    var ang = u * state.ratio + phiRad;
+    var R = 1.26;
+    var tilt = (state.planeTiltDeg * 0.55) * Math.PI / 180;
+    var lx = Math.cos(ang) * R;
+    var lz = Math.sin(ang) * R;
+    var ly = Math.sin(ang) * Math.sin(tilt) * R * 0.42 * state.heightAmp;
+    var lzRot = lz * Math.cos(tilt * 0.35);
+    return { x: c.x + lx, y: c.y + ly, z: c.z + lzRot };
+  }
+
+  // Compute Lavender-Violet harmonic body (Plane Z, distinct inclination & height)
+  function getVioletPos(u, phiRad) {
+    var c = getCenterPos(u);
+    var rZ = 0.5 + 0.5 * state.ratio;
+    var ang = u * rZ + phiRad * 0.5 + 1.15;
+    var Rx = 1.72;
+    var Rz = 1.48;
+    var tilt = (state.planeTiltDeg * 1.05 + 14) * Math.PI / 180;
+    var lx = Math.cos(ang) * Rx;
+    var lz0 = Math.sin(ang) * Rz;
+    var ly = Math.sin(ang + 0.55) * Math.sin(tilt) * 1.12 * state.heightAmp + 0.22 * state.heightAmp;
+    var lz = lz0 * Math.cos(tilt * 0.45);
+    return { x: c.x + lx, y: c.y + ly, z: c.z + lz };
+  }
+
+  function spectralStroke(baseHue, frac, yVal) {
+    if (!state.spectralColors) return null;
+    var h = ((baseHue + frac * 110 + yVal * 48) % 360 + 360) % 360;
+    return "hsl(" + h.toFixed(0) + ", 72%, 64%)";
+  }
+
+  function drawUniverse3D(t) {
+    var res = setupHiDPI(els.uniCanvas);
+    var ctx = res.ctx, w = res.w, h = res.h;
+    ctx.clearRect(0, 0, w, h);
+
+    var phiRad = (state.phaseDeg * Math.PI) / 180;
+    var analysis = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+    var locked = state.mode === "jornada" ? state.stageLocked : analysis.isExact;
+
+    // 1. Subtle 3D tilted perspective grid plane (like reference image 10)
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.085)";
+    ctx.lineWidth = 1;
+    var gridN = 3;
+    var step = 0.86;
+    var gridY = -0.58;
+    for (var i = -gridN; i <= gridN; i++) {
+      var pA = project3D(-gridN * step, gridY, i * step, w, h);
+      var pB = project3D(gridN * step, gridY, i * step, w, h);
+      ctx.beginPath(); ctx.moveTo(pA.sx, pA.sy); ctx.lineTo(pB.sx, pB.sy); ctx.stroke();
+      var pC = project3D(i * step, gridY, -gridN * step, w, h);
+      var pD = project3D(i * step, gridY, gridN * step, w, h);
+      ctx.beginPath(); ctx.moveTo(pC.sx, pC.sy); ctx.lineTo(pD.sx, pD.sy); ctx.stroke();
+    }
+    ctx.restore();
+
+    var uNow = t * 1.15;
+
+    // 2. Dashed golden trajectory of the moving center
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "rgba(214, 169, 84, 0.44)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    var cSteps = 140;
+    for (var ci = 0; ci <= cSteps; ci++) {
+      var cu = uNow - (ci / cSteps) * TWO_PI * 2.2;
+      var cp = getCenterPos(cu);
+      var pp = project3D(cp.x, cp.y, cp.z, w, h);
+      if (ci === 0) ctx.moveTo(pp.sx, pp.sy); else ctx.lineTo(pp.sx, pp.sy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Multi-loop sweeping trails for Jade (Y) and Violet (Z) + DNA harmonic rungs
+    var trailSpan = locked ? TWO_PI * 3.0 : TWO_PI * 2.6;
+    var trailPts = 210;
+    var jadeTrail = [];
+    var violetTrail = [];
+    for (var ti = 0; ti <= trailPts; ti++) {
+      var frac = ti / trailPts; // 0 = oldest, 1 = now
+      var u = uNow - (1 - frac) * trailSpan;
+      var jp = getJadePos(u, phiRad);
+      var vp = getVioletPos(u, phiRad);
+      jadeTrail.push({ p: project3D(jp.x, jp.y, jp.z, w, h), y: jp.y, frac: frac });
+      violetTrail.push({ p: project3D(vp.x, vp.y, vp.z, w, h), y: vp.y, frac: frac });
+    }
+
+    // Draw DNA harmonic bridges between Jade and Violet trails
+    if (state.showDnaLinks) {
+      for (var bi = 8; bi < trailPts; bi += 10) {
+        var jt = jadeTrail[bi];
+        var vt = violetTrail[bi];
+        var alpha = (0.08 + 0.28 * jt.frac) * (locked ? 1.45 : 0.9);
+        var g = ctx.createLinearGradient(jt.p.sx, jt.p.sy, vt.p.sx, vt.p.sy);
+        g.addColorStop(0, "rgba(52, 168, 153, " + Math.min(0.65, alpha).toFixed(3) + ")");
+        g.addColorStop(0.5, "rgba(214, 169, 84, " + Math.min(0.55, alpha * 0.85).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(142, 132, 201, " + Math.min(0.65, alpha).toFixed(3) + ")");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = locked ? 1.35 : 0.95;
+        ctx.beginPath();
+        ctx.moveTo(jt.p.sx, jt.p.sy);
+        ctx.lineTo(vt.p.sx, vt.p.sy);
+        ctx.stroke();
+      }
+    }
+
+    // Draw Violet sweeping trail
+    for (var vi = 1; vi < violetTrail.length; vi++) {
+      var prevV = violetTrail[vi - 1], currV = violetTrail[vi];
+      ctx.strokeStyle = state.spectralColors
+        ? spectralStroke(255, currV.frac, currV.y)
+        : "rgba(142, 132, 201, " + (0.18 + 0.72 * currV.frac).toFixed(3) + ")";
+      ctx.lineWidth = 1.4 + currV.frac * (locked ? 2.1 : 1.5);
+      ctx.beginPath();
+      ctx.moveTo(prevV.p.sx, prevV.p.sy);
+      ctx.lineTo(currV.p.sx, currV.p.sy);
+      ctx.stroke();
+    }
+
+    // Draw Jade sweeping trail
+    for (var ji = 1; ji < jadeTrail.length; ji++) {
+      var prevJ = jadeTrail[ji - 1], currJ = jadeTrail[ji];
+      ctx.strokeStyle = state.spectralColors
+        ? spectralStroke(168, currJ.frac, currJ.y)
+        : "rgba(52, 168, 153, " + (0.18 + 0.75 * currJ.frac).toFixed(3) + ")";
+      ctx.lineWidth = 1.4 + currJ.frac * (locked ? 2.1 : 1.5);
+      ctx.beginPath();
+      ctx.moveTo(prevJ.p.sx, prevJ.p.sy);
+      ctx.lineTo(currJ.p.sx, currJ.p.sy);
+      ctx.stroke();
+    }
+
+    // Current 3D body positions
+    var cNow = getCenterPos(uNow);
+    var jNow = getJadePos(uNow, phiRad);
+    var vNow = getVioletPos(uNow, phiRad);
+    var pC = project3D(cNow.x, cNow.y, cNow.z, w, h);
+    var pJ = project3D(jNow.x, jNow.y, jNow.z, w, h);
+    var pV = project3D(vNow.x, vNow.y, vNow.z, w, h);
+
+    // Subtle dashed tether from Violet body & Jade body back to moving Golden Center
+    ctx.save();
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "rgba(186, 180, 224, 0.34)";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(pV.sx, pV.sy); ctx.lineTo(pC.sx, pC.sy); ctx.stroke();
+    ctx.strokeStyle = "rgba(52, 168, 153, 0.25)";
+    ctx.beginPath(); ctx.moveTo(pJ.sx, pJ.sy); ctx.lineTo(pC.sx, pC.sy); ctx.stroke();
+    ctx.restore();
+
+    // Shockwave ring centered on moving golden sphere when locking
+    if (state.shockwave > 0.01) {
+      var sRad = (1 - state.shockwave) * Math.min(w, h) * 0.65;
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(214, 169, 84, " + (state.shockwave * 0.6).toFixed(3) + ")";
+      ctx.lineWidth = 2.4;
+      ctx.arc(pC.sx, pC.sy, sRad, 0, TWO_PI);
+      ctx.stroke();
+      state.shockwave *= 0.94;
+    }
+
+    // Depth-sort the 3 spheres so nearer body draws on top
+    var bodies = [
+      { name: "center", p: pC, r: 13.5, color: "#D6A954", halo: "rgba(214, 169, 84, 0.22)", haloR: 34 },
+      { name: "jade", p: pJ, r: 8.6, color: state.spectralColors ? spectralStroke(168, 1, jNow.y) : "#34A899", halo: "rgba(52, 168, 153, 0.28)", haloR: 18 },
+      { name: "violet", p: pV, r: 9.2, color: state.spectralColors ? spectralStroke(255, 1, vNow.y) : "#8E84C9", halo: "rgba(142, 132, 201, 0.28)", haloR: 19 }
+    ];
+    bodies.sort(function(a, b) { return b.p.depth - a.p.depth; });
+
+    for (var k = 0; k < bodies.length; k++) {
+      var b = bodies[k];
+      var depthFactor = Math.max(0.75, Math.min(1.25, 6.2 / (6.2 + b.p.depth)));
+      ctx.beginPath();
+      ctx.fillStyle = b.halo;
+      ctx.arc(b.p.sx, b.p.sy, b.haloR * depthFactor, 0, TWO_PI);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.fillStyle = b.color;
+      ctx.arc(b.p.sx, b.p.sy, b.r * depthFactor, 0, TWO_PI);
+      ctx.fill();
+    }
+
+    // Spatial audio panning & crossing pings
+    if (state.soundOn) {
+      updateAudio(cNow.x * 0.5, jNow.x * 0.5, vNow.x * 0.45);
+      var crossX = Math.floor(uNow / TWO_PI);
+      if (crossX !== state.lastCrossX) {
+        state.lastCrossX = crossX;
+        playCrossingPing(392 * state.ratio);
+      }
+    }
+  }
+
+  // --- Draw Twin Sine Oscilloscope ---
+  function drawWaves(analysis) {
+    var res = setupHiDPI(els.wave);
+    var ctx = res.ctx, w = res.w, h = res.h;
+    ctx.clearRect(0, 0, w, h);
+
+    var padX = Math.max(22, w * 0.045);
+    var plotW = w - padX * 2;
+    var topY = h * 0.28;
+    var botY = h * 0.72;
+    var amp = Math.min(34, h * 0.175);
+    var cycles = 6;
+    var r = state.ratio;
+    var phi = analysis.phiRad;
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, topY); ctx.lineTo(w - padX, topY);
+    ctx.moveTo(padX, botY); ctx.lineTo(w - padX, botY);
+    ctx.stroke();
+
+    if (state.dir === "xy" || state.dir === "both") {
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = state.dir === "xy" ? "rgba(255,255,255,0.22)" : "rgba(52,168,153,0.26)";
+      ctx.lineWidth = 1;
+      for (var n = 0; n <= cycles; n++) {
+        var xPos = padX + (n / cycles) * plotW;
+        ctx.beginPath(); ctx.moveTo(xPos, topY - amp - 10); ctx.lineTo(xPos, botY + amp + 10); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (state.dir === "yx" || state.dir === "both") {
+      ctx.save();
+      ctx.setLineDash([3, 5]);
+      ctx.strokeStyle = state.dir === "yx" ? "rgba(255,255,255,0.22)" : "rgba(214,169,84,0.24)";
+      ctx.lineWidth = 1;
+      var mMin = Math.ceil(phi / TWO_PI);
+      var mMax = Math.floor(cycles * r + phi / TWO_PI);
+      for (var m = mMin; m <= mMax; m++) {
+        var t = (m - phi / TWO_PI) / r;
+        if (t < -1e-6 || t > cycles + 1e-6) continue;
+        var xP = padX + (t / cycles) * plotW;
+        ctx.beginPath(); ctx.moveTo(xP, topY - amp - 8); ctx.lineTo(xP, botY + amp + 8); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    var steps = Math.max(240, Math.floor(plotW));
+    ctx.beginPath();
+    ctx.strokeStyle = "#D6A954";
+    ctx.lineWidth = 2.4;
+    for (var i = 0; i <= steps; i++) {
+      var u = i / steps;
+      var x = padX + u * plotW;
+      var y = topY - Math.sin(TWO_PI * u * cycles) * amp;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#34A899";
+    ctx.lineWidth = 2.4;
+    for (var j = 0; j <= steps; j++) {
+      var u2 = j / steps;
+      var x2 = padX + u2 * plotW;
+      var y2 = botY - Math.sin(TWO_PI * r * u2 * cycles + phi) * amp;
+      if (j === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+    }
+    ctx.stroke();
+
+    if (state.dir === "xy" || state.dir === "both") {
+      for (var n2 = 0; n2 <= cycles; n2++) {
+        var xp = padX + (n2 / cycles) * plotW;
+        var yp = botY - Math.sin(TWO_PI * r * n2 + phi) * amp;
+        ctx.beginPath(); ctx.fillStyle = "rgba(52,168,153,0.28)"; ctx.arc(xp, yp, 8.5, 0, TWO_PI); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = "#34A899"; ctx.arc(xp, yp, 4.8, 0, TWO_PI); ctx.fill();
+      }
+    }
+
+    if (state.dir === "yx" || state.dir === "both") {
+      var mMin2 = Math.ceil(phi / TWO_PI);
+      var mMax2 = Math.floor(cycles * r + phi / TWO_PI);
+      for (var m2 = mMin2; m2 <= mMax2; m2++) {
+        var tm = (m2 - phi / TWO_PI) / r;
+        if (tm < -1e-6 || tm > cycles + 1e-6) continue;
+        var xm = padX + (tm / cycles) * plotW;
+        var ym = topY - Math.sin(TWO_PI * tm) * amp;
+        ctx.beginPath(); ctx.fillStyle = "rgba(214,169,84,0.28)"; ctx.arc(xm, ym, 8, 0, TWO_PI); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = "#D6A954"; ctx.arc(xm, ym, 4.5, 0, TWO_PI); ctx.fill();
+      }
+    }
+  }
+
+  // --- Draw Phase Circle(s) ---
+  function drawSingleCircle(ctx, cx, cy, R, angles, clusters, color, label, isExact) {
+    if (isExact) {
+      var g = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 1.25);
+      g.addColorStop(0, "rgba(255,255,255,0)");
+      g.addColorStop(0.75, color + "20");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, TWO_PI); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,0.05)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy);
+    ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TWO_PI); ctx.stroke();
+
+    if (isExact && clusters.length >= 2 && clusters.length <= 7) {
+      var sorted = clusters.slice().sort(function(a, b) { return a.mean - b.mean; });
+      ctx.beginPath();
+      ctx.strokeStyle = color + "44";
+      ctx.lineWidth = 1.2;
+      for (var i = 0; i < sorted.length; i++) {
+        var px = cx + R * Math.cos(sorted[i].mean);
+        var py = cy - R * Math.sin(sorted[i].mean);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    for (var j = 0; j < angles.length; j++) {
+      var ax = cx + R * Math.cos(angles[j]);
+      var ay = cy - R * Math.sin(angles[j]);
+      ctx.beginPath(); ctx.fillStyle = color + "55"; ctx.arc(ax, ay, 4.0, 0, TWO_PI); ctx.fill();
+    }
+
+    for (var k = 0; k < clusters.length; k++) {
+      var kx = cx + R * Math.cos(clusters[k].mean);
+      var ky = cy - R * Math.sin(clusters[k].mean);
+      ctx.beginPath(); ctx.fillStyle = color + "36"; ctx.arc(kx, ky, 10.5, 0, TWO_PI); ctx.fill();
+      ctx.beginPath(); ctx.fillStyle = color; ctx.arc(kx, ky, 6.2, 0, TWO_PI); ctx.fill();
+    }
+
+    if (label) {
+      ctx.fillStyle = "rgba(236,238,240,0.74)";
+      ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(label, cx, cy + 4);
+    }
+  }
+
+  function drawPhase(analysis) {
+    var res = setupHiDPI(els.phase);
+    var ctx = res.ctx, w = res.w, h = res.h;
+    ctx.clearRect(0, 0, w, h);
+    if (state.dir === "both") {
+      var R = Math.min(h * 0.39, w * 0.19, 68);
+      drawSingleCircle(ctx, w * 0.27, h * 0.5, R, analysis.anglesXY, analysis.clustersXY, "#34A899", "X → Y (" + analysis.nXY + ")", analysis.isExact);
+      drawSingleCircle(ctx, w * 0.73, h * 0.5, R, analysis.anglesYX, analysis.clustersYX, "#D6A954", "Y → X (" + analysis.nYX + ")", analysis.isExact);
+    } else if (state.dir === "xy") {
+      var R1 = Math.min(h * 0.42, w * 0.34, 74);
+      drawSingleCircle(ctx, w * 0.5, h * 0.5, R1, analysis.anglesXY, analysis.clustersXY, "#34A899", "", analysis.isExact);
+    } else {
+      var R2 = Math.min(h * 0.42, w * 0.34, 74);
+      drawSingleCircle(ctx, w * 0.5, h * 0.5, R2, analysis.anglesYX, analysis.clustersYX, "#D6A954", "", analysis.isExact);
+    }
+  }
+
+  // --- Starfield Background ---
+  var stars = [];
+  for (var si = 0; si < 140; si++) {
+    stars.push({
+      x: ((si * 73.137) % 100) / 100,
+      y: ((si * 41.913) % 100) / 100,
+      r: 0.55 + ((si * 17) % 10) * 0.13,
+      phase: (si * 1.7) % TWO_PI,
+      speed: 0.4 + ((si * 13) % 10) * 0.08,
+      tint: si % 9 === 0 ? "#D6A954" : (si % 11 === 0 ? "#34A899" : (si % 13 === 0 ? "#8E84C9" : "#DCE4EC"))
+    });
+  }
+
+  function drawCosmosBg(t) {
+    var res = setupHiDPI(els.cosmosBg);
+    var ctx = res.ctx, w = res.w, h = res.h;
+    ctx.clearRect(0, 0, w, h);
+    var pxOff = state.camYaw * 18;
+    var pyOff = state.camPitch * 14;
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var sx = ((s.x * w + pxOff * s.r) % w + w) % w;
+      var sy = ((s.y * h + pyOff * s.r) % h + h) % h;
+      ctx.globalAlpha = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.fillStyle = s.tint;
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, TWO_PI); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // --- 3D Canvas Drag & Zoom ---
+  (function bind3DControls() {
+    var dragging = false, lx = 0, ly = 0;
+    els.uniCanvas.addEventListener("pointerdown", function(ev) {
+      dragging = true; lx = ev.clientX; ly = ev.clientY;
+      els.uniCanvas.setPointerCapture(ev.pointerId);
+      ev.preventDefault();
+    });
+    els.uniCanvas.addEventListener("pointermove", function(ev) {
+      if (!dragging) return;
+      var dx = ev.clientX - lx, dy = ev.clientY - ly;
+      lx = ev.clientX; ly = ev.clientY;
+      state.camYaw += dx * 0.0085;
+      state.camPitch = Math.max(-1.35, Math.min(1.35, state.camPitch + dy * 0.0075));
+    });
+    var stop = function() { dragging = false; };
+    els.uniCanvas.addEventListener("pointerup", stop);
+    els.uniCanvas.addEventListener("pointercancel", stop);
+    els.uniCanvas.addEventListener("wheel", function(ev) {
+      ev.preventDefault();
+      state.camZoom = Math.max(0.65, Math.min(1.55, state.camZoom + (ev.deltaY < 0 ? 0.06 : -0.06)));
+    }, { passive: false });
+  })();
+
+  // --- Rotary Dials & Phase Circle Drag ---
+  function bindRotaryDial(el, onDelta) {
+    var dragging = false, lastAngle = 0;
+    function getAngle(ev) {
+      var rect = el.getBoundingClientRect();
+      return Math.atan2(ev.clientY - (rect.top + rect.height / 2), ev.clientX - (rect.left + rect.width / 2));
+    }
+    el.addEventListener("pointerdown", function(ev) {
+      dragging = true; lastAngle = getAngle(ev);
+      el.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    el.addEventListener("pointermove", function(ev) {
+      if (!dragging) return;
+      var ang = getAngle(ev), d = ang - lastAngle;
+      if (d > Math.PI) d -= TWO_PI;
+      if (d < -Math.PI) d += TWO_PI;
+      lastAngle = ang;
+      onDelta(d, ev.shiftKey);
+    });
+    var end = function() { dragging = false; };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+    el.addEventListener("wheel", function(ev) {
+      ev.preventDefault();
+      onDelta((ev.deltaY < 0 ? 1 : -1) * 0.08, ev.shiftKey);
+    }, { passive: false });
+  }
+
+  bindRotaryDial(els.dialRatio, function(dRad, fine) {
+    setRatio(state.ratio + dRad * (fine ? 0.06 : 0.24), { magnetic: !fine });
+  });
+  bindRotaryDial(els.dialPhase, function(dRad, fine) {
+    setPhase(state.phaseDeg + (dRad * 180 / Math.PI) * (fine ? 0.3 : 1));
+  });
+  bindRotaryDial(els.phaseWrap, function(dRad) {
+    setPhase(state.phaseDeg - (dRad * 180 / Math.PI));
+  });
+
+  // --- UI Events ---
+  els.modeJornada.addEventListener("click", function() { setMode("jornada"); });
+  els.modeLab.addEventListener("click", function() { setMode("lab"); });
+
+  els.btnFullUni.addEventListener("click", function() {
+    state.fullUniverse = !state.fullUniverse;
+    document.body.classList.toggle("full-universe", state.fullUniverse);
+    els.btnFullUni.classList.toggle("violet-on", state.fullUniverse);
+    els.btnFullUni.setAttribute("aria-pressed", String(state.fullUniverse));
+    els.btnFullUni.textContent = state.fullUniverse ? "✦ Mostrar Quadro" : "✦ Universo";
+  });
+
+  els.btnSound.addEventListener("click", function() {
+    ensureAudio();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    state.soundOn = !state.soundOn;
+    els.btnSound.classList.toggle("on", state.soundOn);
+    els.btnSound.setAttribute("aria-pressed", String(state.soundOn));
+    els.soundIcon.textContent = state.soundOn ? "🔊" : "🔇";
+    updateAudio();
+  });
+
+  els.btnConcept.addEventListener("click", function() { els.drawerBackdrop.classList.add("open"); });
+  els.btnCloseDrawer.addEventListener("click", function() { els.drawerBackdrop.classList.remove("open"); });
+  els.drawerBackdrop.addEventListener("click", function(ev) {
+    if (ev.target === els.drawerBackdrop) els.drawerBackdrop.classList.remove("open");
+  });
+
+  els.sliderTilt.addEventListener("input", function(ev) { state.planeTiltDeg = Number(ev.target.value); });
+  els.sliderCenter.addEventListener("input", function(ev) { state.centerOrbitAmp = Number(ev.target.value) / 100; });
+  els.sliderHeight.addEventListener("input", function(ev) { state.heightAmp = Number(ev.target.value) / 100; });
+
+  els.btnPalette.addEventListener("click", function() {
+    state.spectralColors = !state.spectralColors;
+    els.btnPalette.classList.toggle("active", state.spectralColors);
+    els.btnPalette.textContent = state.spectralColors ? "Cores: Espectral" : "Cores: Clássica";
+  });
+  els.btnDnaLinks.addEventListener("click", function() {
+    state.showDnaLinks = !state.showDnaLinks;
+    els.btnDnaLinks.classList.toggle("active", state.showDnaLinks);
+  });
+  els.btnAutoRotate.addEventListener("click", function() {
+    state.autoRotate = !state.autoRotate;
+    els.btnAutoRotate.classList.toggle("active", state.autoRotate);
+  });
+  els.btnResetCam.addEventListener("click", function() {
+    state.camYaw = -0.58; state.camPitch = 0.56; state.camZoom = 1.0;
+  });
+
+  els.btnReset.addEventListener("click", function() {
+    state.doneStages.clear(); saveProgress(); loadStage(0);
+  });
+  els.btnLock.addEventListener("click", lockCurrentStage);
+  els.btnNextStage.addEventListener("click", function() {
+    if (state.stageIdx < STAGES.length - 1) loadStage(state.stageIdx + 1);
+    else setMode("lab");
+  });
+
+  document.querySelectorAll(".ratio-pill").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var p = PRESETS.find(function(x) { return x.key === btn.dataset.key; });
+      if (p) setRatio(p.r);
+    });
+  });
+  document.querySelectorAll("[data-dir]").forEach(function(btn) {
+    btn.addEventListener("click", function() { state.dir = btn.dataset.dir; syncUI(); });
+  });
+  document.querySelectorAll("[data-pass]").forEach(function(btn) {
+    btn.addEventListener("click", function() { state.passages = Number(btn.dataset.pass); syncUI(); });
+  });
+  els.sliderRatio.addEventListener("input", function(ev) {
+    setRatio(parseFloat(ev.target.value), { magnetic: state.mode === "lab" });
+  });
+  els.sliderPhase.addEventListener("input", function(ev) { setPhase(parseFloat(ev.target.value)); });
+
+  window.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape" && els.drawerBackdrop.classList.contains("open")) {
+      els.drawerBackdrop.classList.remove("open"); return;
+    }
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    if (ev.key === "ArrowRight") { ev.preventDefault(); setRatio(state.ratio + (ev.shiftKey ? 0.002 : 0.015)); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); setRatio(state.ratio - (ev.shiftKey ? 0.002 : 0.015)); }
+    else if (ev.key === "Enter" && state.mode === "jornada" && isWithinStageTarget() && !state.stageLocked) { lockCurrentStage(); }
+  });
+
+  window.addEventListener("resize", function() {
+    var an = analyzeRecurrence(state.ratio, state.phaseDeg, state.passages);
+    drawWaves(an); drawPhase(an);
+  });
+
+  window.__ressonancia = {
+    getState: function() {
+      return {
+        mode: state.mode, stageIdx: state.stageIdx, ratio: state.ratio,
+        phaseDeg: state.phaseDeg, dir: state.dir, passages: state.passages,
+        stageLocked: state.stageLocked, fullUniverse: state.fullUniverse
+      };
+    },
+    analyze: function(r, deg, p) {
+      var a = analyzeRecurrence(r, deg, p);
+      return { nXY: a.nXY, nYX: a.nYX, isExact: a.isExact };
+    },
+    setRatio: setRatio, setPhase: setPhase, setMode: setMode,
+    loadStage: loadStage, lockCurrentStage: lockCurrentStage
+  };
+
+  var lastTs = performance.now();
+  function frame(ts) {
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    state.time += dt;
+    if (state.autoRotate) state.camYaw += dt * 0.14;
+
+    if (state.mode === "jornada" && !state.stageLocked) {
+      var stage = STAGES[state.stageIdx];
+      if (!stage.irrational && isWithinStageTarget()) {
+        state.holdTime += dt;
+        if (state.holdTime >= 0.65) lockCurrentStage();
+      } else {
+        state.holdTime = 0;
+      }
+    }
+
+    drawCosmosBg(state.time);
+    drawUniverse3D(state.time);
+    requestAnimationFrame(frame);
+  }
+
+  loadStage(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

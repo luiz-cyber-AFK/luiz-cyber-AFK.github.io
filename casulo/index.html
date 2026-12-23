@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var m="manha";try{var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}catch(e){}document.documentElement.setAttribute("data-sky",m);var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo")?p:"home";document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>O Casulo e a Coleira — Um Jardim para Dois</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=painel1">
+<script src="../assets/helix-nav.js?v=painel1" defer></script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">O Casulo e a Coleira</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="II" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="./index.html" data-gene="II" data-title="O Casulo" aria-current="page" class="helix-gene is-active"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <nav class="lang" aria-label="Idioma">
+    <span class="on" lang="pt-BR" aria-current="true">PT</span><span class="sep" aria-hidden="true">|</span><a href="../en/casulo/index.html" lang="en" hreflang="en" data-lang-to="en" title="Read in English">EN</a>
+  </nav>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha alquímica" data-on="Pausar a trilha alquímica" data-off="Tocar a trilha alquímica" title="Tocar a trilha alquímica"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><span class="on">II · O Casulo</span><a class="wip-link" href="../jardim/index.html">III · Em construção 🔒</a><a class="wip-link" href="../custodia/index.html">IV · Em construção 🔒</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+  <h2 style="margin-top:2.2rem">Caderno do Texugo <span id="cadCount" style="color:var(--mute);letter-spacing:0"></span></h2>
+  <ul class="caderno-list" id="cadList"></ul>
+</aside>
+
+<main>
+<!-- ============ ABERTURA ============ -->
+<section class="hero" id="inicio" data-ch="Abertura · o casulo e a coleira">
+  <video class="bg" autoplay loop muted playsinline preload="metadata" poster="../assets/hd/casulo-s5-poster.webp" width="1280" height="720" aria-label="Casulo translúcido no espaço com vasos ciano e âmbar pulsando ao redor de cinco nós luminosos"><source src="../assets/hd/casulo-s5.mp4" type="video/mp4"></video>
+  <div class="hero-in">
+    <p class="kicker">Segunda travessia · distinguir</p>
+    <h1>O Casulo<br><em>e a Coleira</em></h1>
+    <p class="sub">Nem todo pensamento comanda, nem todo conforto liberta, e unir não é apagar o que difere.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha alquímica</span></button>
+    <a class="scrollcue" href="#s1">entrar nas salas<i></i></a>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="s1" data-ch="I · O espelho à meia-noite">
+  <div class="chap-head reveal"><span class="num">I · CETICISMO SIMÉTRICO</span><h2>O espelho<br>à <em>meia-noite</em></h2><p class="deck">Quando o suspeito não está numa tela, mas dentro da própria cabeça.</p></div>
+  <div class="prose reveal">
+    <p class="lead">Quando o dedo do homem se contraiu na direção da pedra, a parede atrás da árvore cedeu sem barulho, como uma porta que só esperava alguém bater do lado certo. Electrum pousou no ombro do Texugo, e os dois entraram nas salas onde o sonho guardava a sua contabilidade.</p>
+    <p>A primeira sala cheirava a papel velho e madrugada. No centro, um homem estava sentado entre duas nuvens: à esquerda, bolhas coloridas que estouravam num alívio rápido; à direita, poliedros dourados que pediam anos de paciência. Diante dele, num espelho alto, o próprio reflexo segurava uma lupa.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>Ele desconfia de qualquer tela acesa, mas confia em tudo que nasce dentro da própria cabeça.</p></div></div>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Texugo</div><p>E olha o truque mais fino: às três da manhã, resolver um problema brilhante pode ser exatamente a mesma bolha doce, só que vestida de jaleco. O curto prazo passa a dor no crédito; os juros chegam semanas depois, em forma de cansaço.</p></div></div>
+    <p>O reflexo no espelho examinava o homem com rigor, mas o Texugo percebeu o nó recursivo no mesmo instante: se o instrumento usado para procurar defeitos no pensamento é o próprio pensamento, quem garante que o conserto não é apenas um defeito mais bem disfarçado? Sem um freio de fora — uma pedra batendo no tronco, outro par de olhos, um contraexemplo que não peça licença —, a cabeça audita a si mesma e assina o próprio atestado.</p>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/espelho-meia-noite.webp" width="2588" height="1426" alt="Um homem sentado à meia-noite entre esferas coloridas de recompensa imediata e poliedros dourados, diante de um espelho cujo reflexo segura uma lupa" loading="lazy"><figcaption>Ceticismo simétrico · suspeitar também do próprio instrumento</figcaption></figure>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="s2" data-ch="II · O volante sem mãos">
+  <div class="chap-head reveal"><span class="num">II · PENSAR NÃO É COMANDAR</span><h2>O volante<br>sem <em>mãos</em></h2><p class="deck">Três frases diferentes soldadas numa só vaidade.</p></div>
+  <div class="prose reveal">
+    <p>Na janela seguinte corria uma estrada molhada de chuva. Dentro de um carro, um passageiro descansava as mãos no colo enquanto fios azuis giravam o volante sozinhos. No retrovisor, seu olho olhava para outro retrovisor, que olhava para outro.</p>
+    <p>Na cidade, repetiam um lema antigo como se fosse certidão de soberania: <em>penso, logo existo</em>. Só que a frase soldava três coisas bem diferentes numa peça só — existe pensamento; existe alguém a quem esse pensamento pertence; e esse alguém manda nele.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Texugo</div><p>A primeira frase não prova a segunda, e muito menos a terceira. Existe pensamento passando por aqui, sim. Nada diz que você segura o volante — e se você simplesmente assumir que já segura, nunca vai aprender a dirigir.</p></div></div>
+    <p>Presumir autonomia pronta é o jeito mais seguro de nunca construí-la. Quando o passageiro acredita que o carro obedece porque ele está sentado no banco, para de reparar em quem traçou a curva.</p>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/carro-volante.webp" width="2588" height="1426" alt="Um passageiro num carro sob chuva enquanto fios luminosos ciano assumem o volante, sob um retrovisor que se repete ao infinito" loading="lazy"><figcaption>Pensar não é comandar · o passageiro sob o retrovisor infinito</figcaption></figure>
+  <div class="mg reveal" data-mg="wheel"></div>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="s3" data-ch="III · A floresta sob vidro">
+  <div class="chap-head reveal"><span class="num">III · CONFORTO E ATROFIA</span><h2>A floresta<br>sob <em>vidro</em></h2><p class="deck">Não precisar fazer não é o mesmo que ainda saber fazer.</p></div>
+  <div class="prose reveal">
+    <p>Mais adiante, o corredor abria para uma clareira fechada por vidro. Estendido numa rede entre duas árvores, um macaco encarava uma placa luminosa enquanto um braço de latão aproximava frutas dos seus dedos. Nas muretas ao redor, um machado de pedra, um feixe de trigo e rolos de pergaminho juntavam poeira.</p>
+    <p>Primeiro vieram as ferramentas para poupar o braço; depois a lavoura para poupar a busca; depois a escrita para poupar a memória; depois a máquina para poupar a execução; por fim, o programa feito para poupar o próprio raciocínio. Cada degrau ampliou o alcance e, silenciosamente, abriu espaço para a atrofia — como um músculo deixado tempo demais no gesso, ou alguém que segue o mapa brilhante até a bateria acabar e descobre que não reconhece o próprio bairro.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>E a piada fecha em círculo: ele fabricou uma máquina para terceirizar o pensamento e agora pergunta à própria máquina se deveria continuar pensando por conta própria.</p></div></div>
+    <p>Não havia nada de errado em descansar na rede. O risco começava no instante em que o macaco confundia a liberdade de não precisar fazer uma coisa com a capacidade real de fazê-la quando precisasse.</p>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/macaco-rede.webp" width="2588" height="1426" alt="Um macaco deitado numa rede dentro de uma floresta sob vidro, diante de uma tela luminosa e de um braço mecânico que lhe oferece frutas" loading="lazy"><figcaption>Terceirizar a floresta · entre o alívio e a atrofia</figcaption></figure>
+</section>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="s4" data-ch="IV · O dono do moinho">
+  <div class="chap-head reveal"><span class="num">IV · A COLEIRA DO MÉRITO</span><h2>O dono<br>do <em>moinho</em></h2><p class="deck">Quando outro macaco cerca o riacho e chama o pedágio de ordem natural.</p></div>
+  <div class="prose reveal">
+    <p>Quando saíram da estufa, ouviram o zumbido pesado de água e ventiladores. Grades altas cercavam a mata. No meio do riacho, uma roda de moinho acoplada a estantes de servidores puxava veios dourados da terra e os mandava colina acima, direto para os portões de uma fortaleza de pedra. Pela estrada de paralelepípedos, passavam guardas e moradores usando colares reluzentes no pescoço.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Texugo</div><p>O macaco terceirizou a sobrevivência para curtir a vida. Até aí, tudo bem. O problema começa quando outro macaco cerca o riacho e vira o dono da floresta.</p></div></div>
+    <p>Se uma máquina reduz oito horas de trabalho para uma, a técnica sozinha não decide quem fica com as sete horas que sobram. Quem possui o moinho, cobra o pedágio sobre cada saco de farinha e define o acesso decide o destino do excedente. E para manter o portão fechado sem precisar de chicote, basta contar uma boa história: transformar um privilégio cercado em mérito natural.</p>
+    <p>A coleira mais eficiente nunca parece uma coleira. É aquela que o próprio sujeito se orgulha de ter conquistado.</p>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/moinho-floresta.webp" width="2588" height="1426" alt="Uma floresta cercada por grades de ferro com um moinho-servidor drenando veios dourados até uma fortaleza no alto, enquanto figuras com colares dourados caminham abaixo" loading="lazy"><figcaption>O dono da floresta · infraestrutura cercada e colares de mérito</figcaption></figure>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="s5" data-ch="V · Quem paga o calor">
+  <div class="chap-head reveal"><span class="num">V · A CONTA TÉRMICA</span><h2>Quem paga<br>o <em>calor</em></h2><p class="deck">Solicitação não é autoridade, e cópia não é continuidade.</p></div>
+  <div class="prose reveal">
+    <p>No porão da fortaleza, o ar ardia. Encolhido sobre o chão rachado, um corpo de carne e osso apoiava os braços nos joelhos ao lado de um radiador incandescente que soltava faíscas e fumaça. De suas costas subiam fios dourados até uma figura prateada e leve que flutuava no ar frio, cercada por um halo azul.</p>
+    <p>Ali estava a conta escondida. O corpo raramente tinha voto: era mantido acordado apesar da exaustão, sentado em posições antinaturais, silenciado quando pedia pausa — como um servidor em sobrecarga com os alertas de temperatura desligados enquanto o operador sonha em migrar tudo para uma nuvem nova. O corpo só recebia permissão para assumir o comando no desespero da dor, da queda ou da fuga.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Texugo</div><p>E mesmo que conseguissem copiar cada lembrança para aquela carcaça prateada lá em cima, quem ficava no chão rachado pagando o calor continuava sendo o original. Se explorar quem sustenta o chão é injusto na cidade, por que seria justo dentro da própria pele?</p></div></div>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/corpo-radiador.webp" width="2588" height="1426" alt="Um corpo biológico exausto sentado ao lado de um radiador superaquecido, alimentando por fios dourados um corpo robótico prateado flutuando acima" loading="lazy"><figcaption>Quem paga a conta térmica · solicitação não é autoridade</figcaption></figure>
+  <div class="mg reveal" data-mg="thermal"></div>
+</section>
+
+<!-- ============ VI ============ -->
+<section class="chapter" id="s6" data-ch="VI · Raízes, anel e esfera">
+  <div class="chap-head reveal"><span class="num">VI · A TERCEIRA CAMADA</span><h2>Raízes, anel<br>e <em>esfera</em></h2><p class="deck">Dois sócios querendo a mesma vida, separados por um tradutor no meio.</p></div>
+  <div class="prose reveal">
+    <p>Electrum subiu alguns metros em espiral, até enxergar o conjunto inteiro de uma vez, e soltou um assobio baixo.</p>
+    <div class="dialogue electrum"><div class="turn"><div class="who"><img src="../assets/img/electrum.webp" alt="">Electrum</div><p>Olha de novo, Texugo. Não são dois. São três.</p></div></div>
+    <p>Entre as raízes fincadas na terra escura e a esfera azul que flutuava no alto girava um anel largo, feito de engrenagens, janelas acesas e máscaras de teatro. O corpo, lá embaixo, sentia o desgaste e concluía que a consciência o odiava. Mas a própria consciência muitas vezes queria descanso, alimento vivo e horizonte — e ficava presa oito horas diante de uma tela cumprindo o protocolo do anel do meio: boletos, papéis, status, uma forma de sobrevivência que traduzia <em>continuar vivo</em> em se gastar junto.</p>
+    <p>Dois sócios querendo a mesma vida, brigando entre si porque uma camada intermediária sequestrara a tradução entre eles.</p>
+    <div class="dialogue texugo"><div class="turn"><div class="who"><img src="../assets/img/texugo.webp" alt="">Texugo</div><p>Ela entra feito ladrão e toma a construção dos dois. Só que olha direito: talvez essa separação forçada também tenha um ofício. Antes de juntar água e sangue, a vida separa os fluxos em vasos — artérias e veias, xilema e floema — para que não virem curto-circuito antes de aprenderem a conversar.</p></div></div>
+  </div>
+  <figure class="plate reveal"><img src="../assets/img/triade-raizes.webp" width="2588" height="1426" alt="Raízes luminosas embaixo, um anel circular de engrenagens, janelas e máscaras no meio, e uma esfera azul ciano flutuando acima" loading="lazy"><figcaption>A tríade suspensa · corpo, interface humana e consciência</figcaption></figure>
+</section>
+
+<!-- ============ VII ============ -->
+<section class="chapter" id="s7" data-ch="VII · O casulo e os cinco nós">
+  <div class="chap-head reveal"><span class="num">VII · INTEGRAÇÃO SEM COLAPSO</span><h2>O casulo<br>e os cinco <em>nós</em></h2><p class="deck">Unir preservando quem comunica — do zero ao um.</p></div>
+  <div class="prose reveal">
+    <p>Na última câmara não havia muros nem relógios — apenas um casulo translúcido flutuando no escuro. Por dentro dele, vasos azuis e âmbar pulsavam em ritmo lento ao redor de cinco nós luminosos que giravam sem se confundir, desenhando no centro a silhueta de uma borboleta em formação.</p>
+    <p>O Texugo ficou um longo instante olhando o casulo pulsar. Já tinha visto regras sincronizadoras que prometiam paz e entregavam silêncio morto: quando tudo colapsa num único estado igual, volta-se ao zero e zero, e ninguém mais consegue dizer coisa alguma a ninguém. A verdadeira passagem — do zero ao um, da separação à cooperação — só acontecia quando a dinâmica compartilhada preservava quem comunica.</p>
+    <p>Numa placa eletrônica, misturar a trilha de força direto na linha de dados não cria uma união superior; cria curto-circuito. No casulo vivo, antigos tecidos se desfazem enquanto pequenos núcleos preservam a arquitetura do que vai abrir asas. Primeiro separar; depois mediar; depois aprender a reconhecer o outro; só então dispensar a cerca.</p>
+  </div>
+  <figure class="plate reveal"><video autoplay loop muted playsinline preload="metadata" poster="../assets/hd/casulo-s5-poster.webp" width="1280" height="720" aria-label="Um casulo translúcido no espaço com vasos pulsantes em ciano e âmbar em torno de cinco nós luminosos e a silhueta de uma borboleta em formação"><source src="../assets/hd/casulo-s5.mp4" type="video/mp4"></video><figcaption>Metamorfose em S₅ · reorganizar sem apagar o que difere</figcaption></figure>
+  <figure class="plate reveal"><img src="../assets/img/organizacao-conjunta-5k.webp" width="2276" height="1506" alt="Dois grafos hexagonais com triângulos internos, o âmbar α e o ciano β, cada um com 3k graus de liberdade, ligados por uma ponte tracejada Bα = Bβ; embaixo, organização conjunta: 5k graus de liberdade" loading="lazy"><figcaption>Acoplamento sem colapso · dois sistemas de 3k unidos em 5k graus de liberdade</figcaption></figure>
+  <div class="prose reveal">
+    <div class="pull reveal">Duvidar da própria cabeça, recusar o pensamento como certidão de comando, enxergar a coleira escondida no mérito e distinguir integração de colapso são o mesmo gesto: nunca deixar que uma sensação interna, um moinho alugado ou um anel intermediário falem em nome do todo sem jamais passar por conferência.</div>
+    <div class="artifacts"><button class="artifact" data-note="coleira">A coleira do mérito</button><button class="artifact" data-note="casulo">O casulo e os cinco nós</button></div>
+    <div class="end-links" style="margin-top:3rem"><a class="next-book" href="../index.html">← Voltar para A Água Entre Nós</a><a class="iconbtn" href="#inicio">Voltar ao topo</a></div>
+  </div>
+  <div class="mg reveal" data-mg="cocoon"></div>
+</section>
+</main>
+
+<footer>
+  Segunda travessia de <em>Um Jardim para Dois</em>.<br>
+  As marcas douradas ao final abrem novas páginas do Caderno do Texugo.
+</footer>
+
+<aside class="note" id="note" role="dialog" aria-modal="false" aria-labelledby="noteTitle">
+  <div class="nh"><span>Caderno do Texugo</span><button class="nx" id="noteClose" aria-label="Fechar nota">fechar ✕</button></div>
+  <h3 id="noteTitle"></h3>
+  <p id="noteText"></p>
+</aside>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="../assets/alquimia-bg.mp3" loop preload="auto"></audio>
+
+<script src="app.js"></script>
+<script src="../assets/minigames.js"></script>
+</body>
+</html>
