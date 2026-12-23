@@ -160,6 +160,16 @@
       // Button nose & gentle smile
       '<ellipse cx="38.6" cy="48.8" rx="1.9" ry="1.3" fill="#222"/>' +
       '<path d="M37.4 50.6 Q38.6 51.6 39.8 50.6" fill="none" stroke="#3A3835" stroke-width="0.8" stroke-linecap="round"/>' +
+      // Sleepy eyelids, digging dirt puffs, warm night lantern & Zzz
+      '<ellipse class="mdw-tx-lid" cx="34.9" cy="44.8" rx="1.5" ry="1.35" fill="#232427"/>' +
+      '<ellipse class="mdw-tx-lid" cx="41.2" cy="44.8" rx="1.5" ry="1.35" fill="#232427"/>' +
+      '<g class="mdw-tx-dirt">' +
+        '<circle class="mdw-dirt-p mdw-dirt-1" cx="19" cy="55" r="1.4" fill="#8C6239"/>' +
+        '<circle class="mdw-dirt-p mdw-dirt-2" cx="25" cy="54" r="1.15" fill="#C49A6C"/>' +
+        '<circle class="mdw-dirt-p mdw-dirt-3" cx="35" cy="55" r="1.3" fill="#F2C14E"/>' +
+      '</g>' +
+      '<circle class="mdw-tx-lantern" cx="47.5" cy="53.5" r="2.1" fill="#FFD97D"/>' +
+      '<text class="mdw-tx-z" x="45.5" y="36" font-size="6.5">z</text>' +
       "</g>" +
 
       // --- CORUJA (Owl, perched calmly beside Texugo at x~67) ---
@@ -170,8 +180,8 @@
       // Owl rounded feathered body
       '<ellipse cx="67" cy="46.5" rx="8.8" ry="10" fill="#9A6F46"/>' +
       // Wing curves
-      '<path d="M58.4 44.5 Q57.2 50.5 61.5 54 Q62.5 48.5 61.2 43.8 Z" fill="#7B5533"/>' +
-      '<path d="M75.6 44.5 Q76.8 50.5 72.5 54 Q71.5 48.5 72.8 43.8 Z" fill="#7B5533"/>' +
+      '<path class="mdw-owl-wing-l" d="M58.4 44.5 Q57.2 50.5 61.5 54 Q62.5 48.5 61.2 43.8 Z" fill="#7B5533"/>' +
+      '<path class="mdw-owl-wing-r" d="M75.6 44.5 Q76.8 50.5 72.5 54 Q71.5 48.5 72.8 43.8 Z" fill="#7B5533"/>' +
       // Cream speckled belly
       '<ellipse cx="67" cy="49.5" rx="5.5" ry="6.2" fill="#EFE0C6"/>' +
       '<path d="M64.2 47.6 Q65.2 48.7 66.2 47.6 M67.8 47.6 Q68.8 48.7 69.8 47.6 M65.8 50.8 Q67 52 68.2 50.8" fill="none" stroke="#A87E56" stroke-width="0.9" stroke-linecap="round"/>' +
@@ -195,6 +205,7 @@
       '<path d="M65.8 42.2 L68.2 42.2 L67 44.6 Z" fill="#E39D25"/>' +
       // Tiny claws
       '<path d="M63.5 55.2 L63.5 56.8 M65 55.2 L65 56.8 M69 55.2 L69 56.8 M70.5 55.2 L70.5 56.8" stroke="#D89A34" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<text class="mdw-owl-z" x="75.5" y="34" font-size="6.5">z</text>' +
       "</g>" +
 
       '<g class="mdw-fg-grass">' +
@@ -484,9 +495,30 @@
     scene.insertAdjacentHTML("beforeend", skyExtraHtml() + skyCornerHtml());
   }
 
+  const SKY_AUTO_KEY = "jardim_sky_auto";
+  const SKY_PREV_KEY = "jardim_sky_prev";
+  const PAGE_PREV_KEY = "jardim_page_prev";
+  const PAGE_DEFAULT_SKY = {
+    home: "noite",
+    casulo: "tarde",
+    jardim: "manha",
+    custodia: "tarde",
+    mielina: "manha",
+    painel: "noite",
+    ressonancia: "noite"
+  };
+
   const SKY_LABELS = {
-    pt: { group: "Horário do céu", manha: "Manhã", tarde: "Tarde", noite: "Noite" },
-    en: { group: "Time of day", manha: "Morning", tarde: "Afternoon", noite: "Night" }
+    pt: {
+      group: "Horário do céu", manha: "Manhã", tarde: "Tarde", noite: "Noite",
+      autoOn: "Auto", autoOff: "Fixo",
+      autoTitle: "Troca automática de céu por história (clique para alternar)"
+    },
+    en: {
+      group: "Time of day", manha: "Morning", tarde: "Afternoon", noite: "Night",
+      autoOn: "Auto", autoOff: "Fixed",
+      autoTitle: "Automatic sky mood per story (click to toggle)"
+    }
   };
 
   const SKY_ICONS = {
@@ -495,18 +527,58 @@
     tarde:
       '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.2 13.2a5.8 5.8 0 0 1 11.6 0Z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="10" y1="2.2" x2="10" y2="4.2"/><line x1="2.9" y1="6.3" x2="4.5" y2="7.5"/><line x1="17.1" y1="6.3" x2="15.5" y2="7.5"/><line x1="1.8" y1="13.2" x2="3.4" y2="13.2"/><line x1="16.6" y1="13.2" x2="18.2" y2="13.2"/><line x1="2.6" y1="16.8" x2="17.4" y2="16.8"/></g></svg>',
     noite:
-      '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.6 2.4a7.6 7.6 0 1 0 5 12.9A6.3 6.3 0 0 1 12.6 2.4Z" fill="currentColor"/><path d="M15.6 2.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor"/></svg>'
+      '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.6 2.4a7.6 7.6 0 1 0 5 12.9A6.3 6.3 0 0 1 12.6 2.4Z" fill="currentColor"/><path d="M15.6 2.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor"/></svg>',
+    auto:
+      '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 7.5A6 6 0 0 0 5.3 5.8M4.5 12.5a6 6 0 0 0 10.2 1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.8 4.4v3.4h-3.4M4.2 15.6v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
-  function applySky(mode, persist) {
+  function isSkyAuto() {
+    try { return localStorage.getItem(SKY_AUTO_KEY) !== "0"; } catch (e) { return true; }
+  }
+  function setSkyAuto(on) {
+    try { localStorage.setItem(SKY_AUTO_KEY, on ? "1" : "0"); } catch (e) {}
+    const lang = (document.documentElement.getAttribute("lang") || "pt").toLowerCase().indexOf("en") === 0 ? "en" : "pt";
+    const L = SKY_LABELS[lang];
+    const btns = document.querySelectorAll(".sky-switch [data-sky-auto]");
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      const lbl = btns[i].querySelector(".sky-opt-label");
+      if (lbl) lbl.textContent = on ? L.autoOn : L.autoOff;
+    }
+  }
+  function pageDefaultSky() {
+    const pg = document.documentElement.getAttribute("data-page") || "home";
+    return PAGE_DEFAULT_SKY[pg] || "noite";
+  }
+
+  let mascotTimer = 0;
+  function triggerMascotTransition(scene) {
+    const root = document.documentElement;
+    if (mascotTimer) { clearTimeout(mascotTimer); mascotTimer = 0; }
+    root.removeAttribute("data-mascot-scene");
+    // Force reflow so re-triggering the same animation restarts cleanly
+    void root.offsetWidth;
+    root.setAttribute("data-mascot-scene", scene);
+    mascotTimer = setTimeout(function () {
+      root.removeAttribute("data-mascot-scene");
+      mascotTimer = 0;
+    }, 2350);
+  }
+
+  function applySky(mode, persist, animate) {
     if (SKY_MODES.indexOf(mode) < 0) mode = "manha";
+    const prev = document.documentElement.getAttribute("data-sky");
     document.documentElement.setAttribute("data-sky", mode);
     if (persist) {
       try { localStorage.setItem(SKY_KEY, mode); } catch (e) {}
     }
+    try { sessionStorage.setItem(SKY_PREV_KEY, mode); } catch (e) {}
     const btns = document.querySelectorAll(".sky-switch [data-sky-set]");
     for (let i = 0; i < btns.length; i++) {
       btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-sky-set") === mode ? "true" : "false");
+    }
+    if (animate && prev !== mode) {
+      triggerMascotTransition("to-" + mode);
     }
   }
 
@@ -526,9 +598,35 @@
       b.setAttribute("aria-label", L[m]);
       b.setAttribute("title", L[m]);
       b.innerHTML = SKY_ICONS[m] + '<span class="sky-opt-label">' + L[m] + "</span>";
-      b.addEventListener("click", function () { applySky(m, true); });
+      b.addEventListener("click", function () {
+        setSkyAuto(false);
+        applySky(m, true, true);
+      });
       group.appendChild(b);
     });
+    // Compact Auto / Fixo toggle right beside Manhã / Tarde / Noite
+    const autoBtn = document.createElement("button");
+    autoBtn.type = "button";
+    autoBtn.className = "sky-opt sky-opt-auto";
+    autoBtn.setAttribute("data-sky-auto", "1");
+    autoBtn.setAttribute("aria-label", L.autoTitle);
+    autoBtn.setAttribute("title", L.autoTitle);
+    const autoInit = isSkyAuto();
+    autoBtn.setAttribute("aria-pressed", autoInit ? "true" : "false");
+    autoBtn.innerHTML = SKY_ICONS.auto + '<span class="sky-opt-label">' + (autoInit ? L.autoOn : L.autoOff) + "</span>";
+    autoBtn.addEventListener("click", function () {
+      const next = !isSkyAuto();
+      setSkyAuto(next);
+      if (next) {
+        const target = pageDefaultSky();
+        applySky(target, false, true);
+        if (document.documentElement.getAttribute("data-sky") === target && !document.documentElement.getAttribute("data-mascot-scene")) {
+          triggerMascotTransition("to-" + target);
+        }
+      }
+    });
+    group.appendChild(autoBtn);
+
     group.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       const btns = Array.prototype.slice.call(group.querySelectorAll("[data-sky-set]"));
@@ -537,18 +635,36 @@
       e.preventDefault();
       const n = (i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length;
       btns[n].focus();
-      applySky(btns[n].getAttribute("data-sky-set"), true);
+      setSkyAuto(false);
+      applySky(btns[n].getAttribute("data-sky-set"), true, true);
     });
     const nav = header.querySelector("nav.helix-nav");
     if (nav && nav.parentNode) nav.parentNode.insertBefore(group, nav.nextSibling);
     else header.appendChild(group);
-    applySky(currentSky(), false);
+    applySky(currentSky(), false, false);
   }
 
   window.addEventListener("storage", function (e) {
-    if (e.key === SKY_KEY) applySky(SKY_MODES.indexOf(e.newValue) >= 0 ? e.newValue : "manha", false);
+    if (e.key === SKY_KEY && !isSkyAuto()) applySky(SKY_MODES.indexOf(e.newValue) >= 0 ? e.newValue : "manha", false, false);
+    if (e.key === SKY_AUTO_KEY) setSkyAuto(e.newValue !== "0");
   });
 
+  function loadClippyCompanion() {
+    if (window.TexugoClippy || document.querySelector('script[data-texugo-clippy-loader]')) return;
+    const sc = document.querySelector('script[src*="helix-nav.js"]');
+    const base = sc ? sc.getAttribute("src").split("helix-nav.js")[0] : "/assets/";
+    if (!document.querySelector('link[href*="texugo-clippy.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = base + "texugo-clippy.css?v=s5guide2";
+      document.head.appendChild(link);
+    }
+    const s = document.createElement("script");
+    s.src = base + "texugo-clippy.js?v=s5guide2";
+    s.defer = true;
+    s.setAttribute("data-texugo-clippy-loader", "1");
+    document.head.appendChild(s);
+  }
 
   function markPage() {
     const root = document.documentElement;
@@ -621,12 +737,38 @@
       injectSkySwitch(headers[h]);
       injectPainelLink(headers[h]);
     }
-    // stored mode wins if the pre-paint script was missing
+    loadClippyCompanion();
+    // Auto-sky per story + Texugo & Coruja transition animation on story change
+    let prevSky = null, prevPage = null;
     try {
-      const stored = localStorage.getItem(SKY_KEY);
-      if (SKY_MODES.indexOf(stored) >= 0 && stored !== currentSky()) applySky(stored, false);
-      else applySky(currentSky(), false);
-    } catch (e) { applySky(currentSky(), false); }
+      prevSky = sessionStorage.getItem(SKY_PREV_KEY);
+      prevPage = sessionStorage.getItem(PAGE_PREV_KEY);
+    } catch (e) {}
+    const curPage = document.documentElement.getAttribute("data-page") || "home";
+    const autoOn = isSkyAuto();
+    let targetSky = pageDefaultSky();
+    if (!autoOn) {
+      try {
+        const stored = localStorage.getItem(SKY_KEY);
+        if (SKY_MODES.indexOf(stored) >= 0) targetSky = stored;
+      } catch (e) {}
+    }
+    setSkyAuto(autoOn);
+    if (prevPage && prevPage !== curPage && prevSky && SKY_MODES.indexOf(prevSky) >= 0 && prevSky !== targetSky) {
+      // Morph visibly from previous story's sky into this story's sky with mascot scene
+      applySky(prevSky, false, false);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          applySky(targetSky, false, true);
+        });
+      });
+    } else {
+      applySky(targetSky, false, false);
+      if (prevPage && prevPage !== curPage) {
+        triggerMascotTransition("story-hop");
+      }
+    }
+    try { sessionStorage.setItem(PAGE_PREV_KEY, curPage); } catch (e) {}
   }
 
   if (document.readyState === "loading") {

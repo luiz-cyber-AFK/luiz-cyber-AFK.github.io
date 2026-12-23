@@ -437,11 +437,14 @@ function initCocoon(el) {
     kicker: "Instrument III · The Five Nodes of the Cocoon",
     title: "The Five <em>Nodes</em> (S₅)",
     badgeIdle: "0 / 5 Balanced", badgeDone: "S₅ Integrated",
-    inst: "Tap or click any node to shift its resonance (it ripples its two neighbors). Unbalanced nodes repeat a sonar beep; as you near the right order, the pulse speeds up, the RGB aura warms, and the notes weave into music.",
+    inst: "Hover or tap any node to hear its cue before clicking. Warm beacon and bright rising chime mark the exact click that brings the five nodes closer to harmony.",
+    legend: "Warm / clear note: closer · Cyan / neutral: sideways · Indigo / low tap: farther · Hover or tap to hear each node",
     hint: "0 · cyan  |  0→1 · harmony  |  1 · amber",
     prox: "Thermal proximity",
     again: "Scramble again",
     soundOn: "Sound: On", soundOff: "Sound: Off",
+    guideOn: "Guide: On", guideOff: "Guide: Free",
+    summon: "Summon Badger",
     heatLabels: [
       "Full harmony · S₅ song",
       "Boiling · fast pulse",
@@ -454,11 +457,14 @@ function initCocoon(el) {
     kicker: "Instrumento III · Os Cinco Nós do Casulo",
     title: "Os Cinco <em>Nós</em> (S₅)",
     badgeIdle: "0 / 5 Em harmonia", badgeDone: "S₅ Integrado",
-    inst: "Toque ou clique em qualquer nó para ajustar sua ressonância (ele ondula nos dois vizinhos). Os nós apagados repetem o apito; conforme você chega perto da ordem certa, o pulso acelera, o gradiente RGB aquece e as notas formam música.",
+    inst: "Passe o mouse ou toque em cada nó para ouvir a pista antes de clicar. Brilho quente e nota clara ascendente mostram exatamente qual nó aproxima a combinação.",
+    legend: "Quente / nota clara: aproxima · Ciano / neutro: mantém · Índigo / grave: afasta · Passe o mouse para ouvir cada nó",
     hint: "0 · ciano  |  0→1 · harmonia  |  1 · âmbar",
     prox: "Proximidade térmica",
     again: "Embaralhar novamente",
     soundOn: "Som: Ativo", soundOff: "Som: Mudo",
+    guideOn: "Guia: Ativo", guideOff: "Guia: Livre",
+    summon: "Chamar Texugo",
     heatLabels: [
       "Harmonia plena · música S₅",
       "Fervendo · pulso rápido",
@@ -472,29 +478,47 @@ function initCocoon(el) {
   el.innerHTML =
     '<div class="mg-head"><div><span class="mg-kicker">' + T.kicker + '</span><h3 class="mg-title">' + T.title + '</h3></div><span class="mg-badge" data-role="badge">' + T.badgeIdle + '</span></div>' +
     '<p class="mg-inst">' + T.inst + '</p>' +
-    '<div class="mg-stage"><canvas aria-label="' + T.kicker + '"></canvas></div>' +
+    '<div class="mg-stage" data-role="stage"><canvas aria-label="' + T.kicker + '"></canvas></div>' +
     '<div class="mg-meter-wrap" style="margin-top:.85rem">' +
       '<div class="mg-meter-lbl"><span>' + T.prox + '</span><b data-role="heatlbl" style="transition:color .25s">—</b></div>' +
       '<div style="position:relative;height:9px;border-radius:999px;background:linear-gradient(90deg,#2d6bff 0%,#22d3ee 28%,#34d399 52%,#facc15 74%,#fb563a 92%,#f1d096 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">' +
         '<span data-role="heatdot" style="position:absolute;top:50%;left:10%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #05080c;box-shadow:0 0 12px rgba(255,255,255,.85);transition:left .28s cubic-bezier(.22,1,.36,1),box-shadow .25s"></span>' +
       '</div>' +
+      '<p style="margin:.45rem 0 0;font-family:var(--sans);font-size:.73rem;line-height:1.4;color:var(--mute)">' + T.legend + '</p>' +
     '</div>' +
     '<div class="mg-actions">' +
       '<span style="font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--mute);text-transform:uppercase">' + T.hint + '</span>' +
-      '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">' +
+      '<div style="display:flex;gap:.48rem;flex-wrap:wrap;align-items:center">' +
+        '<button type="button" class="mg-btn sec" data-role="guide" aria-pressed="true">' + T.guideOn + '</button>' +
         '<button type="button" class="mg-btn sec" data-role="sound" aria-pressed="true">' + T.soundOn + '</button>' +
         '<button type="button" class="mg-btn sec" data-role="reset">' + T.again + '</button>' +
       '</div>' +
     '</div>' +
-    '<div class="mg-unlock">' + T.whisper + '</div>';
+    '<div class="mg-unlock"><span>' + T.whisper + '</span> <button type="button" class="mg-btn sec" data-role="summon" style="margin-left:.6rem;padding:.26rem .68rem;font-size:.68rem;vertical-align:middle">' + T.summon + '</button></div>';
 
+  var stage = el.querySelector('[data-role="stage"]');
   var canvas = el.querySelector("canvas");
   var badge = el.querySelector('[data-role="badge"]');
   var heatLbl = el.querySelector('[data-role="heatlbl"]');
   var heatDot = el.querySelector('[data-role="heatdot"]');
+  var guideBtn = el.querySelector('[data-role="guide"]');
   var soundBtn = el.querySelector('[data-role="sound"]');
   var resetBtn = el.querySelector('[data-role="reset"]');
+  var summonBtn = el.querySelector('[data-role="summon"]');
   var sc = setupCanvas(canvas);
+
+  // Create 5 accessible transparent hit-target buttons synced to node coordinates
+  var nodeBtns = [];
+  for (var bi = 0; bi < 5; bi++) {
+    var nb = document.createElement("button");
+    nb.type = "button";
+    nb.className = "s5-node-hit";
+    nb.setAttribute("data-s5-node", String(bi));
+    nb.setAttribute("aria-label", (isEn ? "Node " : "Nó ") + (bi + 1));
+    nb.style.cssText = "position:absolute;width:48px;height:48px;border-radius:50%;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;cursor:pointer;z-index:3;touch-action:manipulation;";
+    stage.appendChild(nb);
+    nodeBtns.push(nb);
+  }
 
   // Exact BFS table over all 3^5 = 243 states for +1 mod 3 moves to [1,1,1,1,1]
   function encState(s) { return s[0] + s[1] * 3 + s[2] * 9 + s[3] * 27 + s[4] * 81; }
@@ -518,7 +542,6 @@ function initCocoon(el) {
   var scramblePool = [];
   for (var si = 0; si < 243; si++) { if (distTable[si] === 3 || distTable[si] === 4) scramblePool.push(si); }
 
-  // RGB thermal stops: cold blue -> cyan -> emerald -> amber -> hot coral
   var RGB_STOPS = [
     [0.00, 45, 107, 255],
     [0.28, 34, 211, 238],
@@ -530,10 +553,11 @@ function initCocoon(el) {
   function heatToRGB(h, t, isSolved) {
     if (isSolved) {
       var ph = (t || 0) * 0.9;
-      var r = Math.round(180 + 68 * Math.sin(ph));
-      var g = Math.round(192 + 52 * Math.sin(ph + 2.094));
-      var b = Math.round(196 + 52 * Math.sin(ph + 4.188));
-      return [r, g, b];
+      return [
+        Math.round(180 + 68 * Math.sin(ph)),
+        Math.round(192 + 52 * Math.sin(ph + 2.094)),
+        Math.round(196 + 52 * Math.sin(ph + 4.188))
+      ];
     }
     var x = Math.max(0, Math.min(1, h));
     for (var i = 0; i < RGB_STOPS.length - 1; i++) {
@@ -551,7 +575,14 @@ function initCocoon(el) {
   }
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
 
-  // Strictly monotonic heat & tempo from exact BFS distance d in {0..4} + balanced count ok
+  function nextAfterClick(s, idx) {
+    var ns = [s[0], s[1], s[2], s[3], s[4]];
+    ns[idx] = (ns[idx] + 1) % 3;
+    ns[(idx + 4) % 5] = (ns[(idx + 4) % 5] + 1) % 3;
+    ns[(idx + 1) % 5] = (ns[(idx + 1) % 5] + 1) % 3;
+    return ns;
+  }
+
   function evalState(s) {
     var d = distTable[encState(s)];
     if (d < 0) d = 4;
@@ -560,12 +591,27 @@ function initCocoon(el) {
     var base = d === 0 ? 1.0 : (d === 1 ? 0.76 : (d === 2 ? 0.50 : (d === 3 ? 0.26 : 0.04)));
     var heat = d === 0 ? 1.0 : Math.min(0.95, base + (ok / 5) * 0.10);
     var stepMs = d === 0 ? 420 : Math.max(175, Math.min(680, Math.round(700 - heat * 620)));
-    return { d: d, ok: ok, heat: heat, stepMs: stepMs };
+    var deltas = [0, 0, 0, 0, 0], best = [];
+    if (d > 0) {
+      for (var k = 0; k < 5; k++) {
+        var nd = distTable[encState(nextAfterClick(s, k))];
+        var del = nd - d;
+        deltas[k] = del;
+        if (del === -1) best.push(k);
+      }
+    }
+    return { d: d, ok: ok, heat: heat, stepMs: stepMs, deltas: deltas, best: best };
   }
 
   // Independent Web Audio synthesizer (D major 9th pentatonic)
   var SCALE = [293.66, 369.99, 440.00, 493.88, 659.25];
-  var soundOn = true, audioCtx = null, masterGain = null, lpFilter = null;
+  var PREVIEW_BEST = {
+    4: [587.33, 880.00],
+    3: [659.25, 987.77],
+    2: [739.99, 1108.73],
+    1: [880.00, 1174.66]
+  };
+  var soundOn = true, guideOn = true, audioCtx = null, masterGain = null, lpFilter = null;
   function ensureAudio() {
     if (!soundOn) return null;
     try {
@@ -575,10 +621,10 @@ function initCocoon(el) {
         audioCtx = new AC();
         lpFilter = audioCtx.createBiquadFilter();
         lpFilter.type = "lowpass";
-        lpFilter.frequency.value = 1800;
-        lpFilter.Q.value = 0.8;
+        lpFilter.frequency.value = 2200;
+        lpFilter.Q.value = 0.75;
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.20;
+        masterGain.gain.value = 0.21;
         lpFilter.connect(masterGain);
         masterGain.connect(audioCtx.destination);
       }
@@ -590,10 +636,7 @@ function initCocoon(el) {
   }
   function updateAudioFilter(heat) {
     if (!audioCtx || !lpFilter) return;
-    try {
-      var cutoff = 1100 + heat * 2400;
-      lpFilter.frequency.setTargetAtTime(cutoff, audioCtx.currentTime, 0.08);
-    } catch (e) {}
+    try { lpFilter.frequency.setTargetAtTime(1250 + heat * 2400, audioCtx.currentTime, 0.08); } catch (e) {}
   }
   function playTone(freq, type, dur, peakGain, detuneCents, delaySec) {
     if (!soundOn || !audioCtx || !lpFilter || audioCtx.state !== "running") return;
@@ -604,73 +647,98 @@ function initCocoon(el) {
     osc.frequency.setValueAtTime(freq, now);
     if (detuneCents) osc.detune.setValueAtTime(detuneCents, now);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(peakGain, now + 0.014);
+    g.gain.linearRampToValueAtTime(peakGain, now + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g);
     g.connect(lpFilter);
     osc.start(now);
     osc.stop(now + dur + 0.02);
   }
-  function playStepSound(nodeIdx, nodeState, st) {
+
+  // Hover / focus audio preview cue per node
+  function playPreviewCue(nodeIdx, delta, st) {
+    if (!soundOn || !guideOn || st.d === 0) return;
+    if (!ensureAudio()) return;
+    updateAudioFilter(st.heat);
+    if (delta === -1) {
+      var pair = PREVIEW_BEST[st.d] || PREVIEW_BEST[2];
+      playTone(pair[0], "sine", 0.16, 0.26, 0, 0);
+      playTone(pair[1], "sine", 0.22, 0.20, 0, 0.055);
+      if (st.d === 1) playTone(739.99, "triangle", 0.22, 0.10, 0, 0.025);
+    } else if (delta === 0) {
+      playTone(330.00, "sine", 0.09, 0.11, 0, 0);
+    } else {
+      playTone(110.00, "triangle", 0.11, 0.16, -22, 0);
+      playTone(98.00, "triangle", 0.13, 0.13, -24, 0.055);
+    }
+  }
+
+  // Sequencer step sound (melody on optimal nodes when Guide is ON)
+  function playStepSound(nodeIdx, nodeState, delta, st) {
     if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
     updateAudioFilter(st.heat);
     var freq = SCALE[nodeIdx];
-    var calmScale = st.d === 0 ? 0.58 : 1.0;
+    if (st.d === 0) {
+      var calm = 0.56;
+      playTone(freq, "sine", 0.52, 0.26 * calm, 0, 0);
+      playTone(freq * 1.5, "sine", 0.42, 0.06 * calm, 0, 0.015);
+      if (nodeIdx === 0) playTone(146.83, "sine", 0.58, 0.14 * calm, 0, 0);
+      return;
+    }
+    if (guideOn) {
+      if (delta === -1) {
+        var dur = 0.24 + st.heat * 0.22;
+        playTone(freq, "sine", dur, 0.30, 0, 0);
+        playTone(freq * 2, "triangle", dur * 0.7, 0.08 + st.heat * 0.06, 0, 0);
+        if (st.d <= 2) playTone(freq * 1.5, "sine", dur * 0.85, 0.09, 0, 0.016);
+      } else if (delta === 0) {
+        playTone(330.00, "sine", 0.07, 0.08, 0, 0);
+      } else {
+        playTone(110.00, "triangle", 0.08, 0.09, -18, 0);
+      }
+      return;
+    }
+    // Free mode (Guide OFF): classic unbalanced ping + balanced note
     if (nodeState !== 1) {
-      // Unbalanced ("apagado") repeating sonar/radar beep
       var mul = nodeState === 0 ? 0.84 : 1.14;
       var det = (nodeState === 0 ? -24 : 24) * (1 - st.heat * 0.75);
-      playTone(freq * mul, "triangle", 0.11, 0.24 * calmScale, det, 0);
-      playTone(freq * mul * 2, "sine", 0.06, 0.06 * calmScale, det, 0);
+      playTone(freq * mul, "triangle", 0.11, 0.22, det, 0);
     } else {
-      // Balanced musical melody note + evolving harmony as heat rises
-      var dur = st.d === 0 ? 0.52 : (0.24 + st.heat * 0.24);
-      playTone(freq, "sine", dur, 0.28 * calmScale, 0, 0);
-      if (st.heat > 0.25) {
-        playTone(freq * 2, "triangle", dur * 0.7, (0.04 + st.heat * 0.07) * calmScale, 0, 0);
-      }
-      if (st.heat >= 0.48) {
-        // Warm harmonic fifth/pad weave forming real music
-        playTone(freq * 1.5, "sine", dur * 0.85, 0.06 * st.heat * calmScale, 0, 0.015);
-      }
-      if (nodeIdx === 0 && st.heat >= 0.45) {
-        playTone(146.83, "sine", 0.55, 0.14 * st.heat * calmScale, 0, 0);
-      }
+      playTone(freq, "sine", 0.28, 0.25, 0, 0);
     }
   }
-  function playClickChime(prevD, newD, nodeIdx) {
+
+  function playClickChime(delta, newD, nodeIdx) {
     if (!ensureAudio()) return;
     var base = SCALE[nodeIdx];
     if (newD === 0) {
-      // Lush resolving chord + shimmering arpeggio flourish
       playTone(146.83, "sine", 1.35, 0.22, 0, 0);
       for (var i = 0; i < 5; i++) {
         playTone(SCALE[i], "sine", 0.95, 0.20, 0, i * 0.065);
-        playTone(SCALE[i] * 2, "triangle", 0.65, 0.06, 0, i * 0.065 + 0.02);
+        playTone(SCALE[i] * 2, "triangle", 0.65, 0.07, 0, i * 0.065 + 0.02);
       }
-    } else if (newD < prevD) {
-      // Warmer move: encouraging upward fifth
-      playTone(base, "sine", 0.16, 0.22, 0, 0);
-      playTone(base * 1.498, "sine", 0.22, 0.18, 0, 0.055);
-    } else if (newD > prevD) {
-      // Colder move: soft muted downward drop
-      playTone(base * 0.9, "triangle", 0.14, 0.16, -18, 0);
-      playTone(base * 0.72, "triangle", 0.18, 0.14, -22, 0.06);
+    } else if (delta === -1) {
+      playTone(base, "sine", 0.16, 0.24, 0, 0);
+      playTone(base * 1.498, "sine", 0.20, 0.20, 0, 0.05);
+      playTone(base * 2, "sine", 0.24, 0.14, 0, 0.10);
+    } else if (delta === 1) {
+      playTone(146.83, "triangle", 0.13, 0.17, -18, 0);
+      playTone(110.00, "triangle", 0.17, 0.15, -24, 0.06);
     } else {
-      // Lateral move: gentle neutral bell
-      playTone(base, "sine", 0.14, 0.15, 0, 0);
+      playTone(330.00, "sine", 0.11, 0.13, 0, 0);
     }
   }
 
   var states = [1, 1, 1, 1, 1], solved = false, pulses = [], stepRings = [];
   var stInfo = evalState(states);
   var smoothHeat = stInfo.heat;
-  var seqIdx = 0, seqAccum = 0, activeNode = -1, activeGlow = 0;
+  var seqIdx = 0, seqAccum = 0, activeNode = -1, activeGlow = 0, hoverNode = -1;
 
   function applyMove(idx, step) {
     var tgs = [idx, (idx + 4) % 5, (idx + 1) % 5];
     for (var i = 0; i < tgs.length; i++) states[tgs[i]] = (states[tgs[i]] + step + 3) % 3;
   }
+
   function updateUI() {
     stInfo = evalState(states);
     if (stInfo.ok === 5) {
@@ -692,66 +760,102 @@ function initCocoon(el) {
     el.setAttribute("data-s5-states", states.join(","));
     el.setAttribute("data-s5-dist", String(stInfo.d));
     el.setAttribute("data-s5-step-ms", String(stInfo.stepMs));
+    el.setAttribute("data-s5-best", stInfo.best.join(","));
+    el.setAttribute("data-s5-deltas", stInfo.deltas.join(","));
+    for (var i = 0; i < 5; i++) {
+      nodeBtns[i].setAttribute("data-s5-delta", String(stInfo.deltas[i]));
+    }
   }
+
   function scramble() {
+    var prevEmerge = stage.querySelector(".txc-emerge-wrap");
+    if (prevEmerge) prevEmerge.remove();
     var pick = scramblePool[Math.floor(Math.random() * scramblePool.length)];
     states = decState(pick);
     seqIdx = 0; seqAccum = 0;
     updateUI();
   }
+
   function nodePos(i, w, h, t) {
     var rx = Math.min(w * 0.31, 165), ry = Math.min(h * 0.33, 112);
     var ang = -Math.PI / 2 + (i * Math.PI * 2) / 5 + Math.sin(t * 0.4) * 0.04;
     return { x: w * 0.5 + Math.cos(ang) * rx, y: h * 0.5 + Math.sin(ang) * ry };
   }
 
-  soundBtn.addEventListener("click", function() {
+  function handleNodeClick(idx) {
+    var wasSolved = solved;
+    var delta = stInfo.deltas[idx];
+    applyMove(idx, 1);
+    updateUI();
+    var now = performance.now() / 1000;
+    var bp = nodePos(idx, sc.w, sc.h, now);
+    var rgb = heatToRGB(stInfo.heat, now, solved);
+    pulses.push({ x: bp.x, y: bp.y, r: 12, a: 0.94, col: rgb });
+    playClickChime(delta, stInfo.d, idx);
+    if (!wasSolved && solved && window.TexugoClippy && typeof window.TexugoClippy.emergeFrom === "function") {
+      window.TexugoClippy.emergeFrom(stage);
+    }
+  }
+
+  for (var ni = 0; ni < 5; ni++) {
+    (function (idx) {
+      var btn = nodeBtns[idx];
+      btn.addEventListener("pointerenter", function () {
+        hoverNode = idx;
+        playPreviewCue(idx, stInfo.deltas[idx], stInfo);
+      });
+      btn.addEventListener("focus", function () {
+        hoverNode = idx;
+        playPreviewCue(idx, stInfo.deltas[idx], stInfo);
+      });
+      btn.addEventListener("pointerleave", function () { if (hoverNode === idx) hoverNode = -1; });
+      btn.addEventListener("blur", function () { if (hoverNode === idx) hoverNode = -1; });
+      btn.addEventListener("click", function () { handleNodeClick(idx); });
+    })(ni);
+  }
+
+  guideBtn.addEventListener("click", function () {
+    guideOn = !guideOn;
+    guideBtn.setAttribute("aria-pressed", guideOn ? "true" : "false");
+    guideBtn.textContent = guideOn ? T.guideOn : T.guideOff;
+  });
+
+  soundBtn.addEventListener("click", function () {
     soundOn = !soundOn;
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     soundBtn.textContent = soundOn ? T.soundOn : T.soundOff;
     if (soundOn) {
       ensureAudio();
-      if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.20, audioCtx.currentTime, 0.04);
+      if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.21, audioCtx.currentTime, 0.04);
     } else if (masterGain && audioCtx) {
       masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04);
     }
   });
 
-  canvas.addEventListener("pointerdown", function(e) {
-    var r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, now = performance.now() / 1000;
-    var best = -1, bestD = 48;
-    for (var i = 0; i < 5; i++) {
-      var pos = nodePos(i, sc.w, sc.h, now);
-      var d = Math.hypot(pos.x - px, pos.y - py);
-      if (d < bestD) { bestD = d; best = i; }
-    }
-    if (best !== -1) {
-      var prevD = stInfo.d;
-      applyMove(best, 1);
-      updateUI();
-      var bp = nodePos(best, sc.w, sc.h, now);
-      var rgb = heatToRGB(stInfo.heat, now, solved);
-      pulses.push({ x: bp.x, y: bp.y, r: 12, a: 0.92, col: rgb });
-      playClickChime(prevD, stInfo.d, best);
-    }
-  });
+  resetBtn.addEventListener("click", function () { ensureAudio(); scramble(); });
+  if (summonBtn) {
+    summonBtn.addEventListener("click", function () {
+      if (window.TexugoClippy) window.TexugoClippy.emergeFrom(stage);
+    });
+  }
 
-  resetBtn.addEventListener("click", function() {
-    ensureAudio();
-    scramble();
-  });
   scramble();
 
-  observeLoop(el, function(dt, t) {
+  observeLoop(el, function (dt, t) {
     var ctx = sc.ctx, w = sc.w, h = sc.h;
     sc.begin();
     smoothHeat += (stInfo.heat - smoothHeat) * Math.min(1, dt * 6);
     var rgb = heatToRGB(smoothHeat, t, solved);
     var cx = w * 0.5, cy = h * 0.5;
     var pts = [];
-    for (var i = 0; i < 5; i++) pts.push(nodePos(i, w, h, t));
+    for (var i = 0; i < 5; i++) {
+      var pt = nodePos(i, w, h, t);
+      pts.push(pt);
+      nodeBtns[i].style.left = pt.x.toFixed(1) + "px";
+      nodeBtns[i].style.top = pt.y.toFixed(1) + "px";
+    }
 
-    // Sequencer step (pauses automatically when scrolled off-screen or tab hidden)
+    // Sequencer step (auto-pauses when scrolled off-screen or tab hidden)
     if (!document.hidden) {
       seqAccum += dt * 1000;
       if (seqAccum >= stInfo.stepMs) {
@@ -759,9 +863,10 @@ function initCocoon(el) {
         activeNode = seqIdx;
         activeGlow = 1.0;
         var sn = states[seqIdx];
-        var ringCol = sn === 1 ? rgb : (sn === 0 ? [127, 214, 210] : [224, 139, 71]);
-        stepRings.push({ idx: seqIdx, r: 22, a: sn === 1 ? 0.82 : 0.95, col: ringCol, off: sn !== 1 });
-        playStepSound(seqIdx, sn, stInfo);
+        var del = stInfo.deltas[seqIdx];
+        var ringCol = solved ? rgb : (guideOn ? (del === -1 ? [251, 146, 60] : (del === 0 ? [34, 211, 238] : [99, 102, 241])) : (sn === 1 ? rgb : [127, 214, 210]));
+        stepRings.push({ idx: seqIdx, r: 22, a: del === -1 ? 0.96 : 0.72, col: ringCol, best: guideOn && !solved && del === -1 });
+        playStepSound(seqIdx, sn, del, stInfo);
         seqIdx = (seqIdx + 1) % 5;
       }
     }
@@ -780,7 +885,7 @@ function initCocoon(el) {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Connecting pentagram edges tinted by RGB proximity
+    // Connecting pentagram edges
     for (var a = 0; a < 5; a++) {
       for (var b = a + 1; b < 5; b++) {
         var bothOk = states[a] === 1 && states[b] === 1;
@@ -793,17 +898,17 @@ function initCocoon(el) {
       }
     }
 
-    // Sequencer pulse rings (visual beat synced 1:1 with sound)
+    // Sequencer pulse rings
     for (var sr = stepRings.length - 1; sr >= 0; sr--) {
       var ring = stepRings[sr];
-      ring.r += dt * (ring.off ? 78 : 56);
-      ring.a -= dt * (ring.off ? 2.2 : 1.5);
+      ring.r += dt * (ring.best ? 72 : 52);
+      ring.a -= dt * (ring.best ? 1.8 : 2.1);
       if (ring.a <= 0) { stepRings.splice(sr, 1); continue; }
       var rp = pts[ring.idx];
       ctx.save();
       ctx.strokeStyle = rgba(ring.col, ring.a.toFixed(2));
-      ctx.lineWidth = ring.off ? 2.2 : 1.8;
-      if (ring.off) ctx.setLineDash([4, 4]);
+      ctx.lineWidth = ring.best ? 2.5 : 1.6;
+      if (!ring.best) ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, ring.r, 0, Math.PI * 2);
       ctx.stroke();
@@ -823,39 +928,89 @@ function initCocoon(el) {
       ctx.stroke();
     }
 
-    // Five nodes (keep 0 / 0→1 / 1 sharply legible against every RGB heat level)
+    // Beacon color for optimal nodes (-1): warm emerald-gold -> amber -> coral-red as d -> 1
+    var beaconRGB = stInfo.d === 1 ? [251, 86, 58] : (stInfo.d === 2 ? [250, 175, 42] : [245, 206, 92]);
+
+    // Five nodes with per-node guidance halos
     for (var n = 0; n < 5; n++) {
       var s = states[n], nx = pts[n].x, ny = pts[n].y;
+      var delN = stInfo.deltas[n];
       var isBeat = (n === activeNode && activeGlow > 0.05);
-      var rad = 21 + (isBeat ? activeGlow * 3.2 : 0);
+      var isHov = (n === hoverNode);
+      var rad = 21 + (isBeat ? activeGlow * 3.0 : 0) + (isHov ? 2.0 : 0);
+
+      // Per-node guidance beacon ring (when Guide is ON and not solved)
+      if (guideOn && !solved) {
+        ctx.save();
+        if (delN === -1) {
+          var pulse = 0.5 + 0.5 * Math.sin(t * 5.2 + n);
+          var halo = ctx.createRadialGradient(nx, ny, 16, nx, ny, 38 + pulse * 6);
+          halo.addColorStop(0, rgba(beaconRGB, 0.34 + pulse * 0.2));
+          halo.addColorStop(1, rgba(beaconRGB, 0));
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 40 + pulse * 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = rgba(beaconRGB, 0.72 + pulse * 0.26);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 27 + pulse * 3.2, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (delN === 0) {
+          ctx.strokeStyle = "rgba(34,211,238,0.42)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 26, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = "rgba(99,102,241,0.34)";
+          ctx.lineWidth = 1.3;
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath();
+          ctx.arc(nx, ny, 25.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Crisp scan cursor ring when sequencer visits this node
+      if (isBeat) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255," + (activeGlow * 0.72).toFixed(2) + ")";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(nx, ny, rad + 4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.save();
       if (s === 0) {
         ctx.fillStyle = isBeat ? "rgba(127,214,210,0.36)" : "rgba(127,214,210,0.22)";
-        ctx.strokeStyle = "#7fd6d2";
-        ctx.shadowColor = "rgba(127,214,210,0.75)";
+        ctx.strokeStyle = (guideOn && !solved && delN === -1) ? rgba(beaconRGB, 0.96) : "#7fd6d2";
+        ctx.shadowColor = (guideOn && !solved && delN === -1) ? rgba(beaconRGB, 0.85) : "rgba(127,214,210,0.65)";
       } else if (s === 1) {
         var gr = ctx.createLinearGradient(nx - 18, ny - 18, nx + 18, ny + 18);
         gr.addColorStop(0, "rgba(127,214,210,0.48)");
         gr.addColorStop(1, rgba(rgb, 0.58));
         ctx.fillStyle = gr;
-        ctx.strokeStyle = solved ? rgba(rgb, 0.98) : "#f1d096";
-        ctx.shadowColor = rgba(rgb, 0.90);
+        ctx.strokeStyle = solved ? rgba(rgb, 0.98) : ((guideOn && delN === -1) ? rgba(beaconRGB, 0.98) : "#f1d096");
+        ctx.shadowColor = (guideOn && !solved && delN === -1) ? rgba(beaconRGB, 0.9) : rgba(rgb, 0.85);
       } else {
         ctx.fillStyle = isBeat ? "rgba(226,140,70,0.40)" : "rgba(226,140,70,0.26)";
-        ctx.strokeStyle = "#e08b47";
-        ctx.shadowColor = "rgba(226,140,70,0.75)";
+        ctx.strokeStyle = (guideOn && !solved && delN === -1) ? rgba(beaconRGB, 0.96) : "#e08b47";
+        ctx.shadowColor = (guideOn && !solved && delN === -1) ? rgba(beaconRGB, 0.85) : "rgba(226,140,70,0.65)";
       }
-      ctx.shadowBlur = s === 1 ? (18 + (isBeat ? 8 : 0)) : (10 + (isBeat ? 8 : 0));
-      ctx.lineWidth = isBeat ? 3.0 : 2.4;
+      ctx.shadowBlur = (guideOn && !solved && delN === -1) ? 20 : (s === 1 ? 16 : 9);
+      ctx.lineWidth = (isBeat || isHov) ? 3.0 : 2.4;
       ctx.beginPath();
       ctx.arc(nx, ny, rad, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#05080c";
       ctx.beginPath();
       ctx.arc(nx, ny, 14.5, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(5,8,12,0.52)";
+      ctx.fillStyle = "rgba(5,8,12,0.56)";
       ctx.fill();
       ctx.fillStyle = "#f4efe6";
       ctx.font = "600 11px monospace";

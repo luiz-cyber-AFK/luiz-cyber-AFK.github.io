@@ -1845,3 +1845,127 @@ html[data-sky="noite"] .painel-util-link.is-active {
   }
   header.bar .bar-r, header.topbar .top-actions { gap: 2px !important; }
 }
+
+
+/* === Auto-sky toggle & Texugo/Coruja story transition scenes === */
+.sky-switch .sky-opt-auto {
+  margin-left: 2px;
+  border-left: 1px solid rgba(120, 130, 140, 0.28) !important;
+  border-radius: 999px;
+  opacity: 0.78;
+}
+.sky-switch .sky-opt-auto[aria-pressed="true"] {
+  opacity: 1;
+}
+.sky-switch .sky-opt-auto svg { color: #2f7d6e; }
+html[data-sky="tarde"] .sky-switch .sky-opt-auto svg { color: #a83c2a; }
+html[data-sky="noite"] .sky-switch .sky-opt-auto svg { color: #7fd6d2; }
+
+/* Resting mascot elements */
+.mdw-tx-lid { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); opacity: 0; transition: transform .35s ease, opacity .35s ease; }
+.mdw-tx-dirt { opacity: 0; }
+.mdw-tx-lantern { opacity: 0; transition: opacity .45s ease; filter: drop-shadow(0 0 4px #FFD97D); }
+.mdw-tx-z, .mdw-owl-z { opacity: 0; font-family: monospace; font-weight: 700; fill: #e9f2ff; pointer-events: none; }
+.mdw-owl-wing-l { transform-box: fill-box; transform-origin: right center; }
+.mdw-owl-wing-r { transform-box: fill-box; transform-origin: left center; }
+.meadow-texugo { transform-box: fill-box; transform-origin: center bottom; }
+.meadow-owl { transform-box: fill-box; transform-origin: center bottom; }
+
+/* Continuous resting poses per sky mood */
+html[data-sky="manha"] .meadow-owl-lid { animation: none !important; transform: scaleY(1) !important; opacity: 0.92 !important; }
+html[data-sky="manha"] .mdw-owl-z { animation: mdwFloatZ 3.2s ease-in-out infinite; fill: #4a6278; }
+html[data-sky="noite"] .mdw-tx-lid { transform: scaleY(1); opacity: 0.92; }
+html[data-sky="noite"] .mdw-tx-lantern { opacity: 0.95; animation: mdwLantern 2.8s ease-in-out infinite; }
+html[data-sky="noite"] .mdw-tx-z { animation: mdwFloatZ 3.4s ease-in-out infinite; }
+
+/* Transition Scene 1: Entering Manhã (Texugo wakes & digs, Coruja settles & sleeps) */
+html[data-mascot-scene="to-manha"] .meadow-texugo { animation: mdwTexugoDig 2.1s ease-in-out 1; }
+html[data-mascot-scene="to-manha"] .mdw-tx-dirt { opacity: 1; }
+html[data-mascot-scene="to-manha"] .mdw-dirt-1 { animation: mdwDirtFlyL 0.65s ease-out 3; }
+html[data-mascot-scene="to-manha"] .mdw-dirt-2 { animation: mdwDirtFlyM 0.65s ease-out 0.14s 3; }
+html[data-mascot-scene="to-manha"] .mdw-dirt-3 { animation: mdwDirtFlyR 0.65s ease-out 0.28s 3; }
+html[data-mascot-scene="to-manha"] .meadow-owl { animation: mdwOwlSettle 1.9s ease-in-out 1; }
+html[data-mascot-scene="to-manha"] .mdw-owl-wing-l { animation: mdwFlapL 0.35s ease-in-out 3; }
+html[data-mascot-scene="to-manha"] .mdw-owl-wing-r { animation: mdwFlapR 0.35s ease-in-out 3; }
+
+/* Transition Scene 2: Entering Tarde (Texugo works/bustles, Coruja stretches & glides) */
+html[data-mascot-scene="to-tarde"] .meadow-texugo { animation: mdwTexugoWork 2.2s ease-in-out 1; }
+html[data-mascot-scene="to-tarde"] .mdw-tx-dirt { opacity: 1; }
+html[data-mascot-scene="to-tarde"] .mdw-dirt-3 { animation: mdwDirtFlyR 0.6s ease-out 3; }
+html[data-mascot-scene="to-tarde"] .meadow-owl { animation: mdwOwlGlide 2.2s cubic-bezier(.32,.08,.24,1) 1; }
+html[data-mascot-scene="to-tarde"] .mdw-owl-wing-l { animation: mdwFlapL 0.28s ease-in-out 6; }
+html[data-mascot-scene="to-tarde"] .mdw-owl-wing-r { animation: mdwFlapR 0.28s ease-in-out 6; }
+
+/* Transition Scene 3: Entering Noite (Coruja wakes & soars, Texugo excavates & tucks in) */
+html[data-mascot-scene="to-noite"] .meadow-owl { animation: mdwOwlSoar 2.25s cubic-bezier(.28,.08,.22,1) 1; }
+html[data-mascot-scene="to-noite"] .mdw-owl-wing-l { animation: mdwFlapL 0.24s ease-in-out 8; }
+html[data-mascot-scene="to-noite"] .mdw-owl-wing-r { animation: mdwFlapR 0.24s ease-in-out 8; }
+html[data-mascot-scene="to-noite"] .meadow-texugo { animation: mdwTexugoBurrow 2.2s ease-in-out 1; }
+html[data-mascot-scene="to-noite"] .mdw-tx-dirt { opacity: 1; }
+html[data-mascot-scene="to-noite"] .mdw-dirt-1 { animation: mdwDirtFlyL 0.55s ease-out 2; }
+html[data-mascot-scene="to-noite"] .mdw-dirt-2 { animation: mdwDirtFlyM 0.55s ease-out 0.15s 2; }
+
+/* Mini transition when swapping stories that share the same sky */
+html[data-mascot-scene="story-hop"] .meadow-texugo { animation: mdwStoryHop 1.1s ease-in-out 1; }
+html[data-mascot-scene="story-hop"] .meadow-owl { animation: mdwOwlSettle 1.1s ease-in-out 1; }
+html[data-mascot-scene="story-hop"] .mdw-owl-wing-l { animation: mdwFlapL 0.3s ease-in-out 3; }
+html[data-mascot-scene="story-hop"] .mdw-owl-wing-r { animation: mdwFlapR 0.3s ease-in-out 3; }
+
+@keyframes mdwTexugoDig {
+  0% { transform: translate(0, 6px) scaleY(.92); }
+  18% { transform: translate(0, -4px) scaleY(1.06); }
+  35% { transform: translate(2px, 1px) rotate(-6deg); }
+  52% { transform: translate(-2px, -2px) rotate(5deg); }
+  70% { transform: translate(2px, 1px) rotate(-5deg); }
+  86% { transform: translate(0, -2px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes mdwTexugoWork {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  22% { transform: translate(7px, -2px) rotate(4deg); }
+  45% { transform: translate(11px, 0) rotate(-3deg); }
+  72% { transform: translate(4px, -2px) rotate(3deg); }
+}
+@keyframes mdwTexugoBurrow {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-2px, 2px) rotate(-6deg); }
+  50% { transform: translate(1px, 3px) rotate(4deg); }
+  78% { transform: translate(0, 5px) scaleY(.9); }
+  100% { transform: translate(0, 2px) scaleY(.96); }
+}
+@keyframes mdwStoryHop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-5px) rotate(-3deg); }
+  65% { transform: translateY(0) rotate(2deg); }
+}
+@keyframes mdwOwlSettle {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+  65% { transform: translateY(1px); }
+}
+@keyframes mdwOwlGlide {
+  0% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(14px, -16px) rotate(-8deg); }
+  65% { transform: translate(26px, -12px) rotate(6deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes mdwOwlSoar {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-12px, -18px) rotate(-10deg); }
+  58% { transform: translate(24px, -22px) rotate(9deg); }
+  82% { transform: translate(10px, -8px) rotate(-4deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes mdwFlapL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(28deg) translateY(-2px); } }
+@keyframes mdwFlapR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg) translateY(-2px); } }
+@keyframes mdwDirtFlyL { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-9px, -11px) scale(1.2); } }
+@keyframes mdwDirtFlyM { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-2px, -14px) scale(1.1); } }
+@keyframes mdwDirtFlyR { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(9px, -10px) scale(1.2); } }
+@keyframes mdwFloatZ { 0% { opacity: 0; transform: translate(0, 2px) scale(.7); } 35% { opacity: .88; } 100% { opacity: 0; transform: translate(5px, -9px) scale(1.15); } }
+@keyframes mdwLantern { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .meadow-texugo, .meadow-owl, .mdw-owl-wing-l, .mdw-owl-wing-r, .mdw-dirt-p, .mdw-tx-z, .mdw-owl-z, .mdw-tx-lantern {
+    animation: none !important;
+  }
+}
