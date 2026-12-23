@@ -95,7 +95,6 @@
   align-items: center;
   justify-content: center;
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  animation: txcBob 4.2s ease-in-out infinite;
 }
 .txc-avatar-btn:active { cursor: grabbing; }
 .txc-avatar-btn:hover {
@@ -103,15 +102,15 @@
   box-shadow: 0 14px 32px rgba(0, 0, 0, .42), 0 0 16px rgba(127, 214, 210, .35);
 }
 .txc-avatar-btn:focus-visible { outline: 2px solid #7fd6d2; outline-offset: 2px; }
-.txc-avatar-svg { width: 54px; height: 46px; display: block; pointer-events: none; }
+.txc-avatar-svg { width: 54px; height: 46px; display: block; pointer-events: none; animation: txcBob 4.2s ease-in-out infinite; }
 
 /* Minimized circular badge */
 .txc-root.is-min .txc-avatar-btn {
   width: 38px;
   height: 38px;
   opacity: .84;
-  animation: none;
 }
+.txc-root.is-min .txc-avatar-svg { animation: none; }
 .txc-root.is-min .txc-avatar-svg { width: 32px; height: 28px; }
 .txc-root.is-min .txc-bubble { display: none !important; }
 
