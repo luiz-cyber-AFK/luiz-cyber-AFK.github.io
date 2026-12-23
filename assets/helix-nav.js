@@ -729,6 +729,12 @@
   function init() {
     markPage();
     watchScroll();
+    // Capture previous story & sky BEFORE injectSkySwitch updates sessionStorage
+    let prevSky = null, prevPage = null;
+    try {
+      prevSky = sessionStorage.getItem(SKY_PREV_KEY);
+      prevPage = sessionStorage.getItem(PAGE_PREV_KEY);
+    } catch (e) {}
     const navs = document.querySelectorAll("nav.helix-nav");
     for (let i = 0; i < navs.length; i++) enhanceNav(navs[i]);
     const headers = document.querySelectorAll("header.bar, header.topbar");
@@ -739,11 +745,6 @@
     }
     loadClippyCompanion();
     // Auto-sky per story + Texugo & Coruja transition animation on story change
-    let prevSky = null, prevPage = null;
-    try {
-      prevSky = sessionStorage.getItem(SKY_PREV_KEY);
-      prevPage = sessionStorage.getItem(PAGE_PREV_KEY);
-    } catch (e) {}
     const curPage = document.documentElement.getAttribute("data-page") || "home";
     const autoOn = isSkyAuto();
     let targetSky = pageDefaultSky();

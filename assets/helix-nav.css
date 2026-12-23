@@ -1969,3 +1969,20 @@ html[data-mascot-scene="story-hop"] .mdw-owl-wing-r { animation: mdwFlapR 0.3s e
     animation: none !important;
   }
 }
+
+/* === Header spacing polish for 4-button sky-switch (EN desktop + 390px mobile) === */
+@media (min-width: 1101px) and (max-width: 1520px) {
+  .sky-switch .sky-opt { padding: 0 0.42rem !important; font-size: 0.65rem !important; gap: 0.24rem !important; }
+  .sky-switch .sky-opt-auto { padding: 0 0.38rem !important; }
+}
+@media (max-width: 520px) {
+  .sky-switch { padding: 1.5px !important; gap: 1px !important; margin-left: 0.12rem !important; margin-right: 0.12rem !important; }
+  .sky-switch .sky-opt { width: 17px !important; height: 22px !important; }
+  .sky-switch .sky-opt svg { width: 11px !important; height: 11px !important; }
+  header.bar .lang { padding: 0 0.28rem !important; gap: 0.18rem !important; }
+  header.bar .iconbtn, header.bar .soundbtn { padding: 0 0.32rem !important; min-width: 24px !important; }
+}
+@media (max-width: 410px) {
+  .sky-switch .sky-opt { width: 15.5px !important; }
+  .sky-switch .sky-opt svg { width: 10px !important; height: 10px !important; }
+}
