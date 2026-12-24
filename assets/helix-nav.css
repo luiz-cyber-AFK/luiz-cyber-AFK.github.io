@@ -1986,3 +1986,31 @@ html[data-mascot-scene="story-hop"] .mdw-owl-wing-r { animation: mdwFlapR 0.3s e
   .sky-switch .sky-opt { width: 15.5px !important; }
   .sky-switch .sky-opt svg { width: 10px !important; height: 10px !important; }
 }
+
+
+/* Ressonância shortcut (sits just before the Painel shortcut) */
+.util-pt { font-size: 0.62rem; font-weight: 500; opacity: 0.75; letter-spacing: 0.02em; }
+
+/* Narrow screens: the Ressonância shortcut lives in the Capítulos drawer, so the top bar keeps its fit */
+@media (max-width: 760px) {
+  header.bar:has(.lang) .ressonancia-util-link { display: none !important; }
+}
+
+/* Header shortcut stays icon-only (label kept for screen readers) so the top bar keeps its fit */
+.ressonancia-util-link .painel-util-lbl {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important;
+}
+.ressonancia-util-link { width: 30px !important; min-width: 30px !important; padding: 0 !important; justify-content: center !important; }
+.ressonancia-util-link .painel-util-ico { width: 15px !important; height: 15px !important; }
+/* Custódia: keep the new shortcut beside Painel instead of splitting the free space */
+header.bar > .ressonancia-util-link + .painel-util-link { margin-left: 0 !important; }
+header.bar > .now + .ressonancia-util-link { margin-left: 0 !important; }
+@media (min-width: 1101px) {
+  header.bar:not(:has(.lang)) > .ressonancia-util-link + .painel-util-link { margin-left: 0 !important; }
+}
+header.bar:not(:has(.lang)) > #now { margin-left: 0 !important; }
+header.bar:not(:has(.lang)) > .ressonancia-util-link { margin-left: auto !important; }
+@media (max-width: 1439px) {
+  header.bar:has(.lang) .ressonancia-util-link { display: none !important; }
+}

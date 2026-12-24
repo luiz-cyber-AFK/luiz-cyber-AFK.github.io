@@ -726,6 +726,33 @@
     }
   }
 
+  // Ressonância: real link beside the Painel shortcut, on every page that loads this nav.
+  function injectRessonanciaLink(header) {
+    if (!header || header.querySelector(".ressonancia-util-link")) return;
+    const isEn = (document.documentElement.getAttribute("lang") || "pt").toLowerCase().indexOf("en") === 0;
+    const a = document.createElement("a");
+    a.className = "painel-util-link ressonancia-util-link";
+    a.href = "/ressonancia/";
+    a.setAttribute("aria-label", isEn ? "Resonance (PT, in progress)" : "Ressonância (em construção)");
+    a.setAttribute("title", isEn ? "Resonance (PT)" : "Ressonância");
+    a.innerHTML =
+      '<svg class="painel-util-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<circle cx="8" cy="8" r="1.7" fill="currentColor"/>' +
+      '<path d="M5.1 5.1a4.1 4.1 0 0 0 0 5.8M10.9 5.1a4.1 4.1 0 0 1 0 5.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M3 3a7 7 0 0 0 0 10M13 3a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".6"/>' +
+      '</svg>' +
+      '<span class="painel-util-lbl">' + (isEn ? 'Resonance <small class="util-pt">(PT)</small>' : 'Ressonância') + '</span>';
+    const painel = header.querySelector(".painel-util-link");
+    if (painel) { painel.parentNode.insertBefore(a, painel); return; }
+    const barR = header.querySelector(".bar-r");
+    const topAct = header.querySelector(".top-actions");
+    const barAct = header.querySelector(".bar-actions");
+    if (barR) barR.insertBefore(a, barR.firstChild);
+    else if (topAct) topAct.insertBefore(a, topAct.firstChild);
+    else if (barAct) barAct.insertBefore(a, barAct.firstChild);
+    else header.appendChild(a);
+  }
+
   function init() {
     markPage();
     watchScroll();
@@ -742,6 +769,7 @@
       injectSkyExtras(headers[h]);
       injectSkySwitch(headers[h]);
       injectPainelLink(headers[h]);
+      injectRessonanciaLink(headers[h]);
     }
     loadClippyCompanion();
     // Auto-sky per story + Texugo & Coruja transition animation on story change

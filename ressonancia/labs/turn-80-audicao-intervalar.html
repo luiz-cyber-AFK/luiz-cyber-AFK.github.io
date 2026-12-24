@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<script>(function(){var u=false;try{u=sessionStorage.getItem("ressonancia_wip_unlocked")==="1";}catch(e){}if(!u)document.documentElement.classList.add("wip-locked");})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Audição intervalar · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --text:#ECEEF0; --muted:#9AA3AB; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { width: 100%; max-width: 560px; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 22px; margin: 0 0 6px; color: #F2D79B; }
+  .sub { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--gold); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .seg button { flex: 1; min-width: 64px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: rgba(214,169,84,.30); border-color: rgba(214,169,84,.6); }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); }
+  .readout div { flex: 1; min-width: 0; }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; }
+  button { font: inherit; }
+  button:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  #keys button { color: var(--text) !important; border-color: rgba(255,255,255,.18) !important; min-height: 92px; }
+  #chord, #listen, #pair, #harm { color: var(--text) !important; border-color: rgba(214,169,84,.55) !important; background: rgba(214,169,84,.10) !important; cursor: pointer; }
+  #chord:hover, #listen:hover, #pair:hover, #harm:hover { background: rgba(214,169,84,.22) !important; }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .readout { flex-wrap: wrap; } .readout div { flex: 1 1 28%; } }
+  html.wip-locked body > main { display: none; }
+  .gate { display: none; }
+  html.wip-locked .gate { display: grid; place-items: center; min-height: 80vh; padding: 2rem 1rem; box-sizing: border-box; width: 100%; max-width: 100%; }
+  .gate-card { box-sizing: border-box; max-width: 100%; width: min(400px, 100%); text-align: center; padding: 2.2rem 1.6rem 1.8rem; border-radius: 16px; border: 1px solid rgba(255,255,255,.10); background: rgba(22,24,26,.92); }
+  .gate-lock { width: 52px; height: 52px; margin: 0 auto 1.1rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(214,169,84,.4); color: #D6A954; background: rgba(214,169,84,.08); }
+  .gate-lock svg { width: 24px; height: 24px; }
+  .gate-badge { display: inline-block; margin-bottom: 1rem; padding: .26rem .7rem; border-radius: 999px; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #F2D79B; background: rgba(214,169,84,.12); }
+  .gate-card h1 { margin: 0 0 .5rem; }
+  .gate-sub { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #9AA3AB; margin: 0 0 1.6rem; }
+  .gate-form { display: grid; gap: .8rem; }
+  .gate-form label { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; text-align: left; color: #C9D0D6; }
+  .gate-form input { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.3rem; letter-spacing: .4em; text-align: center; color: #ECEEF0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); border-radius: 10px; padding: .75rem .8rem; outline: none; }
+  .gate-form input:focus { border-color: #D6A954; box-shadow: 0 0 0 3px rgba(214,169,84,.18); }
+  .gate-form button { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; color: #0B0E11; background: linear-gradient(180deg, #E8C47E, #D6A954); border: none; border-radius: 999px; padding: .78rem 1rem; cursor: pointer; }
+  .gate-err { min-height: 1.4em; margin: .9rem 0 0; font-size: .85rem; color: #F29B8B; }
+  .gate-card.shake { animation: gateShake .42s; }
+  @keyframes gateShake { 10%,90% { transform: translateX(-2px); } 20%,80% { transform: translateX(4px); } 30%,50%,70% { transform: translateX(-7px); } 40%,60% { transform: translateX(7px); } }
+  .gate-back { display: inline-block; margin-top: 1.1rem; font-size: .76rem; color: #9AA3AB; text-decoration: none; }
+  .gate-back:hover { color: #F2D79B; }
+</style>
+</head>
+<body>
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
+    <span class="gate-badge">Ressonância · Em construção</span>
+    <h1 id="gateTitle">Audição intervalar</h1>
+    <p class="gate-sub">Laboratório de som · acesso restrito</p>
+    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
+      <label for="pw">Senha</label>
+      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gateErr">
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+    <a class="gate-back" href="../index.html">← Ir para Ressonância</a>
+  </div>
+</section>
+<main>
+<h1>Audição intervalar</h1>
+<p class="sub">Escolha a nota de base (de 100 a 440 Hz) e o intervalo — terça, quarta, quinta ou oitava — e toque em “Ouvir relação” para escutar as duas notas juntas. Os números mostram as duas frequências e a diferença entre elas.</p>
+<div class="panel">
+  <div class="ctl"><label for="base">Frequência fundamental</label><output id="baseOut">200 Hz</output>
+    <input type="range" id="base" min="100" max="440" step="10" value="200"></div>
+  <div class="seg" id="ratioSeg" role="group" aria-label="Intervalo">
+    <button data-v="1.25">Terça</button>
+    <button data-v="1.3333333333333333">Quarta</button>
+    <button data-v="1.5" aria-pressed="true">Quinta</button>
+    <button data-v="2">Oitava</button>
+  </div>
+  <div class="readout"><div>Fundamental<b id="r1">200 Hz</b></div><div>Segunda nota<b id="r2">300 Hz</b></div><div>Diferença<b id="r3">100 Hz</b></div></div>
+</div>
+<script>
+(function(){
+  var effects = [];
+  globalThis.__bindings = { base: 200, ratio: "1.5" };
+  globalThis.__effect = function(fn){ effects.push(fn); fn(); };
+  function run(){ effects.forEach(function(f){ f(); }); paint(); }
+  function fmt(x){ return (Math.round(x*100)/100) + " Hz"; }
+  function paint(){
+    var f = globalThis.__bindings.base, r = Number(globalThis.__bindings.ratio);
+    document.getElementById("baseOut").textContent = fmt(f);
+    document.getElementById("r1").textContent = fmt(f);
+    document.getElementById("r2").textContent = fmt(f*r);
+    document.getElementById("r3").textContent = fmt(f*r - f);
+    document.querySelectorAll("#ratioSeg button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === String(globalThis.__bindings.ratio))); });
+  }
+  document.getElementById("base").addEventListener("input", function(e){ globalThis.__bindings.base = Number(e.target.value); run(); });
+  document.querySelectorAll("#ratioSeg button").forEach(function(b){ b.addEventListener("click", function(){ globalThis.__bindings.ratio = b.dataset.v; run(); }); });
+  document.addEventListener("DOMContentLoaded", paint);
+})();
+</script>
+
+<!-- original interactive app -->
+<button id="listen" style="width:100%;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit;padding:10px">▶ Ouvir relação</button>
+    <script>
+    let f=200,r=1.5,ctx;
+    globalThis.__effect?.(()=>{f=globalThis.__bindings?.base??200;r=Number(globalThis.__bindings?.ratio??1.5)});
+    document.getElementById('listen').onclick=()=>{
+      ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
+      const t=ctx.currentTime;
+      [f,f*r].forEach(h=>{
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.frequency.value=h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.setValueAtTime(.12,t+1);g.gain.exponentialRampToValueAtTime(.001,t+1.4);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.5);
+      });
+    };
+    </script>
+
+</main>
+<script>
+/* Same WIP gate and session key as /ressonancia/, so an unlocked visit there opens this lab directly. */
+(function () {
+  "use strict";
+  var KEY = "ressonancia_wip_unlocked", PASS = "01234";
+  var root = document.documentElement;
+  var form = document.getElementById("gateForm"), pw = document.getElementById("pw");
+  var err = document.getElementById("gateErr"), card = document.getElementById("gateCard");
+  function unlock() { root.classList.remove("wip-locked"); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pw.value.trim() === PASS) {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e2) {}
+      err.textContent = "";
+      unlock();
+    } else {
+      err.textContent = "Senha incorreta.";
+      pw.value = "";
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      pw.focus();
+    }
+  });
+  var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (unlocked) unlock(); else setTimeout(function () { pw.focus(); }, 80);
+})();
+</script>
+</body>
+</html>

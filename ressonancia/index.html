@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-sky="noite" data-page="ressonancia">
 <head>
+<script>(function(){var u=false;try{u=sessionStorage.getItem("ressonancia_wip_unlocked")==="1";}catch(e){}if(!u)document.documentElement.classList.add("wip-locked");})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ressonância · O Universo Entre as Fitas</title>
@@ -353,15 +354,125 @@
     .slider-row { grid-template-columns: 88px 1fr 54px; gap: 8px; }
     .kbd-hint { display: none; }
   }
+  /* Password gate (same WIP gate pattern as Chapters III and IV) */
+  html.wip-locked body { overflow: hidden; }
+  html.wip-locked #cosmos-bg, html.wip-locked .app-shell, html.wip-locked #drawer-backdrop { visibility: hidden; }
+  .gate { display: none; }
+  html.wip-locked .gate {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    padding: 3rem 1rem; overflow: auto;
+    background:
+      radial-gradient(ellipse 90% 45% at 50% 18%, rgba(52,168,153,.14), transparent 65%),
+      radial-gradient(ellipse 80% 40% at 50% 88%, rgba(214,169,84,.08), transparent 60%),
+      var(--bg-deep);
+  }
+  .gate-card {
+    width: min(420px, 94vw); text-align: center; padding: 2.6rem 2rem 2.2rem; border-radius: 16px;
+    border: 1px solid var(--panel-border); background: var(--panel-bg);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .gate-lock {
+    width: 52px; height: 52px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(214,169,84,.4); color: var(--gold); background: rgba(214,169,84,.08);
+  }
+  .gate-lock svg { width: 24px; height: 24px; }
+  .gate-badge {
+    display: inline-block; margin-bottom: 1rem; padding: .28rem .7rem; border-radius: 999px;
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #F2D79B; background: rgba(214,169,84,.12);
+  }
+  .gate-card h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.9rem,6vw,2.45rem); line-height: 1.08; margin: 0 0 .55rem; color: var(--text); }
+  .gate-card .gate-sub { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 1.8rem; }
+  .gate-form { display: grid; gap: .8rem; }
+  .gate-form label { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
+  .gate-form input {
+    width: 100%; font-family: var(--font-mono); font-size: 1.3rem; letter-spacing: .4em; text-align: center;
+    color: var(--text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); border-radius: 10px;
+    padding: .75rem .8rem; outline: none; transition: border-color .25s, box-shadow .25s;
+  }
+  .gate-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(214,169,84,.18); }
+  .gate-form button {
+    font-size: .82rem; letter-spacing: .2em; text-transform: uppercase;
+    color: #0B0E11; background: linear-gradient(180deg, #E8C47E, var(--gold));
+    border: none; border-radius: 999px; padding: .78rem 1rem; cursor: pointer; transition: filter .2s;
+  }
+  .gate-form button:hover { filter: brightness(1.07); }
+  .gate-err { min-height: 1.4em; margin: .9rem 0 0; font-size: .85rem; color: #F29B8B; }
+  .gate-card.shake { animation: gateShake .42s; }
+  @keyframes gateShake { 10%,90% { transform: translateX(-2px); } 20%,80% { transform: translateX(4px); } 30%,50%,70% { transform: translateX(-7px); } 40%,60% { transform: translateX(7px); } }
+  .gate-back { display: inline-block; margin-top: 1.2rem; font-size: .74rem; letter-spacing: .1em; color: var(--text-muted); text-decoration: none; }
+  .gate-back:hover { color: var(--gold); }
+  #lockBtn[hidden] { display: none; }
+
+  /* Chapter strip + Ressonância navigation */
+  .res-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .res-nav a, .res-nav span {
+    display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px;
+    font-size: .72rem; color: var(--text-muted); text-decoration: none; border: 1px solid transparent;
+  }
+  .res-nav a:hover { color: var(--gold); border-color: rgba(214,169,84,.35); }
+  .res-nav .is-here { color: #0B0E11; background: var(--gold); font-weight: 600; }
+  .res-home-links { display: inline-flex; gap: 6px; align-items: center; }
+
+  /* Sound labs */
+  .sound-labs {
+    margin-top: 6px; padding: 18px 16px 16px; border-radius: 18px;
+    border: 1px solid var(--panel-border); background: var(--panel-bg);
+  }
+  .sound-labs-head h2 { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; color: var(--text); }
+  .sound-labs-head p { margin: 0 0 12px; font-size: .86rem; color: var(--text-muted); line-height: 1.5; }
+  .sound-lab-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sound-lab-tabs button {
+    flex: 1 1 auto; padding: 8px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .82rem;
+    border: 1px solid var(--panel-border); background: rgba(255,255,255,.03); color: var(--text-muted);
+  }
+  .sound-lab-tabs button[aria-selected="true"] { color: #0B0E11; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+  .sound-lab-desc { margin: 0 0 10px; font-size: .84rem; color: var(--text-muted); line-height: 1.5; }
+  .sound-lab-frame {
+    display: block; width: 100%; height: 560px; border: 1px solid var(--panel-border); border-radius: 14px;
+    background: rgba(255,255,255,.02);
+  }
+  .sound-lab-open { display: inline-block; margin-top: 8px; font-size: .76rem; color: var(--text-muted); text-decoration: none; }
+  .sound-lab-open:hover { color: var(--gold); }
+  @media (max-width: 520px) {
+    .sound-labs { padding: 14px 10px 12px; }
+    .sound-lab-frame { height: 640px; }
+    .res-nav a, .res-nav span { min-width: 22px; height: 24px; padding: 0 4px; font-size: .68rem; }
+  }
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txc3">
 </head>
 <body>
+
+<!-- ===== password gate ===== -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
+    <span class="gate-badge">Ressonância · Em construção</span>
+    <h1 id="gateTitle">O Universo Entre as Fitas</h1>
+    <p class="gate-sub">Laboratório de ressonância · acesso restrito</p>
+    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
+      <label for="pw">Senha</label>
+      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gateErr">
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
+    <a class="gate-back" href="../mielina/index.html">← Voltar para V · O Espaço Entre os Olhos</a>
+  </div>
+</section>
 <canvas id="cosmos-bg" aria-hidden="true"></canvas>
 
 <div class="app-shell">
   <header class="topbar">
     <a class="back-link" href="/" aria-label="Voltar ao Jardim">← Voltar ao Jardim</a>
+    <nav class="res-nav" aria-label="Capítulos">
+      <a href="../index.html" title="I · A Água">I</a>
+      <a href="../casulo/index.html" title="II · O Casulo">II</a>
+      <a href="../jardim/index.html" title="III · O Jardim (em construção)">III</a>
+      <a href="../custodia/index.html" title="IV · O Horizonte (em construção)">IV</a>
+      <a href="../mielina/index.html" title="V · Mielina (em construção)">V</a>
+      <span class="is-here" aria-current="page" title="Ressonância">◎</span>
+      <a href="../painel/index.html" title="Painel analítico (com senha)">Painel</a>
+    </nav>
     <div class="brand">
       <h1 class="brand-title">Ressonância</h1>
       <span class="brand-sub">O Universo Entre as Fitas</span>
@@ -376,6 +487,7 @@
         <span id="sound-icon">🔇</span><span>Som</span>
       </button>
       <button id="btn-concept" class="icon-btn" title="Entender a recorrência bilateral">Conceito</button>
+      <button id="lockBtn" class="icon-btn" type="button" hidden title="Bloquear esta página">🔒 Bloquear</button>
     </div>
   </header>
 
@@ -530,6 +642,24 @@
       <span class="kbd-hint">Teclado: ← / → ajusta razão · Shift + ← / → ajuste fino</span>
     </div>
   </main>
+
+  <!-- Sound labs: the three sound mini-apps, loaded only after the page is unlocked -->
+  <section id="sound-labs" class="sound-labs" aria-labelledby="sound-labs-title">
+    <div class="sound-labs-head">
+      <h2 id="sound-labs-title">Laboratórios de som</h2>
+      <p>Três pequenos instrumentos para ouvir e testar relações entre notas. Use fones ou aumente o volume com calma.</p>
+    </div>
+    <div class="sound-lab-tabs" role="tablist" aria-label="Escolher laboratório de som">
+      <button type="button" role="tab" id="lab-tab-0" aria-controls="sound-lab-panel" aria-selected="true" data-lab="0">Exploração sonora</button>
+      <button type="button" role="tab" id="lab-tab-1" aria-controls="sound-lab-panel" aria-selected="false" data-lab="1">Audição intervalar</button>
+      <button type="button" role="tab" id="lab-tab-2" aria-controls="sound-lab-panel" aria-selected="false" data-lab="2">Encontro harmônico</button>
+    </div>
+    <div id="sound-lab-panel" role="tabpanel" aria-labelledby="lab-tab-0">
+      <p class="sound-lab-desc" id="sound-lab-desc">Toque nas oito teclas, de Dó a Dó, para ouvir cada nota e acender ou apagar a participação dela. Depois, “Ouvir constituição” toca juntas as notas que ficaram acesas.</p>
+      <iframe class="sound-lab-frame" id="sound-lab-frame" title="Exploração sonora" loading="lazy"></iframe>
+      <a class="sound-lab-open" id="sound-lab-open" href="./labs/turn-79-exploracao-sonora.html" target="_blank" rel="noopener">Abrir este laboratório em tela separada ↗</a>
+    </div>
+  </section>
 </div>
 
 <div id="drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
@@ -1723,5 +1853,100 @@
 })();
 </script>
 <script src="../assets/texugo-clippy.js?v=txc3" defer></script>
+<script>
+/* WIP gate — same pattern and password as Chapters III and IV */
+(function () {
+  "use strict";
+  var KEY = "ressonancia_wip_unlocked", PASS = "01234";
+  var root = document.documentElement;
+  var form = document.getElementById("gateForm"), pw = document.getElementById("pw");
+  var err = document.getElementById("gateErr"), card = document.getElementById("gateCard");
+  var lockBtn = document.getElementById("lockBtn");
+  var LABS = [
+    { src: "./labs/turn-79-exploracao-sonora.html", title: "Exploração sonora", desc: "Toque nas oito teclas, de Dó a Dó, para ouvir cada nota e acender ou apagar a participação dela. Depois, “Ouvir constituição” toca juntas as notas que ficaram acesas." },
+    { src: "./labs/turn-80-audicao-intervalar.html", title: "Audição intervalar", desc: "Escolha a nota de base (de 100 a 440 Hz) e o intervalo — terça, quarta, quinta ou oitava — e toque em “Ouvir relação” para escutar as duas notas juntas. Os números mostram as duas frequências e a diferença entre elas." },
+    { src: "./labs/turn-81-encontro-harmonico.html", title: "Encontro harmônico", desc: "Escolha a primeira frequência e desafine a segunda de −10% a +10%. “Ouvir notas” toca as duas notas; “Ouvir harmônicos” toca os harmônicos delas, para você perceber quando eles quase coincidem e quando se separam." }
+  ];
+  var frame = document.getElementById("sound-lab-frame");
+  var desc = document.getElementById("sound-lab-desc");
+  var openLink = document.getElementById("sound-lab-open");
+  var panel = document.getElementById("sound-lab-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".sound-lab-tabs [data-lab]"));
+  var current = -1;
+
+  function fitFrame() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = Math.ceil(h + 4) + "px";
+    } catch (e) {}
+  }
+  function syncSky() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc) doc.documentElement.setAttribute("data-sky", root.getAttribute("data-sky") || "noite");
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncSky(); fitFrame();
+    setTimeout(fitFrame, 250);
+    try {
+      var doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) new ResizeObserver(fitFrame).observe(doc.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fitFrame);
+  if (window.MutationObserver) new MutationObserver(syncSky).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+
+  function showLab(i) {
+    if (i === current) return;
+    current = i;
+    tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
+    panel.setAttribute("aria-labelledby", "lab-tab-" + i);
+    desc.textContent = LABS[i].desc;
+    frame.title = LABS[i].title;
+    openLink.href = LABS[i].src;
+    frame.src = LABS[i].src;
+  }
+  tabs.forEach(function (b, k) { b.addEventListener("click", function () { showLab(k); }); });
+
+  function guarded() { return [document.getElementById("cosmos-bg"), document.querySelector(".app-shell"), document.getElementById("drawer-backdrop")]; }
+  function unlock() {
+    root.classList.remove("wip-locked");
+    lockBtn.hidden = false;
+    guarded().forEach(function (el) { if (el) el.removeAttribute("inert"); });
+    if (current < 0) showLab(0);
+    window.dispatchEvent(new Event("resize"));
+    scrollTo(0, 0);
+  }
+  function lock() {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    root.classList.add("wip-locked");
+    lockBtn.hidden = true;
+    guarded().forEach(function (el) { if (el) el.setAttribute("inert", ""); });
+    frame.removeAttribute("src"); current = -1;
+    pw.value = ""; err.textContent = "";
+    scrollTo(0, 0);
+    setTimeout(function () { pw.focus(); }, 50);
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pw.value.trim() === PASS) {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e2) {}
+      err.textContent = "";
+      unlock();
+    } else {
+      err.textContent = "Senha incorreta.";
+      pw.value = "";
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      pw.focus();
+    }
+  });
+  lockBtn.addEventListener("click", lock);
+  var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (unlocked) unlock(); else { guarded().forEach(function (el) { if (el) el.setAttribute("inert", ""); }); setTimeout(function () { pw.focus(); }, 80); }
+})();
+</script>
 </body>
 </html>
