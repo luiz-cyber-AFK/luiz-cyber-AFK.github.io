@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../../assets/img/texugo.webp">
+<title>Learning to Lose Together — Chapter VI · Fidelitas · A Garden for Two</title>
+<link rel="alternate" hreflang="pt-BR" href="../../fidelitas/index.html">
+<link rel="alternate" hreflang="en" href="./index.html">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/helix-nav.css?v=fidelitas2">
+<script src="../../assets/helix-nav.js?v=origem1" defer></script>
+<style>
+  /* Illustrations blend into the page surface instead of sitting as framed rectangles */
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);
+    mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
+  .plate.blend{width:min(64rem,96vw)}
+  .hero img.bg{filter:brightness(.62) saturate(.95)}
+  ol.tres{list-style:none;counter-reset:tres;margin:0 0 1.25em;padding:0}
+  ol.tres li{counter-increment:tres;position:relative;padding:.55rem 0 .55rem 3rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.tres li:last-child{border-bottom:0}
+  ol.tres li::before{content:counter(tres);position:absolute;left:.2rem;top:.5rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--gold);border:1px solid var(--line)}
+  .fidelitas-close{padding-top:clamp(1.5rem,4vh,3rem)}
+  .fidelitas-close p.fid{font-size:1.28rem;line-height:1.7}
+  .fidelitas-close .fid-name{display:block;font-family:var(--mono);font-size:.82rem;letter-spacing:.32em;color:var(--gold);margin-bottom:.8rem}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="The Water Between Us"><img src="../../assets/img/texugo.webp" alt="">Learning to Lose Together</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="VI" data-helix-lang="en" aria-label="Chapters"><a href="../index.html" data-gene="I" data-title="The Water" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="The Cocoon" class="helix-gene"><span class="helix-node">II</span></a><a href="../../jardim/index.html" data-gene="III" data-title="The Garden (PT)" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../../custodia/index.html" data-gene="IV" data-title="The Horizon (PT)" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../../mielina/index.html" data-gene="V" data-title="Myelin (PT)" class="helix-gene"><span class="helix-node">V</span></a><a href="./index.html" data-gene="VI" data-title="Fidelitas" aria-current="page" class="helix-gene is-active"><span class="helix-node">VI</span></a><a href="../../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Opening</span>
+  <nav class="lang" aria-label="Language">
+    <a href="../../fidelitas/index.html" lang="pt-BR" hreflang="pt-BR" data-lang-to="pt" title="Ler em Português">PT</a><span class="sep" aria-hidden="true">|</span><span class="on" lang="en" aria-current="true">EN</span>
+  </nav>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Play the alchemical soundtrack" data-on="Pause the alchemical soundtrack" data-off="Play the alchemical soundtrack" title="Play the alchemical soundtrack"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Soundtrack volume">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Toggle reading light">Warm light</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Chapters</button>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Index">
+  <button class="iconbtn close" id="closeDrawer">Close</button>
+  <h2>Pages</h2>
+  <div class="drawer-books"><a href="../index.html">I · The Water</a><a href="../casulo/index.html">II · The Cocoon</a><a class="wip-link" href="../../jardim/index.html">III · WIP 🔒 (PT)</a><a class="wip-link" href="../../custodia/index.html">IV · WIP 🔒 (PT)</a><a href="../../mielina/index.html">V · Myelin 🔒 (PT)</a><span class="on">VI · Fidelitas</span><a href="../../ressonancia/index.html">Resonance 🔒 (PT)</a><a href="../../origem/index.html">Origem</a></div>
+  <h2>The path</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<!-- ============ ABERTURA ============ -->
+<section class="hero" id="inicio" data-ch="Opening · learning to lose together">
+  <img class="bg" src="../../assets/img/fidelitas/01-ganhar-juntos.webp" width="1280" height="720" alt="The owl and the badger share, at night, the food that only together they managed to open">
+  <div class="hero-in">
+    <p class="kicker">Sixth crossing · living together</p>
+    <h1>Learning<br><em>to lose together</em></h1>
+    <p class="sub">The owl and the badger learned to gain together. What they still had to learn was how to lose together.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Turn on the alchemical soundtrack</span></button>
+    <a class="scrollcue" href="#s1">enter the story<i></i></a>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="s1" data-ch="I · Apart">
+  <div class="chap-head reveal"><span class="num">I · APART</span><h2>Before living<br><em>together</em></h2><p class="deck">When they found the same thing, they fought.</p></div>
+  <div class="prose reveal">
+    <p class="lead">In the beginning, the owl and the badger lived apart. When they found the same thing, they fought. Whoever won took it; whoever lost looked for something else.</p>
+  </div>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="s2" data-ch="II · Gaining together">
+  <div class="chap-head reveal"><span class="num">II · GAINING TOGETHER</span><h2>What neither<br><em>could do alone</em></h2><p class="deck">Living together was born from what they managed to do together.</p></div>
+  <div class="prose reveal">
+    <p>One day, the badger found food he could not reach. The owl could reach it, but could not open it. Together, they ate.</p>
+    <p>The next day, they found less food. Even so, together they managed more than they did apart.</p>
+    <p>The owl began to look for the badger whenever she found something she could not open. The badger began to leave near the owl whatever he could not reach.</p>
+    <p>Neither of them made an agreement. Living together was born from what they managed to do together.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../../assets/img/fidelitas/01-ganhar-juntos.webp" width="1280" height="720" alt="The owl and the badger, side by side in a night clearing, open together a hard-shelled piece of food, with bluish roots glowing under the soil" loading="lazy"><figcaption>Gaining together · what neither of them could do alone</figcaption></figure>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="s3" data-ch="III · Food enough for only one">
+  <div class="chap-head reveal"><span class="num">III · FOOD ENOUGH FOR ONLY ONE</span><h2>Fighting<br><em>again</em></h2><p class="deck">They had learned to gain together, but not yet to lose together.</p></div>
+  <div class="prose reveal">
+    <p>Until one day they found food enough for only one.</p>
+    <p>The owl advanced. The badger bared his teeth. They went back to fighting.</p>
+    <div class="pull reveal">The problem is that they had learned to gain together, but had not yet learned to lose together.</div>
+    <p>The owl won the fight. The badger came away hurt.</p>
+  </div>
+</section>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="s4" data-ch="IV · The lost capability">
+  <div class="chap-head reveal"><span class="num">IV · THE LOST CAPABILITY</span><h2>Hurting the other<br><em>is losing together</em></h2><p class="deck">By hurting the other, she lost a capability that was also hers.</p></div>
+  <div class="prose reveal">
+    <p>The next day, she found food, but could not open it. She looked for the badger, who could no longer use one of his paws.</p>
+    <p>By hurting the other, she had lost a capability that was also hers while they were together.</p>
+    <p>She then began to bring food to the badger. He recovered, went back to digging, and found roots that neither of them knew.</p>
+    <p>This time, living together was born not only from what they gained together, but also from what they could lose by destroying each other.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../../assets/img/fidelitas/02-raizes-desconhecidas.webp" width="1280" height="720" alt="The owl offers food to the badger, who rests with one paw wrapped in leaves; beneath the soil, newly discovered golden roots" loading="lazy"><figcaption>Roots neither of them knew · caring for the other restores the shared capability</figcaption></figure>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="s5" data-ch="V · Three possibilities">
+  <div class="chap-head reveal"><span class="num">V · THREE POSSIBILITIES</span><h2>Alternatives<br><em>to the fight</em></h2><p class="deck">Grow together, move apart, find new ways to live.</p></div>
+  <div class="prose reveal">
+    <p>Even so, we cannot depend on this alone. If the owl is starving, she may attack again. Immediate need can outweigh any future advantage.</p>
+    <p>That is why the collective would need to develop three natural possibilities: grow together when there are conditions, move apart when living together becomes unsustainable, and find new ways to live when what sustained them comes to an end.</p>
+  </div>
+  <div class="pull reveal">We do not need to stop them from fighting. We need to discover how living together itself can produce alternatives to the fight.</div>
+  <div class="prose reveal fidelitas-close"><p class="fid"><span class="fid-name">FIDELITAS</span>In FIDELITAS, this would mean that the union does not only share existing capabilities, but also creates new possibilities of existence, including for when that union needs to end.</p></div>
+</section>
+
+  <div class="prose reveal">
+    <div class="end-links" style="margin-top:1rem"><a class="next-book" href="../casulo/index.html">← Back to The Cocoon and the Leash</a><a class="iconbtn" href="#inicio">Back to top</a></div>
+  </div>
+</main>
+
+<footer>
+  Sixth crossing of <em>A Garden for Two</em>.<br>
+  The owl and the badger, between gaining together and losing together.
+</footer>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="../../assets/alquimia-bg.mp3" loop preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

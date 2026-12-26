@@ -2014,3 +2014,55 @@ header.bar:not(:has(.lang)) > .ressonancia-util-link { margin-left: auto !import
 @media (max-width: 1439px) {
   header.bar:has(.lang) .ressonancia-util-link { display: none !important; }
 }
+
+/* Seven chapter genes (I–VI + Origem): on narrow screens let each gene share the helix pill
+   equally, so the row never spills past the pill into the Manhã/Tarde/Noite switch. */
+@media (max-width: 760px) {
+  nav.books.helix-nav > a.helix-gene,
+  nav.nav-links.helix-nav > a.helix-gene,
+  header.bar:has(.lang) nav.books.helix-nav > a.helix-gene {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media (max-width: 520px) {
+  header nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav > a.helix-gene > span.helix-node {
+    flex: 0 1 auto !important;
+    flex-shrink: 1 !important;
+    width: 12px !important;
+    height: 13px !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 1.5px) !important;
+    padding: 0 !important;
+    font-size: 0.44rem !important;
+    letter-spacing: -0.01em !important;
+  }
+  header nav.helix-nav > a.helix-gene span.helix-lock-pip {
+    width: 3.5px !important;
+    height: 3.5px !important;
+    top: 0 !important;
+    right: 0 !important;
+  }
+}
+
+/* English desktop: the wider MORNING/AFTERNOON labels made the pinned sky switch cover PT|EN.
+   Anchor the switch to the right-hand controls instead, and use icon-only options where the
+   gap between the chapter helix and PT|EN is too narrow for the labels. */
+@media (min-width: 1101px) {
+  html[lang^="en"] header .sky-switch {
+    left: auto !important;
+    right: 500px !important;
+  }
+}
+@media (min-width: 1440px) {
+  html[lang^="en"] header .sky-switch {
+    right: 540px !important;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1239px) {
+  html[lang^="en"] header .sky-switch .sky-opt-label { display: none !important; }
+  html[lang^="en"] header .sky-switch .sky-opt { padding: 0 0.42rem !important; }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>Aprender a Perder Juntos — Capítulo VI · Fidelitas · Um Jardim para Dois</title>
+<link rel="alternate" hreflang="pt-BR" href="./index.html">
+<link rel="alternate" hreflang="en" href="../en/fidelitas/index.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=fidelitas2">
+<script src="../assets/helix-nav.js?v=origem1" defer></script>
+<style>
+  /* Illustrations blend into the page surface instead of sitting as framed rectangles */
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);
+    mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
+  .plate.blend{width:min(64rem,96vw)}
+  .hero img.bg{filter:brightness(.62) saturate(.95)}
+  ol.tres{list-style:none;counter-reset:tres;margin:0 0 1.25em;padding:0}
+  ol.tres li{counter-increment:tres;position:relative;padding:.55rem 0 .55rem 3rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.tres li:last-child{border-bottom:0}
+  ol.tres li::before{content:counter(tres);position:absolute;left:.2rem;top:.5rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--gold);border:1px solid var(--line)}
+  .fidelitas-close{padding-top:clamp(1.5rem,4vh,3rem)}
+  .fidelitas-close p.fid{font-size:1.28rem;line-height:1.7}
+  .fidelitas-close .fid-name{display:block;font-family:var(--mono);font-size:.82rem;letter-spacing:.32em;color:var(--gold);margin-bottom:.8rem}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">Aprender a Perder Juntos</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="VI" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="./index.html" data-gene="VI" data-title="Fidelitas" aria-current="page" class="helix-gene is-active"><span class="helix-node">VI</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <nav class="lang" aria-label="Idioma">
+    <span class="on" lang="pt-BR" aria-current="true">PT</span><span class="sep" aria-hidden="true">|</span><a href="../en/fidelitas/index.html" lang="en" hreflang="en" data-lang-to="en" title="Read in English">EN</a>
+  </nav>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha alquímica" data-on="Pausar a trilha alquímica" data-off="Tocar a trilha alquímica" title="Tocar a trilha alquímica"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a class="wip-link" href="../jardim/index.html">III · Em construção 🔒</a><a class="wip-link" href="../custodia/index.html">IV · Em construção 🔒</a><a href="../mielina/index.html">V · Mielina 🔒</a><span class="on">VI · Fidelitas</span><a href="../ressonancia/index.html">Ressonância 🔒</a><a href="../origem/index.html">Origem</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<!-- ============ ABERTURA ============ -->
+<section class="hero" id="inicio" data-ch="Abertura · aprender a perder juntos">
+  <img class="bg" src="../assets/img/fidelitas/01-ganhar-juntos.webp" width="1280" height="720" alt="A coruja e o texugo dividem, à noite, o alimento que só juntos conseguiram abrir">
+  <div class="hero-in">
+    <p class="kicker">Sexta travessia · conviver</p>
+    <h1>Aprender<br><em>a perder juntos</em></h1>
+    <p class="sub">A coruja e o texugo aprenderam a ganhar juntos. Faltava aprender a perder juntos.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha alquímica</span></button>
+    <a class="scrollcue" href="#s1">entrar na história<i></i></a>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="s1" data-ch="I · Separados">
+  <div class="chap-head reveal"><span class="num">I · SEPARADOS</span><h2>Antes da<br><em>convivência</em></h2><p class="deck">Quando encontravam a mesma coisa, brigavam.</p></div>
+  <div class="prose reveal">
+    <p class="lead">No começo, a coruja e o texugo viviam separados. Quando encontravam a mesma coisa, brigavam. Quem ganhava levava; quem perdia procurava outra.</p>
+  </div>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="s2" data-ch="II · Ganhar juntos">
+  <div class="chap-head reveal"><span class="num">II · GANHAR JUNTOS</span><h2>O que nenhum<br><em>fazia sozinho</em></h2><p class="deck">A convivência nasceu daquilo que conseguiram fazer juntos.</p></div>
+  <div class="prose reveal">
+    <p>Um dia, o texugo encontrou alimento que não conseguia alcançar. A coruja alcançava, mas não conseguia abrir. Juntos, comeram.</p>
+    <p>No dia seguinte, encontraram menos alimento. Ainda assim, juntos conseguiram mais do que separados.</p>
+    <p>A coruja começou a procurar o texugo quando encontrava algo que não conseguia abrir. O texugo começou a deixar perto da coruja aquilo que não conseguia alcançar.</p>
+    <p>Nenhum estabeleceu um acordo. A convivência nasceu daquilo que conseguiram fazer juntos.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/fidelitas/01-ganhar-juntos.webp" width="1280" height="720" alt="A coruja e o texugo, lado a lado numa clareira noturna, abrem juntos um alimento de casca dura, com raízes azuladas brilhando sob a terra" loading="lazy"><figcaption>Ganhar juntos · o que nenhum dos dois conseguia sozinho</figcaption></figure>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="s3" data-ch="III · Alimento para apenas um">
+  <div class="chap-head reveal"><span class="num">III · ALIMENTO PARA APENAS UM</span><h2>Voltar<br><em>a brigar</em></h2><p class="deck">Haviam aprendido a ganhar juntos, mas ainda não a perder juntos.</p></div>
+  <div class="prose reveal">
+    <p>Até que um dia encontraram alimento suficiente para apenas um.</p>
+    <p>A coruja avançou. O texugo mostrou os dentes. Voltaram a brigar.</p>
+    <div class="pull reveal">O problema é que haviam aprendido a ganhar juntos, mas ainda não haviam aprendido a perder juntos.</div>
+    <p>A coruja ganhou a briga. O texugo saiu ferido.</p>
+  </div>
+</section>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="s4" data-ch="IV · A capacidade perdida">
+  <div class="chap-head reveal"><span class="num">IV · A CAPACIDADE PERDIDA</span><h2>Ferir o outro<br><em>é perder junto</em></h2><p class="deck">Ao ferir o outro, ela perdeu uma capacidade que também era sua.</p></div>
+  <div class="prose reveal">
+    <p>No dia seguinte, ela encontrou alimento, mas não conseguiu abri-lo. Procurou o texugo, que já não conseguia usar uma das patas.</p>
+    <p>Ao ferir o outro, ela havia perdido uma capacidade que também era sua enquanto estavam juntos.</p>
+    <p>Começou então a trazer alimento para o texugo. Ele se recuperou, voltou a cavar e encontrou raízes que nenhum dos dois conhecia.</p>
+    <p>Dessa vez, a convivência não nasceu apenas daquilo que ganhavam juntos, mas também daquilo que poderiam perder ao se destruírem.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/fidelitas/02-raizes-desconhecidas.webp" width="1280" height="720" alt="A coruja oferece alimento ao texugo, que descansa com uma das patas enfaixada em folhas; sob a terra, raízes douradas recém-descobertas" loading="lazy"><figcaption>Raízes que nenhum dos dois conhecia · cuidar do outro devolve a capacidade compartilhada</figcaption></figure>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="s5" data-ch="V · Três possibilidades">
+  <div class="chap-head reveal"><span class="num">V · TRÊS POSSIBILIDADES</span><h2>Alternativas<br><em>à briga</em></h2><p class="deck">Crescer junto, afastar-se, encontrar novas formas de viver.</p></div>
+  <div class="prose reveal">
+    <p>Ainda assim, não podemos depender exclusivamente disso. Se a coruja estiver morrendo de fome, talvez volte a atacar. A necessidade imediata pode superar qualquer vantagem futura.</p>
+    <p>Por isso, a coletividade precisaria desenvolver três possibilidades naturais: crescer junto quando houver condições, afastar-se quando a convivência se tornar insustentável e encontrar novas formas de viver quando aquilo que os sustentava acabar.</p>
+  </div>
+  <div class="pull reveal">Não precisamos impedir que briguem. Precisamos descobrir como fazer com que a própria convivência produza alternativas à briga.</div>
+  <div class="prose reveal fidelitas-close"><p class="fid"><span class="fid-name">FIDELITAS</span>Em FIDELITAS, isso significaria que a união não apenas compartilha capacidades existentes, mas também cria novas possibilidades de existência, inclusive para quando essa união precisar terminar.</p></div>
+</section>
+
+  <div class="prose reveal">
+    <div class="end-links" style="margin-top:1rem"><a class="next-book" href="../casulo/index.html">← Voltar para O Casulo e a Coleira</a><a class="iconbtn" href="#inicio">Voltar ao topo</a></div>
+  </div>
+</main>
+
+<footer>
+  Sexta travessia de <em>Um Jardim para Dois</em>.<br>
+  A coruja e o texugo, entre ganhar juntos e perder juntos.
+</footer>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="../assets/alquimia-bg.mp3" loop preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
