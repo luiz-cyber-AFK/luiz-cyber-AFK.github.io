@@ -14,8 +14,19 @@
   const AMP = 11.2;
   const CENTERS = [28, 84, 140, 196, 252];
 
+  let SPACING = 56;
+
   function phase(x) {
-    return ((x - 28) / 56) * Math.PI + Math.PI / 2;
+    return ((x - 28) / SPACING) * Math.PI + Math.PI / 2;
+  }
+
+  function centersFor(n) {
+    if (n === CENTERS.length) return CENTERS.slice();
+    if (n < 2) return [140];
+    const out = [];
+    const step = (252 - 28) / (n - 1);
+    for (let i = 0; i < n; i++) out.push(28 + i * step);
+    return out;
   }
 
   function strandPath(startX, endX, sign, step) {
@@ -226,7 +237,10 @@
     header.insertBefore(scene, header.firstChild);
   }
 
-  function buildHelixSvg(activeIndex) {
+  function buildHelixSvg(activeIndex, geneCount) {
+    const centers = centersFor(geneCount || CENTERS.length);
+    SPACING = centers.length > 1 ? (centers[1] - centers[0]) : 56;
+    const lobeHalf = Math.min(28, SPACING / 2);
     const svg = el("svg", {
       class: "helix-svg",
       viewBox: "0 0 " + W + " " + H,
@@ -235,8 +249,8 @@
     });
 
     const rungGroup = el("g", { class: "helix-rungs" });
-    for (let i = 0; i < CENTERS.length; i++) {
-      const cx = CENTERS[i];
+    for (let i = 0; i < centers.length; i++) {
+      const cx = centers[i];
       const offsets = [-15, 0, 15];
       for (let j = 0; j < offsets.length; j++) {
         const rx = cx + offsets[j];
@@ -263,10 +277,10 @@
     svg.appendChild(el("path", { class: "helix-shimmer", d: dA }));
 
     const lobes = [];
-    for (let i = 0; i < CENTERS.length; i++) {
-      const cx = CENTERS[i];
-      const x0 = Math.max(4, cx - 28);
-      const x1 = Math.min(W - 4, cx + 28);
+    for (let i = 0; i < centers.length; i++) {
+      const cx = centers[i];
+      const x0 = Math.max(4, cx - lobeHalf);
+      const x1 = Math.min(W - 4, cx + lobeHalf);
       const lobe = el("g", {
         class: "helix-lobe" + (i === activeIndex ? " is-active" : ""),
         "data-lobe": i,
@@ -314,7 +328,7 @@
       if (isCurrent) activeIndex = idx;
     });
 
-    const built = buildHelixSvg(activeIndex);
+    const built = buildHelixSvg(activeIndex, links.length);
     nav.insertBefore(built.svg, nav.firstChild);
 
     links.forEach(function (a, idx) {
