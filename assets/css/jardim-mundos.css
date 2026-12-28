@@ -18,6 +18,7 @@
 @import url("mundo-09-moderno-ia.css");
 @import url("mundo-10-brutalista.css");
 @import url("mundo-11-codice.css");
+@import url("mundo-leitura.css");
 
 /* ------------------------------ Fontes locais (woff2, subset latino) ------ */
 @font-face{font-family:"JM Cormorant";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
