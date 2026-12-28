@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Capítulo VII · /tempestade/ — PAPIRO SOLAR / GRAVURA EGÍPCIA & TEMPESTADE
+   Fibra de papiro cozida ao sol, faixas monumentais esculpidas em ouro e lápis,
+   luz dramática de horizonte de tempestade, as 3 barcas solares emolduradas
+   como prancha de museu. Tipografia: Marcellus + Cormorant Garamond.
+   ========================================================================== */
+body[data-mundo="papiro"] {
+  --m-body: "JM Cormorant", "Newsreader", Georgia, serif;
+  --m-head: "JM Marcellus", "JM Cinzel", Georgia, serif;
+  --m-head-em: "JM Cormorant", Georgia, serif;
+  --m-label: "JM Marcellus", Georgia, serif;
+  --m-deck: "JM Cormorant", Georgia, serif;
+  --m-caption-font: "JM Marcellus", Georgia, serif;
+  --m-head-weight: 400;
+  --m-head-spacing: .03em;
+  --m-label-spacing: .26em;
+  --m-orn: "𓇳";
+  --m-card-radius: 0;
+}
+html[data-sky="manha"] body[data-mundo="papiro"],
+html:not([data-sky]) body[data-mundo="papiro"] {
+  --m-bg: #efe0b6;
+  --m-ink: #2a1f10;
+  --m-soft: #4c3a20;
+  --m-head-ink: #2c1d0a;
+  --m-accent: #7a4c08;
+  --m-voice: #7a3a08;
+  --m-mech: #123f6e;
+  --m-mark: #8e2c16;
+  --m-line: rgba(122, 76, 8, .55);
+  --m-gold: #a8741a;
+  --m-lapis: #1d3f80;
+  --m-band-bg: #e6d29e;
+  --m-storm: rgba(60, 70, 110, .16);
+  --m-card-bg: #f3e6bf;
+  --m-card-border: 2px solid #a8741a;
+  --m-card-shadow: inset 0 0 0 4px #f3e6bf, inset 0 0 0 6px #1d3f80, 0 14px 30px rgba(70, 45, 10, .18);
+}
+html[data-sky="tarde"] body[data-mundo="papiro"] {
+  --m-bg: #3b2418;
+  --m-ink: #fbefe0;
+  --m-soft: #ead2b6;
+  --m-head-ink: #fff1d6;
+  --m-accent: #f6c56a;
+  --m-voice: #f8cf90;
+  --m-mech: #a9c8ff;
+  --m-mark: #ffb199;
+  --m-line: rgba(246, 197, 106, .55);
+  --m-gold: #f6c56a;
+  --m-lapis: #6f8fe0;
+  --m-band-bg: #4a2c1c;
+  --m-storm: rgba(20, 16, 40, .38);
+  --m-card-bg: #452a1c;
+  --m-card-border: 2px solid #f6c56a;
+  --m-card-shadow: inset 0 0 0 4px #452a1c, inset 0 0 0 6px #6f8fe0, 0 14px 30px rgba(0, 0, 0, .3);
+}
+html[data-sky="noite"] body[data-mundo="papiro"] {
+  --m-bg: #0e1224;
+  --m-ink: #f3ecdc;
+  --m-soft: #d4ccba;
+  --m-head-ink: #fbf3dc;
+  --m-accent: #f0c870;
+  --m-voice: #f3cf8c;
+  --m-mech: #a6c0ff;
+  --m-mark: #f7a990;
+  --m-line: rgba(240, 200, 112, .5);
+  --m-gold: #f0c870;
+  --m-lapis: #6d86d8;
+  --m-band-bg: #161a32;
+  --m-storm: rgba(4, 6, 18, .55);
+  --m-card-bg: #161a32;
+  --m-card-border: 2px solid #f0c870;
+  --m-card-shadow: inset 0 0 0 4px #161a32, inset 0 0 0 6px #6d86d8, 0 14px 30px rgba(0, 0, 0, .4);
+}
+/* fibra de papiro (listras cruzadas) + horizonte de tempestade no alto */
+body[data-mundo="papiro"] {
+  --m-bg-image:
+    linear-gradient(180deg, var(--m-storm), transparent 38vh),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--m-gold) 9%, transparent) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--m-ink) 5%, transparent) 0 1px, transparent 1px 11px);
+  --m-bg-attach: fixed;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .18;
+  --m-tex-blend: multiply;
+}
+html[data-sky="tarde"] body[data-mundo="papiro"],
+html[data-sky="noite"] body[data-mundo="papiro"] { --m-tex-blend: soft-light; --m-tex-opacity: .2; }
+
+body[data-mundo="papiro"] main { font-size: 1.22rem; }
+body[data-mundo="papiro"] main .prose p { font-size: 1.24rem; }
+body[data-mundo="papiro"] main :is(.hero h1, .chap-head h2) { text-transform: uppercase !important; line-height: 1.08 !important; }
+body[data-mundo="papiro"] main .chap-head h2 { font-size: clamp(2rem, 5vw, 3.6rem) !important; }
+body[data-mundo="papiro"] main :is(h1, h2) em { text-transform: none !important; font-style: italic !important; }
+
+/* cabeçalho de seção como faixa monumental ouro/lápis */
+body[data-mundo="papiro"] main .chap-head {
+  position: relative;
+  padding: 1.4rem 1.2rem 1.2rem !important;
+  margin-top: 2.4rem;
+  background:
+    linear-gradient(90deg, var(--m-lapis), var(--m-lapis)) top / 100% 5px no-repeat,
+    linear-gradient(90deg, var(--m-gold), var(--m-gold)) top 7px / 100% 2px no-repeat,
+    linear-gradient(90deg, var(--m-lapis), var(--m-lapis)) bottom / 100% 5px no-repeat,
+    linear-gradient(90deg, var(--m-gold), var(--m-gold)) bottom 7px / 100% 2px no-repeat,
+    var(--m-band-bg) !important;
+  box-sizing: border-box;
+}
+body[data-mundo="papiro"] main .chap-head::before { content: "☉" !important; text-align: center !important; font-size: 1.6rem !important; }
+body[data-mundo="papiro"] main .chap-head .deck { font-style: italic !important; font-size: 1.3rem !important; }
+
+/* citações: cartela esculpida */
+body[data-mundo="papiro"] main :is(.pull, blockquote) {
+  border: 2px solid var(--m-gold) !important;
+  outline: 2px solid var(--m-lapis);
+  outline-offset: 4px;
+  background: var(--m-band-bg) !important;
+  border-radius: 0 !important;
+  font-family: "JM Cormorant", Georgia, serif !important;
+  font-style: italic !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: min(48rem, calc(90vw - 12px)) !important;
+  box-sizing: border-box;
+}
+
+/* ilustrações: prancha de museu */
+body[data-mundo="papiro"] main figure.plate {
+  padding: .7rem .7rem .3rem;
+  background: var(--m-band-bg) !important;
+  border: 2px solid var(--m-gold);
+  outline: 2px solid var(--m-lapis);
+  outline-offset: 4px;
+  width: min(60rem, calc(92vw - 12px)) !important;
+  box-sizing: border-box;
+}
+body[data-mundo="papiro"] main figure.plate img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--m-line) !important;
+}
+html[data-sky="manha"] body[data-mundo="papiro"] main figure.plate img,
+html[data-sky="tarde"] body[data-mundo="papiro"] main figure.plate img { mix-blend-mode: normal !important; }
+body[data-mundo="papiro"] main figure figcaption { letter-spacing: .18em !important; font-size: .82rem !important; }
+
+/* as três barcas solares: vitrine de museu */
+body[data-mundo="papiro"] main .ref-barca {
+  background: var(--m-card-bg) !important;
+  border: 2px solid var(--m-gold) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 4px var(--m-card-bg), inset 0 0 0 6px var(--m-lapis), 0 18px 40px rgba(0, 0, 0, .22) !important;
+  padding: clamp(1.3rem, 2.6vw, 2rem) !important;
+  color: var(--m-ink) !important;
+}
+body[data-mundo="papiro"] main .ref-barca .ref-kicker { font-family: "JM Marcellus", Georgia, serif !important; color: var(--m-accent) !important; letter-spacing: .24em !important; }
+body[data-mundo="papiro"] main .ref-barca .ref-note, body[data-mundo="papiro"] main .ref-barca .ref-note * { color: var(--m-soft) !important; }
+body[data-mundo="papiro"] main .ref-barca figure {
+  padding: .4rem;
+  background: color-mix(in srgb, var(--m-bg) 70%, transparent);
+  border: 1px solid var(--m-gold);
+  box-shadow: 0 0 0 3px var(--m-card-bg), 0 0 0 4px var(--m-lapis);
+  margin: 4px;
+}
+body[data-mundo="papiro"] main .ref-barca img { border-radius: 0 !important; mix-blend-mode: normal !important; }
+
+/* axiomas como registros em colunas */
+body[data-mundo="papiro"] main ol.axiomas li { border-bottom: 1px solid var(--m-line) !important; color: var(--m-ink) !important; }
+body[data-mundo="papiro"] main ol.axiomas li::before { font-family: "JM Marcellus", Georgia, serif !important; color: var(--m-accent) !important; }
+body[data-mundo="papiro"] main ol.axiomas li b { color: var(--m-accent) !important; font-family: "JM Marcellus", Georgia, serif !important; }
+body[data-mundo="papiro"] main .spec { color: var(--m-mech) !important; }
+body[data-mundo="papiro"] main .registro { font-family: "JM Marcellus", Georgia, serif !important; color: var(--m-soft) !important; }

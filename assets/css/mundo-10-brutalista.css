@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Capítulo X · /ponte/ — NEO-BAUHAUS / BRUTALISMO SUAVE ARQUITETÔNICO
+   Estrutura modular em linhas finas, ritmo estrutural forte, blocos de cor
+   primária (vermelho, amarelo, azul) como marcadores geométricos.
+   Tipografia: Syne (títulos, peso alto) + Space Grotesk (corpo) + Space Mono.
+   ========================================================================== */
+body[data-mundo="brutalista"] {
+  --m-body: "JM Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+  --m-head: "JM Syne", "JM Space Grotesk", system-ui, sans-serif;
+  --m-head-em: "JM Syne", "JM Space Grotesk", sans-serif;
+  --m-label: "JM Space Mono", "Plex Mono", monospace;
+  --m-deck: "JM Space Grotesk", sans-serif;
+  --m-caption-font: "JM Space Mono", monospace;
+  --m-mono: "JM Space Mono", monospace;
+  --m-head-weight: 800;
+  --m-head-spacing: -.035em;
+  --m-label-spacing: .16em;
+  --m-orn: "■";
+  --m-card-radius: 0;
+}
+html[data-sky="manha"] body[data-mundo="brutalista"],
+html:not([data-sky]) body[data-mundo="brutalista"] {
+  --m-bg: #ece8df;
+  --m-ink: #141414;
+  --m-soft: #34322e;
+  --m-head-ink: #0d0d0d;
+  --m-accent: #8e1d14;
+  --m-voice: #6e3604;
+  --m-mech: #0b4f49;
+  --m-mark: #82280f;
+  --m-line: #141414;
+  --m-hair: rgba(20, 20, 20, .28);
+  --m-grid: rgba(20, 20, 20, .07);
+  --m-sheet: #f6f3ec;
+  --m-block: #141414;
+  --m-block-ink: #f6f3ec;
+  --m-red: #c8372a;
+  --m-yellow: #e8b62a;
+  --m-blue: #1f4fa3;
+  --m-code-bg: #141414;
+  --m-code-ink: #f6f3ec;
+  --m-card-bg: #f6f3ec;
+  --m-card-border: 2px solid #141414;
+  --m-card-shadow: 6px 6px 0 0 #141414;
+}
+html[data-sky="tarde"] body[data-mundo="brutalista"] {
+  --m-bg: #2a2226;
+  --m-ink: #f8efe6;
+  --m-soft: #e2d2c6;
+  --m-head-ink: #fff7ef;
+  --m-accent: #ffb08a;
+  --m-voice: #f8cf90;
+  --m-mech: #9fe8dc;
+  --m-mark: #ffb39c;
+  --m-line: #f3e4d6;
+  --m-hair: rgba(243, 228, 214, .30);
+  --m-grid: rgba(243, 228, 214, .07);
+  --m-sheet: #342a2f;
+  --m-block: #f3e4d6;
+  --m-block-ink: #2a2226;
+  --m-red: #e0604e;
+  --m-yellow: #f0c24a;
+  --m-blue: #6f97e6;
+  --m-code-bg: #171215;
+  --m-code-ink: #f8efe6;
+  --m-card-bg: #342a2f;
+  --m-card-border: 2px solid #f3e4d6;
+  --m-card-shadow: 6px 6px 0 0 rgba(243, 228, 214, .55);
+}
+html[data-sky="noite"] body[data-mundo="brutalista"] {
+  --m-bg: #111214;
+  --m-ink: #f1f1ee;
+  --m-soft: #cfcfca;
+  --m-head-ink: #fbfbf8;
+  --m-accent: #ff8a6e;
+  --m-voice: #f6d28e;
+  --m-mech: #8fe6d6;
+  --m-mark: #ffb39c;
+  --m-line: #e9e9e4;
+  --m-hair: rgba(233, 233, 228, .26);
+  --m-grid: rgba(233, 233, 228, .06);
+  --m-sheet: #1a1b1e;
+  --m-block: #e9e9e4;
+  --m-block-ink: #111214;
+  --m-red: #e0564a;
+  --m-yellow: #ecc04a;
+  --m-blue: #5f8be0;
+  --m-code-bg: #07080a;
+  --m-code-ink: #f1f1ee;
+  --m-card-bg: #1a1b1e;
+  --m-card-border: 2px solid #e9e9e4;
+  --m-card-shadow: 6px 6px 0 0 rgba(233, 233, 228, .45);
+}
+
+/* grade modular de 4 colunas, linhas finas, fixa */
+body[data-mundo="brutalista"] {
+  --m-bg-image:
+    linear-gradient(90deg, var(--m-grid) 1px, transparent 1px),
+    linear-gradient(var(--m-grid) 1px, transparent 1px);
+  --m-bg-size: 25vw 25vw, 25vw 25vw;
+  --m-bg-attach: fixed;
+  --m-tex: none;
+}
+
+/* hero: bloco estrutural com régua grossa embaixo e três marcadores primários */
+body[data-mundo="brutalista"] .hero.plain {
+  border-bottom: 3px solid var(--m-line);
+  position: relative;
+}
+body[data-mundo="brutalista"] .hero.plain::before {
+  content: "";
+  position: absolute;
+  left: max(1rem, 6vw); bottom: -3px;
+  width: 132px; height: 14px;
+  background: linear-gradient(90deg, var(--m-red) 0 44px, var(--m-yellow) 44px 88px, var(--m-blue) 88px 132px);
+  z-index: 2;
+}
+body[data-mundo="brutalista"] main .hero h1 {
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  line-height: .96 !important;
+  letter-spacing: -.04em !important;
+}
+body[data-mundo="brutalista"] main .hero h1 em { font-style: normal !important; }
+body[data-mundo="brutalista"] .hero.plain .hero-in .kicker {
+  display: inline-block;
+  padding: .3rem .6rem;
+  background: var(--m-block) !important;
+  color: var(--m-block-ink) !important;
+}
+body[data-mundo="brutalista"] main .hero .abertura p { font-size: 1.12rem; }
+
+/* cabeçalhos de seção: numeral gigante em bloco + régua modular */
+body[data-mundo="brutalista"] main .chap-head {
+  position: relative;
+  text-align: left !important;
+  padding: 1.2rem 0 1rem !important;
+  border-top: 3px solid var(--m-line);
+  border-bottom: 1px solid var(--m-hair);
+  margin-bottom: 1.6rem;
+}
+body[data-mundo="brutalista"] main .chap-head::before { content: "" !important; display: none !important; }
+body[data-mundo="brutalista"] main .chap-head .num {
+  display: inline-grid !important;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 .5rem;
+  margin: 0 0 .8rem !important;
+  background: var(--m-block) !important;
+  color: var(--m-block-ink) !important;
+  font-family: "JM Syne", sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+  letter-spacing: 0 !important;
+}
+body[data-mundo="brutalista"] main .chap-head h2 {
+  text-transform: uppercase !important;
+  line-height: .98 !important;
+  font-size: clamp(2rem, 5.4vw, 3.8rem) !important;
+}
+body[data-mundo="brutalista"] main .chap-head h2 em {
+  font-style: normal !important;
+  font-weight: 600 !important;
+  color: var(--m-accent) !important;
+}
+body[data-mundo="brutalista"] main .prose p { font-size: 1.07rem; }
+body[data-mundo="brutalista"] main strong { font-weight: 700; }
+
+/* código: etiqueta mono em bloco invertido */
+body[data-mundo="brutalista"] main :is(p, li, h3) code {
+  padding: .05em .35em;
+  background: color-mix(in srgb, var(--m-line) 9%, transparent);
+  border-bottom: 2px solid var(--m-line);
+  border-radius: 0;
+  font-size: .9em;
+}
+body[data-mundo="brutalista"] main :is(pre, .code-block) {
+  background: var(--m-code-bg) !important;
+  color: var(--m-code-ink) !important;
+  border: 2px solid var(--m-line) !important;
+  border-radius: 0 !important;
+}
+
+/* cartão de campo: laje com sombra dura deslocada */
+body[data-mundo="brutalista"] main .field-card {
+  background: var(--m-sheet) !important;
+  border: 2px solid var(--m-line) !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 0 var(--m-line) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  margin-right: 10px !important;
+  color: var(--m-ink) !important;
+  position: relative;
+}
+body[data-mundo="brutalista"] main .field-card::before {
+  content: "";
+  position: absolute;
+  left: -2px; top: -2px;
+  width: 56px; height: 10px;
+  background: var(--m-red);
+}
+body[data-mundo="brutalista"] main .field-card h3 {
+  font-family: "JM Syne", sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -.01em !important;
+  color: var(--m-head-ink) !important;
+  padding-top: .4rem;
+}
+body[data-mundo="brutalista"] main ol.axiomas li { border-bottom: 1px solid var(--m-hair) !important; color: var(--m-ink) !important; }
+body[data-mundo="brutalista"] main ol.axiomas li::before {
+  font-family: "JM Syne", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  color: var(--m-accent) !important;
+}
+body[data-mundo="brutalista"] main ol.step-list li { border-bottom: 1px solid var(--m-hair) !important; color: var(--m-ink) !important; }
+body[data-mundo="brutalista"] main ol.step-list li::before {
+  border-radius: 0 !important;
+  font-family: "JM Space Mono", monospace !important;
+  font-weight: 700 !important;
+  color: var(--m-block-ink) !important;
+  background: var(--m-block) !important;
+  border: 0 !important;
+}
+
+/* citações: bloco estrutural com barra primária à esquerda */
+body[data-mundo="brutalista"] main :is(.pull, blockquote) {
+  width: auto !important;
+  max-width: 100% !important;
+  border: 2px solid var(--m-line) !important;
+  border-left: 14px solid var(--m-accent) !important;
+  background: var(--m-sheet) !important;
+  border-radius: 0 !important;
+  padding: 1.4rem 1.6rem !important;
+  font-family: "JM Syne", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  font-size: clamp(1.35rem, 3vw, 2rem) !important;
+  line-height: 1.2 !important;
+  box-shadow: 8px 8px 0 0 var(--m-hair);
+  box-sizing: border-box;
+}
+
+/* imagens: prancha com moldura estrutural e legenda alinhada à esquerda */
+body[data-mundo="brutalista"] main figure.plate {
+  padding: .6rem .6rem .2rem;
+  border: 2px solid var(--m-line);
+  background: var(--m-sheet) !important;
+  box-shadow: 10px 10px 0 0 var(--m-line);
+  box-sizing: border-box;
+  width: min(58rem, calc(92vw - 12px));
+  margin-right: auto;
+}
+body[data-mundo="brutalista"] main figure.plate img {
+  border-radius: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  mix-blend-mode: normal !important;
+}
+body[data-mundo="brutalista"] main figure figcaption {
+  text-align: left !important;
+  font-size: .78rem !important;
+  letter-spacing: .06em !important;
+  text-transform: none !important;
+  padding: .2rem .3rem .5rem;
+  border-top: 1px solid var(--m-hair);
+  margin-top: .6rem !important;
+}
+body[data-mundo="brutalista"] main .registro {
+  font-family: "JM Space Mono", monospace !important;
+  font-style: normal !important;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .8rem;
+  color: var(--m-soft) !important;
+  border-top: 3px solid var(--m-line);
+  padding-top: 1rem;
+}
+body[data-mundo="brutalista"] main :is(.next-book, .end-links .iconbtn) {
+  border-radius: 0 !important;
+  border: 2px solid var(--m-line) !important;
+  background: var(--m-sheet) !important;
+  font-weight: 700 !important;
+}
+body[data-mundo="brutalista"] footer { border-top: 3px solid var(--m-line); }
+
+@media (max-width: 520px) {
+  body[data-mundo="brutalista"] main figure.plate { box-shadow: 6px 6px 0 0 var(--m-line); }
+  body[data-mundo="brutalista"] main .field-card { box-shadow: 5px 5px 0 0 var(--m-line) !important; }
+  body[data-mundo="brutalista"] main :is(.pull, blockquote) { border-left-width: 10px !important; padding: 1.1rem 1rem !important; }
+}

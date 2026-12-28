@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Capítulo III · /jardim/ — MANUSCRITO ANTIGO & GRAVURA (XILOGRAVURA)
+   Pergaminho envelhecido, capitulares iluminadas, molduras gravadas de fio
+   duplo, tinta sépia e ouro, tipografia clássica de livro (Cinzel + EB Garamond).
+   ========================================================================== */
+body[data-mundo="manuscrito"] {
+  --m-body: "JM EB Garamond", "Newsreader", Georgia, serif;
+  --m-head: "JM Cinzel", "JM EB Garamond", Georgia, serif;
+  --m-head-em: "JM EB Garamond", Georgia, serif;
+  --m-label: "JM Cinzel", Georgia, serif;
+  --m-deck: "JM EB Garamond", Georgia, serif;
+  --m-caption-font: "JM EB Garamond", Georgia, serif;
+  --m-head-weight: 600;
+  --m-head-spacing: .04em;
+  --m-label-spacing: .22em;
+  --m-orn: "❧";
+  --m-card-radius: 2px;
+}
+html[data-sky="manha"] body[data-mundo="manuscrito"],
+html:not([data-sky]) body[data-mundo="manuscrito"] {
+  --m-bg: #efe1c2;
+  --m-ink: #2c2014;
+  --m-soft: #4e3b26;
+  --m-head-ink: #3a2410;
+  --m-accent: #7a4a10;
+  --m-voice: #7a2e12;
+  --m-mech: #1d5142;
+  --m-mark: #8e2418;
+  --m-line: rgba(110, 70, 20, .55);
+  --m-gold: #9a6a1c;
+  --m-panel: rgba(250, 240, 216, .62);
+  --m-card-bg: rgba(248, 237, 210, .86);
+  --m-card-border: 3px double rgba(110, 70, 20, .6);
+  --m-card-shadow: inset 0 0 0 5px rgba(250, 240, 216, .6), inset 0 0 0 6px rgba(110, 70, 20, .35);
+}
+html[data-sky="tarde"] body[data-mundo="manuscrito"] {
+  --m-bg: #3a2618;
+  --m-ink: #f6e8cf;
+  --m-soft: #e2cba9;
+  --m-head-ink: #fbeed3;
+  --m-accent: #f0c47a;
+  --m-voice: #f6c98a;
+  --m-mech: #9fe0c6;
+  --m-mark: #ffb199;
+  --m-line: rgba(240, 196, 122, .55);
+  --m-gold: #f0c47a;
+  --m-panel: rgba(58, 36, 22, .62);
+  --m-card-bg: rgba(62, 40, 24, .84);
+  --m-card-border: 3px double rgba(240, 196, 122, .55);
+  --m-card-shadow: inset 0 0 0 5px rgba(58, 36, 22, .6), inset 0 0 0 6px rgba(240, 196, 122, .3);
+}
+html[data-sky="noite"] body[data-mundo="manuscrito"] {
+  --m-bg: #17120c;
+  --m-ink: #f1e7d2;
+  --m-soft: #d6c7ab;
+  --m-head-ink: #f8efd9;
+  --m-accent: #e8c27a;
+  --m-voice: #f2c98a;
+  --m-mech: #8fdcc4;
+  --m-mark: #f5a68c;
+  --m-line: rgba(232, 194, 122, .5);
+  --m-gold: #e8c27a;
+  --m-panel: rgba(28, 22, 14, .66);
+  --m-card-bg: rgba(30, 23, 15, .86);
+  --m-card-border: 3px double rgba(232, 194, 122, .5);
+  --m-card-shadow: inset 0 0 0 5px rgba(23, 18, 12, .6), inset 0 0 0 6px rgba(232, 194, 122, .28);
+}
+body[data-mundo="manuscrito"] {
+  --m-bg-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 244, 214, .22), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(70, 40, 10, .28) 100%);
+  --m-bg-attach: fixed;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .10 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .20;
+  --m-tex-blend: multiply;
+}
+html[data-sky="tarde"] body[data-mundo="manuscrito"],
+html[data-sky="noite"] body[data-mundo="manuscrito"] { --m-tex-blend: soft-light; --m-tex-opacity: .22; }
+
+/* tipografia de livro antigo */
+body[data-mundo="manuscrito"] main { font-size: 1.12rem; }
+body[data-mundo="manuscrito"] main .wip-top h2 { font-size: clamp(2.2rem, 5vw, 3.6rem) !important; line-height: 1.1 !important; }
+body[data-mundo="manuscrito"] main .wip-top h2 em { font-style: italic !important; font-weight: 500 !important; }
+body[data-mundo="manuscrito"] main .story h2 { font-variant: small-caps; letter-spacing: .06em !important; padding-bottom: .5rem; border-bottom: 3px double var(--m-line); }
+body[data-mundo="manuscrito"] main .story h2::before { content: "❧" !important; }
+body[data-mundo="manuscrito"] main :is(.story h3, .spec h3) { font-size: 1.25rem !important; font-variant: small-caps; letter-spacing: .08em !important; color: var(--m-accent) !important; }
+body[data-mundo="manuscrito"] main .story p { font-size: 1.14rem; line-height: 1.78 !important; }
+body[data-mundo="manuscrito"] main :is(.panel-tag, .wip-pill, .kicker) { font-family: "JM Cinzel", Georgia, serif !important; color: var(--m-accent) !important; letter-spacing: .2em !important; }
+
+/* painéis como páginas de códice com fio duplo */
+body[data-mundo="manuscrito"] main .panel {
+  background: var(--m-panel) !important;
+  border: 3px double var(--m-line) !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--m-bg) 70%, transparent), inset 0 0 0 7px color-mix(in srgb, var(--m-line) 60%, transparent), 0 18px 40px rgba(40, 22, 6, .18) !important;
+}
+body[data-mundo="manuscrito"] main .panel-in { padding-top: 1.4rem; }
+
+/* capitular iluminada */
+body[data-mundo="manuscrito"] main .story > p:first-of-type::first-letter {
+  float: left;
+  font-family: "JM Cinzel", Georgia, serif !important;
+  font-size: 3.8em !important;
+  line-height: .82 !important;
+  font-weight: 700 !important;
+  padding: .08em .14em .02em .12em;
+  margin: .06em .14em 0 0;
+  color: var(--m-bg) !important;
+  background: var(--m-voice) !important;
+  border: 2px solid var(--m-gold);
+  outline: 1px solid var(--m-gold);
+  outline-offset: 2px;
+}
+
+/* falas: tinta rubrica */
+body[data-mundo="manuscrito"] main p.fala { font-style: italic; }
+
+/* citações: bloco de escriba com fio duplo */
+body[data-mundo="manuscrito"] main :is(blockquote, .pull-story, .spec-quote) {
+  border: 0 !important;
+  border-top: 3px double var(--m-line) !important;
+  border-bottom: 3px double var(--m-line) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  text-align: center;
+  font-family: "JM EB Garamond", Georgia, serif !important;
+  font-size: 1.25em;
+  padding: .9em 1.2em !important;
+}
+
+/* gravuras: moldura xilográfica */
+body[data-mundo="manuscrito"] main figure.art-plate {
+  padding: .55rem !important;
+  background: color-mix(in srgb, var(--m-panel) 80%, transparent) !important;
+  border: 2px solid var(--m-line) !important;
+  outline: 1px solid var(--m-line);
+  outline-offset: 3px;
+  border-radius: 0 !important;
+  margin-left: .3rem !important;
+  margin-right: .3rem !important;
+}
+body[data-mundo="manuscrito"] main :is(figure.art-plate img, figure.viva-plate img) {
+  border-radius: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: sepia(.18) contrast(1.03) !important;
+}
+body[data-mundo="manuscrito"] main figure figcaption { font-style: italic; letter-spacing: .02em !important; text-transform: none !important; font-size: .98rem !important; }
+
+/* tabelas e código como pautas de copista */
+body[data-mundo="manuscrito"] main table { border-collapse: collapse; font-size: .98rem; }
+body[data-mundo="manuscrito"] main :is(th, td) { border-bottom: 1px solid color-mix(in srgb, var(--m-line) 60%, transparent) !important; color: var(--m-ink) !important; }
+body[data-mundo="manuscrito"] main th { font-family: "JM Cinzel", Georgia, serif !important; color: var(--m-accent) !important; font-weight: 600 !important; border-bottom: 3px double var(--m-line) !important; }
+body[data-mundo="manuscrito"] main :is(pre, .codewrap) {
+  border: 1px solid var(--m-line) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--m-panel) 90%, transparent) !important;
+  color: var(--m-ink) !important;
+}
+body[data-mundo="manuscrito"] main hr, body[data-mundo="manuscrito"] main .sec-rule { border: 0 !important; border-top: 3px double var(--m-line) !important; height: 0; }
+body[data-mundo="manuscrito"] .jdm-banner .jdm-branch-title { letter-spacing: .06em !important; }
+
+/* código inline legível sobre o pergaminho */
+body[data-mundo="manuscrito"] main :not(pre) > code {
+  background: color-mix(in srgb, var(--m-ink) 7%, var(--m-panel, var(--m-bg))) !important;
+  color: var(--m-ink) !important;
+}

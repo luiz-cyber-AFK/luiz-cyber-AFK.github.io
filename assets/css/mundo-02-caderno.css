@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Capítulo II · /casulo/ e /en/casulo/ — CADERNO DE CAMPO / DIÁRIO ILUSTRADO
+   Papel de caderno costurado, pautas e margem vermelha, notas à mão (Caveat,
+   Architects Daughter), texto datilografado legível (Courier Prime),
+   pranchas presas com fita adesiva, destaques a tinta.
+   ========================================================================== */
+body[data-mundo="caderno"] {
+  --m-body: "JM Courier Prime", "Courier New", monospace;
+  --m-head: "JM Caveat", "JM Architects", cursive;
+  --m-head-em: "JM Caveat", cursive;
+  --m-label: "JM Architects", "JM Courier Prime", monospace;
+  --m-deck: "JM Caveat", cursive;
+  --m-caption-font: "JM Caveat", cursive;
+  --m-mono: "JM Courier Prime", monospace;
+  --m-head-weight: 600;
+  --m-label-spacing: .06em;
+  --m-label-transform: none;
+  --m-orn: "✎";
+  --m-card-radius: 3px;
+}
+html[data-sky="manha"] body[data-mundo="caderno"],
+html:not([data-sky]) body[data-mundo="caderno"] {
+  --m-bg: #fbf7ea;
+  --m-ink: #23283a;
+  --m-soft: #444a60;
+  --m-head-ink: #1d2a52;
+  --m-accent: #2b4a8a;
+  --m-voice: #7a4408;
+  --m-mech: #0b5a4c;
+  --m-mark: #9a2f22;
+  --m-line: rgba(43, 74, 138, .40);
+  --m-rule: rgba(70, 110, 170, .22);
+  --m-margin: rgba(196, 70, 60, .45);
+  --m-tape: rgba(226, 204, 140, .72);
+  --m-card-bg: #fffdf4;
+  --m-card-border: 1px solid rgba(43, 74, 138, .30);
+  --m-card-shadow: 3px 4px 0 rgba(43, 74, 138, .10), 0 10px 24px rgba(60, 50, 30, .10);
+}
+html[data-sky="tarde"] body[data-mundo="caderno"] {
+  --m-bg: #3a2622;
+  --m-ink: #f9ecdc;
+  --m-soft: #e8d0be;
+  --m-head-ink: #ffe7c2;
+  --m-accent: #f4c98a;
+  --m-voice: #f8cf90;
+  --m-mech: #9fe4d0;
+  --m-mark: #ffb39c;
+  --m-line: rgba(244, 201, 138, .42);
+  --m-rule: rgba(244, 210, 170, .13);
+  --m-margin: rgba(240, 120, 100, .40);
+  --m-tape: rgba(220, 180, 120, .34);
+  --m-card-bg: rgba(58, 36, 32, .78);
+  --m-card-border: 1px solid rgba(244, 201, 138, .32);
+  --m-card-shadow: 3px 4px 0 rgba(0, 0, 0, .25);
+}
+html[data-sky="noite"] body[data-mundo="caderno"] {
+  --m-bg: #121a2b;
+  --m-ink: #eef1f8;
+  --m-soft: #cdd5e8;
+  --m-head-ink: #f6f1dc;
+  --m-accent: #f0d28e;
+  --m-voice: #f3cf8c;
+  --m-mech: #8fe0cf;
+  --m-mark: #f7a990;
+  --m-line: rgba(240, 210, 142, .40);
+  --m-rule: rgba(170, 195, 240, .12);
+  --m-margin: rgba(230, 110, 100, .38);
+  --m-tape: rgba(200, 190, 150, .26);
+  --m-card-bg: rgba(20, 28, 46, .80);
+  --m-card-border: 1px solid rgba(240, 210, 142, .30);
+  --m-card-shadow: 3px 4px 0 rgba(0, 0, 0, .30);
+}
+/* pautas + margem + costura + grão do papel */
+body[data-mundo="caderno"] {
+  --m-bg-image:
+    linear-gradient(90deg, transparent 0, transparent calc(50% - 27rem), var(--m-margin) calc(50% - 27rem), var(--m-margin) calc(50% - 27rem + 1.5px), transparent calc(50% - 27rem + 1.5px)),
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--m-rule) 31px 32px),
+    radial-gradient(circle at 10px 50%, color-mix(in srgb, var(--m-ink) 22%, transparent) 0 2.2px, transparent 3px);
+  --m-bg-size: auto, auto, 22px 46px;
+  --m-bg-repeat: no-repeat, repeat, repeat-y;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .14;
+  --m-tex-blend: multiply;
+}
+html[data-sky="tarde"] body[data-mundo="caderno"],
+html[data-sky="noite"] body[data-mundo="caderno"] { --m-tex-blend: soft-light; --m-tex-opacity: .10; }
+@media (max-width: 900px) {
+  body[data-mundo="caderno"] {
+    --m-bg-image:
+      linear-gradient(90deg, transparent 0 1.1rem, var(--m-margin) 1.1rem, var(--m-margin) calc(1.1rem + 1.5px), transparent calc(1.1rem + 1.5px)),
+      repeating-linear-gradient(180deg, transparent 0 31px, var(--m-rule) 31px 32px);
+    --m-bg-repeat: no-repeat, repeat;
+  }
+}
+
+/* títulos manuscritos */
+body[data-mundo="caderno"] main :is(h1, .chap-head h2) {
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  font-size: clamp(3rem, 8vw, 5.6rem) !important;
+}
+body[data-mundo="caderno"] main .chap-head h2 { font-size: clamp(2.7rem, 6.4vw, 4.6rem) !important; }
+body[data-mundo="caderno"] main :is(h1, h2) em { font-style: normal !important; text-decoration: underline wavy color-mix(in srgb, var(--m-accent) 70%, transparent) 2px; text-underline-offset: .12em; }
+body[data-mundo="caderno"] main .chap-head .deck { font-size: 1.6rem !important; font-style: normal !important; line-height: 1.25 !important; }
+body[data-mundo="caderno"] main .chap-head .num { font-size: 1.25rem !important; }
+body[data-mundo="caderno"] main .chap-head::before { content: "✎" !important; font-size: 1.3rem !important; }
+body[data-mundo="caderno"] main .prose p { font-size: 1.06rem; line-height: 32px !important; }
+body[data-mundo="caderno"] main .dialogue p { font-size: 1.12rem !important; font-style: normal !important; }
+
+/* capitular como letra de caderno circulada */
+body[data-mundo="caderno"] main .prose p.lead::first-letter {
+  font-family: "JM Caveat", cursive !important;
+  font-weight: 700 !important;
+  font-size: 4.4em !important;
+  color: var(--m-mark) !important;
+}
+
+/* pranchas presas com fita */
+body[data-mundo="caderno"] main figure.plate {
+  position: relative;
+  padding: .8rem .8rem .4rem !important;
+  background: var(--m-card-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--m-ink) 14%, transparent) !important;
+  box-shadow: 2px 5px 14px rgba(0, 0, 0, .18) !important;
+  transform: rotate(-.6deg);
+  box-sizing: border-box;
+}
+body[data-mundo="caderno"] main figure.plate:nth-of-type(even) { transform: rotate(.7deg); }
+body[data-mundo="caderno"] main figure.plate::before,
+body[data-mundo="caderno"] main figure.plate::after {
+  content: "";
+  position: absolute;
+  top: -.7rem;
+  width: 5.2rem;
+  height: 1.5rem;
+  background: var(--m-tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  z-index: 2;
+}
+body[data-mundo="caderno"] main figure.plate::before { left: 1.2rem; transform: rotate(-32deg); }
+body[data-mundo="caderno"] main figure.plate::after { right: 1.2rem; transform: rotate(32deg); }
+body[data-mundo="caderno"] main figure.plate img {
+  border: 0 !important;
+  border-radius: 1px !important;
+  box-shadow: none !important;
+}
+body[data-mundo="caderno"] main figure figcaption { font-size: 1.35rem !important; letter-spacing: .01em !important; text-transform: none !important; font-style: normal !important; }
+
+/* diálogos: anotação com colchete de caneta */
+body[data-mundo="caderno"] main .dialogue {
+  border-left: 0 !important;
+  padding: .4rem 0 .4rem 1.6rem !important;
+  background:
+    linear-gradient(var(--m-accent), var(--m-accent)) left .2rem top .3rem / 2px calc(100% - .6rem) no-repeat,
+    linear-gradient(var(--m-accent), var(--m-accent)) left .2rem top .3rem / .7rem 2px no-repeat,
+    linear-gradient(var(--m-accent), var(--m-accent)) left .2rem bottom .3rem / .7rem 2px no-repeat;
+}
+body[data-mundo="caderno"] main .dialogue .who { font-size: 1.15rem !important; letter-spacing: .04em !important; text-transform: none !important; }
+
+/* citação: marca-texto */
+body[data-mundo="caderno"] main :is(.pull, blockquote) {
+  border: 0 !important;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--m-voice) 30%, transparent) 58%, color-mix(in srgb, var(--m-voice) 30%, transparent) 92%, transparent 92%) !important;
+  font-family: "JM Caveat", cursive !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  border-radius: 0 !important;
+  color: var(--m-ink) !important;
+}
+
+/* artefatos: etiquetas coladas */
+body[data-mundo="caderno"] main .artifact {
+  border-radius: 2px !important;
+  border: 1px dashed var(--m-line) !important;
+  background: var(--m-card-bg) !important;
+  color: var(--m-ink) !important;
+  font-family: "JM Courier Prime", monospace !important;
+}
+body[data-mundo="caderno"] main .next-book { border-radius: 2px !important; border-style: dashed !important; background: var(--m-card-bg) !important; }
+
+/* banner como ficha de campo */
+body[data-mundo="caderno"] .jdm-banner { transform: rotate(-.3deg); }
+body[data-mundo="caderno"] .jdm-banner .jdm-branch-title { font-family: "JM Caveat", cursive !important; font-size: 2rem !important; }

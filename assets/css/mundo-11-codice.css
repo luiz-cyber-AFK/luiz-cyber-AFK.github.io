@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Origem · /origem/ — CÓDICE VIVO
+   Papel botânico quente que se abre para a luz das estrelas e para a
+   convergência das duas fitas do DNA. Tipografia: Fraunces (títulos e texto),
+   com itálicos suaves e ornamentos de manuscrito iluminado.
+   ========================================================================== */
+body[data-mundo="codice"] {
+  --m-body: "JM Fraunces", "JM EB Garamond", Georgia, serif;
+  --m-head: "JM Fraunces", "JM EB Garamond", Georgia, serif;
+  --m-head-em: "JM Fraunces", Georgia, serif;
+  --m-label: "JM Fraunces", Georgia, serif;
+  --m-deck: "JM Fraunces", Georgia, serif;
+  --m-caption-font: "JM Fraunces", Georgia, serif;
+  --m-mono: "JM JetBrains", monospace;
+  --m-head-weight: 560;
+  --m-head-spacing: -.01em;
+  --m-label-spacing: .2em;
+  --m-orn: "✦";
+  --m-card-radius: 18px;
+}
+html[data-sky="manha"] body[data-mundo="codice"],
+html:not([data-sky]) body[data-mundo="codice"] {
+  --m-bg: #f4ecd9;
+  --m-ink: #2a2218;
+  --m-soft: #4a3d2c;
+  --m-head-ink: #221a10;
+  --m-accent: #66450f;
+  --m-voice: #74400a;
+  --m-mech: #0d5046;
+  --m-mark: #85301a;
+  --m-line: rgba(109, 74, 18, .45);
+  --m-hair: rgba(74, 58, 34, .22);
+  --m-paper-a: rgba(120, 150, 80, .10);
+  --m-paper-b: rgba(190, 140, 60, .12);
+  --m-star: rgba(120, 90, 40, .0);
+  --m-fiber: rgba(90, 66, 30, .05);
+  --m-sheet: rgba(255, 251, 240, .72);
+  --m-gold: #8a6118;
+  --m-card-bg: rgba(255, 251, 240, .78);
+  --m-card-border: 1px solid rgba(109, 74, 18, .38);
+  --m-card-shadow: 0 14px 36px rgba(70, 52, 24, .12);
+  --c-portal-bg: #fffaf0;
+  --c-portal-ink: #221a10;
+  --c-portal-soft: #3e3426;
+}
+html[data-sky="tarde"] body[data-mundo="codice"] {
+  --m-bg: #2c1f2a;
+  --m-ink: #f9efe4;
+  --m-soft: #e6d3c4;
+  --m-head-ink: #fff6ec;
+  --m-accent: #f4c98a;
+  --m-voice: #f8cf90;
+  --m-mech: #a2ebdc;
+  --m-mark: #ffb8a0;
+  --m-line: rgba(244, 201, 138, .48);
+  --m-hair: rgba(255, 236, 214, .20);
+  --m-paper-a: rgba(230, 140, 100, .12);
+  --m-paper-b: rgba(150, 90, 140, .14);
+  --m-star: rgba(255, 226, 180, .55);
+  --m-fiber: rgba(255, 230, 200, .035);
+  --m-sheet: rgba(52, 36, 48, .72);
+  --m-gold: #f4c98a;
+  --m-card-bg: rgba(52, 36, 48, .74);
+  --m-card-border: 1px solid rgba(244, 201, 138, .40);
+  --m-card-shadow: 0 18px 44px rgba(0, 0, 0, .30);
+  --c-portal-bg: #2a1c28;
+  --c-portal-ink: #fff6ec;
+  --c-portal-soft: #ecd9ca;
+}
+html[data-sky="noite"] body[data-mundo="codice"] {
+  --m-bg: #070d1c;
+  --m-ink: #eef1f8;
+  --m-soft: #c9d2e6;
+  --m-head-ink: #f8faff;
+  --m-accent: #f2cf86;
+  --m-voice: #f6d28e;
+  --m-mech: #8fe6d6;
+  --m-mark: #ffb39c;
+  --m-line: rgba(242, 207, 134, .46);
+  --m-hair: rgba(210, 222, 255, .18);
+  --m-paper-a: rgba(60, 120, 110, .12);
+  --m-paper-b: rgba(70, 80, 160, .16);
+  --m-star: rgba(230, 236, 255, .75);
+  --m-fiber: rgba(220, 228, 255, .03);
+  --m-sheet: rgba(14, 22, 42, .74);
+  --m-gold: #f2cf86;
+  --m-card-bg: rgba(14, 22, 42, .74);
+  --m-card-border: 1px solid rgba(242, 207, 134, .38);
+  --m-card-shadow: 0 18px 44px rgba(0, 0, 0, .40);
+  --c-portal-bg: #0a1226;
+  --c-portal-ink: #f8faff;
+  --c-portal-soft: #d2dbee;
+}
+
+/* fundo: papel com fibras + aguadas botânicas + estrelas (só aparecem à tarde/noite) */
+body[data-mundo="codice"] {
+  --m-bg-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, var(--m-star), transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 12%, var(--m-star), transparent 60%),
+    radial-gradient(1.6px 1.6px at 64% 42%, var(--m-star), transparent 60%),
+    radial-gradient(1.1px 1.1px at 30% 66%, var(--m-star), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 74%, var(--m-star), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46% 88%, var(--m-star), transparent 60%),
+    radial-gradient(1px 1px at 8% 92%, var(--m-star), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 0%, var(--m-paper-a), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, var(--m-paper-b), transparent 70%),
+    repeating-linear-gradient(0deg, var(--m-fiber) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, var(--m-fiber) 0 1px, transparent 1px 7px);
+  --m-bg-size: 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, auto, auto, auto, auto;
+  --m-bg-attach: fixed;
+  --m-tex: none;
+}
+
+/* página do códice: coluna com margens iluminadas */
+body[data-mundo="codice"] main.origem-page {
+  position: relative;
+  font-variation-settings: "opsz" 18;
+}
+body[data-mundo="codice"] main.origem-page h1 {
+  font-weight: 520 !important;
+  font-size: clamp(2.8rem, 7vw, 4.6rem) !important;
+  line-height: 1.02 !important;
+  text-align: center;
+  letter-spacing: -.015em !important;
+  margin-bottom: .6rem !important;
+  font-variation-settings: "opsz" 96, "SOFT" 60;
+}
+body[data-mundo="codice"] main.origem-page h1::after {
+  content: "";
+  display: block;
+  width: min(16rem, 60%);
+  height: 14px;
+  margin: 1rem auto 0;
+  background:
+    radial-gradient(circle at 50% 50%, var(--m-gold) 0 3px, transparent 3.6px),
+    linear-gradient(90deg, transparent, var(--m-line) 18%, var(--m-line) 44%, transparent 46%, transparent 54%, var(--m-line) 56%, var(--m-line) 82%, transparent);
+}
+body[data-mundo="codice"] main.origem-page .origem-line {
+  text-align: center;
+  font-style: italic !important;
+  font-size: 1.18rem !important;
+  color: var(--m-soft) !important;
+  opacity: 1 !important;
+}
+body[data-mundo="codice"] main.origem-page > p { font-size: 1.12rem; line-height: 1.8 !important; }
+body[data-mundo="codice"] main.origem-page h2.origem-turno {
+  text-align: center;
+  font-weight: 560 !important;
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem) !important;
+  margin-top: 2.6rem !important;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--m-hair);
+  position: relative;
+}
+body[data-mundo="codice"] main.origem-page h2.origem-turno::before {
+  content: "✦";
+  position: absolute;
+  top: -.72em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 .6rem;
+  background: var(--m-bg);
+  color: var(--m-gold);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+body[data-mundo="codice"] main.origem-page h2.origem-turno small {
+  display: block;
+  margin-top: .45rem;
+  font-family: "JM JetBrains", monospace !important;
+  font-size: .72em !important;
+  letter-spacing: .04em;
+  color: var(--m-soft) !important;
+  opacity: 1 !important;
+  overflow-wrap: anywhere;
+}
+
+/* ilustrações: lâminas de herbário emolduradas como página iluminada */
+body[data-mundo="codice"] main figure.viva-plate {
+  position: relative;
+  padding: .7rem .7rem .3rem;
+  background: var(--m-sheet) !important;
+  border: 1px solid var(--m-line);
+  border-radius: 6px;
+  box-shadow: 0 0 0 5px var(--m-bg), 0 0 0 6px var(--m-hair), 0 18px 40px rgba(0, 0, 0, .16);
+  box-sizing: border-box;
+}
+body[data-mundo="codice"] main figure.viva-plate img {
+  border-radius: 3px !important;
+  mix-blend-mode: normal !important;
+}
+body[data-mundo="codice"] main figure.viva-plate figcaption {
+  font-style: italic !important;
+  font-size: .95rem !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  color: var(--m-soft) !important;
+}
+body[data-mundo="codice"] main figure.viva-plate figcaption::before { color: var(--m-gold) !important; }
+
+/* selo final: faixa de códice com filete duplo dourado */
+body[data-mundo="codice"] main .origem-selo {
+  position: relative;
+  margin-top: 2.6rem !important;
+  padding: 1.3rem 1.2rem 1.2rem !important;
+  border-top: 0 !important;
+  border: 1px solid var(--m-line);
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--m-sheet), var(--m-sheet)) padding-box,
+    linear-gradient(135deg, var(--m-gold), transparent 40%, transparent 60%, var(--m-gold)) border-box !important;
+  box-shadow: inset 0 0 0 4px var(--m-sheet), inset 0 0 0 5px var(--m-hair);
+  font-family: "JM JetBrains", monospace !important;
+  font-size: .84rem !important;
+  line-height: 1.8 !important;
+  text-align: center;
+  color: var(--m-mark) !important;
+  opacity: 1 !important;
+  overflow-wrap: anywhere;
+}
+body[data-mundo="codice"] main .origem-selo::before,
+body[data-mundo="codice"] main .origem-selo::after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 .5rem;
+  background: var(--m-bg);
+  color: var(--m-gold);
+  font-family: "JM Fraunces", Georgia, serif;
+  line-height: 1;
+}
+body[data-mundo="codice"] main .origem-selo::before { content: "❧"; top: -.6em; font-size: 1.1rem; }
+body[data-mundo="codice"] main .origem-selo .origem-selo-cake {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--m-gold) 60%, transparent));
+}
+
+/* portal de convergência: cartão de encontro das duas fitas */
+body[data-mundo="codice"] main .origem-portal {
+  border-radius: 10px !important;
+  border: 1px solid var(--m-line) !important;
+  background:
+    radial-gradient(90% 120% at 0% 50%, color-mix(in srgb, var(--m-gold) 16%, transparent), transparent 48%),
+    radial-gradient(90% 120% at 100% 50%, color-mix(in srgb, var(--m-mech) 16%, transparent), transparent 48%),
+    var(--c-portal-bg) !important;
+  box-shadow: 0 0 0 5px var(--m-bg), 0 0 0 6px var(--m-line), 0 22px 50px rgba(0, 0, 0, .22) !important;
+  padding: 2rem 1.4rem 1.8rem !important;
+}
+body[data-mundo="codice"] main .origem-portal::before,
+body[data-mundo="codice"] main .origem-portal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 46px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--m-gold));
+  z-index: 1;
+}
+body[data-mundo="codice"] main .origem-portal::before { left: 10px; }
+body[data-mundo="codice"] main .origem-portal::after { right: 10px; transform: scaleX(-1); }
+body[data-mundo="codice"] main .origem-portal .origem-portal-kicker {
+  font-family: "JM Fraunces", Georgia, serif !important;
+  font-style: italic;
+  letter-spacing: .14em !important;
+  color: var(--m-accent) !important;
+}
+body[data-mundo="codice"] main .origem-portal .origem-portal-title {
+  font-family: "JM Fraunces", Georgia, serif !important;
+  font-weight: 560 !important;
+  font-size: clamp(1.5rem, 3.6vw, 2rem) !important;
+  color: var(--c-portal-ink) !important;
+}
+body[data-mundo="codice"] main .origem-portal .origem-portal-note {
+  font-family: "JM Fraunces", Georgia, serif !important;
+  color: var(--c-portal-soft) !important;
+}
+body[data-mundo="codice"] main .origem-portal .origem-portal-cta {
+  font-family: "JM Fraunces", Georgia, serif !important;
+  border-radius: 999px !important;
+}
+body[data-mundo="codice"] main .end-links { justify-content: center; }
+body[data-mundo="codice"] main :is(.next-book, .end-links .iconbtn) {
+  border-radius: 999px !important;
+  background: var(--m-sheet) !important;
+  font-style: italic;
+}
+
+@media (max-width: 520px) {
+  body[data-mundo="codice"] main .origem-portal::before,
+  body[data-mundo="codice"] main .origem-portal::after { display: none; }
+  body[data-mundo="codice"] main figure.viva-plate { padding: .45rem .45rem .2rem; }
+}

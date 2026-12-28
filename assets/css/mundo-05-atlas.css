@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Capítulo V · /mielina/ — ATLAS ANATÔMICO / MICROSCÓPIO BIOLÓGICO
+   Lâmina de vidro luminosa, retículos circulares como divisórias, brilho
+   perolado de mielina (teal/íris), legendas de prancha científica com
+   linhas de chamada. Tipografia: Space Grotesk + IBM Plex Mono.
+   ========================================================================== */
+body[data-mundo="atlas"] {
+  --m-body: "JM Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+  --m-head: "JM Space Grotesk", "Instrument Sans", sans-serif;
+  --m-label: "Plex Mono", "JM JetBrains", monospace;
+  --m-deck: "JM Space Grotesk", sans-serif;
+  --m-caption-font: "Plex Mono", monospace;
+  --m-mono: "Plex Mono", monospace;
+  --m-head-weight: 500;
+  --m-head-spacing: -.015em;
+  --m-label-spacing: .2em;
+  --m-orn: "◎";
+  --m-card-radius: 18px;
+}
+html[data-sky="manha"] body[data-mundo="atlas"],
+html:not([data-sky]) body[data-mundo="atlas"] {
+  --m-bg: #eef5f6;
+  --m-ink: #10262c;
+  --m-soft: #2c474e;
+  --m-head-ink: #0c2a31;
+  --m-accent: #0b5f6b;
+  --m-voice: #74480a;
+  --m-mech: #0a5650;
+  --m-mark: #8e341c;
+  --m-line: rgba(11, 95, 107, .38);
+  --m-glass: rgba(255, 255, 255, .62);
+  --m-glow: rgba(70, 190, 190, .22);
+  --m-iris: rgba(150, 120, 210, .16);
+  --m-grid: rgba(11, 95, 107, .08);
+  --m-card-bg: rgba(255, 255, 255, .66);
+  --m-card-border: 1px solid rgba(11, 95, 107, .26);
+  --m-card-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 20px 50px rgba(20, 70, 80, .12);
+  --m-card-blur: blur(14px);
+}
+html[data-sky="tarde"] body[data-mundo="atlas"] {
+  --m-bg: #2a1f2c;
+  --m-ink: #fbeee6;
+  --m-soft: #e6cfc8;
+  --m-head-ink: #fff3ea;
+  --m-accent: #8fe3dc;
+  --m-voice: #f8cf90;
+  --m-mech: #9fe8d6;
+  --m-mark: #ffb39c;
+  --m-line: rgba(143, 227, 220, .38);
+  --m-glass: rgba(60, 40, 58, .62);
+  --m-glow: rgba(120, 220, 210, .16);
+  --m-iris: rgba(230, 150, 170, .14);
+  --m-grid: rgba(143, 227, 220, .07);
+  --m-card-bg: rgba(58, 38, 56, .66);
+  --m-card-border: 1px solid rgba(143, 227, 220, .28);
+  --m-card-shadow: 0 0 0 6px rgba(143, 227, 220, .05), 0 20px 50px rgba(0, 0, 0, .3);
+  --m-card-blur: blur(14px);
+}
+html[data-sky="noite"] body[data-mundo="atlas"] {
+  --m-bg: #06121a;
+  --m-ink: #e9f4f6;
+  --m-soft: #c3d8de;
+  --m-head-ink: #f1fbfc;
+  --m-accent: #7fe0dc;
+  --m-voice: #f3cf8c;
+  --m-mech: #8fe6d2;
+  --m-mark: #f7a990;
+  --m-line: rgba(127, 224, 220, .36);
+  --m-glass: rgba(12, 28, 38, .66);
+  --m-glow: rgba(70, 200, 200, .16);
+  --m-iris: rgba(150, 130, 230, .14);
+  --m-grid: rgba(127, 224, 220, .06);
+  --m-card-bg: rgba(10, 26, 36, .68);
+  --m-card-border: 1px solid rgba(127, 224, 220, .26);
+  --m-card-shadow: 0 0 0 6px rgba(127, 224, 220, .04), 0 20px 50px rgba(0, 0, 0, .4);
+  --m-card-blur: blur(14px);
+}
+body[data-mundo="atlas"] {
+  --m-bg-image:
+    radial-gradient(circle at 50% 18%, var(--m-glow), transparent 42%),
+    radial-gradient(circle at 12% 80%, var(--m-iris), transparent 40%),
+    radial-gradient(circle at 88% 70%, var(--m-glow), transparent 38%),
+    linear-gradient(var(--m-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--m-grid) 1px, transparent 1px);
+  --m-bg-size: auto, auto, auto, 40px 40px, 40px 40px;
+  --m-bg-attach: fixed;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .8 0 0 0 0 .8 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .08;
+}
+
+/* título de prancha científica */
+body[data-mundo="atlas"] main .page-title { font-size: clamp(2.1rem, 5vw, 3.6rem) !important; font-weight: 500 !important; }
+body[data-mundo="atlas"] main .kicker::before { content: "◎ "; }
+body[data-mundo="atlas"] main .page-sub { color: var(--m-soft) !important; }
+
+/* lâmina de vidro para o tabuleiro e a zona do rosto */
+body[data-mundo="atlas"] main .board-shell {
+  background: var(--m-glass) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--m-glass) 45%, transparent), 0 24px 60px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body[data-mundo="atlas"] main .face-wrap {
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 1px var(--m-line), 0 0 0 10px color-mix(in srgb, var(--m-line) 18%, transparent), 0 0 0 11px var(--m-line), 0 0 60px var(--m-glow) !important;
+}
+
+/* pranchas: lâmina com retículo e legenda de chamada */
+body[data-mundo="atlas"] main figure.viva-plate {
+  position: relative;
+  padding: 1rem 1rem .6rem;
+  background: var(--m-glass) !important;
+  border: 1px solid var(--m-line);
+  border-radius: 20px;
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--m-glass) 40%, transparent), 0 18px 44px rgba(0, 0, 0, .16);
+  backdrop-filter: blur(10px);
+  box-sizing: border-box;
+}
+body[data-mundo="atlas"] main figure.viva-plate img {
+  border-radius: 12px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: none !important;
+}
+body[data-mundo="atlas"] main figure.viva-plate figcaption {
+  position: relative;
+  text-align: left !important;
+  padding-left: 2.2rem;
+  font-size: .82rem !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+}
+body[data-mundo="atlas"] main figure.viva-plate figcaption::before {
+  content: "" !important;
+  position: absolute;
+  left: .2rem;
+  top: .55em;
+  width: 1.6rem;
+  height: 1px;
+  background: var(--m-accent);
+  box-shadow: -4px 0 0 2px var(--m-accent);
+}
+body[data-mundo="atlas"] main .tip-note {
+  border: 1px solid var(--m-line) !important;
+  border-left: 3px solid var(--m-accent) !important;
+  border-radius: 4px 14px 14px 4px !important;
+  background: var(--m-glass) !important;
+  color: var(--m-ink) !important;
+}
+body[data-mundo="atlas"] main :is(.hud-pill, .badge, .legend-item) { font-family: "Plex Mono", monospace !important; }

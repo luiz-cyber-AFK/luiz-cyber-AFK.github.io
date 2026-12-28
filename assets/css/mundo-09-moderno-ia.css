@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Capítulo IX · /tronco/ — MODERNO IA / TERMINAL FUTURISTA & VIDRO
+   Cartões de vidro fosco adaptáveis, bordas luminosas finíssimas, matriz de
+   pontos, selos de telemetria em JetBrains Mono, títulos em Space Grotesk.
+   ========================================================================== */
+body[data-mundo="moderno-ia"] {
+  --m-body: "JM Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+  --m-head: "JM Space Grotesk", "Instrument Sans", sans-serif;
+  --m-label: "JM JetBrains", "Plex Mono", monospace;
+  --m-deck: "JM JetBrains", monospace;
+  --m-caption-font: "JM JetBrains", monospace;
+  --m-mono: "JM JetBrains", monospace;
+  --m-head-weight: 600;
+  --m-head-spacing: -.03em;
+  --m-label-spacing: .14em;
+  --m-orn: "◦";
+  --m-card-radius: 16px;
+}
+html[data-sky="manha"] body[data-mundo="moderno-ia"],
+html:not([data-sky]) body[data-mundo="moderno-ia"] {
+  --m-bg: #f5f6fa;
+  --m-ink: #11151f;
+  --m-soft: #3a4152;
+  --m-head-ink: #0b0e16;
+  --m-accent: #4a36c9;
+  --m-voice: #7a4408;
+  --m-mech: #0a5650;
+  --m-mark: #8e341c;
+  --m-line: rgba(74, 54, 201, .30);
+  --m-hair: rgba(17, 21, 31, .12);
+  --m-dot: rgba(17, 21, 31, .13);
+  --m-glow-a: rgba(120, 100, 255, .16);
+  --m-glow-b: rgba(40, 200, 190, .14);
+  --m-glass: rgba(255, 255, 255, .66);
+  --m-code-bg: #11151f;
+  --m-code-ink: #e6ecff;
+  --m-card-bg: rgba(255, 255, 255, .66);
+  --m-card-border: 1px solid rgba(17, 21, 31, .10);
+  --m-card-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 20px 50px rgba(30, 30, 70, .10);
+  --m-card-blur: blur(18px) saturate(1.3);
+}
+html[data-sky="tarde"] body[data-mundo="moderno-ia"] {
+  --m-bg: #1d1626;
+  --m-ink: #f8eef0;
+  --m-soft: #dccbd6;
+  --m-head-ink: #fff6f8;
+  --m-accent: #c9b6ff;
+  --m-voice: #f8cf90;
+  --m-mech: #8fe8d8;
+  --m-mark: #ffb39c;
+  --m-line: rgba(201, 182, 255, .34);
+  --m-hair: rgba(255, 240, 250, .14);
+  --m-dot: rgba(255, 230, 245, .14);
+  --m-glow-a: rgba(170, 120, 255, .20);
+  --m-glow-b: rgba(255, 140, 110, .14);
+  --m-glass: rgba(44, 32, 54, .58);
+  --m-code-bg: rgba(10, 8, 16, .8);
+  --m-code-ink: #f1e9ff;
+  --m-card-bg: rgba(44, 32, 54, .58);
+  --m-card-border: 1px solid rgba(255, 240, 250, .14);
+  --m-card-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 20px 50px rgba(0, 0, 0, .35);
+  --m-card-blur: blur(18px) saturate(1.3);
+}
+html[data-sky="noite"] body[data-mundo="moderno-ia"] {
+  --m-bg: #06080f;
+  --m-ink: #eef1fa;
+  --m-soft: #c3cade;
+  --m-head-ink: #f8faff;
+  --m-accent: #9d92ff;
+  --m-voice: #f6d28e;
+  --m-mech: #7fe6d4;
+  --m-mark: #ffab94;
+  --m-line: rgba(157, 146, 255, .36);
+  --m-hair: rgba(220, 228, 255, .12);
+  --m-dot: rgba(200, 210, 255, .14);
+  --m-glow-a: rgba(110, 90, 255, .22);
+  --m-glow-b: rgba(30, 200, 190, .14);
+  --m-glass: rgba(16, 20, 34, .58);
+  --m-code-bg: rgba(4, 6, 12, .85);
+  --m-code-ink: #e6ecff;
+  --m-card-bg: rgba(16, 20, 34, .58);
+  --m-card-border: 1px solid rgba(220, 228, 255, .12);
+  --m-card-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 50px rgba(0, 0, 0, .45);
+  --m-card-blur: blur(18px) saturate(1.3);
+}
+body[data-mundo="moderno-ia"] {
+  --m-bg-image:
+    radial-gradient(ellipse 50% 40% at 15% 0%, var(--m-glow-a), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 90% 30%, var(--m-glow-b), transparent 70%),
+    radial-gradient(circle, var(--m-dot) 1px, transparent 1.4px);
+  --m-bg-size: auto, auto, 22px 22px;
+  --m-bg-attach: fixed;
+  --m-tex: none;
+}
+
+body[data-mundo="moderno-ia"] main :is(.hero h1, .chap-head h2) { font-weight: 600 !important; line-height: 1.02 !important; }
+body[data-mundo="moderno-ia"] main .chap-head h2 { font-size: clamp(2rem, 5vw, 3.6rem) !important; }
+body[data-mundo="moderno-ia"] main :is(h1, h2) em {
+  font-style: normal !important;
+  background: linear-gradient(90deg, var(--m-accent), var(--m-mech));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+html[data-sky] body[data-mundo="moderno-ia"] main :is(h1, h2) em { color: var(--m-accent) !important; background: none !important; }
+body[data-mundo="moderno-ia"] main .prose p { font-size: 1.06rem; }
+
+/* cada seção de prosa vira um cartão de vidro */
+body[data-mundo="moderno-ia"] main .chapter .prose {
+  background: var(--m-glass) !important;
+  border: 1px solid var(--m-hair) !important;
+  border-radius: 18px;
+  padding: clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.1rem, 3.5vw, 2.4rem) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .10) inset, 0 24px 60px rgba(0, 0, 0, .14);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-sizing: border-box;
+  width: min(68ch, 92vw) !important;
+  position: relative;
+}
+body[data-mundo="moderno-ia"] main .chapter .prose::before {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--m-accent), transparent);
+  opacity: .8;
+}
+
+/* rótulos como selos de telemetria */
+body[data-mundo="moderno-ia"] main .chap-head .num {
+  display: inline-block !important;
+  padding: .28rem .6rem;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--m-accent) 10%, transparent);
+  font-size: .72rem !important;
+}
+body[data-mundo="moderno-ia"] main .chap-head .num::before { content: "● "; font-size: .6em; vertical-align: middle; }
+body[data-mundo="moderno-ia"] main .chap-head::before { content: "" !important; display: none !important; }
+
+/* código, cartões de campo, estatísticas */
+body[data-mundo="moderno-ia"] main :is(pre, .code-block) {
+  background: var(--m-code-bg) !important;
+  color: var(--m-code-ink) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 12px !important;
+  font-family: "JM JetBrains", monospace !important;
+}
+body[data-mundo="moderno-ia"] main :is(pre, .code-block) * { color: var(--m-code-ink) !important; }
+body[data-mundo="moderno-ia"] main p code, body[data-mundo="moderno-ia"] main li code {
+  padding: .08em .38em;
+  border-radius: 6px;
+  border: 1px solid var(--m-hair);
+  background: color-mix(in srgb, var(--m-accent) 10%, transparent);
+}
+body[data-mundo="moderno-ia"] main :is(.field-card, .stat-pill) {
+  background: var(--m-glass) !important;
+  border: 1px solid var(--m-hair) !important;
+  border-radius: 14px !important;
+  color: var(--m-ink) !important;
+  backdrop-filter: blur(12px);
+}
+body[data-mundo="moderno-ia"] main .stat-pill b { font-family: "JM JetBrains", monospace !important; color: var(--m-accent) !important; }
+body[data-mundo="moderno-ia"] main .stat-pill span { color: var(--m-soft) !important; }
+body[data-mundo="moderno-ia"] main :is(ol.axiomas li, ol.step-list li) { border-bottom: 1px solid var(--m-hair) !important; color: var(--m-ink) !important; }
+body[data-mundo="moderno-ia"] main ol.axiomas li::before { font-family: "JM JetBrains", monospace !important; font-style: normal !important; color: var(--m-accent) !important; }
+body[data-mundo="moderno-ia"] main ol.step-list li::before { font-family: "JM JetBrains", monospace !important; color: var(--m-accent) !important; border-radius: 8px !important; }
+
+/* citações: bloco com barra luminosa */
+body[data-mundo="moderno-ia"] main :is(.pull, blockquote) {
+  border: 1px solid var(--m-hair) !important;
+  border-left: 2px solid var(--m-accent) !important;
+  background: color-mix(in srgb, var(--m-accent) 8%, transparent) !important;
+  border-radius: 4px 14px 14px 4px !important;
+  font-family: "JM Space Grotesk", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  box-shadow: -6px 0 24px color-mix(in srgb, var(--m-accent) 18%, transparent);
+}
+
+/* imagens: moldura fina luminosa */
+body[data-mundo="moderno-ia"] main figure.plate {
+  padding: .5rem;
+  border-radius: 20px;
+  border: 1px solid var(--m-hair);
+  background: var(--m-glass) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+  box-sizing: border-box;
+}
+body[data-mundo="moderno-ia"] main figure.plate img {
+  border-radius: 14px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html[data-sky="manha"] body[data-mundo="moderno-ia"] main figure.plate img,
+html[data-sky="tarde"] body[data-mundo="moderno-ia"] main figure.plate img { mix-blend-mode: normal !important; }
+body[data-mundo="moderno-ia"] main figure figcaption { font-size: .76rem !important; letter-spacing: .04em !important; text-transform: none !important; font-style: normal !important; }
+body[data-mundo="moderno-ia"] main figure figcaption::before { content: "// "; color: var(--m-accent); }
+body[data-mundo="moderno-ia"] main .next-book { border-radius: 10px !important; background: var(--m-glass) !important; }

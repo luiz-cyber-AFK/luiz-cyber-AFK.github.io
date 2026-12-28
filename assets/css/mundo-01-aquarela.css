@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Capítulo I · / e /en/ — AQUARELA BOTÂNICA ARTESANAL
+   Papel de aquarela prensado a frio, aguadas de pigmento sangrando das bordas,
+   serifada botânica (Cormorant Garamond + Lora), bordas de imagem em pena,
+   divisórias de folha prensada.
+   ========================================================================== */
+body[data-mundo="aquarela"] {
+  --m-body: "JM Lora", "Newsreader", Georgia, serif;
+  --m-head: "JM Cormorant", "Newsreader", Georgia, serif;
+  --m-head-em: "JM Cormorant", Georgia, serif;
+  --m-label: "JM Cormorant", Georgia, serif;
+  --m-deck: "JM Cormorant", Georgia, serif;
+  --m-caption-font: "JM Cormorant", Georgia, serif;
+  --m-head-weight: 500;
+  --m-head-spacing: .005em;
+  --m-label-spacing: .26em;
+  --m-orn: "❦";
+  --m-card-radius: 46% 54% 52% 48% / 12% 14% 12% 14%;
+}
+/* ---- Manhã: papel claro, pigmentos translúcidos ---- */
+html[data-sky="manha"] body[data-mundo="aquarela"],
+html:not([data-sky]) body[data-mundo="aquarela"] {
+  --m-bg: #f7f2e6;
+  --m-ink: #1f2a22;
+  --m-soft: #3f4d42;
+  --m-head-ink: #1d3326;
+  --m-accent: #2f6a45;
+  --m-voice: #7a4a08;
+  --m-mech: #0c5a4e;
+  --m-mark: #96381f;
+  --m-line: rgba(47, 106, 69, .38);
+  --m-card-bg: rgba(255, 252, 244, .72);
+  --m-card-border: 1px solid rgba(47, 106, 69, .28);
+  --m-card-shadow: 0 18px 40px rgba(70, 90, 60, .10);
+  --m-bg-image:
+    radial-gradient(ellipse 55% 38% at 0% 0%, rgba(96, 160, 120, .30), rgba(96,160,120,.08) 55%, transparent 75%),
+    radial-gradient(ellipse 50% 36% at 100% 8%, rgba(226, 184, 92, .30), rgba(226,184,92,.08) 55%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(92, 150, 190, .26), rgba(92,150,190,.06) 55%, transparent 75%),
+    radial-gradient(ellipse 55% 40% at 0% 92%, rgba(206, 120, 110, .20), rgba(206,120,110,.05) 55%, transparent 75%);
+  --m-bg-size: 100% 1400px;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .30 0 0 0 0 .20 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .22;
+  --m-tex-blend: multiply;
+}
+/* ---- Tarde: papel aquecido pelo entardecer ---- */
+html[data-sky="tarde"] body[data-mundo="aquarela"] {
+  --m-bg: #33201f;
+  --m-ink: #f8ecdf;
+  --m-soft: #e6cdbd;
+  --m-head-ink: #fdf2e6;
+  --m-accent: #f2c27e;
+  --m-voice: #f6c98a;
+  --m-mech: #9be3cf;
+  --m-mark: #ffb199;
+  --m-line: rgba(242, 194, 126, .40);
+  --m-card-bg: rgba(62, 36, 34, .70);
+  --m-card-border: 1px solid rgba(242, 194, 126, .30);
+  --m-card-shadow: 0 18px 44px rgba(0, 0, 0, .28);
+  --m-bg-image:
+    radial-gradient(ellipse 55% 38% at 0% 0%, rgba(214, 112, 78, .34), rgba(214,112,78,.08) 55%, transparent 75%),
+    radial-gradient(ellipse 50% 36% at 100% 8%, rgba(232, 160, 90, .26), rgba(232,160,90,.06) 55%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(120, 90, 150, .30), rgba(120,90,150,.06) 55%, transparent 75%),
+    radial-gradient(ellipse 55% 40% at 0% 92%, rgba(80, 140, 120, .22), rgba(80,140,120,.05) 55%, transparent 75%);
+  --m-bg-size: 100% 1400px;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .10;
+  --m-tex-blend: soft-light;
+}
+/* ---- Noite: aquarela molhada sobre papel índigo ---- */
+html[data-sky="noite"] body[data-mundo="aquarela"] {
+  --m-bg: #0d1620;
+  --m-ink: #edf1e8;
+  --m-soft: #c9d4cc;
+  --m-head-ink: #f3f6ee;
+  --m-accent: #a9d8b4;
+  --m-voice: #f2c98a;
+  --m-mech: #8fe0cf;
+  --m-mark: #f7a98f;
+  --m-line: rgba(169, 216, 180, .36);
+  --m-card-bg: rgba(18, 30, 40, .72);
+  --m-card-border: 1px solid rgba(169, 216, 180, .26);
+  --m-card-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+  --m-bg-image:
+    radial-gradient(ellipse 55% 38% at 0% 0%, rgba(60, 130, 110, .34), rgba(60,130,110,.08) 55%, transparent 75%),
+    radial-gradient(ellipse 50% 36% at 100% 8%, rgba(70, 110, 170, .32), rgba(70,110,170,.06) 55%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(170, 130, 60, .20), rgba(170,130,60,.05) 55%, transparent 75%),
+    radial-gradient(ellipse 55% 40% at 0% 92%, rgba(120, 70, 120, .22), rgba(120,70,120,.05) 55%, transparent 75%);
+  --m-bg-size: 100% 1400px;
+  --m-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .9 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --m-tex-opacity: .10;
+  --m-tex-blend: soft-light;
+}
+
+/* tipografia */
+body[data-mundo="aquarela"] main :is(h1, .chap-head h2) { font-weight: 500 !important; line-height: 1.04 !important; }
+body[data-mundo="aquarela"] main .chap-head h2 { font-size: clamp(2.5rem, 6vw, 4.6rem) !important; }
+body[data-mundo="aquarela"] main :is(h1, h2) em { font-style: italic !important; font-weight: 500 !important; }
+body[data-mundo="aquarela"] main .chap-head .deck { font-size: 1.35rem !important; font-style: italic !important; }
+body[data-mundo="aquarela"] main .chap-head .num { font-style: italic; font-size: 1.05rem !important; text-transform: none !important; letter-spacing: .08em !important; }
+body[data-mundo="aquarela"] main .prose p { font-size: 1.1rem; }
+
+/* capitular pintada à mão */
+body[data-mundo="aquarela"] main .prose p.lead::first-letter {
+  font-family: "JM Cormorant", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 600 !important;
+  font-size: 4.6em !important;
+  color: var(--m-voice) !important;
+  padding-right: .12em;
+}
+
+/* imagens com borda em pena (aquarela que se dissolve no papel) */
+body[data-mundo="aquarela"] main :is(figure.plate img, figure.viva-plate img, figure.art-plate img) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 74% 76% at 50% 50%, #000 56%, rgba(0,0,0,.6) 76%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 74% 76% at 50% 50%, #000 56%, rgba(0,0,0,.6) 76%, transparent 100%) !important;
+  filter: saturate(1.04) !important;
+}
+body[data-mundo="aquarela"] main figure figcaption { font-style: italic; font-size: 1rem !important; letter-spacing: .02em !important; text-transform: none !important; }
+
+/* diálogos como bilhetes em aquarela */
+body[data-mundo="aquarela"] main .dialogue {
+  border-left: 0 !important;
+  padding: .9rem 1.3rem 1rem 1.4rem !important;
+  border-radius: 60% 40% 55% 45% / 18% 22% 16% 20%;
+  background:
+    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--m-accent) 16%, transparent), transparent 70%);
+}
+body[data-mundo="aquarela"] main .dialogue.electrum {
+  background: radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--m-mech) 16%, transparent), transparent 70%);
+}
+body[data-mundo="aquarela"] main .dialogue p { font-family: "JM Cormorant", Georgia, serif !important; font-size: 1.5rem !important; }
+
+/* citação: pincelada */
+body[data-mundo="aquarela"] main :is(.pull, blockquote) {
+  border: 0 !important;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--m-voice) 14%, transparent), transparent 72%) !important;
+  font-family: "JM Cormorant", Georgia, serif !important;
+  font-weight: 500 !important;
+  border-radius: 50% / 30% !important;
+  padding: 1.2em 1.4em !important;
+}
+
+/* artefatos: etiquetas botânicas */
+body[data-mundo="aquarela"] main .artifact {
+  border-radius: 999px 999px 999px 6px !important;
+  border: 1px solid var(--m-line) !important;
+  background: color-mix(in srgb, var(--m-accent) 8%, transparent) !important;
+  color: var(--m-ink) !important;
+  font-family: "JM Lora", Georgia, serif !important;
+}
+body[data-mundo="aquarela"] main .artifact::before { background: var(--m-accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-accent) 22%, transparent) !important; }
+
+/* divisória: folha prensada */
+body[data-mundo="aquarela"] main .chap-head::before { content: "❦" !important; font-size: 1.5rem !important; opacity: .9; }
+
+body[data-mundo="aquarela"] main .next-book { border-radius: 999px 999px 999px 8px !important; background: color-mix(in srgb, var(--m-accent) 10%, transparent) !important; }

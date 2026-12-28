@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Capítulo VIII · /ancora/ — CARTA NÁUTICA & BLUEPRINT ARQUITETÔNICO
+   Grade milimetrada de planta técnica, divisórias em rosa-dos-ventos,
+   colchetes de canto de desenho, legendas técnicas em monoespaçada. Tipografia: Space Grotesk + Space Mono.
+   ========================================================================== */
+body[data-mundo="nautica"] {
+  --m-body: "JM Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+  --m-head: "JM Space Grotesk", "Instrument Sans", sans-serif;
+  --m-label: "JM Space Mono", "Plex Mono", monospace;
+  --m-deck: "JM Space Mono", monospace;
+  --m-caption-font: "JM Space Mono", monospace;
+  --m-mono: "JM Space Mono", monospace;
+  --m-head-weight: 600;
+  --m-head-spacing: -.02em;
+  --m-label-spacing: .18em;
+  --m-orn: "✥";
+  --m-card-radius: 0;
+}
+html[data-sky="manha"] body[data-mundo="nautica"],
+html:not([data-sky]) body[data-mundo="nautica"] {
+  --m-bg: #f2efe4;
+  --m-ink: #10243a;
+  --m-soft: #2c4258;
+  --m-head-ink: #0b2238;
+  --m-accent: #0d4f7a;
+  --m-voice: #7a4408;
+  --m-mech: #0a5550;
+  --m-mark: #8e341c;
+  --m-line: rgba(13, 79, 122, .55);
+  --m-grid-minor: rgba(20, 80, 130, .10);
+  --m-grid-major: rgba(20, 80, 130, .22);
+  --m-sheet: rgba(255, 255, 255, .55);
+  --m-card-bg: rgba(255, 255, 255, .62);
+  --m-card-border: 1px solid rgba(13, 79, 122, .45);
+  --m-card-shadow: none;
+}
+html[data-sky="tarde"] body[data-mundo="nautica"] {
+  --m-bg: #2b2230;
+  --m-ink: #fbeee4;
+  --m-soft: #e6d2c8;
+  --m-head-ink: #fff4ea;
+  --m-accent: #ffd08a;
+  --m-voice: #f8cf90;
+  --m-mech: #9fe8dc;
+  --m-mark: #ffb39c;
+  --m-line: rgba(255, 208, 138, .55);
+  --m-grid-minor: rgba(255, 220, 180, .07);
+  --m-grid-major: rgba(255, 220, 180, .16);
+  --m-sheet: rgba(255, 255, 255, .04);
+  --m-card-bg: rgba(50, 38, 52, .7);
+  --m-card-border: 1px solid rgba(255, 208, 138, .45);
+  --m-card-shadow: none;
+}
+html[data-sky="noite"] body[data-mundo="nautica"] {
+  --m-bg: #08243f;
+  --m-ink: #eef5ff;
+  --m-soft: #c9dcf2;
+  --m-head-ink: #f6fbff;
+  --m-accent: #9fd4ff;
+  --m-voice: #f6d28e;
+  --m-mech: #8fe6d6;
+  --m-mark: #ffb39c;
+  --m-line: rgba(159, 212, 255, .55);
+  --m-grid-minor: rgba(190, 225, 255, .08);
+  --m-grid-major: rgba(190, 225, 255, .18);
+  --m-sheet: rgba(255, 255, 255, .03);
+  --m-card-bg: rgba(10, 40, 70, .7);
+  --m-card-border: 1px solid rgba(159, 212, 255, .45);
+  --m-card-shadow: none;
+}
+body[data-mundo="nautica"] {
+  --m-bg-image:
+    linear-gradient(var(--m-grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--m-grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(var(--m-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--m-grid-minor) 1px, transparent 1px),
+    repeating-linear-gradient(90deg, var(--m-line) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(180deg, var(--m-line) 0 1px, transparent 1px 12px);
+  --m-bg-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, calc(100% - 28px) 7px, 7px calc(100% - 28px);
+  --m-bg-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+  --m-bg-attach: fixed;
+  --m-tex: none;
+}
+body[data-mundo="nautica"] { background-position: 0 0, 0 0, 0 0, 0 0, 14px 6px, 6px 14px !important; }
+
+body[data-mundo="nautica"] main :is(.hero h1, .chap-head h2) { font-weight: 600 !important; text-transform: uppercase !important; line-height: 1.05 !important; }
+body[data-mundo="nautica"] main .chap-head h2 { font-size: clamp(1.9rem, 4.6vw, 3.4rem) !important; }
+body[data-mundo="nautica"] main :is(h1, h2) em { font-style: normal !important; text-transform: none !important; font-weight: 400 !important; border-bottom: 2px solid var(--m-accent); }
+body[data-mundo="nautica"] main .prose p { font-size: 1.06rem; }
+
+/* cabeçalho de seção com colchetes de desenho e rosa-dos-ventos */
+body[data-mundo="nautica"] main .chap-head {
+  position: relative;
+  padding: 1.6rem 1.4rem .4rem !important;
+  background:
+    linear-gradient(var(--m-line), var(--m-line)) left top / 22px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) left top / 2px 22px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right top / 22px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right top / 2px 22px no-repeat !important;
+}
+body[data-mundo="nautica"] main .chap-head::before {
+  content: "✥" !important;
+  font-size: 1.6rem !important;
+  text-align: left !important;
+}
+
+/* imagens como pranchas técnicas com colchetes */
+body[data-mundo="nautica"] main figure.plate {
+  position: relative;
+  padding: 1.1rem 1.1rem .4rem;
+  box-sizing: border-box;
+  background:
+    linear-gradient(var(--m-line), var(--m-line)) left top / 26px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) left top / 2px 26px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right top / 26px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right top / 2px 26px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) left bottom / 26px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) left bottom / 2px 26px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right bottom / 26px 2px no-repeat,
+    linear-gradient(var(--m-line), var(--m-line)) right bottom / 2px 26px no-repeat,
+    var(--m-sheet) !important;
+  outline: 1px dashed color-mix(in srgb, var(--m-line) 50%, transparent);
+  outline-offset: -8px;
+}
+body[data-mundo="nautica"] main figure.plate img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--m-line) !important;
+}
+html[data-sky="manha"] body[data-mundo="nautica"] main figure.plate img,
+html[data-sky="tarde"] body[data-mundo="nautica"] main figure.plate img { mix-blend-mode: normal !important; }
+body[data-mundo="nautica"] main figure figcaption { text-align: left !important; font-size: .78rem !important; letter-spacing: .06em !important; text-transform: uppercase !important; }
+body[data-mundo="nautica"] main figure figcaption::before { content: "FIG. ▸ "; color: var(--m-accent); }
+
+/* citações e listas: caixa de anotação técnica */
+body[data-mundo="nautica"] main :is(.pull, blockquote) {
+  border: 1px solid var(--m-line) !important;
+  border-left: 4px solid var(--m-accent) !important;
+  background: var(--m-sheet) !important;
+  border-radius: 0 !important;
+  font-family: "JM Space Mono", monospace !important;
+  font-style: normal !important;
+  font-size: 1.05rem !important;
+  text-align: left !important;
+}
+body[data-mundo="nautica"] main ol.axiomas li { border-bottom: 1px dashed var(--m-line) !important; color: var(--m-ink) !important; }
+body[data-mundo="nautica"] main ol.axiomas li::before { font-family: "JM Space Mono", monospace !important; color: var(--m-accent) !important; }
+body[data-mundo="nautica"] main .registro { font-family: "JM Space Mono", monospace !important; color: var(--m-soft) !important; }
+body[data-mundo="nautica"] main .next-book { border-radius: 0 !important; border-style: dashed !important; background: var(--m-sheet) !important; }
+body[data-mundo="nautica"] .jdm-banner { position: relative; }

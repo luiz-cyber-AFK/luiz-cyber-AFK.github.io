@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Jardim do Texugo — Mundos visuais por capítulo (loader + base comum)
+   Cada capítulo (I–X + O) recebe um estilo próprio: tipografia, textura,
+   molduras, citações, capitulares e divisórias diferentes.
+   Escopo: body[data-mundo="..."] — nunca toca header.jardim-canon,
+   nav.helix-nav, gavetas, widgets do Texugo nem o portal da Origem.
+   Céu: html[data-sky="manha" | "tarde" | "noite"].
+   ========================================================================== */
+
+@import url("mundo-01-aquarela.css");
+@import url("mundo-02-caderno.css");
+@import url("mundo-03-manuscrito.css");
+@import url("mundo-04-pixel.css");
+@import url("mundo-05-atlas.css");
+@import url("mundo-06-risograph.css");
+@import url("mundo-07-papiro.css");
+@import url("mundo-08-nautica.css");
+@import url("mundo-09-moderno-ia.css");
+@import url("mundo-10-brutalista.css");
+@import url("mundo-11-codice.css");
+
+/* ------------------------------ Fontes locais (woff2, subset latino) ------ */
+@font-face{font-family:"JM Cormorant";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Cormorant";src:url("fonts/cormorant-garamond-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Lora";src:url("fonts/lora.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Lora";src:url("fonts/lora-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Caveat";src:url("fonts/caveat.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JM Courier Prime";src:url("fonts/courier-prime.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Courier Prime";src:url("fonts/courier-prime-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Architects";src:url("fonts/architects-daughter.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JM EB Garamond";src:url("fonts/eb-garamond.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JM EB Garamond";src:url("fonts/eb-garamond-italic.woff2") format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Cinzel";src:url("fonts/cinzel.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"JM Press Start";src:url("fonts/press-start-2p.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JM Pixelify";src:url("fonts/pixelify-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JM Playfair";src:url("fonts/playfair.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Playfair";src:url("fonts/playfair-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Marcellus";src:url("fonts/marcellus.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JM Space Grotesk";src:url("fonts/space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JM Space Mono";src:url("fonts/space-mono.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JM Space Mono";src:url("fonts/space-mono-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JM JetBrains";src:url("fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"JM Syne";src:url("fonts/syne.woff2") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"JM Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Fraunces";src:url("fonts/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"JM Baskerville";src:url("fonts/libre-baskerville.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JM Baskerville";src:url("fonts/libre-baskerville-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+
+/* ------------------------------ Base comum a todos os mundos -------------- */
+/* Especificidade alta: vence jardim-arte.css (html[data-sky] body:has(> header.bar:not(.wip))),
+   helix-nav.css (html[data-sky][data-page] body) e os <style> inline de jardim/custodia/mielina. */
+html[data-sky][data-sky] body[data-mundo][data-mundo],
+html:not([data-sky]) body[data-mundo][data-mundo] {
+  background-color: var(--m-bg) !important;
+  background-image: var(--m-bg-image, none) !important;
+  background-size: var(--m-bg-size, auto) !important;
+  background-attachment: var(--m-bg-attach, scroll) !important;
+  background-repeat: var(--m-bg-repeat, repeat) !important;
+  color: var(--m-ink) !important;
+}
+/* textura fixa por cima de tudo, sem capturar cliques */
+body[data-mundo]::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: var(--m-tex-opacity, 1) !important;
+  mix-blend-mode: var(--m-tex-blend, normal) !important;
+  background-color: transparent !important;
+  background-image: var(--m-tex, none) !important;
+  background-size: var(--m-tex-size, auto) !important;
+  background-repeat: repeat !important;
+}
+body[data-mundo] > main,
+body[data-mundo] > footer {
+  position: relative;
+  z-index: 1;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* tipografia do conteúdo (o cabeçalho fica fora de main/footer) */
+body[data-mundo] main,
+body[data-mundo] footer {
+  font-family: var(--m-body) !important;
+}
+body[data-mundo] main :is(h1, h2, h3, h4, .page-title, .jdm-branch-title) {
+  font-family: var(--m-head) !important;
+  color: var(--m-head-ink) !important;
+  font-weight: var(--m-head-weight, 600) !important;
+  letter-spacing: var(--m-head-spacing, 0) !important;
+  text-transform: var(--m-head-transform, none) !important;
+}
+body[data-mundo] main :is(h1, h2, .page-title) em,
+body[data-mundo] main .chap-head h2 em {
+  color: var(--m-accent) !important;
+  font-family: var(--m-head-em, var(--m-head)) !important;
+}
+body[data-mundo] main :is(p, li, td, th, dd, dt, figcaption, blockquote) {
+  color: var(--m-ink);
+}
+body[data-mundo] main :is(.prose, .story, .panel-in) p,
+body[data-mundo] main.origem-page > p,
+body[data-mundo] main .dialogue p {
+  color: var(--m-ink) !important;
+}
+body[data-mundo] main :is(.chap-head .deck, .hero .sub, .page-sub, .wip-top .sub, .wip-top .deck) {
+  color: var(--m-soft) !important;
+  font-family: var(--m-deck, var(--m-body)) !important;
+}
+body[data-mundo] main :is(.kicker, .chap-head .num, .panel-tag, .origem-line, .lbl, .jdm-branch-kicker) {
+  font-family: var(--m-label) !important;
+  color: var(--m-accent) !important;
+  letter-spacing: var(--m-label-spacing, .18em) !important;
+  text-transform: var(--m-label-transform, uppercase) !important;
+}
+body[data-mundo] footer,
+body[data-mundo] footer * { color: var(--m-soft) !important; font-family: var(--m-label) !important; }
+
+/* cores funcionais da leitura (âmbar = voz, esmeralda = mecanismo, terracota = marco) */
+body[data-mundo] main .jl-mech, body[data-mundo] main .jl-mech * { color: var(--m-mech) !important; }
+body[data-mundo] main .jl-num { color: var(--m-mark) !important; }
+body[data-mundo] main :is(.origem-selo, .selo) { color: var(--m-mark) !important; }
+body[data-mundo] main p.fala { color: var(--m-voice) !important; }
+body[data-mundo] main code { color: var(--m-code, var(--m-mech)) !important; font-family: var(--m-mono, "JM JetBrains", monospace) !important; }
+body[data-mundo] main :is(.dialogue .who) { font-family: var(--m-label) !important; }
+body[data-mundo] main .dialogue.texugo .who { color: var(--m-voice) !important; }
+body[data-mundo] main .dialogue.electrum .who { color: var(--m-mech) !important; }
+
+/* hero simples (sem vídeo): assume o fundo do mundo */
+body[data-mundo] .hero.plain { background: transparent !important; }
+body[data-mundo] .hero.plain .hero-in :is(h1, .sub, .abertura, .abertura *) { color: var(--m-ink) !important; text-shadow: none !important; }
+body[data-mundo] .hero.plain .hero-in h1 em { color: var(--m-accent) !important; }
+body[data-mundo] .hero.plain .hero-in .kicker { color: var(--m-accent) !important; }
+body[data-mundo] .hero.plain :is(.soundcue, .scrollcue) { color: var(--m-soft) !important; }
+
+/* hero com vídeo/imagem: o texto fica sobre a mídia escura, sempre claro */
+body[data-mundo] .hero:not(.plain) .hero-in :is(h1, .sub) { color: #fbf6ea !important; }
+body[data-mundo] .hero:not(.plain) .hero-in h1 em { color: #f6d79a !important; }
+body[data-mundo] .hero:not(.plain) .hero-in .kicker { color: #f6d79a !important; }
+body[data-mundo] .hero:not(.plain) .hero-in :is(.soundcue, .scrollcue) { color: #f1e8d6 !important; }
+html[data-sky="manha"] body[data-mundo] .hero:not(.plain)::after {
+  background: radial-gradient(ellipse at 50% 40%, rgba(5,8,11,0) 20%, rgba(5,8,11,.45) 70%, var(--m-bg) 100%),
+              linear-gradient(to bottom, rgba(5,8,11,.30), rgba(5,8,11,0) 30%, rgba(5,8,11,.62) 80%, var(--m-bg)) !important;
+}
+html[data-sky="manha"] body[data-mundo] .hero:not(.plain) .hero-in :is(h1, .sub, .kicker) { text-shadow: 0 2px 22px rgba(0,0,0,.75) !important; }
+body[data-mundo] .hero:not(.plain)::after {
+  background: radial-gradient(ellipse at 50% 40%, rgba(5,8,11,0) 20%, rgba(5,8,11,.55) 70%, var(--m-bg) 100%),
+              linear-gradient(to bottom, rgba(5,8,11,.35), rgba(5,8,11,0) 30%, rgba(5,8,11,.75) 80%, var(--m-bg)) !important;
+}
+
+/* cenas em vídeo do capítulo I */
+body[data-mundo] .scene::after {
+  background: linear-gradient(to bottom, var(--m-bg) 0%, rgba(5,8,11,.1) 22%, rgba(5,8,11,.05) 45%, rgba(5,8,11,.78) 78%, var(--m-bg) 100%) !important;
+}
+body[data-mundo] .scene .cap p { color: #fbf6ea !important; }
+body[data-mundo] .scene .cap .lbl { color: #f6d79a !important; }
+
+/* ornamento de seção da camada de leitura vira o ornamento do mundo */
+body[data-mundo] { --jl-orn: var(--m-orn, "❦"); }
+body[data-mundo] main :is(.story h2, .chap-head)::before { color: var(--m-accent) !important; font-family: var(--m-label) !important; }
+
+/* legendas */
+body[data-mundo] main figure figcaption { color: var(--m-caption, var(--m-soft)) !important; font-family: var(--m-caption-font, var(--m-label)) !important; }
+body[data-mundo] main figure.viva-plate figcaption::before { color: var(--m-accent); }
+
+/* links de fim de capítulo */
+body[data-mundo] main .next-book,
+body[data-mundo] main .end-links .iconbtn {
+  font-family: var(--m-label) !important;
+  color: var(--m-accent) !important;
+  border-color: var(--m-line) !important;
+}
+
+/* banner do ecossistema e divisórias vivas acompanham o mundo */
+body[data-mundo] .jdm-banner {
+  background: var(--m-card-bg) !important;
+  border: var(--m-card-border, 1px solid var(--m-line)) !important;
+  border-radius: var(--m-card-radius, 14px) !important;
+  box-shadow: var(--m-card-shadow, none) !important;
+  color: var(--m-ink) !important;
+  backdrop-filter: var(--m-card-blur, none) !important;
+  -webkit-backdrop-filter: var(--m-card-blur, none) !important;
+}
+body[data-mundo] .jdm-banner :is(.jdm-branch-welcome, .jdm-badge) { color: var(--m-soft) !important; font-family: var(--m-body) !important; }
+body[data-mundo] .jdm-banner .jdm-branch-title { color: var(--m-head-ink) !important; }
+body[data-mundo] .jdm-divider { color: var(--m-accent) !important; }
+
+/* imagens: nunca estourar a largura */
+body[data-mundo] main :is(img, video, svg, canvas, pre, table) { max-width: 100%; }
+body[data-mundo] main :is(pre, .codewrap, .table-wrap, .tblwrap) { overflow-x: auto; }
+body[data-mundo] main :is(h1, h2, h3, p, li, figcaption) { overflow-wrap: break-word; }
+
+/* citações: base neutra, cada mundo redesenha */
+body[data-mundo] main :is(blockquote, .pull, .quote, .pull-story, .spec-quote) {
+  color: var(--m-voice) !important;
+}
+
+/* ==========================================================================
+   PAR-114 — correções finais de especificidade e contraste
+   ========================================================================== */
+
+/* Cap. X /ponte/: o kicker do hero é um bloco preto; a regra comum
+   body[data-mundo] .hero.plain .hero-in .kicker { color: var(--m-accent) }
+   (mesma especificidade, declarada depois do mundo) pintava vermelho-escuro
+   sobre preto. Bloco preto + tinta clara em todos os céus (>= 10:1). */
+html[data-sky] body[data-mundo="brutalista"][data-mundo] .hero.plain .hero-in p.kicker,
+html:not([data-sky]) body[data-mundo="brutalista"][data-mundo] .hero.plain .hero-in p.kicker {
+  background: #141414 !important;
+  background-color: #141414 !important;
+  color: #fffdf6 !important;
+}
+
+/* Cap. IV /custodia/ (pixel art): tabelas da página vinham com fundo
+   rgba(255,255,255,.45) — claras demais sob texto claro na Tarde/Noite. */
+html[data-sky] body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main :is(table, .table-wrap, .tblwrap),
+html:not([data-sky]) body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main :is(table, .table-wrap, .tblwrap) {
+  background: var(--m-panel) !important;
+  background-color: var(--m-panel) !important;
+}
+html[data-sky] body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main :is(th, td),
+html:not([data-sky]) body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main :is(th, td) {
+  background-color: transparent !important;
+}
+
+/* Cap. III /jardim/ (manuscrito): .spec .table-wrap vinha com
+   rgba(255,253,248,.65) — pergaminho claro sob texto claro na Tarde. */
+html[data-sky] body[data-mundo="manuscrito"][data-mundo] main :is(.table-wrap, .tblwrap, table),
+html:not([data-sky]) body[data-mundo="manuscrito"][data-mundo] main :is(.table-wrap, .tblwrap, table) {
+  background: color-mix(in srgb, var(--m-panel) 92%, var(--m-bg)) !important;
+  background-color: color-mix(in srgb, var(--m-panel) 92%, var(--m-bg)) !important;
+}
+
+/* Cap. III /jardim/ Tarde: .spec th vinha com background var(--well) claro
+   (#efd4c2) sob texto dourado claro (~1.15:1). Cabeçalho escuro na Tarde/Noite. */
+html[data-sky="tarde"] body[data-mundo="manuscrito"][data-mundo] main th,
+html[data-sky="noite"] body[data-mundo="manuscrito"][data-mundo] main th {
+  background: color-mix(in srgb, var(--m-bg) 70%, #000) !important;
+  background-color: color-mix(in srgb, var(--m-bg) 70%, #000) !important;
+}
+html[data-sky="tarde"] body[data-mundo="manuscrito"][data-mundo] main th code,
+html[data-sky="noite"] body[data-mundo="manuscrito"][data-mundo] main th code {
+  background: transparent !important;
+  color: var(--m-ink) !important;
+}
