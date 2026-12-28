@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("jardim-embedded");}catch(e){document.documentElement.classList.add("jardim-embedded");}</script>
+
 <script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
-<script>(function(){var u=false;try{u=sessionStorage.getItem("mielina_wip_unlocked")==="1";}catch(e){}if(!u)document.documentElement.classList.add("wip-locked");})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f2eb">
@@ -567,33 +568,17 @@ html.wip-locked .gate{
 .gate-back:hover{opacity:1;color:var(--ochre)}
 #lockBtn[hidden]{display:none}
 </style>
-<link rel="stylesheet" href="../assets/helix-nav.css?v=dna1">
-<script src="../assets/helix-nav.js?v=dna1" defer></script>
-  <link rel="stylesheet" href="../assets/jardim-arte.css?v=dna1">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=viva1">
+<script src="../assets/helix-nav.js?v=viva1" defer></script>
+  <link rel="stylesheet" href="../assets/jardim-arte.css?v=viva1">
+<link rel="stylesheet" href="../assets/jardim-shell.css?v=viva1">
+<link rel="stylesheet" href="../assets/jardim-leitura.css?v=viva1">
 </head>
 <body>
-
-<!-- ===== password gate ===== -->
-<section class="gate" id="gate" aria-labelledby="gateTitle">
-  <div class="gate-card" id="gateCard">
-    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
-    <span class="gate-badge">Capítulo V · Em construção</span>
-    <h1 id="gateTitle">O Espaço Entre os Olhos</h1>
-    <p class="gate-sub">Quinta travessia · acesso restrito</p>
-    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
-      <label for="pw">Senha</label>
-      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gateErr">
-      <button type="submit">Entrar</button>
-    </form>
-    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
-    <a class="gate-back" href="../custodia/index.html">← Voltar para IV · O Fôlego do Horizonte</a>
-  </div>
-</section>
 
 <header class="topbar">
   <nav class="books nav-links helix-nav" data-helix-theme="mielina" data-helix-active="V" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a><a href="./index.html" data-gene="V" data-title="Mielina" aria-current="page" class="helix-gene is-active"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="../tronco/index.html" data-gene="IX" data-title="Onde Estamos" class="helix-gene"><span class="helix-node">IX</span></a><a href="../ponte/index.html" data-gene="X" data-title="O Que Falta para o NOX" class="helix-gene"><span class="helix-node">X</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
   <div class="top-actions">
-    <button class="pill-btn" id="lockBtn" type="button" hidden title="Bloquear esta página">🔒 Bloquear</button>
     <button id="soundBtn" class="pill-btn" type="button" aria-pressed="false" title="Ativar ou silenciar som">Som</button>
     <button id="conceptBtn" class="pill-btn" type="button" aria-expanded="false">Conceito</button>
   </div>
@@ -605,6 +590,11 @@ html.wip-locked .gate{
     <p class="kicker">Capítulo V · Interlúdio Interativo</p>
     <h1 class="page-title">O Espaço Entre os Olhos</h1>
     <p class="page-sub" id="levelSub">Acorde os dois olhos e o sorriso conduzindo o primeiro pulso.</p>
+<figure class="viva-plate reveal">
+  <img src="../assets/img/viva/mielina-espaco-olhos.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Ilustração: dois olhos serenos fechados, e no espaço entre eles uma ponte de fios nervosos luminosos em âmbar e turquesa por onde correm pequenas faíscas.">
+  <figcaption>O espaço entre os olhos: a pergunta não é só “qual olho abre”, mas por onde a consequência consegue passar entre os dois.</figcaption>
+</figure>
+
 
     <div class="face-wrap" id="faceWrap">
       <svg id="faceSvg" viewBox="0 0 420 226" role="img" aria-label="Rosto em traço de tinta e pastel que desperta conforme os neurônios se conectam">
@@ -795,6 +785,12 @@ html.wip-locked .gate{
       <span class="legend-item"><i class="lg-dot" style="background:#e59d4b"></i>Ponte Isolada ┼</span>
     </div>
   </section>
+
+  
+<figure class="viva-plate reveal">
+  <img src="../assets/img/viva/mielina-bainha.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Ilustração: um nervo atravessando um prado noturno violeta, envolto em bainhas douradas de mielina, com nódulos brilhantes onde o pulso de luz é renovado e salta adiante.">
+  <figcaption>A bainha de mielina isola o caminho, e os nódulos entre as bainhas renovam o sinal só nos pontos certos — sem deixar o pulso voltar logo pelo mesmo trecho.</figcaption>
+</figure>
 
   <p class="tip-note">Toque ou clique nas peças para girar 90°. Ative <strong>✦ Mielina</strong> (ou use o botão direito) para envolver axônios conectados, dobrar a velocidade do pulso e elevar <em>REMANENTIA</em>.</p>
 </main>
@@ -1816,58 +1812,9 @@ html.wip-locked .gate{
   requestAnimationFrame(tick);
 })();
 </script>
-<script>
-/* WIP gate — same pattern and password as Chapters III and IV */
-(function(){
-  "use strict";
-  var KEY = "mielina_wip_unlocked", PASS = "01234";
-  var root = document.documentElement;
-  var gate = document.getElementById("gate"), card = document.getElementById("gateCard"),
-      form = document.getElementById("gateForm"), pw = document.getElementById("pw"),
-      err = document.getElementById("gateErr"), lockBtn = document.getElementById("lockBtn");
-  function guarded(){ return [document.querySelector("main.stage"), document.getElementById("drawerBackdrop"), document.getElementById("conceptDrawer")]; }
-  function placeGate(){
-    var h = document.querySelector("header.topbar");
-    if (h) root.style.setProperty("--gate-top", Math.round(h.getBoundingClientRect().bottom) + "px");
-  }
-  placeGate();
-  window.addEventListener("resize", placeGate);
-  window.addEventListener("load", placeGate);
-  function unlock(){
-    root.classList.remove("wip-locked");
-    lockBtn.hidden = false;
-    guarded().forEach(function(el){ if (el) el.removeAttribute("inert"); });
-    window.dispatchEvent(new Event("resize"));
-    scrollTo(0, 0);
-  }
-  function lock(){
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
-    root.classList.add("wip-locked");
-    lockBtn.hidden = true;
-    guarded().forEach(function(el){ if (el) el.setAttribute("inert", ""); });
-    pw.value = ""; err.textContent = "";
-    scrollTo(0, 0);
-    setTimeout(function(){ pw.focus(); }, 50);
-  }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (pw.value.trim() === PASS) {
-      try { sessionStorage.setItem(KEY, "1"); } catch (e2) {}
-      err.textContent = "";
-      unlock();
-    } else {
-      err.textContent = "Senha incorreta.";
-      pw.value = "";
-      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      pw.focus();
-    }
-  });
-  lockBtn.addEventListener("click", lock);
-  var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (unlocked) unlock(); else { guarded().forEach(function(el){ if (el) el.setAttribute("inert", ""); }); setTimeout(function(){ pw.focus(); }, 80); }
-})();
-</script>
-<script src="../assets/js/jardim-ecosistema.js?v=arte3" defer></script>
-<script src="../assets/js/jardim-musica.js?v=arte3" defer></script>
+<script src="../assets/js/jardim-ecosistema.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-musica.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-shell.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-leitura.js?v=viva1" defer></script>
 </body>
 </html>

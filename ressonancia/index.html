@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-sky="noite" data-page="ressonancia">
 <head>
-<script>(function(){var u=false;try{u=sessionStorage.getItem("ressonancia_wip_unlocked")==="1";}catch(e){}if(!u)document.documentElement.classList.add("wip-locked");})();</script>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("jardim-embedded");}catch(e){document.documentElement.classList.add("jardim-embedded");}</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ressonância · O Universo Entre as Fitas</title>
@@ -440,30 +441,19 @@
   }
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
-  <link rel="stylesheet" href="../assets/jardim-arte.css?v=dna1">
+  <link rel="stylesheet" href="../assets/helix-nav.css?v=viva1">
+  <script src="../assets/helix-nav.js?v=viva1" defer></script>
+  <link rel="stylesheet" href="../assets/jardim-arte.css?v=viva1">
+<link rel="stylesheet" href="../assets/jardim-shell.css?v=viva1">
+<link rel="stylesheet" href="../assets/jardim-leitura.css?v=viva1">
 </head>
 <body>
 
-<!-- ===== password gate ===== -->
-<section class="gate" id="gate" aria-labelledby="gateTitle">
-  <div class="gate-card" id="gateCard">
-    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
-    <span class="gate-badge">Ressonância · Em construção</span>
-    <h1 id="gateTitle">O Universo Entre as Fitas</h1>
-    <p class="gate-sub">Laboratório de ressonância · acesso restrito</p>
-    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
-      <label for="pw">Senha</label>
-      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gateErr">
-      <button type="submit">Entrar</button>
-    </form>
-    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
-    <a class="gate-back" href="../mielina/index.html">← Voltar para V · O Espaço Entre os Olhos</a>
-  </div>
-</section>
 <canvas id="cosmos-bg" aria-hidden="true"></canvas>
 
 <div class="app-shell">
   <header class="topbar">
+    <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="O" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="../tronco/index.html" data-gene="IX" data-title="Onde Estamos" class="helix-gene"><span class="helix-node">IX</span></a><a href="../ponte/index.html" data-gene="X" data-title="O Que Falta para o NOX" class="helix-gene"><span class="helix-node">X</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
     <a class="back-link" href="/" aria-label="Voltar ao Jardim">← Voltar ao Jardim</a>
     <nav class="res-nav" aria-label="Capítulos">
       <a href="../index.html" title="I · A Água">I</a>
@@ -492,7 +482,6 @@
         <span id="sound-icon">🔇</span><span>Som</span>
       </button>
       <button id="btn-concept" class="icon-btn" title="Entender a recorrência bilateral">Conceito</button>
-      <button id="lockBtn" class="icon-btn" type="button" hidden title="Bloquear esta página">🔒 Bloquear</button>
     </div>
   </header>
 
@@ -1859,7 +1848,7 @@
 </script>
 <script src="../assets/texugo-clippy.js?v=txp1" defer></script>
 <script>
-/* WIP gate — same pattern and password as Chapters III and IV */
+/* Sound labs (password gate removed) */
 (function () {
   "use strict";
   var KEY = "ressonancia_wip_unlocked", PASS = "01234";
@@ -1916,44 +1905,15 @@
   }
   tabs.forEach(function (b, k) { b.addEventListener("click", function () { showLab(k); }); });
 
-  function guarded() { return [document.getElementById("cosmos-bg"), document.querySelector(".app-shell"), document.getElementById("drawer-backdrop")]; }
-  function unlock() {
-    root.classList.remove("wip-locked");
-    lockBtn.hidden = false;
-    guarded().forEach(function (el) { if (el) el.removeAttribute("inert"); });
-    if (current < 0) showLab(0);
-    window.dispatchEvent(new Event("resize"));
-    scrollTo(0, 0);
-  }
-  function lock() {
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
-    root.classList.add("wip-locked");
-    lockBtn.hidden = true;
-    guarded().forEach(function (el) { if (el) el.setAttribute("inert", ""); });
-    frame.removeAttribute("src"); current = -1;
-    pw.value = ""; err.textContent = "";
-    scrollTo(0, 0);
-    setTimeout(function () { pw.focus(); }, 50);
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (pw.value.trim() === PASS) {
-      try { sessionStorage.setItem(KEY, "1"); } catch (e2) {}
-      err.textContent = "";
-      unlock();
-    } else {
-      err.textContent = "Senha incorreta.";
-      pw.value = "";
-      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      pw.focus();
-    }
-  });
-  lockBtn.addEventListener("click", lock);
-  var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (unlocked) unlock(); else { guarded().forEach(function (el) { if (el) el.setAttribute("inert", ""); }); setTimeout(function () { pw.focus(); }, 80); }
+  // Password gate removed: Ressonância opens directly, and the first sound lab loads right away.
+  root.classList.remove("wip-locked");
+  [document.getElementById("cosmos-bg"), document.querySelector(".app-shell"), document.getElementById("drawer-backdrop")].forEach(function (el) { if (el) el.removeAttribute("inert"); });
+  if (current < 0) showLab(0);
 })();
 </script>
-<script src="../assets/js/jardim-ecosistema.js?v=arte3" defer></script>
-<script src="../assets/js/jardim-musica.js?v=arte3" defer></script>
+<script src="../assets/js/jardim-ecosistema.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-musica.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-shell.js?v=viva1" defer></script>
+<script src="../assets/js/jardim-leitura.js?v=viva1" defer></script>
 </body>
 </html>

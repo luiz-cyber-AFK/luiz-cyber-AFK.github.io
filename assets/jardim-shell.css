@@ -1,0 +1,242 @@
+
+/* ==========================================================================
+   Cabeçalho canônico único + moldura persistente + legenda do DNA abaixo da barra
+   ========================================================================== */
+header.jardim-canon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 clamp(0.6rem, 2vw, 1.4rem) 0 92px !important;
+  gap: 0.5rem !important;
+}
+header.jardim-canon > .jc-legacy,
+header.jardim-canon .jc-legacy,
+header.jardim-canon > #menu,
+header.jardim-canon > #warm,
+header.jardim-canon > #lockBtn,
+header.jardim-canon > .sound,
+header.jardim-canon > .brand,
+header.jardim-canon > .now,
+header.jardim-canon > .wip-pill { display: none !important; }
+
+header.jardim-canon > .jc-left,
+header.jardim-canon > .jc-right {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+header.jardim-canon > .jc-right { justify-content: flex-end; margin-left: auto; }
+header.jardim-canon > .jc-left { margin-right: auto; }
+
+header.jardim-canon .jc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+header.jardim-canon .jc-brand-img {
+  width: 28px; height: 28px; border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px rgba(228, 190, 116, 0.55);
+}
+
+/* DNA centered in the bar, independent of side widths */
+header.jardim-canon > nav.helix-nav {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  z-index: 2;
+  max-width: min(62vw, 640px) !important;
+}
+
+header.jardim-canon .jc-music {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  height: 30px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(60, 90, 60, 0.28);
+  background: rgba(255, 252, 244, 0.55);
+  color: inherit;
+  font: 550 0.7rem/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+header.jardim-canon .jc-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+header.jardim-canon .jc-eq i { display: block; width: 2.5px; height: 5px; border-radius: 2px; background: currentColor; opacity: 0.75; }
+header.jardim-canon .jc-music.is-playing .jc-eq i { animation: jcEq 0.9s ease-in-out infinite alternate; opacity: 1; }
+header.jardim-canon .jc-music.is-playing .jc-eq i:nth-child(2) { animation-delay: -0.3s; }
+header.jardim-canon .jc-music.is-playing .jc-eq i:nth-child(3) { animation-delay: -0.6s; }
+header.jardim-canon .jc-music.is-playing .jc-eq i:nth-child(4) { animation-delay: -0.15s; }
+header.jardim-canon .jc-music.is-playing { border-color: rgba(184, 122, 30, 0.6); }
+@keyframes jcEq { from { height: 3px; } to { height: 12px; } }
+html[data-sky="noite"] header.jardim-canon .jc-music,
+html[data-sky="tarde"] header.jardim-canon .jc-music { background: rgba(12, 20, 30, 0.42); border-color: rgba(228, 190, 116, 0.34); color: #f2ece0; }
+html[data-sky="noite"] header.jardim-canon .jc-brand,
+html[data-sky="tarde"] header.jardim-canon .jc-brand { color: #f2ece0; }
+
+@media (max-width: 900px) {
+  header.jardim-canon > nav.helix-nav { max-width: 46vw !important; }
+}
+@media (max-width: 760px) {
+  header.jardim-canon { padding: 0 0.4rem 0 70px !important; gap: 0.25rem !important; }
+  header.jardim-canon .jc-brand-txt { display: none; }
+  header.jardim-canon .jc-brand-img { width: 24px; height: 24px; }
+  header.jardim-canon > nav.helix-nav { max-width: 40vw !important; }
+  header.jardim-canon .jc-music-lbl { display: none; }
+  header.jardim-canon .jc-music { padding: 0 0.42rem; }
+  header.jardim-canon .painel-util-lbl { display: none !important; }
+  header.jardim-canon > .jc-right { gap: 0.22rem; }
+}
+@media (max-width: 420px) {
+  header.jardim-canon { padding-left: 62px !important; }
+  header.jardim-canon > nav.helix-nav { max-width: 36vw !important; }
+  header.jardim-canon > .jc-left .jc-brand { display: none; }
+}
+
+/* ---------- DNA legend: never over the strands; always below the header bar ---------- */
+header nav.helix-nav .helix-pop,
+header nav.helix-nav a.helix-gene .helix-pop,
+header nav.helix-nav a.helix-gene:hover .helix-pop,
+header nav.helix-nav a.helix-gene:focus-visible .helix-pop,
+header nav.helix-nav a.helix-gene:focus .helix-pop,
+header nav.helix-nav a.helix-gene.is-active .helix-pop {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.helix-tip {
+  position: fixed;
+  z-index: 120;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 600 0.72rem/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #2a2416;
+  background: rgba(255, 250, 238, 0.97);
+  border: 1.3px solid rgba(168, 116, 32, 0.55);
+  box-shadow: 0 8px 22px rgba(30, 40, 30, 0.18);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.2s ease;
+}
+.helix-tip.is-visible { opacity: 1; transform: translateY(0); }
+.helix-tip::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--tip-arrow, 50%);
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  transform: rotate(45deg);
+  background: inherit;
+  border-left: 1.3px solid rgba(168, 116, 32, 0.55);
+  border-top: 1.3px solid rgba(168, 116, 32, 0.55);
+}
+.helix-tip-num { color: #9a6518; font-weight: 750; }
+.helix-tip-num::after { content: "·"; margin-left: 0.4rem; opacity: 0.6; }
+html[data-sky="tarde"] .helix-tip { color: #fbeede; background: rgba(58, 26, 30, 0.97); border-color: rgba(240, 150, 110, 0.6); }
+html[data-sky="tarde"] .helix-tip::before { border-color: rgba(240, 150, 110, 0.6); }
+html[data-sky="tarde"] .helix-tip-num { color: #ffb27a; }
+html[data-sky="noite"] .helix-tip { color: #f2ece0; background: rgba(10, 18, 30, 0.97); border-color: rgba(228, 190, 116, 0.55); }
+html[data-sky="noite"] .helix-tip::before { border-color: rgba(228, 190, 116, 0.55); }
+html[data-sky="noite"] .helix-tip-num { color: #f0c878; }
+
+/* ---------- Persistent frame ---------- */
+iframe.jardim-shell-frame {
+  display: none;
+  position: fixed;
+  top: var(--meadow-h, 64px);
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--meadow-h, 64px));
+  border: 0;
+  z-index: 30;
+  background: transparent;
+}
+html.jardim-frame-on iframe.jardim-shell-frame { display: block; }
+html.jardim-frame-on body > *:not(header):not(iframe.jardim-shell-frame):not(.helix-tip):not(script):not(style) {
+  visibility: hidden !important;
+}
+html.jardim-frame-on, html.jardim-frame-on body { overflow: hidden !important; }
+
+/* ---------- Inside the frame: the outer shell owns the header ---------- */
+html.jardim-embedded body > header.bar,
+html.jardim-embedded body > header.topbar,
+html.jardim-embedded header.bar,
+html.jardim-embedded header.topbar {
+  position: fixed !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+html.jardim-embedded .progress,
+html.jardim-embedded .jdm-mini-player { display: none !important; }
+html.jardim-embedded body { padding-top: 0 !important; }
+html.jardim-embedded main,
+html.jardim-embedded .stage,
+html.jardim-embedded .origem-page,
+html.jardim-embedded .wip-main,
+html.jardim-embedded .hero:first-child { scroll-margin-top: 0; }
+html.jardim-embedded .origem-page { padding-top: 2rem !important; }
+html.jardim-embedded .stage { padding-top: 1.2rem !important; }
+
+@media (max-width: 760px) {
+  header.jardim-canon > nav.helix-nav {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+  }
+  header.jardim-canon > .jc-left { margin-right: 0.2rem; }
+  header.jardim-canon > .jc-right { margin-left: 0.2rem; }
+  header.jardim-canon { padding-left: 64px !important; }
+}
+/* Explicit order: legacy buttons carry their own flex order on some pages */
+html body header.jardim-canon > .jc-left { order: 1 !important; }
+html body header.jardim-canon > nav.helix-nav { order: 2 !important; }
+html body header.jardim-canon > .jc-right { order: 3 !important; }
+html body header.jardim-canon > .jc-right { margin-left: auto !important; }
+@media (max-width: 760px) {
+  html body header.jardim-canon > nav.helix-nav {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  html body header.jardim-canon > .jc-right { flex: 0 0 auto !important; }
+  html body header.jardim-canon > .jc-left { display: none !important; }
+}
+
+/* Identical controls on every page: the PT/EN switch (present only on some pages) is not shown in the canonical header */
+html body header.jardim-canon .jc-right > nav.lang,
+html body header.jardim-canon nav.lang { display: none !important; }
+/* Ressonância shortcut visible on every page (older rule hid it where a PT/EN switch exists) */
+html body header.jardim-canon .jc-right > .ressonancia-util-link { display: inline-flex !important; }

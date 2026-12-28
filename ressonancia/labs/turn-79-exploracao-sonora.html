@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-sky="noite">
 <head>
-<script>(function(){var u=false;try{u=sessionStorage.getItem("ressonancia_wip_unlocked")==="1";}catch(e){}if(!u)document.documentElement.classList.add("wip-locked");})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -64,21 +63,6 @@
 </style>
 </head>
 <body>
-<section class="gate" id="gate" aria-labelledby="gateTitle">
-  <div class="gate-card" id="gateCard">
-    <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.2"/></svg></div>
-    <span class="gate-badge">Ressonância · Em construção</span>
-    <h1 id="gateTitle">Exploração sonora</h1>
-    <p class="gate-sub">Laboratório de som · acesso restrito</p>
-    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
-      <label for="pw">Senha</label>
-      <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gateErr">
-      <button type="submit">Entrar</button>
-    </form>
-    <p class="gate-err" id="gateErr" role="alert" aria-live="polite"></p>
-    <a class="gate-back" href="../index.html">← Ir para Ressonância</a>
-  </div>
-</section>
 <main>
 <h1>Exploração sonora</h1>
 <p class="sub">Toque nas oito teclas, de Dó a Dó, para ouvir cada nota e acender ou apagar a participação dela. Depois, “Ouvir constituição” toca juntas as notas que ficaram acesas.</p>
@@ -120,31 +104,5 @@ globalThis.__bindings = globalThis.__bindings || {};
   </script>
 
 </main>
-<script>
-/* Same WIP gate and session key as /ressonancia/, so an unlocked visit there opens this lab directly. */
-(function () {
-  "use strict";
-  var KEY = "ressonancia_wip_unlocked", PASS = "01234";
-  var root = document.documentElement;
-  var form = document.getElementById("gateForm"), pw = document.getElementById("pw");
-  var err = document.getElementById("gateErr"), card = document.getElementById("gateCard");
-  function unlock() { root.classList.remove("wip-locked"); }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (pw.value.trim() === PASS) {
-      try { sessionStorage.setItem(KEY, "1"); } catch (e2) {}
-      err.textContent = "";
-      unlock();
-    } else {
-      err.textContent = "Senha incorreta.";
-      pw.value = "";
-      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      pw.focus();
-    }
-  });
-  var unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (unlocked) unlock(); else setTimeout(function () { pw.focus(); }, 80);
-})();
-</script>
 </body>
 </html>

@@ -5,6 +5,8 @@
    ========================================================================== */
 (function () {
   "use strict";
+  // Inside the persistent shell frame only the outer header plays the soundtrack (no duplicate audio).
+  try { if (window.self !== window.top) return; } catch (e) { return; }
 
   var SCORES = {
     "home": {

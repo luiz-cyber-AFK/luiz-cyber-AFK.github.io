@@ -226,7 +226,7 @@
 
   function goGarden() {
     unlock();
-    window.location.href = BOLO_URL;
+    (window.top || window).location.href = BOLO_URL; // full-screen garden, even when Origem is inside the shell frame
   }
 
   function startPortal() {

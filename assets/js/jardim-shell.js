@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Jardim do Texugo — Cabeçalho canônico único + moldura persistente (frame)
+   + legenda do DNA sempre ABAIXO da barra do cabeçalho.
+   - Toda página com header.bar / header.topbar recebe o mesmo cabeçalho:
+     [marca] .... [DNA I–X + O (+ 🍰) centralizado] .... [céu · trilha · utilidades]
+   - Ao clicar num capítulo do DNA, só o quadro interno (<iframe>) troca; o
+     cabeçalho nunca recarrega. A URL muda com history.pushState.
+   - Dentro do quadro (window.self !== window.top) o cabeçalho interno some.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var EMBEDDED = false;
+  try { EMBEDDED = window.self !== window.top; } catch (e) { EMBEDDED = true; }
+  var root = document.documentElement;
+  if (EMBEDDED) root.classList.add("jardim-embedded");
+
+  var CHAPTER_DIRS = ["", "casulo", "jardim", "custodia", "mielina", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia"];
+
+  function siteRoot() {
+    var sc = document.querySelector('script[src*="jardim-shell.js"]');
+    var src = sc ? sc.getAttribute("src") : "/assets/js/jardim-shell.js";
+    try { return new URL(src, location.href).href.replace(/assets\/js\/jardim-shell\.js.*$/, ""); } catch (e) { return "/"; }
+  }
+  var ROOT = siteRoot();
+
+  function relPath(url) {
+    var u = new URL(url, location.href);
+    var rootPath = new URL(ROOT).pathname;
+    var p = u.pathname;
+    if (p.indexOf(rootPath) === 0) p = p.slice(rootPath.length);
+    return p.replace(/index\.html$/, "");
+  }
+  function isBolo(url) { return /(^|\/)bolo(\/|$)/.test(new URL(url, location.href).pathname); }
+  function isShellable(url) {
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return false; }
+    if (u.origin !== location.origin) return false;
+    if (isBolo(u.href)) return false;
+    var p = relPath(u.href).replace(/\/$/, "");
+    if (/^en(\/|$)/.test(p)) return false;
+    return CHAPTER_DIRS.indexOf(p) >= 0;
+  }
+  function freezeHref(a) {
+    if (!a || a.dataset.jcHref) return;
+    try { a.dataset.jcHref = new URL(a.getAttribute("href"), location.href).href; } catch (e) {}
+  }
+  function hrefOf(a) { freezeHref(a); return (a && a.dataset.jcHref) || (a && a.href); }
+  function freezeAll() {
+    Array.prototype.forEach.call(document.querySelectorAll("header a[href]"), freezeHref);
+  }
+  // Relative image paths inside the header would re-resolve after pushState changes the URL.
+  function freezeImages() {
+    // Every relative URL in the outer document (images, media, srcset, inline CSS url())
+    // is pinned to its absolute address, so pushState URL changes never re-resolve it.
+    var abs = function (v) {
+      v = (v || "").trim();
+      if (!v || /^(https?:|data:|blob:|about:|#)/i.test(v)) return null;
+      try { return new URL(v, location.href).href; } catch (e) { return null; }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("img[src], source[src], video[src], audio[src], video[poster], image"), function (elm) {
+      ["src", "poster"].forEach(function (at) {
+        if (!elm.hasAttribute(at)) return;
+        var a = abs(elm.getAttribute(at));
+        if (a && elm.getAttribute(at) !== a) elm.setAttribute(at, a);
+      });
+      if (elm.hasAttribute("srcset")) {
+        var ss = elm.getAttribute("srcset").split(",").map(function (part) {
+          var bits = part.trim().split(/\s+/);
+          var a = abs(bits[0]);
+          return (a || bits[0]) + (bits.length > 1 ? " " + bits.slice(1).join(" ") : "");
+        }).join(", ");
+        elm.setAttribute("srcset", ss);
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[style*='url(']"), function (elm) {
+      var st = elm.getAttribute("style");
+      var ns = st.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, function (m, q, u) {
+        var a = abs(u);
+        return a ? "url(" + q + a + q + ")" : m;
+      });
+      if (ns !== st) elm.setAttribute("style", ns);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("link[rel~='icon'][href], link[rel='apple-touch-icon'][href], link[rel='preload'][href]"), function (lnk) {
+      var a = abs(lnk.getAttribute("href"));
+      if (a && lnk.getAttribute("href") !== a) lnk.setAttribute("href", a);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("header img[src]"), function (img) {
+      var raw = img.getAttribute("src") || "";
+      if (/^(https?:|data:|blob:|\/)/i.test(raw)) return;
+      try { img.setAttribute("src", new URL(raw, location.href).href); } catch (e) {}
+    });
+  }
+
+  function normKey(url) {
+    var u = new URL(url, location.href);
+    return u.pathname.replace(/index\.html$/, "").replace(/\/$/, "") + "/";
+  }
+
+  /* ------------------------------------------------------------ embedded */
+  if (EMBEDDED) {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var href = hrefOf(a);
+      if (!href || /^javascript:/i.test(a.getAttribute("href") || "")) return;
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return;
+      if (isBolo(href)) {
+        e.preventDefault();
+        try { localStorage.setItem("jardim_bolo_unlocked", "1"); } catch (x) {}
+        window.top.location.href = href;
+        return;
+      }
+      if (u.pathname === location.pathname && u.hash) return; // in-page anchor
+      if (isShellable(href)) {
+        e.preventDefault();
+        try { window.top.postMessage({ jardimShell: "navigate", href: href }, location.origin); } catch (x) {}
+      } else {
+        // other same-origin pages leave the frame entirely
+        e.preventDefault();
+        window.top.location.href = href;
+      }
+    }, true);
+    // Keep the outer shell's sky in sync if the inner page changes it.
+    return;
+  }
+
+  /* ------------------------------------------------------ canonical header */
+  var header = null;
+  function findHeader() {
+    return document.querySelector("body > header.bar, body > header.topbar, header.bar, header.topbar");
+  }
+
+  var BRAND_SVG = '<img class="jc-brand-img" src="' + ROOT + 'assets/img/texugo.webp" alt="" width="28" height="28">';
+
+  function buildCanonical() {
+    header = findHeader();
+    if (!header || header.dataset.jcReady === "1") return;
+    var nav = header.querySelector("nav.helix-nav");
+    if (!nav) return;
+    header.dataset.jcReady = "1";
+    header.classList.add("jardim-canon");
+
+    var left = document.createElement("div");
+    left.className = "jc-left";
+    var brand = document.createElement("a");
+    brand.className = "jc-brand";
+    brand.href = ROOT;
+    brand.dataset.jcHref = ROOT;
+    try { brand.querySelector("img").src = new URL(ROOT + "assets/img/texugo.webp", location.href).href; } catch (e) {}
+    brand.setAttribute("aria-label", "A Água Entre Nós · início");
+    brand.title = "A Água Entre Nós";
+    brand.innerHTML = BRAND_SVG + '<span class="jc-brand-txt">Jardim</span>';
+    left.appendChild(brand);
+
+    var right = document.createElement("div");
+    right.className = "jc-right";
+
+    // language switch, only where an English edition exists (kept identical in placement)
+    var lang = header.querySelector("nav.lang");
+
+    var music = document.createElement("button");
+    music.type = "button";
+    music.className = "jc-music";
+    music.setAttribute("aria-pressed", "false");
+    music.setAttribute("aria-label", "Ouvir a trilha");
+    music.title = "Trilha sonora";
+    music.innerHTML = '<span class="jc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="jc-music-lbl">Som</span>';
+    music.addEventListener("click", function () {
+      if (window.JardimMusica && typeof window.JardimMusica.toggle === "function") window.JardimMusica.toggle();
+    });
+
+    header.appendChild(left);
+    header.appendChild(nav);
+    header.appendChild(right);
+    // Some pages give the DNA its own flex order; pin the canonical order inline.
+    left.style.setProperty("order", "1", "important");
+    nav.style.setProperty("order", "2", "important");
+    right.style.setProperty("order", "3", "important");
+    if (lang) right.appendChild(lang);
+    right.appendChild(music);
+    arrangeRight();
+
+    // hide everything else that belonged to the old per-page header (kept in DOM for its scripts)
+    Array.prototype.forEach.call(header.children, function (ch) {
+      if (ch === left || ch === nav || ch === right || ch.classList.contains("meadow-scene")) return;
+      ch.classList.add("jc-legacy");
+    });
+    syncMusic();
+  }
+
+  function arrangeRight() {
+    if (!header) return;
+    var right = header.querySelector(".jc-right");
+    if (!right) return;
+    var sky = header.querySelector(".sky-switch");
+    var res = header.querySelector(".ressonancia-util-link");
+    var painel = header.querySelector(".painel-util-link:not(.ressonancia-util-link)");
+    var music = right.querySelector(".jc-music");
+    var lang = right.querySelector("nav.lang");
+    [sky, music, res, painel].forEach(function (el) {
+      if (el && el.parentNode !== right || (el && el !== right.lastElementChild)) { /* reorder below */ }
+    });
+    var order = [lang, sky, music, res, painel];
+    order.forEach(function (el) { if (el) right.appendChild(el); });
+    // any legacy nodes that were inside wrappers and got moved? nothing else.
+    Array.prototype.forEach.call(header.querySelectorAll(".bar-l, .bar-r, .top-actions, .bar-actions, .sound"), function (w) {
+      if (!w.children.length || Array.prototype.every.call(w.children, function (c) { return c.classList.contains("jc-legacy") || c.closest(".jc-right"); })) w.classList.add("jc-legacy");
+    });
+  }
+
+  function syncMusic() {
+    var b = document.querySelector("header .jc-music");
+    if (!b) return;
+    var on = !!(window.JardimMusica && window.JardimMusica.isPlaying && window.JardimMusica.isPlaying());
+    b.classList.toggle("is-playing", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", on ? "Pausar a trilha" : "Ouvir a trilha");
+  }
+
+  /* ------------------------------------------------------ tooltip below bar */
+  var tip = null, tipFor = null;
+  function ensureTip() {
+    if (tip) return tip;
+    tip = document.createElement("div");
+    tip.className = "helix-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.setAttribute("aria-hidden", "true");
+    document.body.appendChild(tip);
+    return tip;
+  }
+  function showTip(a) {
+    var t = ensureTip();
+    var num = a.getAttribute("data-gene") || "";
+    var title = a.getAttribute("data-title") || "";
+    t.innerHTML = '<span class="helix-tip-num"></span><span class="helix-tip-title"></span>';
+    t.querySelector(".helix-tip-num").textContent = num;
+    t.querySelector(".helix-tip-title").textContent = title;
+    t.classList.toggle("is-cake", num === "🍰");
+    var h = findHeader();
+    var hb = h ? h.getBoundingClientRect().bottom : 64;
+    var r = a.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    t.style.top = Math.round(hb + 9) + "px";
+    t.style.left = "0px";
+    t.classList.add("is-visible");
+    var tw = t.offsetWidth;
+    var x = Math.max(8, Math.min(window.innerWidth - tw - 8, cx - tw / 2));
+    t.style.left = Math.round(x) + "px";
+    t.style.setProperty("--tip-arrow", Math.round(cx - x) + "px");
+    tipFor = a;
+  }
+  function hideTip(a) {
+    if (a && tipFor && a !== tipFor) return;
+    if (tip) tip.classList.remove("is-visible");
+    tipFor = null;
+  }
+  function bindTips() {
+    var navs = document.querySelectorAll("header nav.helix-nav");
+    Array.prototype.forEach.call(navs, function (nav) {
+      if (nav.dataset.tipReady === "1") return;
+      nav.dataset.tipReady = "1";
+      nav.addEventListener("mouseover", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-gene]");
+        if (a && nav.contains(a)) showTip(a);
+      });
+      nav.addEventListener("mouseout", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-gene]");
+        if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) hideTip(a);
+      });
+      nav.addEventListener("focusin", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-gene]");
+        if (a) showTip(a);
+      });
+      nav.addEventListener("focusout", function () { hideTip(); });
+      nav.addEventListener("scroll", function () { hideTip(); }, { passive: true });
+      nav.addEventListener("click", function () { hideTip(); });
+    });
+    window.addEventListener("scroll", function () { hideTip(); }, { passive: true });
+    window.addEventListener("resize", function () { hideTip(); });
+  }
+
+  /* ------------------------------------------------------ persistent frame */
+  var frame = null, frameOn = false;
+  var landingKey = normKey(location.href);
+  var landingTitle = document.title;
+  var currentKey = landingKey;
+
+  function ensureFrame() {
+    if (frame) return frame;
+    frame = document.createElement("iframe");
+    frame.id = "jardim-shell-frame";
+    frame.className = "jardim-shell-frame";
+    frame.setAttribute("title", "Capítulo");
+    frame.setAttribute("loading", "eager");
+    document.body.appendChild(frame);
+    frame.addEventListener("load", function () {
+      if (!frameOn) return;
+      try {
+        var d = frame.contentDocument;
+        if (d && d.title) document.title = d.title;
+        // mirror sky chosen inside? outer sky stays authoritative
+        var sky = root.getAttribute("data-sky");
+        if (d && sky) d.documentElement.setAttribute("data-sky", sky);
+      } catch (e) {}
+    });
+    return frame;
+  }
+
+  function setActiveGene(url) {
+    var key = normKey(url);
+    var nav = document.querySelector("header nav.helix-nav");
+    if (!nav) return;
+    Array.prototype.forEach.call(nav.querySelectorAll("a[data-gene]"), function (a) {
+      var on = normKey(hrefOf(a)) === key;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (typeof nav.__helixRelayout === "function") nav.__helixRelayout();
+  }
+
+  function showInFrame(url, push) {
+    var f = ensureFrame();
+    frameOn = true;
+    root.classList.add("jardim-frame-on");
+    if (f.getAttribute("src") !== url) f.setAttribute("src", url);
+    currentKey = normKey(url);
+    if (push) history.pushState({ jardimShell: true }, "", url);
+    setActiveGene(url);
+    hideTip();
+    window.scrollTo(0, 0);
+  }
+  function showLanding() {
+    frameOn = false;
+    root.classList.remove("jardim-frame-on");
+    currentKey = landingKey;
+    document.title = landingTitle;
+    setActiveGene(location.href);
+    hideTip();
+  }
+
+  function navigate(url, push) {
+    if (isBolo(url)) { window.location.href = url; return; }
+    if (normKey(url) === landingKey) {
+      if (push && normKey(location.href) !== landingKey) history.pushState({ jardimShell: true }, "", url);
+      if (frameOn) showLanding();
+      return;
+    }
+    if (normKey(url) === currentKey && frameOn) return;
+    showInFrame(url, push);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    if (!header || !header.contains(a)) {
+      // cake toast or other bolo links: full screen
+      return;
+    }
+    var href = hrefOf(a);
+    if (isBolo(href)) { e.preventDefault(); window.location.href = href; return; } // normal navigation, full screen
+    if (!isShellable(href)) return;
+    var u = new URL(href, location.href);
+    if (u.pathname === location.pathname && u.hash && !frameOn) return;
+    e.preventDefault();
+    navigate(href, true);
+  }, true);
+
+  window.addEventListener("popstate", function () {
+    if (!frame && !frameOn) return;
+    var here = location.href;
+    if (normKey(here) === landingKey) showLanding();
+    else if (isShellable(here)) showInFrame(here, false);
+  });
+
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    var d = e.data;
+    if (!d || d.jardimShell !== "navigate" || !d.href) return;
+    if (isBolo(d.href)) { window.location.href = d.href; return; }
+    if (!isShellable(d.href)) { window.location.href = d.href; return; }
+    navigate(d.href, true);
+  });
+
+  // Sky changes in the outer shell propagate into the framed chapter.
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (!frameOn || !frame) return;
+      try {
+        var d = frame.contentDocument;
+        var sky = root.getAttribute("data-sky");
+        if (d && sky) d.documentElement.setAttribute("data-sky", sky);
+      } catch (e) {}
+    }).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+  }
+
+  function boot() {
+    freezeAll();
+    freezeImages();
+    buildCanonical();
+    arrangeRight();
+    bindTips();
+    setInterval(syncMusic, 700);
+    // header injections (sky switch, utility links) may land late
+    var tries = 0;
+    var t = setInterval(function () {
+      freezeAll();
+      buildCanonical();
+      arrangeRight();
+      bindTips();
+      if (++tries > 12) clearInterval(t);
+    }, 250);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.addEventListener("load", function () { buildCanonical(); arrangeRight(); bindTips(); });
+})();
