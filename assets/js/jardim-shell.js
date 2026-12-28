@@ -151,14 +151,14 @@
     try { brand.querySelector("img").src = new URL(ROOT + "assets/img/texugo.webp", location.href).href; } catch (e) {}
     brand.setAttribute("aria-label", "A Água Entre Nós · início");
     brand.title = "A Água Entre Nós";
-    brand.innerHTML = BRAND_SVG + '<span class="jc-brand-txt">Jardim</span>';
+    brand.innerHTML = BRAND_SVG + '<span class="jc-brand-txt jc-brand-full">Jardim do Texugo</span><span class="jc-brand-txt jc-brand-short">Jardim</span>';
     left.appendChild(brand);
 
     var right = document.createElement("div");
     right.className = "jc-right";
 
-    // language switch, only where an English edition exists (kept identical in placement)
-    var lang = header.querySelector("nav.lang");
+    // PT/EN switch on every page (created when the page has none)
+    var lang = header.querySelector("nav.lang") || makeLang();
 
     var music = document.createElement("button");
     music.type = "button";
@@ -188,6 +188,90 @@
       ch.classList.add("jc-legacy");
     });
     syncMusic();
+  }
+
+
+  /* ------------------------------------------------------------ PT / EN */
+  var EN_OF = { "": "en/", "casulo/": "en/casulo/", "fidelitas/": "en/fidelitas/" };
+  var PT_OF = { "en/": "", "en/casulo/": "casulo/", "en/fidelitas/": "fidelitas/" };
+  function pageRel(url) {
+    var p = relPath(url).replace(/^\/+/, "").replace(/\/$/, "");
+    return p ? p + "/" : "";
+  }
+  function langPref() { try { return localStorage.getItem("jardim_lang"); } catch (e) { return null; } }
+  function setLangPref(v) { try { localStorage.setItem("jardim_lang", v); } catch (e) {} }
+  function makeLang() {
+    var n = document.createElement("nav");
+    n.className = "lang jc-lang";
+    n.setAttribute("aria-label", "Idioma");
+    return n;
+  }
+  var langNote = null, langNoteTimer = null;
+  function showLangNote(anchor, text) {
+    if (!langNote) {
+      langNote = document.createElement("div");
+      langNote.className = "jc-lang-note";
+      langNote.setAttribute("role", "status");
+      document.body.appendChild(langNote);
+    }
+    langNote.textContent = text;
+    var r = anchor.getBoundingClientRect();
+    langNote.classList.add("is-visible");
+    var w = langNote.offsetWidth;
+    var x = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2));
+    langNote.style.left = Math.round(x) + "px";
+    var h = findHeader();
+    langNote.style.top = Math.round((h ? h.getBoundingClientRect().bottom : 94) + 8) + "px";
+    clearTimeout(langNoteTimer);
+    langNoteTimer = setTimeout(function () { langNote.classList.remove("is-visible"); }, 2600);
+  }
+  function currentShownUrl() {
+    try { return currentKey ? new URL(currentKey, location.origin).href : location.href; } catch (e) { return location.href; }
+  }
+  function syncLang(url) {
+    if (!header) header = findHeader();
+    if (!header) return;
+    var lang = header.querySelector(".jc-right > nav.lang") || header.querySelector("nav.lang");
+    if (!lang) return;
+    var key = pageRel(url || currentShownUrl());
+    var isEn = /^en(\/|$)/.test(key);
+    var ptHref, enHref, hasPair;
+    if (isEn) {
+      hasPair = Object.prototype.hasOwnProperty.call(PT_OF, key);
+      ptHref = hasPair ? ROOT + PT_OF[key] : null;
+      enHref = null;
+    } else {
+      hasPair = Object.prototype.hasOwnProperty.call(EN_OF, key);
+      enHref = hasPair ? ROOT + EN_OF[key] : null;
+      ptHref = null;
+    }
+    var pref = langPref();
+    var sig = key + "|" + (pref || "");
+    if (lang.dataset.jcSig === sig) return;
+    lang.dataset.jcSig = sig;
+    lang.setAttribute("aria-label", isEn ? "Language" : "Idioma");
+    var ptOn = !isEn, enOn = isEn;
+    var pt, en;
+    if (ptOn) pt = '<span class="on" lang="pt-BR" aria-current="true">PT</span>';
+    else if (ptHref) pt = '<a href="' + ptHref + '" lang="pt-BR" hreflang="pt-BR" data-lang-to="pt" title="Ler em português">PT</a>';
+    else pt = '<button type="button" class="jc-lang-btn" lang="pt-BR" data-lang-to="pt" title="Ler em português">PT</button>';
+    if (enOn) en = '<span class="on" lang="en" aria-current="true">EN</span>';
+    else if (enHref) en = '<a href="' + enHref + '" lang="en" hreflang="en" data-lang-to="en" title="Read in English">EN</a>';
+    else en = '<button type="button" class="jc-lang-btn' + (pref === "en" ? " is-pref" : "") + '" lang="en" data-lang-to="en" title="Read in English">EN</button>';
+    lang.innerHTML = pt + '<span class="sep" aria-hidden="true">|</span>' + en;
+    Array.prototype.forEach.call(lang.querySelectorAll("a[href]"), function (a) {
+      a.dataset.jcHref = a.href;
+      a.addEventListener("click", function () { setLangPref(a.getAttribute("data-lang-to")); });
+    });
+    Array.prototype.forEach.call(lang.querySelectorAll("button[data-lang-to]"), function (b) {
+      b.addEventListener("click", function () {
+        var to = b.getAttribute("data-lang-to");
+        setLangPref(to);
+        lang.dataset.jcSig = "";
+        syncLang();
+        if (to === "en") showLangNote(lang, isEn ? "" : "English version of this page is not available yet · preferência salva");
+      });
+    });
   }
 
   function arrangeRight() {
@@ -328,6 +412,7 @@
     currentKey = normKey(url);
     if (push) history.pushState({ jardimShell: true }, "", url);
     setActiveGene(url);
+    syncLang(url);
     hideTip();
     window.scrollTo(0, 0);
   }
@@ -337,6 +422,7 @@
     currentKey = landingKey;
     document.title = landingTitle;
     setActiveGene(location.href);
+    syncLang(location.href);
     hideTip();
   }
 
@@ -401,6 +487,7 @@
     freezeImages();
     buildCanonical();
     arrangeRight();
+    syncLang(location.href);
     bindTips();
     setInterval(syncMusic, 700);
     // header injections (sky switch, utility links) may land late
@@ -409,11 +496,12 @@
       freezeAll();
       buildCanonical();
       arrangeRight();
+      syncLang();
       bindTips();
       if (++tries > 12) clearInterval(t);
     }, 250);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  window.addEventListener("load", function () { buildCanonical(); arrangeRight(); bindTips(); });
+  window.addEventListener("load", function () { buildCanonical(); arrangeRight(); syncLang(); bindTips(); });
 })();

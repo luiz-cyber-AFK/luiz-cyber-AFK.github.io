@@ -268,24 +268,61 @@
     window.addEventListener("resize", resize);
 
     var finished = false;
+    var holding = false;
     var bloomFade = 0;
-    function finish() {
+
+    // Revealed garden stays open: the glowing cake waits for a click.
+    var cakeBtn = document.createElement("button");
+    cakeBtn.type = "button";
+    cakeBtn.className = "origem-portal-cake";
+    cakeBtn.setAttribute("aria-label", "🍰 — clique no bolo para entrar no jardim");
+    cakeBtn.title = "Clique no bolo para entrar no jardim";
+    cakeBtn.hidden = true;
+    var cakeLabel = document.createElement("p");
+    cakeLabel.className = "origem-portal-cake-label";
+    cakeLabel.textContent = "Clique no bolo para entrar no jardim";
+    cakeLabel.hidden = true;
+    stage.appendChild(cakeBtn);
+    stage.appendChild(cakeLabel);
+
+    function goGardenFromCake() {
       if (finished) return;
       finished = true;
       unlock();
       stage.classList.add("is-leaving");
       setTimeout(goGarden, 180);
     }
-    skip.addEventListener("click", finish);
-    stage.addEventListener("click", function (e) { if (e.target !== skip) finish(); });
+    cakeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      goGardenFromCake();
+    });
+
+    // End of the animation (or Skip): hold the revealed screen, never auto-navigate.
+    function holdRevealed() {
+      if (holding || finished) return;
+      holding = true;
+      stage.classList.add("is-revealed");
+      stage.setAttribute("data-revealed", "1");
+      cakeBtn.hidden = false;
+      cakeLabel.hidden = false;
+      skip.classList.remove("is-shown");
+      skip.hidden = true;
+      caption.textContent = "O Jardim se abriu";
+      try { cakeBtn.focus({ preventScroll: true }); } catch (x) { cakeBtn.focus(); }
+    }
+    skip.addEventListener("click", function (e) {
+      e.stopPropagation();
+      holdRevealed();
+    });
+    // Clicks on the stage never navigate; only the cake does.
     window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish();
+      if (!holding && (e.key === "Escape")) holdRevealed();
     });
 
     var reduce = reducedMotion();
-    // Timeline (seconds): 0–2.0 convergência · 2.0–3.8 pareamento · 3.8–4.2 pausa luminosa
-    // · 4.2–5.6 desenrolar em duas fitas paralelas · 5.6–7.4 as fitas abrem a tela.
-    var T1 = 2.0, T2 = 3.8, TH = 4.2, T3 = 5.6, T4 = 7.4;
+    // Timeline (seconds): 0–5.5 convergência · 5.5–11.2 pareamento · 11.2–12.2 pausa luminosa
+    // · 12.2–17.2 desenrolar em duas fitas paralelas · 17.2–22.5 as fitas abrem a tela.
+    var T1 = 5.5, T2 = 11.2, TH = 12.2, T3 = 17.2, T4 = 22.5;
     if (reduce) { T1 = 0.1; T2 = 0.22; TH = 0.26; T3 = 0.36; T4 = 0.62; }
     var start = performance.now();
     setTimeout(function () { skip.classList.add("is-shown"); }, reduce ? 80 : 900);
@@ -682,6 +719,8 @@
     function frame(now) {
       if (finished) return;
       var t = (now - start) / 1000;
+      // Skip (or the end) holds the fully opened garden instead of navigating away.
+      if (holding && t < T4) { start = now - T4 * 1000; t = T4; }
       var pal = palette();
       stage.setAttribute("data-sky-stage", pal.sky);
       var g = geom();
@@ -694,7 +733,7 @@
       S.unwind = unwind;
       S.open = open;
       // gentle rotation while the helix is alive; frozen once it starts to unwind
-      S.twist = reduce ? 0 : Math.min(t, TH) * 0.38;
+      S.twist = reduce ? 0 : Math.min(t, TH) * 0.13;
       S.vine = 1 - easeInOut(clamp((t - T2) / (TH - T2 + 0.6), 0, 1));
       // glowing hold once the double helix is united
       S.glow = t > T2 && t < TH + 0.3 ? Math.sin(clamp((t - T2) / (TH - T2 + 0.3), 0, 1) * Math.PI) : 0;
@@ -719,7 +758,8 @@
         : "As duas fitas abrem a tela para o Jardim";
       if (caption.textContent !== label) caption.textContent = label;
 
-      if (t >= T4) { finish(); return; }
+      if (!holding && t >= T4) holdRevealed();
+      if (holding && caption.textContent !== "O Jardim se abriu") caption.textContent = "O Jardim se abriu";
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
