@@ -336,9 +336,9 @@ body.warm .bar.wip{background:rgba(239,231,216,.92)!important}
   .story p{font-size:1.02rem;line-height:1.78}
 }
 </style>
-<link rel="stylesheet" href="../assets/helix-nav.css?v=ancora2">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=arte2">
 <script src="../assets/helix-nav.js?v=origem1" defer></script>
-  <link rel="stylesheet" href="../assets/jardim-arte.css?v=arte1">
+  <link rel="stylesheet" href="../assets/jardim-arte.css?v=arte2">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -346,7 +346,7 @@ body.warm .bar.wip{background:rgba(239,231,216,.92)!important}
 
 <header class="bar wip" id="bar">
   <div class="bar-l">
-    <nav class="books helix-nav" data-helix-theme="watercolor" data-helix-active="III" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="./index.html" data-gene="III" data-title="O Jardim" data-locked="true" aria-current="page" class="helix-gene is-active"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+    <nav class="books helix-nav" data-helix-theme="watercolor" data-helix-active="III" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="./index.html" data-gene="III" data-title="O Jardim" aria-current="page" class="helix-gene is-active"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
     <span class="wip-pill">Capítulo III · Edição ilustrada</span>
   </div>
   <div class="bar-r">
@@ -366,7 +366,7 @@ body.warm .bar.wip{background:rgba(239,231,216,.92)!important}
 </aside>
 
 <!-- PASSWORD GATE -->
-<section class="gate" id="gate" aria-labelledby="gateTitle">
+<section class="gate" id="gate" hidden aria-labelledby="gateTitle">
   <div class="gate-card" id="gateCard">
     <div class="gate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <span class="wip-pill gate-badge">Capítulo III · Acesso restrito</span>
@@ -1398,11 +1398,10 @@ function frame(){ ctx.clearRect(0,0,W,H);
 addEventListener("resize", init); init(); frame();
 
 /* initial state */
-let unlocked = false; try { unlocked = sessionStorage.getItem(KEY) === "1"; } catch {}
-if (unlocked) unlock(); else { unmount(); setTimeout(() => pw.focus(), 80); }
+unlock(); if (typeof lockBtn !== "undefined" && lockBtn) lockBtn.style.display = "none";
 })();
 </script>
-<script src="../assets/js/jardim-ecosistema.js?v=arte1" defer></script>
-<script src="../assets/js/jardim-musica.js?v=arte1" defer></script>
+<script src="../assets/js/jardim-ecosistema.js?v=arte2" defer></script>
+<script src="../assets/js/jardim-musica.js?v=arte2" defer></script>
 </body>
 </html>

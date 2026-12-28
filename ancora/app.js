@@ -132,81 +132,31 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
 })();
 
 /* soundtrack: alchemical ambient loop */
+/* unified single soundtrack: delegate header #sound / #soundCue / #soundVol to window.JardimMusica */
 (() => {
   const audio = document.getElementById("bgm");
+  if (audio) { try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch {} }
   const btn = document.getElementById("sound");
-  if (!audio || !btn) return;
   const cue = document.getElementById("soundCue");
   const vol = document.getElementById("soundVol");
-  const FADE = 900;
-  const store = {
-    get(k){ try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v){ try { localStorage.setItem(k, v); } catch {} }
-  };
-  let level = parseFloat(store.get("jardim-som-volume"));
-  if (!(level >= 0 && level <= 1)) level = 0.34;
-  let want = store.get("jardim-som-playing") === "1";
-  let fadeTimer = null, saveTimer = null;
-  audio.loop = true;
-  audio.volume = 0;
-  if (vol) vol.value = String(level);
-
-  const savedT = parseFloat(store.get("casulo-som-time"));
-  function restoreTime(){
-    if (savedT > 0 && isFinite(audio.duration) && savedT < audio.duration) { try { audio.currentTime = savedT; } catch {} }
-  }
-  if (savedT > 0) {
-    if (audio.readyState >= 1) restoreTime();
-    else audio.addEventListener("loadedmetadata", restoreTime, { once: true });
-  }
-  function ui(playing){
-    btn.classList.toggle("playing", playing);
-    btn.setAttribute("aria-pressed", String(playing));
-    const lbl = playing ? btn.dataset.on : btn.dataset.off;
-    btn.setAttribute("aria-label", lbl); btn.title = lbl;
+  function sync(on) {
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(!!on));
+      btn.classList.toggle("playing", !!on);
+      const t = on ? btn.dataset.on : btn.dataset.off;
+      if (t) { btn.setAttribute("aria-label", t); btn.title = t; }
+    }
     if (cue) {
-      cue.classList.toggle("playing", playing);
-      cue.setAttribute("aria-pressed", String(playing));
-      const t = cue.querySelector(".cue-off");
-      if (t) t.textContent = playing ? "Trilha alquímica ativa" : "Ativar trilha alquímica";
+      cue.setAttribute("aria-pressed", String(!!on));
+      cue.classList.toggle("playing", !!on);
     }
   }
-  function fadeTo(target, done){
-    clearInterval(fadeTimer);
-    const from = audio.volume, t0 = performance.now();
-    fadeTimer = setInterval(() => {
-      const k = Math.min(1, (performance.now() - t0) / FADE);
-      const e = 0.5 - 0.5 * Math.cos(Math.PI * k);
-      audio.volume = Math.max(0, Math.min(1, from + (target - from) * e));
-      if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
-    }, 30);
-  }
-  function saveTime(){ if (!audio.paused) store.set("casulo-som-time", String(audio.currentTime)); }
-  function play(){
-    want = true; store.set("jardim-som-playing", "1");
-    const p = audio.play();
-    const ok = () => { ui(true); fadeTo(level); clearInterval(saveTimer); saveTimer = setInterval(saveTime, 1000); };
-    const no = () => { ui(false); document.body.classList.add("sound-resume"); if (cue) cue.classList.add("resume"); };
-    if (p && p.then) p.then(ok).catch(no); else ok();
-  }
-  function pause(remember){
-    if (remember) { want = false; store.set("jardim-som-playing", "0"); }
-    store.set("casulo-som-time", String(audio.currentTime));
-    clearInterval(saveTimer);
-    ui(false);
-    fadeTo(0, () => audio.pause());
-  }
-  btn.addEventListener("click", () => { if (audio.paused) { document.body.classList.remove("sound-resume"); play(); } else pause(true); });
-  if (cue) cue.addEventListener("click", () => { if (audio.paused) { cue.classList.remove("resume"); play(); } else pause(true); });
-  if (vol) vol.addEventListener("input", () => {
-    level = parseFloat(vol.value); store.set("jardim-som-volume", String(level));
-    if (!audio.paused && !fadeTimer) audio.volume = level;
-  });
-  addEventListener("pagehide", () => { store.set("casulo-som-time", String(audio.currentTime)); });
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") store.set("casulo-som-time", String(audio.currentTime)); });
-
-  ui(false);
-  if (want) play();
+  const toggle = () => { if (window.JardimMusica) window.JardimMusica.toggle(); };
+  if (btn) btn.addEventListener("click", toggle);
+  if (cue) cue.addEventListener("click", toggle);
+  if (vol) vol.addEventListener("input", () => { if (window.JardimMusica && window.JardimMusica.setVolume) window.JardimMusica.setVolume(parseFloat(vol.value)); });
+  window.addEventListener("jardim:music-state", e => sync(e.detail && e.detail.playing));
+  sync(false);
 })();
 
 /* ecossistema de fundo: micélio noturno respirando, pulsos de onda sem centro fixo, esporos quentes perto do fim */

@@ -210,7 +210,7 @@
     "origem": {
       title: "Semente do Turno 101",
       mood: "Ré Mixolídio · Drone acústico, harpa germinal e marimba de madeira",
-      duration: 390, // 06:30 (836 palavras ~ 4.8 min)
+      duration: 510, // 08:30 (história expandida com metáforas)
       rootMidi: 50, // D3
       scale: [0, 2, 4, 5, 7, 9, 10, 12, 14, 16, 17, 19],
       bpm: 64,
@@ -294,6 +294,8 @@
   var rainNode = null, rainGain = null;
   var droneOscs = [];
   var droneGain = null;
+  var activeNotes = [];
+  var isScrubbing = false;
 
   var playing = false;
   var elapsed = 0;
@@ -478,6 +480,8 @@
     var stopAt = when + Math.max(atk + 0.12, rel) + 0.06;
     osc.stop(stopAt);
     osc2.stop(stopAt);
+    activeNotes.push({ env: env, stopAt: stopAt });
+    if (activeNotes.length > 24) activeNotes = activeNotes.filter(function (n) { return n.stopAt > ac.currentTime; });
   }
 
   function scheduleStep() {
@@ -582,17 +586,28 @@
     updateUI();
   }
 
+  function flushVoices() {
+    if (!ac) return;
+    var now = ac.currentTime;
+    activeNotes.forEach(function (n) {
+      try { n.env.gain.cancelScheduledValues(now); n.env.gain.setTargetAtTime(0.0001, now, 0.06); } catch (e) {}
+    });
+    activeNotes = [];
+  }
+
   function stopMusic(ended) {
     playing = false;
     clearInterval(stepTimer);
     clearInterval(uiTimer);
     if (ac) {
       var now = ac.currentTime;
-      if (droneGain) droneGain.gain.setTargetAtTime(0.0001, now, 0.35);
-      if (rainGain) rainGain.gain.setTargetAtTime(0.0001, now, 0.35);
+      flushVoices();
+      if (droneGain) droneGain.gain.setTargetAtTime(0.0001, now, 0.22);
+      if (rainGain) rainGain.gain.setTargetAtTime(0.0001, now, 0.22);
     }
     if (ended) elapsed = 0;
     updateUI();
+    try { window.dispatchEvent(new CustomEvent("jardim:music-state", { detail: { playing: false } })); } catch (e) {}
   }
 
   function toggleMusic() {
@@ -600,11 +615,18 @@
     else startMusic();
   }
 
-  function seekTo(pct) {
-    var clamped = Math.max(0, Math.min(1, pct));
-    elapsed = clamped * SCORE.duration;
+  function seekToSec(sec, commit) {
+    elapsed = Math.max(0, Math.min(SCORE.duration, sec));
     stepIndex = Math.floor(elapsed / (60 / SCORE.bpm));
+    lastTickMs = performance.now();
+    if (commit && playing) {
+      flushVoices();
+      scheduleStep();
+    }
     updateUI();
+  }
+  function seekTo(pct) {
+    seekToSec(Math.max(0, Math.min(1, pct)) * SCORE.duration, true);
   }
 
   function setVolume(v) {
@@ -634,7 +656,10 @@
     }
     if (ui.curTime) ui.curTime.textContent = curStr;
     if (ui.durTime) ui.durTime.textContent = durStr;
-    if (ui.seekFill) ui.seekFill.style.width = pct.toFixed(2) + "%";
+    if (ui.seek && !isScrubbing) {
+      ui.seek.value = String(Math.floor(elapsed));
+      ui.seek.style.setProperty("--jdm-pct", pct.toFixed(2) + "%");
+    }
     if (ui.mvName) ui.mvName.textContent = mvInfo.movement.name;
     if (ui.mvCount) ui.mvCount.textContent = (mvInfo.index + 1) + "/" + SCORE.movements.length;
 
@@ -669,9 +694,7 @@
         '</div>' +
         '<div class="jdm-progress-row">' +
           '<span data-jdm-cur>00:00</span>' +
-          '<div class="jdm-seek" data-jdm-seek role="slider" tabindex="0" aria-label="' + (EN ? "Soundtrack progress" : "Progresso da trilha") + '" aria-valuemin="0" aria-valuemax="' + SCORE.duration + '" aria-valuenow="0">' +
-            '<div class="jdm-seek-fill" data-jdm-seek-fill></div>' +
-          '</div>' +
+          '<input type="range" class="jdm-seek-range" data-jdm-seek min="0" max="' + SCORE.duration + '" step="1" value="0" aria-label="' + (EN ? "Soundtrack time selector" : "Seletor de tempo da trilha") + '">' +
           '<span data-jdm-dur>' + durStr + '</span>' +
         '</div>' +
         '<div class="jdm-movement-pill">' +
@@ -689,12 +712,22 @@
     ui.mvCount = slot.querySelector("[data-jdm-mv-count]");
     ui.vol = slot.querySelector("[data-jdm-vol]");
 
-    ui.playBtn.addEventListener("click", toggleMusic);
+    ui.playBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleMusic(); });
     ui.vol.addEventListener("input", function () { setVolume(parseFloat(ui.vol.value)); });
-    ui.seek.addEventListener("click", function (e) {
-      var rect = ui.seek.getBoundingClientRect();
-      if (rect.width > 0) seekTo((e.clientX - rect.left) / rect.width);
+    ui.seek.addEventListener("pointerdown", function () { isScrubbing = true; });
+    ui.seek.addEventListener("input", function () {
+      isScrubbing = true;
+      var v = parseFloat(ui.seek.value) || 0;
+      ui.seek.style.setProperty("--jdm-pct", ((v / SCORE.duration) * 100).toFixed(2) + "%");
+      seekToSec(v, false);
     });
+    ui.seek.addEventListener("change", function () {
+      isScrubbing = false;
+      var v = parseFloat(ui.seek.value) || 0;
+      ui.seek.style.setProperty("--jdm-pct", ((v / SCORE.duration) * 100).toFixed(2) + "%");
+      seekToSec(v, true);
+    });
+    window.addEventListener("pointerup", function () { isScrubbing = false; });
 
     // Floating mini-player when user scrolls past the banner
     if (!document.querySelector(".jdm-mini-player")) {
@@ -710,7 +743,7 @@
       ui.mini = mini;
       ui.miniBtn = mini.querySelector("[data-jdm-mini-play]");
       ui.miniTime = mini.querySelector("[data-jdm-mini-time]");
-      ui.miniBtn.addEventListener("click", toggleMusic);
+      ui.miniBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleMusic(); });
 
       function checkMiniVisibility() {
         var banner = document.querySelector(".jdm-banner");
@@ -731,7 +764,10 @@
     play: startMusic,
     pause: function () { stopMusic(false); },
     toggle: toggleMusic,
-    isPlaying: function () { return playing; }
+    isPlaying: function () { return playing; },
+    setVolume: setVolume,
+    seekTo: seekTo,
+    seekToSec: seekToSec
   };
 
   window.addEventListener("jardim:banner-ready", mountPlayer);
