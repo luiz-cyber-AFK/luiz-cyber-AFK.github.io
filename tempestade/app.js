@@ -91,8 +91,9 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
     ctx.fillStyle = "rgba("+p.hue+","+p.a+")"; ctx.fill();
   }
-  if (!reduce) requestAnimationFrame(draw);
+  if (!reduce && !document.documentElement.classList.contains("txg-still")) requestAnimationFrame(draw);
 }
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && !reduce) requestAnimationFrame(draw); });
 init(); draw();
 addEventListener("resize", () => { init(); if (reduce) draw(); });
 
@@ -413,7 +414,7 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
       fc.fillStyle = g; fc.beginPath(); fc.arc(x, y, R*4, 0, Math.PI*2); fc.fill();
     }
     fc.globalCompositeOperation = "source-over";
-    fireRAF = requestAnimationFrame(drawFire);
+    if (!document.documentElement.classList.contains("txg-still")) fireRAF = requestAnimationFrame(drawFire); else fireRAF = 0;
   }
   function ignite(){
     if (burning) return;
@@ -423,7 +424,8 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
     tree.dataset.burning = "1";
     const cap = tree.querySelector("figcaption");
     if (cap) cap.textContent = "árvore · acesa, intacta";
-    fireRAF = requestAnimationFrame(drawFire);
+    window.addEventListener("jardim:motion", e => { if (!e.detail.still && !fireRAF) fireRAF = requestAnimationFrame(drawFire); });
+    if (!document.documentElement.classList.contains("txg-still")) fireRAF = requestAnimationFrame(drawFire);
   }
   const img = tree.querySelector("img");
   if (img && !img.complete) img.addEventListener("load", () => { if (burning) sizeFire(); });

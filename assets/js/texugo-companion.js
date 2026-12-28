@@ -181,6 +181,7 @@
   var pausedMedia = [];
   function applyStill() {
     document.documentElement.classList.toggle("txg-still", stillOn);
+    try { window.dispatchEvent(new CustomEvent("jardim:motion", { detail: { still: stillOn } })); } catch (e) {}
     var vids = document.querySelectorAll("video");
     if (stillOn) {
       Array.prototype.forEach.call(vids, function (v) { if (!v.paused) { pausedMedia.push(v); v.pause(); } });

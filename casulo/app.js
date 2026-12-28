@@ -115,8 +115,9 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
     ctx.fillStyle = "rgba("+p.hue+","+p.a+")"; ctx.fill();
   }
-  if (!reduce) requestAnimationFrame(draw);
+  if (!reduce && !document.documentElement.classList.contains("txg-still")) requestAnimationFrame(draw);
 }
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && !reduce) requestAnimationFrame(draw); });
 init(); draw();
 addEventListener("resize", () => { init(); if (reduce) draw(); });
 

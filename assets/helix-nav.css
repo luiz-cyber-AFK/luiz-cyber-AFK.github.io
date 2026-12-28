@@ -2142,3 +2142,89 @@ header.bar:not(:has(.lang)) > .ressonancia-util-link { margin-left: auto !import
     height: 21px !important;
   }
 }
+
+/* === Header overflow fix 521px-860px === */
+@media (min-width: 521px) and (max-width: 860px) {
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  body.warm header.bar,
+  header.topbar,
+  header.bar:has(.lang) {
+    padding-left: 66px !important;
+    padding-right: 6px !important;
+    gap: 0.2rem !important;
+  }
+  .meadow-vignette,
+  .sky-corner {
+    width: 70px !important;
+  }
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: clamp(136px, 26vw, 186px) !important;
+    min-width: 136px !important;
+    max-width: 186px !important;
+    padding: 0 3px !important;
+  }
+  nav.helix-nav > a.helix-gene {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  header nav.helix-nav > a.helix-gene[data-gene="VIII"] {
+    flex: 1.3 1 0 !important;
+  }
+  .helix-node {
+    width: 17px !important;
+    height: 17px !important;
+    font-size: 0.52rem !important;
+  }
+  .sky-switch {
+    margin-left: 0.1rem !important;
+    margin-right: 0.1rem !important;
+    padding: 2px !important;
+    gap: 1px !important;
+  }
+  .sky-switch .sky-opt-label {
+    display: none !important;
+  }
+  .sky-switch .sky-opt {
+    width: 20px !important;
+    height: 24px !important;
+    padding: 0 !important;
+  }
+  .sky-switch .sky-opt svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  header.bar .bar-r,
+  header.topbar .top-actions {
+    gap: 0.18rem !important;
+  }
+  header.bar .iconbtn,
+  header.bar .btn,
+  header.topbar .pill-btn {
+    padding: 0.24rem 0.34rem !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+  header.bar .lang {
+    padding: 0.18rem 0.28rem !important;
+    font-size: 0.58rem !important;
+    gap: 0.14rem !important;
+  }
+  .painel-util-link,
+  .ressonancia-util-link {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  .painel-util-link .painel-util-lbl,
+  .ressonancia-util-link .painel-util-lbl {
+    display: none !important;
+  }
+}

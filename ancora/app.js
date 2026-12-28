@@ -93,8 +93,9 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
     ctx.fillStyle = "rgba("+p.hue+","+p.a+")"; ctx.fill();
   }
-  if (!reduce) requestAnimationFrame(draw);
+  if (!reduce && !document.documentElement.classList.contains("txg-still")) requestAnimationFrame(draw);
 }
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && !reduce) requestAnimationFrame(draw); });
 init(); draw();
 addEventListener("resize", () => { init(); if (reduce) draw(); });
 
@@ -356,10 +357,11 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
   let raf = 0, last = 0, running = true;
   function loop(now) {
     raf = 0;
-    if (!running) return;
+    if (!running || document.documentElement.classList.contains("txg-still")) return;
     if (now - last > 33) { last = now; draw(now); }
     raf = requestAnimationFrame(loop);
   }
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && running && !reduce && !raf) raf = requestAnimationFrame(loop); });
   size();
   draw(performance.now());
   if (!reduce) raf = requestAnimationFrame(loop);
@@ -425,13 +427,14 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
         c.fillStyle = g; c.beginPath(); c.arc(x, y, R * 3, 0, Math.PI * 2); c.fill();
       }
     }
-    if (!reduce && visible) raf = requestAnimationFrame(frame);
+    if (!reduce && visible && !document.documentElement.classList.contains("txg-still")) raf = requestAnimationFrame(frame);
   }
   size();
   if (img && !img.complete) img.addEventListener("load", size);
   addEventListener("resize", size);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(fig);
-  raf = requestAnimationFrame(frame);
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && visible && !reduce && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+  if (!reduce && !document.documentElement.classList.contains("txg-still")) raf = requestAnimationFrame(frame);
 })();
 
 })();

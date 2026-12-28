@@ -141,8 +141,9 @@ function draw(t=0){
     cx.fill();
     if (!reduce) { p.y -= p.v; p.x += Math.sin(t/3000 + p.p)*.08*devicePixelRatio; if (p.y < -4) { p.y = H + 4; p.x = Math.random()*W; } }
   }
-  if (!reduce) requestAnimationFrame(draw);
+  if (!reduce && !document.documentElement.classList.contains("txg-still")) requestAnimationFrame(draw);
 }
+  window.addEventListener("jardim:motion", e => { if (!e.detail.still && !reduce) requestAnimationFrame(draw); });
 init(); draw();
 addEventListener("resize", () => { init(); if (reduce) draw(); });
 
