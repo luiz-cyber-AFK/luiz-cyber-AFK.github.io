@@ -322,6 +322,22 @@ body.is-banging .void-whisper, body[data-scene="bang"] .void-whisper { opacity: 
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .big-btn.danger { background: linear-gradient(135deg, #d96a5a, #b8453a); }
 
+/* ---------- Start screen choices (Continuar / Recomeçar) ---------- */
+.void-choices { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.void-choices[hidden] { display: none !important; }
+.void-choice {
+  border: 1px solid rgba(255, 226, 170, 0.5); border-radius: 999px; padding: 11px 24px;
+  background: rgba(16, 20, 34, 0.78); color: #fff6e2; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px);
+  transition: transform 0.14s, filter 0.14s;
+}
+.void-choice:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.void-choice:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 4px; }
+.void-restart { border-color: rgba(255, 170, 150, 0.45); color: #ffd9cf; font-weight: 700; font-size: 0.86rem; }
+.void-saved { margin: 0; font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(255, 240, 210, 0.7); pointer-events: none; }
+body.is-banging .void-choices, body.is-banging .void-saved { display: none !important; }
+.pill.home-btn { gap: 4px; font-weight: 700; white-space: nowrap; }
+
 /* ---------- Scene / era visibility ---------- */
 body[data-scene="vazio"] .hud, body[data-scene="vazio"] .pillars, body[data-scene="vazio"] .drawer,
 body[data-scene="vazio"] .hud-tools, body[data-scene="vazio"] .era-chip,
@@ -387,8 +403,12 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     <button type="button" class="bigbang-btn" id="bigBangBtn" aria-label="Iniciar Big Bang">
       <span class="bb-spark" aria-hidden="true">✦</span>
       <span class="bb-label">Iniciar Big Bang</span>
-      <span class="bb-sub">o vazio espera</span>
+      <span class="bb-sub" id="bbSub">o vazio espera</span>
     </button>
+    <div class="void-choices" id="voidChoices" hidden>
+      <p class="void-saved" id="voidSaved"></p>
+      <button type="button" class="void-choice void-restart" id="restartBtn">↺ Recomeçar do Big Bang</button>
+    </div>
     <p class="void-whisper">Antes do espaço, só o silêncio.</p>
   </div>
 
@@ -419,7 +439,7 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
       <button type="button" class="tab-btn" data-scene="vila" role="tab">🏘️ Vila</button>
     </div>
     <div class="pill clock-pill" id="clockPill" title="Tempo desde o Big Bang"><span aria-hidden="true">⏱️</span><span id="clockTxt">0:00</span></div>
-    <button type="button" class="pill pill-icon" id="resetBtn" title="Reiniciar do Vazio" aria-label="Reiniciar do Vazio">↺</button>
+    <button type="button" class="pill pill-btn home-btn" id="resetBtn" title="Voltar ao Big Bang (o progresso fica salvo)" aria-label="Voltar ao Big Bang">✦<span class="home-lbl"> Big Bang</span></button>
   </div>
 
   <section class="pillars" id="pillars" aria-label="Os ciclos do ecossistema" hidden>
@@ -503,11 +523,11 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
 
   <div class="modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
     <div class="modal-card">
-      <div class="modal-title" id="resetTitle">Reiniciar do Vazio?</div>
+      <div class="modal-title" id="resetTitle">Recomeçar do Big Bang?</div>
       <p>Isso apaga o espaço, o ecossistema, o bolo e a vila. Tudo volta ao vazio, só com o botão do Big Bang. O céu e o som continuam como estão.</p>
       <div class="modal-actions">
-        <button type="button" class="big-btn" id="resetCancel">Continuar jogando</button>
-        <button type="button" class="big-btn danger" id="resetConfirm">Sim, reiniciar do vazio</button>
+        <button type="button" class="big-btn" id="resetCancel">Não, manter o progresso</button>
+        <button type="button" class="big-btn danger" id="resetConfirm">Sim, recomeçar do Big Bang</button>
       </div>
     </div>
   </div>
@@ -2541,13 +2561,13 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     if (scene === "fase1" && state.era === 0) scene = "vazio";
     if (scene === "vazio" && state.era > 0) scene = "fase1";
     state.scene = scene;
-    document.body.setAttribute("data-scene", scene);
-    $("finaleUI").hidden = scene !== "final";
-    $("vilaRes").hidden = scene !== "vila";
-    $("vilaHint").hidden = scene !== "vila";
+    document.body.setAttribute("data-scene", menuOpen ? "vazio" : scene);
+    $("finaleUI").hidden = menuOpen || scene !== "final";
+    $("vilaRes").hidden = menuOpen || scene !== "vila";
+    $("vilaHint").hidden = menuOpen || scene !== "vila";
     if (scene !== "vila") closeBuild();
     const tabs = $("phaseTabs");
-    tabs.hidden = !state.phase2;
+    tabs.hidden = menuOpen || !state.phase2;
     tabs.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-scene") === scene); });
     if (scene === "final") finaleT = Math.max(finaleT, 1.2);
     syncDisclosure();
@@ -2578,6 +2598,68 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     setScene("vila");
   }
 
+  // ---------- Start screen (Big Bang / void) ----------
+  // menuOpen: the start screen is showing on top of the saved progress.
+  // state.scene keeps the saved scene, so saving while on the start screen
+  // never overwrites where the player was.
+  let menuOpen = true;
+  function hasSavedProgress() {
+    if (state.era > 0 || state.baked || state.phase2) return true;
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      return !!(p && p.v === 3 && ((p.era | 0) > 0 || p.baked || p.phase2));
+    } catch (e) { return false; }
+  }
+  function savedLabel() {
+    if (state.scene === "vila") return "Progresso salvo: Fase 2 · Vila";
+    if (state.scene === "final" || state.baked) return "Progresso salvo: o Bolo Verdadeiro";
+    const e = ERAS[state.era];
+    return "Progresso salvo: " + (e && e.kicker ? e.kicker + " · " + e.title : "em andamento");
+  }
+  function syncStartChoices() {
+    const saved = hasSavedProgress();
+    const btn = $("bigBangBtn");
+    btn.querySelector(".bb-label").textContent = saved ? "Continuar" : "Iniciar Big Bang";
+    $("bbSub").textContent = saved ? "de onde você parou" : "o vazio espera";
+    btn.setAttribute("aria-label", saved ? "Continuar de onde você parou" : "Iniciar Big Bang");
+    $("voidChoices").hidden = !saved;
+    $("voidSaved").textContent = saved ? savedLabel() : "";
+  }
+  function showStartMenu() {
+    saveState();
+    if (banging) {
+      banging = false;
+      bangT = 0;
+      document.body.classList.remove("is-banging");
+    }
+    menuOpen = true;
+    resetModal.hidden = true;
+    setScene(state.scene);
+    document.body.setAttribute("data-scene", "vazio");
+    $("finaleUI").hidden = true;
+    $("vilaRes").hidden = true;
+    $("vilaHint").hidden = true;
+    closeBuild();
+    syncStartChoices();
+  }
+  function returnToStart() {
+    showStartMenu();
+  }
+  function continueSaved() {
+    if (!hasSavedProgress()) return;
+    menuOpen = false;
+    if (state.era >= 5) { tex.arrive = 1; owl.arrive = 1; }
+    Object.keys(vis).forEach(function (k) { vis[k] = visTargets()[k]; });
+    let sc = state.scene;
+    if (state.era > 0 && sc === "vazio") sc = "fase1";
+    setScene(sc);
+    renderShop();
+    updateHUD();
+    updateVillageHUD();
+  }
+
   // ---------- Big Bang ----------
   let banging = false;
   function startBigBang() {
@@ -2600,7 +2682,11 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     renderShop();
     saveState();
   }
-  $("bigBangBtn").addEventListener("click", startBigBang);
+  $("bigBangBtn").addEventListener("click", function () {
+    if (menuOpen && hasSavedProgress()) { continueSaved(); return; }
+    menuOpen = false;
+    startBigBang();
+  });
 
   // ---------- UI wiring ----------
   document.querySelectorAll("[data-tool]").forEach(function (btn) {
@@ -2641,7 +2727,9 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
   });
 
   const resetModal = $("resetModal");
-  $("resetBtn").addEventListener("click", function () { resetModal.hidden = false; });
+  // In-game: go back to the Big Bang start screen, keeping the progress saved.
+  $("resetBtn").addEventListener("click", function () { returnToStart(); });
+  $("restartBtn").addEventListener("click", function () { resetModal.hidden = false; });
   $("resetCancel").addEventListener("click", function () { resetModal.hidden = true; });
   function resetToVoid() {
     state = defaultState();
@@ -2655,16 +2743,19 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     Object.keys(vis).forEach(function (k) { vis[k] = 0; });
     document.body.classList.remove("is-banging");
     resetModal.hidden = true;
+    menuOpen = true;
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
     shopTab = "click";
     document.querySelectorAll(".shop-tab").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-shop") === "click"); });
     renderShop();
     setScene("vazio");
     saveState();
+    syncStartChoices();
   }
   $("resetConfirm").addEventListener("click", resetToVoid);
 
   canvas.addEventListener("pointerdown", function (e) {
+    if (menuOpen) return;
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
     if (state.scene === "fase1") gardenClick(px, py);
@@ -2736,7 +2827,8 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
       bangT += dt;
       if (bangT >= BANG_DUR) finishBigBang();
     }
-    if (state.scene === "fase1") { updateGarden(dt); updateVis(dt); }
+    if (menuOpen) { /* start screen: the saved world waits, frozen */ }
+    else if (state.scene === "fase1") { updateGarden(dt); updateVis(dt); }
     else if (state.scene === "final") finaleT += dt;
     else if (state.scene === "vila") {
       const vr = villageRates();
@@ -2749,7 +2841,7 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     ctx.save();
     ctx.scale(DPR, DPR);
     if (banging) drawBang();
-    else if (state.scene === "vazio") drawVoidBackdrop();
+    else if (menuOpen || state.scene === "vazio") drawVoidBackdrop();
     else if (state.scene === "fase1") drawCosmos(dt, false);
     else if (state.scene === "final") drawFinale();
     else drawVillage(dt);
@@ -2759,8 +2851,8 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     hudTick += dt;
     if (hudTick > 0.2) {
       hudTick = 0;
-      if (state.scene === "fase1") updateHUD();
-      if (state.scene === "vila") updateVillageHUD();
+      if (!menuOpen && state.scene === "fase1") updateHUD();
+      if (!menuOpen && state.scene === "vila") updateVillageHUD();
     }
     saveTimer += dt;
     if (saveTimer > 3) { saveTimer = 0; saveState(); }
@@ -2772,15 +2864,19 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
   Object.keys(vis).forEach(function (k) { vis[k] = visTargets()[k]; });
 
   renderShop();
-  setScene(state.scene);
+  // Always open on the Big Bang / void start screen; the save is kept apart and
+  // resumed only when the player presses "Continuar".
+  showStartMenu();
   if (state.scene === "fase1" && state.era >= 5 && state.normal > 0) lastWhisperBand = whisperBand();
   requestAnimationFrame(frame);
   window.addEventListener("pagehide", saveState);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) showStartMenu(); });
 
   // Inspection hook for verification
   window.JardimBolo = {
     getState: function () { return state; },
     seed: function (patch) {
+      menuOpen = false;
       Object.keys(patch || {}).forEach(function (k) {
         if (k === "ups") Object.assign(state.ups, patch.ups);
         else if (k === "vres") Object.assign(state.vres, patch.vres);
@@ -2795,6 +2891,9 @@ body[data-scene="bang"] .vila-res, body[data-scene="bang"] .build-panel, body[da
     },
     bigBang: startBigBang,
     resetToVoid: resetToVoid,
+    returnToStart: returnToStart,
+    continueSaved: continueSaved,
+    isStartScreen: function () { return menuOpen; },
     advanceEra: advanceEra,
     cakeReady: cakeReady,
     bake: bake,
