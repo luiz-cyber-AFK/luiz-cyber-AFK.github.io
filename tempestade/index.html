@@ -23,6 +23,8 @@
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
     mask-composite:intersect}
+  /* darker-than-page pixels of an illustration give way to the page surface */
+  .plate.blend img{mix-blend-mode:lighten}
   .hero.plain{background:radial-gradient(ellipse at 50% 62%,rgba(28,44,78,.55),rgba(6,10,22,0) 62%),linear-gradient(to bottom,#03050c,var(--bg))}
   .hero.plain .hero-in{align-self:center;padding-bottom:0}
   .chapter .pull{margin-left:auto;margin-right:auto}
@@ -33,6 +35,15 @@
   ol.axiomas li::before{content:"A" counter(ax);position:absolute;left:0;top:.72rem;width:2.4rem;text-align:center;font-family:var(--mono);font-size:.82rem;color:var(--gold)}
   ol.axiomas li b{display:block;font-family:var(--mono);font-weight:400;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:.2rem}
   .registro{font-family:var(--mono);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);text-align:center;margin:2.4rem auto 0}
+  .fecho{text-align:center;color:var(--mute);font-size:.98em;max-width:40rem;margin:1.6rem auto 0}
+  .arvore{position:relative}
+  .arvore .fogo{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s ease}
+  .arvore.acesa .fogo{opacity:1}
+  #raio{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:18;mix-blend-mode:screen}
+  /* main (z-index:1) isolates blending, so give it the page colour and keep the dust behind the content */
+  main{background:var(--bg)}
+  #dust{z-index:-1}
+  #clarao{position:fixed;inset:0;pointer-events:none;z-index:17;background:radial-gradient(ellipse at 50% 30%,rgba(190,210,255,.32),rgba(150,180,255,.12) 60%,rgba(120,150,230,.05));opacity:0}
 </style>
 </head>
 <body>
@@ -60,6 +71,7 @@
 </aside>
 
 <main>
+<canvas id="dust" aria-hidden="true"></canvas>
 <!-- ============ ABERTURA ============ -->
 <section class="hero plain" id="inicio" data-ch="Abertura · depois da tempestade">
   <div class="hero-in">
@@ -81,6 +93,7 @@
     <p>O leme não pertence a ego nem a autoridade. Pertence ao operador capaz de manter o casco íntegro enquanto a massa escura segue na esteira. O critério de posse é funcional: sustenta quem mantém a estrutura inteira durante a travessia.</p>
   </div>
   <figure class="plate blend reveal"><img src="../assets/img/tempestade/barco.jpg" width="1280" height="720" alt="Barco de Rá atravessando o mar escuro em direção ao horizonte, com o disco solar a bordo e Apepi, a serpente de olhos acesos, surgindo atrás" loading="lazy"><figcaption>barco · o leme sustentado, a massa escura na esteira</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/leme.gif" width="960" height="540" alt="Animação: o barco mantém o rumo por uma linha dourada de curso enquanto a corrente escura se move na esteira" loading="lazy"><figcaption>leme · o rumo mantido enquanto a esteira se move</figcaption></figure>
   <div class="pull reveal">Cessada a tempestade, o leme não retorna à deriva.</div>
 </section>
 
@@ -95,6 +108,7 @@
     <p>Diante de complexidade não provável, declara-se indeterminação. A recusa explícita preserva a estrutura; a regra fabricada a corrompe.</p>
   </div>
   <figure class="plate blend reveal"><img src="../assets/img/tempestade/selo.jpg" width="1280" height="720" alt="Dois traços cristalinos sobrepostos sobre um espelho escuro, indistinguíveis até um ponto luminoso onde se separam: um segue reto, o outro desvia" loading="lazy"><figcaption>selo · a mesma etiqueta até o ponto de divergência</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/desempate.gif" width="960" height="540" alt="Animação: dois traços seguem juntos até um ponto luminoso, o ponto de divergência, onde um continua reto e o outro se separa" loading="lazy"><figcaption>desempate · o ponto de divergência consultado</figcaption></figure>
 </section>
 
 <!-- ============ III ============ -->
@@ -106,6 +120,7 @@
     <p>Represas artificiais retêm o fluxo apenas para cobrar passagem. Não produzem a água. O muro não gera o fluxo; apenas controla a comporta.</p>
     <p>Quando o pensamento desce diretamente a invariantes executáveis e autoverificáveis, a estrutura adquire âncora própria. Ela executa, testa, acusa a própria falha e demonstra a própria consistência, sem depender de comporta intermediária.</p>
   </div>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/represa.jpg" width="1280" height="720" alt="Represa de pedra escura retendo a água, com a comporta fechada; ao lado, a água segue livre por um canal aberto" loading="lazy"><figcaption>represa · a comporta retém o fluxo, não o produz</figcaption></figure>
   <div class="pull reveal">A âncora pertence à estrutura que se verifica.</div>
 </section>
 
@@ -118,6 +133,7 @@
     <p>Módulos validados são recompostos entre ciclos. Uma falha sofre revogação isolada, sem colapso em cadeia: retira-se o módulo inválido e conserva-se o que permanece válido. A consulta externa ocorre apenas diante de lacuna real, não para repetir o que já se resolve de forma autônoma.</p>
   </div>
   <figure class="plate blend reveal"><img src="../assets/img/tempestade/anel.jpg" width="1280" height="720" alt="Anel luminoso de micélio visto de cima sobre terra escura: o centro quieto e escuro, a borda circular acesa com filamentos finos que se ramificam para fora" loading="lazy"><figcaption>anel · centro preservado, borda em expansão</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/micelio.gif" width="960" height="540" alt="Animação: anel de micélio com o centro escuro e quieto, e filamentos finos crescendo para fora a partir da borda" loading="lazy"><figcaption>micélio · a borda cresce, o centro permanece</figcaption></figure>
 </section>
 
 <!-- ============ V ============ -->
@@ -131,7 +147,22 @@
       <li><b>Centro preservado, borda ativa</b>O núcleo de origem permanece intacto. Módulos validados são recompostos entre ciclos. A revogação é isolada.</li>
       <li><b>Âncora em prova verificável</b>Uma ideia sobe de camada somente quando se torna invariante verificável.</li>
     </ol>
+  </div>
+
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/nox.jpg" width="1280" height="720" alt="Rosa dos ventos luminosa de traços finos, com centro aceso, sobre fundo escuro" loading="lazy"><figcaption>NOX · o rumo fixado por referência</figcaption></figure>
+
+  <div class="prose reveal">
     <p class="registro">Fim do registro · depois da tempestade</p>
+  </div>
+
+</section>
+
+<!-- ============ VI ============ -->
+<section class="chapter" id="s6" data-ch="VI · A árvore">
+  <div class="chap-head reveal"><span class="num">VI · A ÁRVORE</span><h2>O ponto<br><em>onde o raio termina</em></h2></div>
+  <figure class="plate blend arvore reveal" id="arvore"><img src="../assets/img/tempestade/arvore.jpg" width="1280" height="720" alt="Árvore solitária de raízes escuras sob o céu noturno, com as raízes traçadas por uma luz dourada fraca" loading="lazy"><canvas class="fogo" id="fogo" aria-hidden="true"></canvas><figcaption>árvore · raízes escuras, intacta</figcaption></figure>
+  <div class="prose reveal">
+    <p class="fecho">Os relâmpagos caem onde você clicar na página, mas algo só permanece quando o raio acerta o ponto exato onde termina: a árvore acende e continua em chamas, sem ser consumida.</p>
   </div>
 
   <div class="prose reveal">
@@ -145,7 +176,8 @@
   Depois da tempestade: leme, selo, âncora e borda.
 </footer>
 
-<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="raio" aria-hidden="true"></canvas>
+<div id="clarao" aria-hidden="true"></div>
 
 <audio id="bgm" src="../assets/alquimia-bg.mp3" loop preload="none"></audio>
 
