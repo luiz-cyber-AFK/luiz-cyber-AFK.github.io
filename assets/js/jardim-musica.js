@@ -339,11 +339,77 @@
   }
 
   var page = window.JardimPage || { key: "home", branch: "home", en: false };
+
+  /* English pages have their own arrangements; every track opens with its own motif. */
+  Object.assign(SCORES["en-home"], {
+    mood: "F♯ Major · Crystal bells, airy pad & rising arpeggios",
+    rootMidi: 54, scale: [0,2,4,5,7,9,11,12,14,16,17,19],
+    bpm: 92, voice: "harmonicBell", drone: "airPad"
+  });
+  Object.assign(SCORES["en-casulo"], {
+    mood: "B♭ Lydian · Wooden flute, cello & descending melody",
+    rootMidi: 58, scale: [0,2,4,6,7,9,11,12,14,16,18,19],
+    bpm: 84, voice: "woodFlute", drone: "cello"
+  });
+  Object.assign(SCORES["en-fidelitas"], {
+    mood: "B Minor · Glass marimba, glass choir & flowing rhythm",
+    rootMidi: 47, scale: [0,2,3,5,7,8,10,12,14,15,17,19],
+    bpm: 100, voice: "glassMarimba", drone: "glassChoir"
+  });
+  var SIGNATURES = {"home": [0, 2, 4, 2, 7, 4, 5, 4], "en-home": [7, 5, 4, 7, 9, 7, 4, 2], "casulo": [4, 7, 9, 7, 4, 2, 4, 0], "en-casulo": [9, 7, 5, 2, 5, 7, 10, 7], "jardim": [0, 4, 5, 7, 9, 7, 5, 2], "custodia": [2, 4, 6, 4, 2, 0, 4, 6], "mielina": [0, 7, 1, 7, 4, 8, 4, 7], "fidelitas": [0, 2, 3, 5, 3, 2, 1, 2], "en-fidelitas": [5, 3, 1, 3, 6, 5, 3, 0], "tempestade": [0, 1, 3, 1, 0, 4, 3, 1], "ancora": [7, 9, 11, 9, 7, 4, 2, 4], "tronco": [0, 0, 4, 2, 0, 3, 2, 1], "ponte": [2, 3, 5, 7, 5, 3, 7, 9], "origem": [0, 3, 4, 7, 4, 3, 6, 7], "ressonancia": [0, 4, 7, 11, 7, 4, 9, 7], "bolo": [4, 5, 7, 5, 9, 8, 7, 4], "painel": [0, 3, 2, 5, 3, 6, 5, 2]};
+  Object.keys(SIGNATURES).forEach(function (k) { SCORES[k].motif = SIGNATURES[k]; });
+
+  var TRACK_INFO = {
+    "home": ["", "I · Início", "I · Home"],
+    "casulo": ["casulo/", "II · Casulo", "II · Cocoon"],
+    "jardim": ["jardim/", "III · Jardim", "III · Garden"],
+    "custodia": ["custodia/", "IV · Horizonte", "IV · Horizon"],
+    "mielina": ["mielina/", "V · Mielina", "V · Myelin"],
+    "fidelitas": ["fidelitas/", "VI · Fidelitas", "VI · Fidelitas"],
+    "tempestade": ["tempestade/", "VII · Tempestade", "VII · Storm"],
+    "ancora": ["ancora/", "VIII · Âncora", "VIII · Anchor"],
+    "tronco": ["tronco/", "IX · Tronco", "IX · Trunk"],
+    "ponte": ["ponte/", "X · Ponte", "X · Bridge"],
+    "origem": ["origem/", "O · Origem", "O · Origin"],
+    "ressonancia": ["ressonancia/", "Ressonância", "Resonance"],
+    "bolo": ["bolo/", "Jardim Fechado", "Closed Garden"],
+    "painel": ["painel/", "Painel", "Dashboard"],
+    "en-home": ["en/", "EN · Início", "EN · Home"],
+    "en-casulo": ["en/casulo/", "EN · Casulo", "EN · Cocoon"],
+    "en-fidelitas": ["en/fidelitas/", "EN · Fidelitas", "EN · Fidelitas"]
+  };
+  var musicRoot = "/";
+  try {
+    var musicScript = document.currentScript;
+    if (musicScript && musicScript.src) musicRoot = new URL("../../", musicScript.src).pathname;
+  } catch (e) {}
+  function keyForUrl(url) {
+    try {
+      var u = new URL(url, location.href);
+      if (u.origin !== location.origin) return null;
+      var p = decodeURIComponent(u.pathname);
+      if (p.indexOf(musicRoot) !== 0) return null;
+      p = p.slice(musicRoot.length).replace(/(^|\/)index\.html$/, "$1");
+      if (p && p.slice(-1) !== "/" && !/\.[a-z0-9]+$/i.test(p)) p += "/";
+      for (var k in TRACK_INFO) {
+        if (TRACK_INFO[k][0] === p) return k;
+      }
+      if (p.indexOf("ressonancia/labs/") === 0) return "ressonancia";
+    } catch (e) {}
+    return null;
+  }
+  var initialUrlKey = keyForUrl(location.href);
+  if (initialUrlKey) {
+    page = { key: initialUrlKey, branch: initialUrlKey.replace(/^en-/, ""), en: /^en-/.test(initialUrlKey) };
+  }
+
   var SCORE = SCORES[page.key] || SCORES.home;
   var EN = !!page.en;
 
   /* ---------- Web Audio Engine ---------- */
   var ac = null;
+  var sharedAudio = null;
+  var analyser = null;
   var masterGain = null;
   var dryGain = null;
   var wetGain = null;
@@ -371,7 +437,8 @@
     if (ac) return ac;
     var Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
-    ac = new Ctx();
+    if (!sharedAudio || sharedAudio.state === "closed") sharedAudio = new Ctx();
+    ac = sharedAudio;
 
     // Warm master low-pass + stereo ambient delay network
     var warmth = ac.createBiquadFilter();
@@ -409,7 +476,10 @@
     delayR.connect(fbR); fbR.connect(delayL);
 
     warmth.connect(masterGain);
-    masterGain.connect(ac.destination);
+    analyser = ac.createAnalyser();
+    analyser.fftSize = 1024;
+    masterGain.connect(analyser);
+    analyser.connect(ac.destination);
 
     // Subtle rain bed for Chapter VII (tempestade)
     if (SCORE.rain) {
@@ -576,7 +646,16 @@
     var h1 = hashInt(seedBase);
     var h2 = hashInt(seedBase + 31);
     var h3 = hashInt(seedBase + 73);
-    if (h1 < mv.density) {
+    var motifStep = stepIndex % 16;
+    if (SCORE.motif && motifStep < SCORE.motif.length) {
+      var motifDeg = SCORE.motif[motifStep] % SCORE.scale.length;
+      var motifMidi = SCORE.rootMidi + 12 + SCORE.scale[motifDeg];
+      playNote(midiToFreq(motifMidi), beatSec * 1.65, 0.115 * endEnv, SCORE.voice, now + 0.02);
+      if (SCORE.bpm >= 84) {
+        var echoDeg = (motifDeg + 2) % SCORE.scale.length;
+        playNote(midiToFreq(SCORE.rootMidi + 12 + SCORE.scale[echoDeg]), beatSec * 0.9, 0.055 * endEnv, SCORE.voice, now + beatSec * 0.5);
+      }
+    } else if (h1 < mv.density) {
       var degChoice = chord[Math.floor(h2 * chord.length)];
       // Occasional expressive passing scale tone for lyrical contour
       if (h3 > 0.68) degChoice = Math.floor(h3 * SCORE.scale.length);
@@ -618,7 +697,7 @@
     playing = true;
     lastTickMs = performance.now();
     var now = ctx.currentTime;
-    if (droneGain) droneGain.gain.setTargetAtTime(0.32, now, 0.9);
+    if (droneGain) droneGain.gain.setTargetAtTime(0.32, now, 0.25);
     if (rainGain) rainGain.gain.setTargetAtTime(0.09, now, 1.2);
     if (masterGain) masterGain.gain.setTargetAtTime(volume * 0.65, now, 0.25);
 
@@ -829,6 +908,9 @@
     seekTo: seekTo,
     seekToSec: seekToSec,
     setPage: setPage,
+    keyForUrl: keyForUrl,
+    resumeSaved: function () { resumeSaved(); },
+    headerSelector: true,
     snapshot: snapshot,
     onChange: function (fn) { if (typeof fn === "function") uiListeners.push(fn); }
   };
@@ -850,7 +932,15 @@
   function teardownAudio() {
     clearInterval(stepTimer);
     clearInterval(uiTimer);
-    if (ac) { try { ac.close(); } catch (e) {} }
+    // Keep the browser-unlocked context alive; only replace the previous track's sound graph.
+    if (ac) {
+      try { if (masterGain) masterGain.disconnect(); } catch (e) {}
+      try { if (analyser) analyser.disconnect(); } catch (e) {}
+      droneOscs.forEach(function (d) { try { d.osc.stop(); d.osc.disconnect(); } catch (e) {} });
+      try { if (rainNode) { rainNode.stop(); rainNode.disconnect(); } } catch (e) {}
+      [dryGain, wetGain, delayL, delayR].forEach(function (n) { try { if (n) n.disconnect(); } catch (e) {} });
+    }
+    analyser = null;
     ac = null; masterGain = null; dryGain = null; wetGain = null;
     delayL = null; delayR = null;
     rainNode = null; rainGain = null;
@@ -890,33 +980,61 @@
       elapsed: elapsed,
       playing: playing,
       volume: volume,
-      ctxState: ac ? ac.state : "none"
+      ctxState: ac ? ac.state : "none",
+      rootMidi: SCORE.rootMidi,
+      bpm: SCORE.bpm,
+      voice: SCORE.voice,
+      level: audioLevel()
     };
+  }
+
+  function audioLevel() {
+    if (!analyser) return 0;
+    var data = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(data);
+    var sum = 0;
+    for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
+    return Math.sqrt(sum / data.length);
   }
 
   // Resume the saved "sound on" choice after a full page load, on the first gesture
   // (browsers block audio before the visitor interacts with the page).
+  function resumeSaved() {
+    if (!savedChoiceOn()) return;
+    if (!playing) startMusic();
+    else if (ac && ac.state !== "running") ac.resume().then(notifyState).catch(function () {});
+  }
   function armResume() {
     if (!savedChoiceOn()) return;
-    var done = false;
+    var events = ["pointerdown", "pointerup", "click", "keydown", "touchend"];
+    var cancelled = false;
     function cleanup() {
-      done = true;
-      window.removeEventListener("pointerdown", onGesture, true);
-      window.removeEventListener("keydown", onGesture, true);
+      events.forEach(function (ev) { window.removeEventListener(ev, onGesture, true); });
     }
     function onGesture(e) {
-      if (done) return;
+      if (cancelled || !savedChoiceOn()) { cleanup(); return; }
       var t = e.target;
-      var onControl = t && t.closest && t.closest(".jc-music, [data-jdm-play], [data-jdm-mini-play], #sound, #soundCue, #soundToggle, [data-jdm-seek], [data-jdm-vol]");
-      cleanup();
-      if (onControl) return; // the control itself decides
-      if (!playing && savedChoiceOn()) startMusic();
+      var onControl = t && t.closest && t.closest(".jc-music, [data-jdm-play], [data-jdm-mini-play], #sound, #soundCue, #soundToggle, [data-jdm-seek], [data-jdm-vol], [data-jdm-track-selector]");
+      if (onControl) return;
+      resumeSaved();
+      if (ac && ac.state === "running") cleanup();
     }
-    window.addEventListener("pointerdown", onGesture, true);
-    window.addEventListener("keydown", onGesture, true);
-    window.__jardimMusicCancelResume = cleanup;
-  }
+    events.forEach(function (ev) { window.addEventListener(ev, onGesture, true); });
+    window.__jardimMusicCancelResume = function () { cancelled = true; cleanup(); };
 
+    // Continue automatically after a full-page navigation when the browser permits it.
+    var ctx = ensureAudio();
+    if (ctx) {
+      try {
+        ctx.resume().then(function () {
+          if (!cancelled && ctx.state === "running" && savedChoiceOn() && !playing) {
+            startMusic();
+            cleanup();
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
 
   /* ---------- Embedded chapter inside the persistent shell: proxy to the outer engine ---------- */
   function bootProxy() {
@@ -939,21 +1057,35 @@
       } catch (e) { return false; }
     }
     function claim() {
-      // Only the chapter currently shown in the shell frame owns the soundtrack.
+      // The outer shell follows the displayed page. Do not override a manual track choice.
       var a = api();
       if (!a || !shownHere()) return;
+      if (a.headerSelector) {
+        try { host.postMessage({ jardimMusic: "page", key: myKey() }, location.origin); } catch (e) {}
+        return;
+      }
       if (a.key !== myKey()) a.setPage(myKey());
     }
     function snap() {
       var a = api();
       if (!a || !shownHere()) return null;
       var sn = a.snapshot();
-      return sn.key === myKey() ? sn : null;
+      return a.headerSelector || sn.key === myKey() ? sn : null;
     }
+    function currentScore() {
+      var sn = snap();
+      return sn && SCORES[sn.key] ? SCORES[sn.key] : (SCORES[myKey()] || SCORES.home);
+    }
+    var mountedScore = null;
     function pUpdate() {
       var sn = snap();
       var on = !!(sn && sn.playing);
-      var sc = SCORES[myKey()] || SCORES.home;
+      var sc = currentScore();
+      if (mountedScore && mountedScore !== sc) {
+        var oldSlot = document.querySelector("[data-jdm-music-slot]");
+        if (oldSlot) { oldSlot.dataset.mounted = ""; pMount(); }
+        return;
+      }
       var dur = sc.duration;
       var el = sn ? sn.elapsed : 0;
       var durStr = fmtTime(dur);
@@ -980,7 +1112,8 @@
       var slot = document.querySelector("[data-jdm-music-slot]");
       if (!slot || slot.dataset.mounted === "1") return;
       slot.dataset.mounted = "1";
-      var sc = SCORES[myKey()] || SCORES.home;
+      var sc = currentScore();
+      mountedScore = sc;
       var durStr = fmtTime(sc.duration);
       slot.innerHTML =
         '<div class="jdm-player" data-jdm-player>' +
@@ -1036,7 +1169,7 @@
         pScrub = false;
         claim();
         var a = api();
-        if (a && a.key === myKey()) a.seekToSec(parseFloat(pui.seek.value) || 0, true);
+        if (a && shownHere()) a.seekToSec(parseFloat(pui.seek.value) || 0, true);
         setTimeout(pUpdate, 30);
       });
       window.addEventListener("pointerup", function () { pScrub = false; });
@@ -1044,15 +1177,15 @@
     }
     window.JardimMusica = {
       proxy: true,
-      get score() { return SCORES[myKey()] || SCORES.home; },
-      get key() { return myKey(); },
-      play: function () { claim(); var a = api(); if (a && !a.isPlaying()) a.toggle(); },
+      get score() { return currentScore(); },
+      get key() { var sn = snap(); return sn ? sn.key : myKey(); },
+      play: function () { var a = api(); if (a && shownHere() && !a.isPlaying()) a.toggle(); },
       pause: function () { var a = api(); if (a && a.isPlaying() && shownHere()) a.toggle(); },
-      toggle: function () { claim(); var a = api(); if (a) a.toggle(); setTimeout(pUpdate, 30); },
+      toggle: function () { var a = api(); if (a && shownHere()) a.toggle(); setTimeout(pUpdate, 30); },
       isPlaying: function () { var sn = snap(); return !!(sn && sn.playing); },
       setVolume: function (v) { var a = api(); if (a) a.setVolume(v); },
-      seekTo: function (pct) { claim(); var a = api(); if (a && a.key === myKey()) a.seekTo(pct); },
-      seekToSec: function (sec, commit) { claim(); var a = api(); if (a && a.key === myKey()) a.seekToSec(sec, commit); },
+      seekTo: function (pct) { var a = api(); if (a && shownHere()) a.seekTo(pct); },
+      seekToSec: function (sec, commit) { var a = api(); if (a && shownHere()) a.seekToSec(sec, commit); },
       snapshot: function () {
         var sn = snap();
         var sc = SCORES[myKey()] || SCORES.home;
@@ -1062,8 +1195,20 @@
     function start() {
       claim();
       pMount();
-      setInterval(function () { claim(); pMount(); pUpdate(); }, 400);
+      setInterval(function () { pMount(); pUpdate(); }, 400);
     }
+    window.addEventListener("load", claim);
+    window.addEventListener("pageshow", claim);
+    ["pointerdown", "click", "keydown", "touchend"].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        var a = api();
+        if (!a || !a.resumeSaved || !shownHere() || !savedChoiceOn()) return;
+        var t = e.target;
+        if (t && t.closest && t.closest(".jc-music, [data-jdm-play], [data-jdm-mini-play], #sound, #soundCue, #soundToggle, [data-jdm-seek], [data-jdm-vol]")) return;
+        var sn = a.snapshot();
+        if (!sn.playing || sn.ctxState !== "running") a.resumeSaved();
+      }, true);
+    });
     window.addEventListener("jardim:banner-ready", function () { claim(); pMount(); });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
     else start();
@@ -1074,11 +1219,104 @@
     return;
   }
 
+  /* ---------- Visible track selector in the outer header ---------- */
+  function mountTrackSelector() {
+    var uiEnglish = /^en-/.test(initialUrlKey || page.key || "");
+    var style = document.createElement("style");
+    style.id = "jdm-track-selector-style";
+    style.textContent = [
+      "html body .jdm-track-select-wrap{display:inline-flex!important;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;padding:2px 5px 2px 9px;border:1px solid #b99a5c;border-radius:999px;background:#fffaf0!important;color:#211d16!important;font:600 12px/1.2 system-ui,sans-serif;opacity:1!important;visibility:visible;pointer-events:auto;position:relative;z-index:3}",
+      "html body .jdm-track-select-label{white-space:nowrap;color:inherit!important}",
+      "html body .jdm-track-select-wrap select{appearance:auto;-webkit-appearance:auto;box-sizing:border-box;width:260px;min-width:0;max-width:100%;height:27px;margin:0;padding:1px 3px;border:0;border-radius:12px;background:#fffaf0!important;color:#211d16!important;font:600 12px/1.2 system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer;opacity:1!important}",
+      "html body .jdm-track-select-wrap select:focus-visible{outline:2px solid #8b5b10;outline-offset:1px}",
+      "html body .jdm-track-select-wrap option{background:#fffaf0;color:#211d16}",
+      "html[data-sky=noite] body .jdm-track-select-wrap,html[data-sky=tarde] body .jdm-track-select-wrap,html[data-sky=noite] body .jdm-track-select-wrap select,html[data-sky=tarde] body .jdm-track-select-wrap select{background:#172131!important;color:#fff8e8!important}",
+      "html[data-sky=noite] body .jdm-track-select-wrap option,html[data-sky=tarde] body .jdm-track-select-wrap option{background:#172131;color:#fff8e8}",
+      "@media(max-width:1320px){html body .jdm-track-select-wrap select{width:210px}html body .jdm-track-select-label{display:none}}",
+      "@media(max-width:1180px){html:root.jdm-has-track-row{--meadow-h:126px!important}html body header.jardim-canon.jdm-track-header{grid-template-rows:var(--jc-row1) var(--jc-row2) 32px!important;grid-template-areas:\"left right\" \"dna dna\" \"music music\"!important}html body header.jardim-canon> .jdm-track-select-wrap{grid-area:music;justify-self:center;align-self:center;width:min(96%,560px);height:28px;padding:1px 5px 1px 9px}html body header.jardim-canon>.jdm-track-select-wrap .jdm-track-select-label{display:inline}html body header.jardim-canon>.jdm-track-select-wrap select{width:100%;flex:1 1 auto;height:24px}}",
+      "@media(max-width:640px){html:root.jdm-has-track-row{--meadow-h:118px!important}}",
+      "html body .hud .jdm-track-select-wrap{height:34px}",
+      "@media(max-width:700px){html body .hud .jdm-track-select-wrap{position:absolute;top:40px;left:0;height:30px;max-width:calc(100vw - 20px)}}",
+      "html body .jdm-track-select-wrap.jdm-track-floating{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:100;max-width:calc(100vw - 20px)}",
+    ].join("\n");
+    document.head.appendChild(style);
+
+    var wrap = document.createElement("label");
+    wrap.className = "jdm-track-select-wrap";
+    wrap.setAttribute("data-jdm-track-selector", "");
+    var label = document.createElement("span");
+    label.className = "jdm-track-select-label";
+    label.textContent = uiEnglish ? "♪ Music" : "♪ Música";
+    var select = document.createElement("select");
+    select.id = "jdm-track-select";
+    select.setAttribute("aria-label", uiEnglish ? "Choose soundtrack" : "Escolher trilha sonora");
+    Object.keys(TRACK_INFO).forEach(function (k) {
+      if (!SCORES[k]) return;
+      var opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = TRACK_INFO[k][uiEnglish ? 2 : 1] + " — " + SCORES[k].title;
+      select.appendChild(opt);
+    });
+    wrap.appendChild(label);
+    wrap.appendChild(select);
+
+    select.addEventListener("change", function (e) {
+      e.stopPropagation();
+      var k = select.value;
+      if (!SCORES[k]) return;
+      if (window.__jardimMusicCancelResume) window.__jardimMusicCancelResume();
+      setPage(k);
+      rememberChoice(true);
+      if (!playing) startMusic();
+      else if (ac && ac.state !== "running") ac.resume().catch(function () {});
+      notifyState();
+      render();
+    });
+    ["click", "pointerdown", "keydown"].forEach(function (ev) {
+      wrap.addEventListener(ev, function (e) { e.stopPropagation(); });
+    });
+
+    function render() {
+      var right = document.querySelector("header.jardim-canon > .jc-right");
+      var left = document.querySelector("header.jardim-canon > .jc-left");
+      var music = right && right.querySelector(".jc-music");
+      if (right && music) {
+        var compact = window.matchMedia && window.matchMedia("(max-width:1180px)").matches;
+        var h = right.parentElement;
+        if (compact && h) {
+          if (wrap.parentNode !== h) h.appendChild(wrap);
+          h.classList.add("jdm-track-header");
+          document.documentElement.classList.add("jdm-has-track-row");
+        } else {
+          h.classList.remove("jdm-track-header");
+          document.documentElement.classList.remove("jdm-has-track-row");
+          if (wrap.previousElementSibling !== music || wrap.parentNode !== right) music.insertAdjacentElement("afterend", wrap);
+        }
+      } else {
+        var hud = document.querySelector(".hud-tl");
+        if (hud) {
+          var hudVisible = getComputedStyle(hud).display !== "none" && getComputedStyle(hud).visibility !== "hidden";
+          var parent = hudVisible ? hud : document.body;
+          wrap.classList.toggle("jdm-track-floating", !hudVisible);
+          if (wrap.parentNode !== parent) parent.appendChild(wrap);
+        }
+      }
+      if (select.value !== pageKey) select.value = pageKey;
+      wrap.title = SCORES[pageKey].title;
+      wrap.setAttribute("data-track", pageKey);
+    }
+    uiListeners.push(render);
+    window.addEventListener("resize", render);
+    render();
+    setInterval(render, 500);
+  }
+
   window.addEventListener("jardim:banner-ready", mountPlayer);
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountPlayer);
+    document.addEventListener("DOMContentLoaded", function () { mountPlayer(); mountTrackSelector(); });
   } else {
     mountPlayer();
+    mountTrackSelector();
   }
   armResume();
 })();

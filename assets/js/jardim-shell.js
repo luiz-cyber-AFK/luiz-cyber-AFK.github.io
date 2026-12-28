@@ -286,7 +286,8 @@
     [sky, music, res, painel].forEach(function (el) {
       if (el && el.parentNode !== right || (el && el !== right.lastElementChild)) { /* reorder below */ }
     });
-    var order = [lang, sky, music, res, painel];
+    var trackSelector = right.querySelector(".jdm-track-select-wrap");
+    var order = [lang, sky, music, trackSelector, res, painel];
     order.forEach(function (el) { if (el) right.appendChild(el); });
     // any legacy nodes that were inside wrappers and got moved? nothing else.
     Array.prototype.forEach.call(header.querySelectorAll(".bar-l, .bar-r, .top-actions, .bar-actions, .sound"), function (w) {
@@ -388,25 +389,95 @@
         var sky = root.getAttribute("data-sky");
         if (d && sky) d.documentElement.setAttribute("data-sky", sky);
       } catch (e) {}
-      syncShownMusic();
+      syncShownMusic("load");
     });
     return frame;
   }
 
   /* The outer document owns the single soundtrack; follow the chapter being shown. */
-  function syncShownMusic() {
+  var musicRoute = null;
+  var pendingMusicKey = null;
+  var observedFrameUrl = null;
+  var observedOuterUrl = location.href;
+  var observedFrameDoc = null;
+
+  function musicKeyFor(url) {
+    var api = window.JardimMusica;
+    return api && api.keyForUrl ? api.keyForUrl(url) : null;
+  }
+  function applyMusicRoute(key) {
+    var api = window.JardimMusica;
+    if (!key || !api || typeof api.setPage !== "function") return;
+    if (musicRoute === key) return; // preserve a manual choice while staying on this page
+    musicRoute = key;
+    api.setPage(key);
+  }
+  function beginMusicNavigation(url) {
+    var key = musicKeyFor(url);
+    if (!key) return;
+    pendingMusicKey = key;
+    applyMusicRoute(key);
+  }
+  function syncShownMusic(reason) {
     var api = window.JardimMusica;
     if (!api || typeof api.setPage !== "function") return;
-    var key = null;
-    if (!frameOn) {
-      key = window.JardimPage && window.JardimPage.key;
-    } else {
-      try {
-        var w = frame && frame.contentWindow;
-        key = w && w.JardimPage && w.JardimPage.key;
-      } catch (e) {}
+    if (!api.keyForUrl) {
+      var legacyKey = window.JardimPage && window.JardimPage.key;
+      try { if (frameOn && frame) legacyKey = frame.contentWindow.JardimPage.key; } catch (e) {}
+      if (legacyKey) api.setPage(legacyKey);
+      return;
     }
-    if (key) api.setPage(key);
+    if (!musicRoute) musicRoute = api.keyForUrl(location.href) || api.key;
+
+    var outerUrl = location.href;
+    var outerChanged = outerUrl !== observedOuterUrl;
+    observedOuterUrl = outerUrl;
+
+    if (!frameOn) {
+      pendingMusicKey = null;
+      var landing = api.keyForUrl(outerUrl) || (window.JardimPage && window.JardimPage.key);
+      applyMusicRoute(landing);
+      return;
+    }
+
+    var innerUrl = null, innerDoc = null;
+    try {
+      innerDoc = frame && frame.contentDocument;
+      if (innerDoc && innerDoc.URL !== "about:blank") innerUrl = frame.contentWindow.location.href;
+    } catch (e) {}
+    var innerKey = innerUrl ? api.keyForUrl(innerUrl) : null;
+    var innerChanged = !!innerUrl && (innerUrl !== observedFrameUrl || innerDoc !== observedFrameDoc);
+
+    if (pendingMusicKey) {
+      if (innerKey === pendingMusicKey) {
+        pendingMusicKey = null;
+        observedFrameUrl = innerUrl;
+        observedFrameDoc = innerDoc;
+      }
+      // Until the requested chapter loads, the iframe may still contain the previous chapter.
+      return;
+    }
+
+    if (innerKey && (innerChanged || reason === "load")) {
+      observedFrameUrl = innerUrl;
+      observedFrameDoc = innerDoc;
+      applyMusicRoute(innerKey);
+      // A link or history action may navigate the iframe itself.
+      if (innerChanged && api.keyForUrl(outerUrl) !== innerKey) {
+        try {
+          history.replaceState({ jardimShell: true }, "", innerUrl);
+          observedOuterUrl = location.href;
+          currentKey = normKey(innerUrl);
+          setActiveGene(innerUrl);
+          syncLang(innerUrl);
+        } catch (e) {}
+      }
+      return;
+    }
+    if (outerChanged) {
+      var outerKey = api.keyForUrl(outerUrl);
+      if (outerKey) applyMusicRoute(outerKey);
+    }
   }
 
   function setActiveGene(url) {
@@ -425,6 +496,7 @@
     var f = ensureFrame();
     frameOn = true;
     root.classList.add("jardim-frame-on");
+    beginMusicNavigation(url);
     if (f.getAttribute("src") !== url) f.setAttribute("src", url);
     currentKey = normKey(url);
     if (push) history.pushState({ jardimShell: true }, "", url);
@@ -436,6 +508,9 @@
   }
   function showLanding() {
     frameOn = false;
+    pendingMusicKey = null;
+    observedFrameUrl = null;
+    observedFrameDoc = null;
     root.classList.remove("jardim-frame-on");
     currentKey = landingKey;
     document.title = landingTitle;
@@ -483,7 +558,12 @@
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin) return;
     var d = e.data;
+    if (d && d.jardimMusic === "page") {
+      if (frameOn && frame && e.source === frame.contentWindow) syncShownMusic("message");
+      return;
+    }
     if (!d || d.jardimShell !== "navigate" || !d.href) return;
+    if (frame && e.source !== frame.contentWindow) return;
     if (isBolo(d.href)) { window.location.href = d.href; return; }
     if (!isShellable(d.href)) { window.location.href = d.href; return; }
     navigate(d.href, true);
@@ -508,7 +588,20 @@
     arrangeRight();
     syncLang(location.href);
     bindTips();
+    syncShownMusic("init");
     setInterval(syncMusic, 700);
+    setInterval(function () { syncShownMusic("poll"); }, 200);
+    ["pushState", "replaceState"].forEach(function (method) {
+      var original = history[method];
+      history[method] = function () {
+        var result = original.apply(this, arguments);
+        syncShownMusic("history");
+        return result;
+      };
+    });
+    ["popstate", "hashchange", "pageshow"].forEach(function (ev) {
+      window.addEventListener(ev, function () { syncShownMusic(ev); });
+    });
     // header injections (sky switch, utility links) may land late
     var tries = 0;
     var t = setInterval(function () {
