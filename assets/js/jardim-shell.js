@@ -388,8 +388,25 @@
         var sky = root.getAttribute("data-sky");
         if (d && sky) d.documentElement.setAttribute("data-sky", sky);
       } catch (e) {}
+      syncShownMusic();
     });
     return frame;
+  }
+
+  /* The outer document owns the single soundtrack; follow the chapter being shown. */
+  function syncShownMusic() {
+    var api = window.JardimMusica;
+    if (!api || typeof api.setPage !== "function") return;
+    var key = null;
+    if (!frameOn) {
+      key = window.JardimPage && window.JardimPage.key;
+    } else {
+      try {
+        var w = frame && frame.contentWindow;
+        key = w && w.JardimPage && w.JardimPage.key;
+      } catch (e) {}
+    }
+    if (key) api.setPage(key);
   }
 
   function setActiveGene(url) {
@@ -415,6 +432,7 @@
     syncLang(url);
     hideTip();
     window.scrollTo(0, 0);
+    syncShownMusic();
   }
   function showLanding() {
     frameOn = false;
@@ -424,6 +442,7 @@
     setActiveGene(location.href);
     syncLang(location.href);
     hideTip();
+    syncShownMusic();
   }
 
   function navigate(url, push) {

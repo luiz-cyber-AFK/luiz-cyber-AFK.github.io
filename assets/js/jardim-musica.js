@@ -5,8 +5,10 @@
    ========================================================================== */
 (function () {
   "use strict";
-  // Inside the persistent shell frame only the outer header plays the soundtrack (no duplicate audio).
-  try { if (window.self !== window.top) return; } catch (e) { return; }
+  // Inside the persistent shell frame the chapter page does NOT create its own audio:
+  // it mirrors and controls the single engine that lives in the outer (top) document.
+  var EMBEDDED = false;
+  try { EMBEDDED = window.self !== window.top; } catch (e) { EMBEDDED = true; }
 
   var SCORES = {
     "home": {
@@ -639,6 +641,7 @@
     }, 300);
 
     updateUI();
+    notifyState();
   }
 
   function flushVoices() {
@@ -662,12 +665,13 @@
     }
     if (ended) elapsed = 0;
     updateUI();
-    try { window.dispatchEvent(new CustomEvent("jardim:music-state", { detail: { playing: false } })); } catch (e) {}
+    notifyState();
   }
 
   function toggleMusic() {
-    if (playing) stopMusic(false);
-    else startMusic();
+    if (playing) { stopMusic(false); rememberChoice(false); }
+    else { startMusic(); rememberChoice(true); }
+    if (window.__jardimMusicCancelResume) window.__jardimMusicCancelResume();
   }
 
   function seekToSec(sec, commit) {
@@ -815,15 +819,260 @@
   }
 
   window.JardimMusica = {
-    score: SCORE,
-    play: startMusic,
-    pause: function () { stopMusic(false); },
+    get score() { return SCORE; },
+    get key() { return pageKey; },
+    play: function () { startMusic(); rememberChoice(true); notifyState(); },
+    pause: function () { stopMusic(false); rememberChoice(false); notifyState(); },
     toggle: toggleMusic,
     isPlaying: function () { return playing; },
     setVolume: setVolume,
     seekTo: seekTo,
-    seekToSec: seekToSec
+    seekToSec: seekToSec,
+    setPage: setPage,
+    snapshot: snapshot,
+    onChange: function (fn) { if (typeof fn === "function") uiListeners.push(fn); }
   };
+
+
+  /* ---------- Page switching (persistent shell keeps one engine in the outer document) ---------- */
+  var pageKey = page.key || "home";
+  var uiListeners = [];
+  function rememberChoice(on) {
+    try { localStorage.setItem("jardim_musica_on", on ? "1" : "0"); } catch (e) {}
+  }
+  function savedChoiceOn() {
+    try { return localStorage.getItem("jardim_musica_on") === "1"; } catch (e) { return false; }
+  }
+  function notifyState() {
+    try { window.dispatchEvent(new CustomEvent("jardim:music-state", { detail: { playing: playing, key: pageKey, title: SCORE.title } })); } catch (e) {}
+    for (var i = 0; i < uiListeners.length; i++) { try { uiListeners[i](); } catch (e) {} }
+  }
+  function teardownAudio() {
+    clearInterval(stepTimer);
+    clearInterval(uiTimer);
+    if (ac) { try { ac.close(); } catch (e) {} }
+    ac = null; masterGain = null; dryGain = null; wetGain = null;
+    delayL = null; delayR = null;
+    rainNode = null; rainGain = null;
+    droneOscs = []; droneGain = null;
+    activeNotes = [];
+  }
+  function refreshPlayerLabels() {
+    var slot = document.querySelector("[data-jdm-music-slot]");
+    if (slot) { slot.dataset.mounted = ""; slot.innerHTML = ""; }
+    var mini = document.querySelector(".jdm-mini-player");
+    if (mini && mini.parentNode) mini.parentNode.removeChild(mini);
+    ui = {};
+    mountPlayer();
+  }
+  function setPage(key) {
+    if (!key || !SCORES[key]) key = "home";
+    if (key === pageKey) return false;
+    var wasPlaying = playing;
+    playing = false;
+    teardownAudio();
+    pageKey = key;
+    SCORE = SCORES[key];
+    EN = /^en-/.test(key);
+    elapsed = 0;
+    stepIndex = 0;
+    refreshPlayerLabels();
+    if (wasPlaying) startMusic();
+    else updateUI();
+    notifyState();
+    return true;
+  }
+  function snapshot() {
+    return {
+      key: pageKey,
+      title: SCORE.title,
+      duration: SCORE.duration,
+      elapsed: elapsed,
+      playing: playing,
+      volume: volume,
+      ctxState: ac ? ac.state : "none"
+    };
+  }
+
+  // Resume the saved "sound on" choice after a full page load, on the first gesture
+  // (browsers block audio before the visitor interacts with the page).
+  function armResume() {
+    if (!savedChoiceOn()) return;
+    var done = false;
+    function cleanup() {
+      done = true;
+      window.removeEventListener("pointerdown", onGesture, true);
+      window.removeEventListener("keydown", onGesture, true);
+    }
+    function onGesture(e) {
+      if (done) return;
+      var t = e.target;
+      var onControl = t && t.closest && t.closest(".jc-music, [data-jdm-play], [data-jdm-mini-play], #sound, #soundCue, #soundToggle, [data-jdm-seek], [data-jdm-vol]");
+      cleanup();
+      if (onControl) return; // the control itself decides
+      if (!playing && savedChoiceOn()) startMusic();
+    }
+    window.addEventListener("pointerdown", onGesture, true);
+    window.addEventListener("keydown", onGesture, true);
+    window.__jardimMusicCancelResume = cleanup;
+  }
+
+
+  /* ---------- Embedded chapter inside the persistent shell: proxy to the outer engine ---------- */
+  function bootProxy() {
+    var host = null;
+    try { host = window.top; if (!host || !host.document) host = null; } catch (e) { host = null; }
+    var pui = {};
+    var pScrub = false;
+    function api() {
+      try { return host && host.JardimMusica && host.JardimMusica.snapshot ? host.JardimMusica : null; } catch (e) { return null; }
+    }
+    function myKey() {
+      var pg = window.JardimPage || { key: "home" };
+      return pg.key || "home";
+    }
+    function shownHere() {
+      try {
+        var fr = host.document.getElementById("jardim-shell-frame");
+        if (!fr || fr.contentWindow !== window) return false;
+        return host.document.documentElement.classList.contains("jardim-frame-on");
+      } catch (e) { return false; }
+    }
+    function claim() {
+      // Only the chapter currently shown in the shell frame owns the soundtrack.
+      var a = api();
+      if (!a || !shownHere()) return;
+      if (a.key !== myKey()) a.setPage(myKey());
+    }
+    function snap() {
+      var a = api();
+      if (!a || !shownHere()) return null;
+      var sn = a.snapshot();
+      return sn.key === myKey() ? sn : null;
+    }
+    function pUpdate() {
+      var sn = snap();
+      var on = !!(sn && sn.playing);
+      var sc = SCORES[myKey()] || SCORES.home;
+      var dur = sc.duration;
+      var el = sn ? sn.elapsed : 0;
+      var durStr = fmtTime(dur);
+      if (pui.playBtn) {
+        pui.playBtn.classList.toggle("is-playing", on);
+        pui.playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        pui.playBtn.innerHTML = (on ? PAUSE_SVG : PLAY_SVG) + "<span>" + (on
+          ? (EN ? "Pause soundtrack" : "Pausar trilha")
+          : (EN ? ("Listen to this page's score (" + durStr + ")") : ("Ouvir trilha desta página (" + durStr + ")"))) + "</span>";
+      }
+      if (pui.curTime) pui.curTime.textContent = fmtTime(el);
+      if (pui.durTime) pui.durTime.textContent = durStr;
+      if (pui.seek && !pScrub) {
+        pui.seek.value = String(Math.floor(el));
+        pui.seek.style.setProperty("--jdm-pct", (Math.max(0, Math.min(100, (el / dur) * 100))).toFixed(2) + "%");
+      }
+      if (pui.mvName) {
+        var idx = Math.min(sc.movements.length - 1, Math.max(0, Math.floor(el / (dur / sc.movements.length))));
+        pui.mvName.textContent = sc.movements[idx].name;
+        if (pui.mvCount) pui.mvCount.textContent = (idx + 1) + "/" + sc.movements.length;
+      }
+    }
+    function pMount() {
+      var slot = document.querySelector("[data-jdm-music-slot]");
+      if (!slot || slot.dataset.mounted === "1") return;
+      slot.dataset.mounted = "1";
+      var sc = SCORES[myKey()] || SCORES.home;
+      var durStr = fmtTime(sc.duration);
+      slot.innerHTML =
+        '<div class="jdm-player" data-jdm-player>' +
+          '<div class="jdm-player-row">' +
+            '<button type="button" class="jdm-play-btn" data-jdm-play aria-pressed="false">' +
+              PLAY_SVG + '<span>' + (EN ? ("Listen to this page's score (" + durStr + ")") : ("Ouvir trilha desta página (" + durStr + ")")) + '</span>' +
+            '</button>' +
+            '<div class="jdm-track-info">' +
+              '<div class="jdm-track-title">' + sc.title + '</div>' +
+              '<div class="jdm-track-sub">' + sc.mood + '</div>' +
+            '</div>' +
+            '<label class="jdm-vol-wrap" title="Volume">' +
+              '<span>Vol</span>' +
+              '<input type="range" min="0" max="1" step="0.05" value="' + volume + '" data-jdm-vol aria-label="Volume">' +
+            '</label>' +
+          '</div>' +
+          '<div class="jdm-progress-row">' +
+            '<span data-jdm-cur>00:00</span>' +
+            '<input type="range" class="jdm-seek-range" data-jdm-seek min="0" max="' + sc.duration + '" step="1" value="0" aria-label="' + (EN ? "Soundtrack time selector" : "Seletor de tempo da trilha") + '">' +
+            '<span data-jdm-dur>' + durStr + '</span>' +
+          '</div>' +
+          '<div class="jdm-movement-pill">' +
+            '<span data-jdm-mv>' + sc.movements[0].name + '</span>' +
+            '<span data-jdm-mv-count>1/' + sc.movements.length + '</span>' +
+          '</div>' +
+        '</div>';
+      pui.playBtn = slot.querySelector("[data-jdm-play]");
+      pui.curTime = slot.querySelector("[data-jdm-cur]");
+      pui.durTime = slot.querySelector("[data-jdm-dur]");
+      pui.seek = slot.querySelector("[data-jdm-seek]");
+      pui.mvName = slot.querySelector("[data-jdm-mv]");
+      pui.mvCount = slot.querySelector("[data-jdm-mv-count]");
+      pui.vol = slot.querySelector("[data-jdm-vol]");
+      pui.playBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        claim();
+        var a = api();
+        if (a) a.toggle();
+        setTimeout(pUpdate, 30);
+      });
+      pui.vol.addEventListener("input", function () {
+        var a = api();
+        if (a) a.setVolume(parseFloat(pui.vol.value));
+      });
+      pui.seek.addEventListener("pointerdown", function () { pScrub = true; });
+      pui.seek.addEventListener("input", function () {
+        pScrub = true;
+        var v = parseFloat(pui.seek.value) || 0;
+        pui.seek.style.setProperty("--jdm-pct", ((v / sc.duration) * 100).toFixed(2) + "%");
+        if (pui.curTime) pui.curTime.textContent = fmtTime(v);
+      });
+      pui.seek.addEventListener("change", function () {
+        pScrub = false;
+        claim();
+        var a = api();
+        if (a && a.key === myKey()) a.seekToSec(parseFloat(pui.seek.value) || 0, true);
+        setTimeout(pUpdate, 30);
+      });
+      window.addEventListener("pointerup", function () { pScrub = false; });
+      pUpdate();
+    }
+    window.JardimMusica = {
+      proxy: true,
+      get score() { return SCORES[myKey()] || SCORES.home; },
+      get key() { return myKey(); },
+      play: function () { claim(); var a = api(); if (a && !a.isPlaying()) a.toggle(); },
+      pause: function () { var a = api(); if (a && a.isPlaying() && shownHere()) a.toggle(); },
+      toggle: function () { claim(); var a = api(); if (a) a.toggle(); setTimeout(pUpdate, 30); },
+      isPlaying: function () { var sn = snap(); return !!(sn && sn.playing); },
+      setVolume: function (v) { var a = api(); if (a) a.setVolume(v); },
+      seekTo: function (pct) { claim(); var a = api(); if (a && a.key === myKey()) a.seekTo(pct); },
+      seekToSec: function (sec, commit) { claim(); var a = api(); if (a && a.key === myKey()) a.seekToSec(sec, commit); },
+      snapshot: function () {
+        var sn = snap();
+        var sc = SCORES[myKey()] || SCORES.home;
+        return sn || { key: myKey(), title: sc.title, duration: sc.duration, playing: false, elapsed: 0, ctxState: "proxy" };
+      }
+    };
+    function start() {
+      claim();
+      pMount();
+      setInterval(function () { claim(); pMount(); pUpdate(); }, 400);
+    }
+    window.addEventListener("jardim:banner-ready", function () { claim(); pMount(); });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  }
+
+  if (EMBEDDED) {
+    bootProxy();
+    return;
+  }
 
   window.addEventListener("jardim:banner-ready", mountPlayer);
   if (document.readyState === "loading") {
@@ -831,4 +1080,5 @@
   } else {
     mountPlayer();
   }
+  armResume();
 })();
