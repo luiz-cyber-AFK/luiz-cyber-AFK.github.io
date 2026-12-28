@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="bolo" data-sky="manha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🍰 O Jardim Fechado · Jardim do Texugo</title>
+  <meta name="description" content="O jardim fechado em equilíbrio: ciclo da chuva, ciclo do carbono, ciclo do nitrogênio, a coruja obedecendo cada clique e o Texugo esperando comida.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=bolo1">
+  <script>
+    window.JardimPage = { key: "bolo", branch: "bolo", en: false };
+    try {
+      localStorage.setItem("jardim_bolo_unlocked", "1");
+      var savedSky = localStorage.getItem("jardim_sky");
+      if (savedSky === "manha" || savedSky === "tarde" || savedSky === "noite") {
+        document.documentElement.setAttribute("data-sky", savedSky);
+      }
+    } catch (e) {}
+  </script>
+  <script src="../assets/js/jardim-musica.js?v=bolo1" defer></script>
+  <script src="./game.js?v=bolo1" defer></script>
+</head>
+<body>
+  <canvas id="gardenCanvas" aria-label="O Jardim Fechado — Terrário interativo com ciclos da chuva, carbono e nitrogênio, coruja e Texugo"></canvas>
+
+  <!-- Minimal Floating HUD: Top Left (Back + Sky + Single Unified Sound) -->
+  <div class="hud hud-tl" role="toolbar" aria-label="Controles do jardim">
+    <a class="pill pill-link" href="../" title="Voltar ao Jardim do Texugo">← Jardim</a>
+    <div class="pill sky-pill" role="group" aria-label="Horário do céu">
+      <button type="button" class="sky-btn" data-sky-choice="manha" title="Manhã" aria-pressed="true">☀️</button>
+      <button type="button" class="sky-btn" data-sky-choice="tarde" title="Tarde" aria-pressed="false">🌅</button>
+      <button type="button" class="sky-btn" data-sky-choice="noite" title="Noite" aria-pressed="false">🌙</button>
+    </div>
+    <button type="button" class="pill pill-btn" id="soundToggle" aria-pressed="false" title="Ligar ou pausar a trilha do Jardim Fechado">
+      <span id="soundIco" aria-hidden="true">🔇</span><span class="lbl">Som</span>
+    </button>
+  </div>
+
+  <!-- Minimal Floating HUD: Top Center (3 Living Ecological Cycles) -->
+  <div class="hud hud-tc" role="group" aria-label="Ciclos do jardim">
+    <button type="button" class="cycle-pill" data-cycle="rain" aria-expanded="false">
+      <span class="cycle-ico" aria-hidden="true">🌧️</span>
+      <span class="cycle-meta">
+        <span class="cycle-name">Chuva <span class="cycle-check" id="checkRain" hidden>✓</span></span>
+        <span class="cycle-bar"><i id="barRain"></i></span>
+      </span>
+    </button>
+    <button type="button" class="cycle-pill" data-cycle="carbon" aria-expanded="false">
+      <span class="cycle-ico" aria-hidden="true">🌿</span>
+      <span class="cycle-meta">
+        <span class="cycle-name">Carbono <span class="cycle-check" id="checkCarbon" hidden>✓</span></span>
+        <span class="cycle-bar"><i id="barCarbon"></i></span>
+      </span>
+    </button>
+    <button type="button" class="cycle-pill" data-cycle="nitrogen" aria-expanded="false">
+      <span class="cycle-ico" aria-hidden="true">🌱</span>
+      <span class="cycle-meta">
+        <span class="cycle-name">Nitrogênio <span class="cycle-check" id="checkNitrogen" hidden>✓</span></span>
+        <span class="cycle-bar"><i id="barNitrogen"></i></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Cycle 1-line Plain-Portuguese Tooltip -->
+  <div class="cycle-tip" id="cycleTip" hidden role="status" aria-live="polite"></div>
+
+  <!-- Minimal Floating HUD: Top Right (Texugo Satisfaction + Reset) -->
+  <div class="hud hud-tr">
+    <div class="pill texugo-pill" id="texugoPill" title="Refeições entregues ao Texugo">
+      <span aria-hidden="true">🦡</span>
+      <span id="texugoMeals">0/3</span>
+      <span class="cake-badge" id="cakeBadge" hidden title="Jardim em Equilíbrio!">🍰</span>
+    </div>
+    <button type="button" class="pill pill-icon" id="resetBtn" title="Recomeçar jardim">↺</button>
+  </div>
+
+  <!-- Floating Contextual Hover Hint -->
+  <div class="hover-hint" id="hoverHint" hidden></div>
+
+  <!-- Compact Bottom-Center Action Dock -->
+  <div class="hud hud-bc" role="toolbar" aria-label="Ordens para a Coruja">
+    <button type="button" class="dock-btn is-active" data-tool="auto" title="Clique direto no jardim e a Coruja sabe o que fazer">
+      <span aria-hidden="true">✨</span><span>Auto</span>
+    </button>
+    <button type="button" class="dock-btn" data-tool="clover" title="Plantar Trevo Fixador (Ciclo do Nitrogênio)">
+      <span aria-hidden="true">🍀</span><span>Trevo</span>
+    </button>
+    <button type="button" class="dock-btn" data-tool="berry" title="Plantar Amoreira da Chuva (Carbono + Comida)">
+      <span aria-hidden="true">🫐</span><span>Amora</span>
+    </button>
+    <button type="button" class="dock-btn" data-tool="mushroom" title="Plantar Cogumelo Dourado (Micélio + Comida)">
+      <span aria-hidden="true">🍄</span><span>Cogumelo</span>
+    </button>
+  </div>
+</body>
+</html>

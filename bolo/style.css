@@ -1,0 +1,319 @@
+/* ==========================================================================
+   O Jardim Fechado (/bolo/) — Full-Viewport Living Terrarium Game
+   Zero scrollbars: the entire screen IS the closed garden.
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #13221a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #f6f1e4;
+}
+
+#gardenCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ---------- Compact Translucent Glass HUD Pills ---------- */
+.hud {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.hud > * {
+  pointer-events: auto;
+}
+
+.hud-tl {
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+}
+
+.hud-tc {
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hud-tr {
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+}
+
+.hud-bc {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(16, 26, 21, 0.72);
+  border: 1px solid rgba(255, 240, 200, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(10px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(16, 26, 21, 0.72);
+  border: 1px solid rgba(255, 240, 200, 0.22);
+  color: #f8f2e4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-link:hover,
+.pill-btn:hover,
+.pill-icon:hover {
+  background: rgba(28, 46, 36, 0.86);
+  border-color: rgba(246, 206, 118, 0.55);
+  transform: translateY(-1px);
+}
+
+.pill-btn, .pill-icon {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: rgba(58, 92, 66, 0.86);
+  border-color: rgba(166, 232, 160, 0.65);
+}
+
+.pill-icon {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* Sky switcher */
+.sky-pill {
+  padding: 2px;
+  gap: 2px;
+}
+.sky-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  transition: background 0.18s ease, opacity 0.18s ease, transform 0.15s ease;
+}
+.sky-btn:hover { opacity: 0.95; }
+.sky-btn[aria-pressed="true"] {
+  opacity: 1;
+  background: rgba(248, 215, 130, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(248, 215, 130, 0.5);
+}
+
+/* 3 Cycle Gauges */
+.cycle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  background: rgba(16, 26, 21, 0.74);
+  border: 1px solid rgba(255, 240, 200, 0.22);
+  color: #f8f2e4;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cycle-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 224, 146, 0.55);
+}
+.cycle-pill.is-done {
+  border-color: rgba(145, 238, 165, 0.68);
+  box-shadow: 0 0 16px rgba(120, 228, 150, 0.28), 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+.cycle-ico { font-size: 0.95rem; line-height: 1; }
+.cycle-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 62px;
+}
+.cycle-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cycle-check {
+  color: #9bf2a9;
+  font-weight: 800;
+  margin-left: 2px;
+}
+.cycle-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  display: block;
+}
+.cycle-bar > i {
+  display: block;
+  height: 100%;
+  width: 18%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+[data-cycle="rain"] .cycle-bar > i { background: linear-gradient(90deg, #52b7f8, #9ae6ff); }
+[data-cycle="carbon"] .cycle-bar > i { background: linear-gradient(90deg, #d89b3c, #ffe08a); }
+[data-cycle="nitrogen"] .cycle-bar > i { background: linear-gradient(90deg, #34c786, #98f8c4); }
+
+/* Cycle Tooltip */
+.cycle-tip {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: min(92vw, 520px);
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(16, 26, 21, 0.9);
+  border: 1px solid rgba(246, 206, 118, 0.45);
+  color: #fdf6e3;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(12px);
+}
+
+/* Texugo pill */
+.texugo-pill {
+  gap: 6px;
+  padding: 0 12px;
+}
+.cake-badge {
+  font-size: 0.96rem;
+  animation: cakePop 1.8s ease-in-out infinite;
+}
+@keyframes cakePop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* Floating hover hint */
+.hover-hint {
+  position: fixed;
+  z-index: 18;
+  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(14, 23, 18, 0.86);
+  border: 1px solid rgba(255, 232, 168, 0.36);
+  color: #fff6df;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  transform: translate(-50%, -130%);
+}
+
+/* Bottom Action Dock */
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(248, 242, 228, 0.82);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.dock-btn.is-active {
+  background: linear-gradient(135deg, rgba(236, 188, 86, 0.34), rgba(110, 198, 128, 0.32));
+  box-shadow: inset 0 0 0 1px rgba(248, 214, 126, 0.65);
+  color: #fffaf0;
+}
+
+/* ---------- Responsive: Tablet & Mobile (Zero Overlap, Zero Overflow) ---------- */
+@media (max-width: 900px) {
+  .hud-tc {
+    top: 52px;
+  }
+  .cycle-tip {
+    top: 96px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pill { height: 30px; padding: 0 8px; font-size: 0.72rem; }
+  .pill-btn .lbl { display: none; }
+  .pill-icon { width: 30px; height: 30px; }
+  .sky-btn { width: 24px; height: 24px; font-size: 0.74rem; }
+  .hud-tc {
+    top: 48px;
+    gap: 4px;
+    max-width: 96vw;
+  }
+  .cycle-pill {
+    height: 32px;
+    padding: 0 8px 0 7px;
+    gap: 5px;
+  }
+  .cycle-meta { min-width: 48px; }
+  .cycle-name { font-size: 0.62rem; }
+  .cycle-tip { top: 88px; font-size: 0.74rem; }
+  .dock-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+}

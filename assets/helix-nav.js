@@ -311,7 +311,119 @@
     return { svg: svg, lobes: lobes };
   }
 
+
+  /* ==========================================================================
+     Chapter Completion Tracking & Unlockable 🍰 Cake Gene (O Jardim Fechado)
+     ========================================================================== */
+  const VISITED_KEY = "jardim_visited_chapters";
+  const BOLO_UNLOCK_KEY = "jardim_bolo_unlocked";
+  const ALL_CHAPTER_IDS = [
+    "home", "casulo", "jardim", "custodia", "mielina",
+    "fidelitas", "tempestade", "ancora", "origem"
+  ];
+
+  function detectChapterId() {
+    let p = (location.pathname || "/").replace(/\/index\.html$/, "").replace(/\/$/, "");
+    const parts = p.split("/").filter(Boolean);
+    let last = parts.length ? parts[parts.length - 1] : "";
+    if (!last || last === "en") return "home";
+    if (ALL_CHAPTER_IDS.indexOf(last) >= 0) return last;
+    if (last === "bolo" || last === "painel" || last === "ressonancia") return last;
+    return "home";
+  }
+
+  function getVisitedChapters() {
+    try {
+      const raw = localStorage.getItem(VISITED_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function isBoloUnlocked() {
+    try {
+      if (localStorage.getItem(BOLO_UNLOCK_KEY) === "1") return true;
+      const visited = getVisitedChapters();
+      return ALL_CHAPTER_IDS.every(function (id) { return visited.indexOf(id) >= 0; });
+    } catch (e) { return false; }
+  }
+
+  function showCakeUnlockToast(isEn) {
+    if (document.querySelector(".jardim-cake-toast")) return;
+    const toast = document.createElement("div");
+    toast.className = "jardim-cake-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML =
+      '<a class="jardim-cake-toast-link" href="/bolo/">' +
+        '<span class="jardim-cake-toast-ico" aria-hidden="true">🍰</span>' +
+        '<span class="jardim-cake-toast-txt">' +
+          (isEn
+            ? '<strong>All chapters walked</strong> — 🍰 unlocked in the DNA header! Click to enter the Closed Garden.'
+            : '<strong>Todos os galhos percorridos</strong> — 🍰 abriu no DNA do cabeçalho! Clique para entrar no Jardim Fechado.') +
+        '</span>' +
+      '</a>' +
+      '<button type="button" class="jardim-cake-toast-close" aria-label="Fechar">×</button>';
+    document.body.appendChild(toast);
+    const closeBtn = toast.querySelector(".jardim-cake-toast-close");
+    function dismiss() {
+      toast.classList.remove("is-visible");
+      setTimeout(function () { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 380);
+    }
+    if (closeBtn) closeBtn.addEventListener("click", dismiss);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { toast.classList.add("is-visible"); });
+    });
+    setTimeout(dismiss, 11000);
+  }
+
+  function trackChapterVisit() {
+    const ch = detectChapterId();
+    let wasUnlocked = false;
+    try { wasUnlocked = localStorage.getItem(BOLO_UNLOCK_KEY) === "1"; } catch (e) {}
+
+    if (ch === "bolo") {
+      try { localStorage.setItem(BOLO_UNLOCK_KEY, "1"); } catch (e) {}
+      return { unlocked: true, justUnlocked: false };
+    }
+
+    if (ALL_CHAPTER_IDS.indexOf(ch) >= 0) {
+      const visited = getVisitedChapters();
+      if (visited.indexOf(ch) < 0) {
+        visited.push(ch);
+        try { localStorage.setItem(VISITED_KEY, JSON.stringify(visited)); } catch (e) {}
+      }
+      const allDone = ALL_CHAPTER_IDS.every(function (id) { return visited.indexOf(id) >= 0; });
+      if (allDone) {
+        try { localStorage.setItem(BOLO_UNLOCK_KEY, "1"); } catch (e) {}
+        return { unlocked: true, justUnlocked: !wasUnlocked };
+      }
+    }
+    return { unlocked: isBoloUnlocked(), justUnlocked: false };
+  }
+
+  function appendCakeGeneIfUnlocked(nav) {
+    if (!nav || !isBoloUnlocked()) return;
+    if (nav.querySelector('a[data-gene="🍰"]')) {
+      nav.classList.add("has-cake-gene");
+      return;
+    }
+    const isEn = nav.getAttribute("data-helix-lang") === "en" || (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    const isBoloPage = detectChapterId() === "bolo";
+    const a = document.createElement("a");
+    a.href = "/bolo/";
+    a.setAttribute("data-gene", "🍰");
+    a.setAttribute("data-title", isEn ? "The Closed Garden" : "O Jardim Fechado");
+    a.className = "helix-gene helix-gene-cake" + (isBoloPage ? " is-active" : "");
+    if (isBoloPage) a.setAttribute("aria-current", "page");
+    a.innerHTML = '<span class="helix-node">🍰</span>';
+    nav.appendChild(a);
+    nav.classList.add("has-cake-gene");
+  }
+
   function enhanceNav(nav) {
+    appendCakeGeneIfUnlocked(nav);
     if (nav.dataset.helixReady === "1") return;
     nav.dataset.helixReady = "1";
 
@@ -685,7 +797,8 @@
     if (root.getAttribute("data-page")) return;
     let p = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
     p = p.split("/").pop();
-    const pg = (p === "jardim" || p === "custodia" || p === "mielina" || p === "casulo" || p === "painel") ? p : "home";
+    const knownPages = ["jardim", "custodia", "mielina", "casulo", "fidelitas", "tempestade", "ancora", "origem", "painel", "ressonancia", "bolo"];
+    const pg = knownPages.indexOf(p) >= 0 ? p : "home";
     root.setAttribute("data-page", pg);
   }
 
@@ -769,6 +882,7 @@
 
   function init() {
     markPage();
+    const visitState = trackChapterVisit();
     watchScroll();
     // Capture previous story & sky BEFORE injectSkySwitch updates sessionStorage
     let prevSky = null, prevPage = null;
@@ -812,6 +926,10 @@
       }
     }
     try { sessionStorage.setItem(PAGE_PREV_KEY, curPage); } catch (e) {}
+    if (visitState && visitState.justUnlocked) {
+      const isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+      showCakeUnlockToast(isEn);
+    }
   }
 
   if (document.readyState === "loading") {

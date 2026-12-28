@@ -241,6 +241,24 @@
         { name: "IV · Eco Entre as Fitas", chords: [[0,2,4,6], [0,2,4,7], [4,6,8,10], [0,4,7,11]], density: 0.38, register: 0 }
       ]
     },
+    "bolo": {
+      title: "O Jardim Fechado",
+      mood: "Fá Maior Lídio · Kalimba de madeira, cordas veludo e chuva mansa no vidro",
+      duration: 720, // 12:00 (jardim vivo em equilíbrio)
+      rootMidi: 53, // F3
+      scale: [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19],
+      bpm: 64,
+      voice: "kalimba",
+      drone: "velvetPad",
+      rain: false,
+      movements: [
+        { name: "I · Orvalho no Vidro", chords: [[0,2,4,6], [1,3,5,7], [0,2,4,7], [3,5,7,9]], density: 0.46, register: 0 },
+        { name: "II · Asas da Coruja", chords: [[2,4,6,8], [0,2,4,6], [4,6,8,10], [1,3,5,8]], density: 0.58, register: 1 },
+        { name: "III · Chuva no Húmus", chords: [[3,5,7,9], [0,2,5,7], [2,4,7,9], [1,3,5,7]], density: 0.62, register: 1 },
+        { name: "IV · Raízes de Nitrogênio", chords: [[0,3,5,7], [2,4,6,9], [4,6,8,11], [0,2,4,7]], density: 0.54, register: 2 },
+        { name: "V · O Bolo do Equilíbrio", chords: [[0,2,4,6], [3,5,7,9], [0,2,4,7], [0,4,7,11]], density: 0.44, register: 0 }
+      ]
+    },
     "painel": {
       title: "Sopa Primordial",
       mood: "Fá# Menor Pentatônico · Pad oceânico profundo e kalimba bioluminescente",
