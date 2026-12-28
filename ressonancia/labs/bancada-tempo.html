@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Tempo · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #D6A954; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">⏳</span>Bancada do Tempo</h1>
+<p class="sub">O tempo passa num ritmo, em ciclos que voltam: o dia e a noite, as estações, o balanço de um pêndulo. Aqui você acelera e desacelera o tempo, sente um ritmo com as mãos e vê o que a paciência faz uma semente crescer.</p>
+
+<div class="panel">
+  <h2>1. A roda do céu e o pêndulo</h2>
+  <p class="hint">O Sol e a Lua giram na roda do céu; o pêndulo bate sempre no mesmo compasso. Mude a velocidade do tempo e veja os dias passarem depressa ou devagar.</p>
+  <canvas class="stage" id="sky" data-h="280" role="img" aria-label="Roda do céu com Sol e Lua e um pêndulo"></canvas>
+  <div class="seg" id="tscale" role="group" aria-label="Velocidade do tempo">
+    <button type="button" data-ts="0.25">0,25×</button>
+    <button type="button" data-ts="0.5">0,5×</button>
+    <button type="button" data-ts="1" aria-pressed="true">1×</button>
+    <button type="button" data-ts="2">2×</button>
+    <button type="button" data-ts="4">4×</button>
+    <button type="button" data-ts="8">8×</button>
+  </div>
+  <div class="readout">
+    <div>Tempo do mundo<b id="sky-speed">1×</b></div>
+    <div>Dia número<b id="sky-day">1</b></div>
+    <div>Momento<b id="sky-moment">Manhã</b></div>
+    <div>Estação<b id="sky-season">Primavera</b></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Sinta o ritmo</h2>
+    <p class="hint">O círculo pulsa num compasso. Toque no botão junto com cada pulso. Quanto mais perto do pulso, mais certinho fica o seu ritmo.</p>
+    <canvas class="stage" id="beat" data-h="180" role="img" aria-label="Círculo que pulsa num ritmo"></canvas>
+    <button type="button" class="btn big primary" id="tap">🥁 Tocar no ritmo</button>
+    <p class="msg" id="tap-msg">Toque algumas vezes para medir seu ritmo.</p>
+    <div class="readout"><div>Toques<b id="tap-n">0</b></div><div>No compasso<b id="tap-ok">0</b></div></div>
+  </div>
+  <div class="panel">
+    <h2>3. A semente e a paciência</h2>
+    <p class="hint">Gire o botão do tempo da semente. Se você esperar, ela brota e vira árvore. Se ficar apressando, ela gasta energia e não cresce.</p>
+    <canvas class="stage" id="seed" data-h="180" role="img" aria-label="Semente crescendo até virar árvore"></canvas>
+    <div class="ctl"><label for="seed-dial">Tempo da semente</label><output id="seed-out">1×</output><input type="range" id="seed-dial" min="0.25" max="8" step="0.25" value="1"></div>
+    <div class="row">
+      <button type="button" class="btn primary" id="wait-btn">🌱 Esperar com calma</button>
+      <button type="button" class="btn" id="rush-btn">😣 Apressar</button>
+    </div>
+    <div class="readout"><div>Crescimento<b id="seed-grow">0%</b></div><div>Energia<b id="seed-energy">100%</b></div><div>Fase<b id="seed-phase">Semente</b></div></div>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Brinque com a velocidade do tempo, toque no ritmo e cuide da semente. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var scale = 1, world = 0.22; // world in days
+  B.press("#tscale", "data-ts", function (v) {
+    scale = +v; $("sky-speed").textContent = B.fmt(scale, scale < 1 ? 2 : 0).replace(",00", "") + "×";
+    B.discover("disc", scale > 1 ? "Com o tempo acelerado, os dias e as estações passam correndo, mas a ordem deles não muda: sempre dia, noite, dia…" : scale < 1 ? "Com o tempo devagar, dá para reparar em cada momento do dia. O ritmo é o mesmo, só visto com mais calma." : "O tempo voltou ao ritmo normal.");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#tscale button"), function (b) { if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false"); });
+
+  var sky = $("sky");
+  var SEASONS = ["Primavera", "Verão", "Outono", "Inverno"];
+  var SEASC = ["#7FD8A8", "#F2D79B", "#E39A5B", "#A9C7E8"];
+  function drawSky(dt) {
+    world += dt * scale / 8; // 8 s reais = 1 dia em 1x
+    var f = B.fit(sky), ctx = f.ctx, w = f.w, h = f.h;
+    var dayFrac = world % 1, day = Math.floor(world) + 1, season = Math.floor(world / 3) % 4;
+    var light = Math.max(0, Math.sin(dayFrac * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5);
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "rgb(" + Math.round(10 + 110 * light) + "," + Math.round(16 + 120 * light) + "," + Math.round(30 + 140 * light) + ")");
+    g.addColorStop(1, "rgb(" + Math.round(12 + 60 * light) + "," + Math.round(18 + 70 * light) + "," + Math.round(24 + 50 * light) + ")");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    if (light < 0.35) { ctx.fillStyle = "rgba(255,255,255," + (0.35 - light) + ")"; for (var i = 0; i < 30; i++) { ctx.fillRect((i * 97) % w, (i * 53) % (h * 0.6), 1.5, 1.5); } }
+    // hills
+    ctx.fillStyle = SEASC[season]; ctx.globalAlpha = 0.35 + 0.3 * light;
+    ctx.beginPath(); ctx.moveTo(0, h); ctx.quadraticCurveTo(w * 0.3, h * 0.72, w * 0.6, h * 0.86); ctx.quadraticCurveTo(w * 0.8, h * 0.95, w, h * 0.8); ctx.lineTo(w, h); ctx.fill();
+    ctx.globalAlpha = 1;
+    // wheel
+    var cx = w * 0.5, cy = h * 0.55, R = Math.min(w * 0.32, h * 0.40);
+    ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    var ang = dayFrac * Math.PI * 2 - Math.PI / 2;
+    var sunX = cx + Math.cos(ang) * R, sunY = cy + Math.sin(ang) * R;
+    var moonX = cx - Math.cos(ang) * R, moonY = cy - Math.sin(ang) * R;
+    ctx.save(); ctx.shadowColor = "#FFD36B"; ctx.shadowBlur = 22; ctx.fillStyle = "#FFD36B"; ctx.beginPath(); ctx.arc(sunX, sunY, 15, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#E6ECF5"; ctx.beginPath(); ctx.arc(moonX, moonY, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(10,16,30,.55)"; ctx.beginPath(); ctx.arc(moonX + 4, moonY - 2, 9, 0, Math.PI * 2); ctx.fill();
+    // pendulum on left
+    var px = w * 0.12, py = 24, L = h * 0.55;
+    var th = Math.sin(world * 8 * Math.PI * 2 / 2) * 0.5; // 2 swings per day
+    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.fillStyle = "#8a6a3a"; ctx.fillRect(px - 22, py - 8, 44, 8);
+    ctx.strokeStyle = "#D6A954"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.sin(th) * L, py + Math.cos(th) * L); ctx.stroke();
+    ctx.fillStyle = "#D6A954"; ctx.beginPath(); ctx.arc(px + Math.sin(th) * L, py + Math.cos(th) * L, 9, 0, Math.PI * 2); ctx.fill();
+
+    $("sky-day").textContent = day;
+    var m = dayFrac;
+    $("sky-moment").textContent = m < 0.2 ? "Madrugada" : m < 0.45 ? "Manhã" : m < 0.55 ? "Meio-dia" : m < 0.78 ? "Tarde" : m < 0.9 ? "Entardecer" : "Noite";
+    $("sky-season").textContent = SEASONS[season]; $("sky-season").style.color = SEASC[season];
+  }
+
+  // beat
+  var beat = $("beat"), period = 1.0, taps = 0, oks = 0, flash = 0, lastPulse = -1, clock = 0;
+  $("tap").addEventListener("click", function () {
+    var ph = (clock % period) / period; var d = Math.min(ph, 1 - ph) * period;
+    taps++; flash = 1;
+    if (d < 0.16) oks++;
+    $("tap-n").textContent = taps; $("tap-ok").textContent = oks;
+    $("tap-msg").textContent = d < 0.16 ? "No compasso! (" + B.fmt(d * 1000, 0) + " ms de diferença)" : (ph < 0.5 ? "Um pouquinho depois do pulso." : "Um pouquinho antes do pulso.");
+    $("tap-msg").className = "msg " + (d < 0.16 ? "ok" : "warn");
+    if (oks >= 4) B.discover("disc", "Ritmo é repetir algo em intervalos iguais. Quando seus toques caem junto com o pulso, você está sentindo o tempo com o corpo.");
+  });
+  function drawBeat(dt) {
+    clock += dt;
+    var f = B.fit(beat), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#0b1016"; ctx.fillRect(0, 0, w, h);
+    var ph = (clock % period) / period;
+    var pulse = Math.pow(1 - ph, 3);
+    var R = Math.min(w, h) * 0.22;
+    ctx.strokeStyle = "rgba(214,169,84,.35)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(w / 2, h / 2, R * 1.8, 0, Math.PI * 2); ctx.stroke();
+    ctx.save(); ctx.shadowColor = "#D6A954"; ctx.shadowBlur = 10 + 30 * pulse;
+    ctx.fillStyle = "rgba(214,169,84," + (0.45 + 0.55 * pulse) + ")"; ctx.beginPath(); ctx.arc(w / 2, h / 2, R * (1 + 0.35 * pulse), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    if (flash > 0) { flash = Math.max(0, flash - dt * 3); ctx.strokeStyle = "rgba(127,216,168," + flash + ")"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(w / 2, h / 2, R * 2.1, 0, Math.PI * 2); ctx.stroke(); }
+    // metronome dots
+    for (var i = 0; i < 4; i++) { ctx.fillStyle = i === Math.floor(clock / period) % 4 ? "#F2D79B" : "rgba(255,255,255,.2)"; ctx.beginPath(); ctx.arc(w / 2 + (i - 1.5) * 18, h - 16, 4, 0, Math.PI * 2); ctx.fill(); }
+  }
+
+  // seed
+  var seed = $("seed"), grow = 0, energy = 100, calm = true, seedScale = 1, shake = 0;
+  $("seed-dial").addEventListener("input", function () { seedScale = +$("seed-dial").value; $("seed-out").textContent = B.fmt(seedScale, 2).replace(/0$/, "").replace(/,$/, "") + "×"; });
+  $("wait-btn").addEventListener("click", function () { calm = true; });
+  $("rush-btn").addEventListener("click", function () { calm = false; energy = Math.max(0, energy - 12); shake = 1; if (energy <= 0) B.discover("disc", "Apressar gastou toda a energia da semente. Aperte “Esperar com calma” e deixe o tempo fazer o trabalho dela."); });
+  function phaseName(p) { return p < 0.12 ? "Semente" : p < 0.35 ? "Brotinho" : p < 0.65 ? "Muda" : p < 0.95 ? "Árvore jovem" : "Árvore com frutos"; }
+  function drawSeed(dt) {
+    if (calm) { energy = Math.min(100, energy + dt * 6); grow = Math.min(1, grow + dt * seedScale * 0.035 * (energy / 100)); }
+    else { energy = Math.max(0, energy - dt * 4); }
+    shake = Math.max(0, shake - dt * 2);
+    var f = B.fit(seed), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#13202a"); g.addColorStop(1, "#0b1014"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    var ground = h * 0.78;
+    ctx.fillStyle = "#3b2a1c"; ctx.fillRect(0, ground, w, h - ground);
+    var cx = w / 2 + (calm ? 0 : Math.sin(performance.now() / 30) * 4 * shake);
+    if (grow < 0.12) {
+      ctx.fillStyle = "#b98a4e"; ctx.beginPath(); ctx.ellipse(cx, ground - 4, 9, 6, 0.3, 0, Math.PI * 2); ctx.fill();
+      if (grow > 0.05) { ctx.strokeStyle = "#9fd68a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, ground - 6); ctx.lineTo(cx, ground - 12); ctx.stroke(); }
+    } else {
+      var H = (grow - 0.1) / 0.9 * (ground - 24);
+      ctx.strokeStyle = grow > 0.6 ? "#7a5230" : "#7fc46a"; ctx.lineWidth = 2 + grow * 6;
+      ctx.beginPath(); ctx.moveTo(cx, ground); ctx.quadraticCurveTo(cx + 4, ground - H * 0.5, cx, ground - H); ctx.stroke();
+      var leaves = Math.floor(grow * 9);
+      for (var i = 0; i < leaves; i++) {
+        var yy = ground - H * (0.3 + 0.7 * i / Math.max(1, leaves)), side = i % 2 ? 1 : -1;
+        ctx.fillStyle = "#5fb86a"; ctx.beginPath(); ctx.ellipse(cx + side * (8 + grow * 14), yy, 8 + grow * 10, 4 + grow * 4, side * 0.5, 0, Math.PI * 2); ctx.fill();
+      }
+      if (grow > 0.6) { ctx.fillStyle = "#4f9d5a"; ctx.beginPath(); ctx.arc(cx, ground - H - 6, 14 + grow * 22, 0, Math.PI * 2); ctx.fill(); }
+      if (grow >= 0.95) { ctx.fillStyle = "#e0553f"; for (var k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(cx + Math.cos(k * 1.1) * 22, ground - H - 6 + Math.sin(k * 1.7) * 16, 4, 0, Math.PI * 2); ctx.fill(); } }
+    }
+    if (!calm) { ctx.fillStyle = "rgba(242,155,139,.9)"; ctx.font = "12px sans-serif"; ctx.textAlign = "center"; ctx.fillText("apressada…", cx, 18); }
+    $("seed-grow").textContent = B.fmt(grow * 100, 0) + "%";
+    $("seed-energy").textContent = B.fmt(energy, 0) + "%";
+    $("seed-phase").textContent = phaseName(grow);
+    if (grow >= 1 && !seed.done) { seed.done = true; B.discover("disc", "A semente virou árvore porque teve tempo e calma. Acelerar o tempo ajuda a ver o crescimento, mas apressar a semente só gasta a energia dela."); }
+  }
+
+  B.loop(function (dt) { drawSky(dt); drawBeat(dt); drawSeed(dt); });
+})();
+</script>
+</body>
+</html>

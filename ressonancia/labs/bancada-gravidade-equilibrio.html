@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Gravidade & Equilíbrio · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #8E84C9; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">⚖️</span>Bancada da Gravidade &amp; Equilíbrio</h1>
+<p class="sub">A gravidade puxa tudo para baixo, e o ar pode segurar algumas coisas na queda. E para ficar em pé, ou equilibrar uma gangorra, importa onde o peso está. Aqui você solta objetos e equilibra pesos.</p>
+
+<div class="panel">
+  <h2>1. A queda</h2>
+  <p class="hint">Escolha um objeto e solte. Ligue ou desligue a resistência do ar: sem ar, tudo cai igual; com ar, a pena flutua devagar.</p>
+  <canvas class="stage" id="fall" data-h="280" role="img" aria-label="Objetos caindo com ou sem resistência do ar"></canvas>
+  <div class="seg" id="objs" role="group" aria-label="Objeto">
+    <button type="button" data-obj="pena" aria-pressed="true">🪶 Pena</button>
+    <button type="button" data-obj="maca" aria-pressed="false">🍎 Maçã</button>
+    <button type="button" data-obj="pedra" aria-pressed="false">🪨 Pedra</button>
+    <button type="button" data-obj="todos" aria-pressed="false">Todos juntos</button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn primary" id="drop">⬇ Soltar</button>
+    <button type="button" class="btn" id="air" aria-pressed="true">🌬️ Ar: ligado</button>
+  </div>
+  <div class="readout">
+    <div>🪶 Pena<b id="t-pena">—</b></div>
+    <div>🍎 Maçã<b id="t-maca">—</b></div>
+    <div>🪨 Pedra<b id="t-pedra">—</b></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>2. A gangorra do equilíbrio</h2>
+  <p class="hint">Toque num lugar da gangorra para colocar o peso escolhido. Um peso longe do apoio (o triângulo do meio) pesa mais no equilíbrio do que um peso perto. Tente deixar a gangorra reta.</p>
+  <canvas class="stage" id="seesaw" data-h="240" role="img" aria-label="Gangorra com pesos" style="cursor:pointer"></canvas>
+  <div class="seg" id="weights" role="group" aria-label="Peso para colocar">
+    <button type="button" data-wt="1" aria-pressed="true">Peso 1</button>
+    <button type="button" data-wt="2" aria-pressed="false">Peso 2</button>
+    <button type="button" data-wt="3" aria-pressed="false">Peso 3</button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="see-clear">↺ Tirar todos os pesos</button>
+    <button type="button" class="btn" id="see-challenge">🎯 Desafio: equilibre o peso 3</button>
+  </div>
+  <div class="readout">
+    <div>Lado esquerdo<b id="tq-l">0</b></div>
+    <div>Lado direito<b id="tq-r">0</b></div>
+    <div>Gangorra<b id="see-state">Reta</b></div>
+  </div>
+  <p class="msg" id="see-msg">O giro de cada lado é o peso vezes a distância até o meio.</p>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Solte objetos e equilibre a gangorra. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var OBJ = { pena: { emo: "🪶", drag: 3.2, m: 0.1 }, maca: { emo: "🍎", drag: 0.25, m: 1 }, pedra: { emo: "🪨", drag: 0.15, m: 1 } };
+  var choice = "pena", air = true, items = [], clock = 0, dropping = false;
+  var tried = { ar: false, sem: false };
+  B.press("#objs", "data-obj", function (v) { choice = v; });
+  $("air").addEventListener("click", function () { air = !air; $("air").setAttribute("aria-pressed", String(air)); $("air").textContent = air ? "🌬️ Ar: ligado" : "🌌 Ar: desligado (vácuo)"; });
+  $("drop").addEventListener("click", function () {
+    var list = choice === "todos" ? ["pena", "maca", "pedra"] : [choice];
+    items = list.map(function (k, i) { return { k: k, y: 0, v: 0, t: 0, done: false, lane: list.length > 1 ? i : 1 }; });
+    dropping = true; clock = 0;
+    ["pena", "maca", "pedra"].forEach(function (k) { $("t-" + k).textContent = list.indexOf(k) >= 0 ? "caindo…" : "—"; });
+  });
+
+  var fall = $("fall");
+  function drawFall(dt) {
+    var f = B.fit(fall), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, air ? "#14202c" : "#05060a"); g.addColorStop(1, "#0a0d11");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    if (!air) { ctx.fillStyle = "rgba(255,255,255,.5)"; for (var s = 0; s < 25; s++) ctx.fillRect((s * 71) % w, (s * 43) % (h * 0.8), 1.4, 1.4); }
+    var ground = h - 26, top = 40, H = ground - top - 30;
+    ctx.fillStyle = "#3a4a3a"; ctx.fillRect(0, ground, w, h - ground);
+    ctx.fillStyle = "rgba(236,238,240,.6)"; ctx.font = "12px sans-serif"; ctx.fillText(air ? "com ar" : "sem ar (vácuo)", 12, 20);
+    if (dropping) clock += dt;
+    var lanes = items.length > 1 ? 3 : 1;
+    items.forEach(function (it) {
+      var o = OBJ[it.k];
+      if (!it.done) {
+        var acc = 9.8 - (air ? o.drag * it.v * Math.abs(it.v) * (it.k === "pena" ? 1 : 0.3) : 0);
+        it.v += acc * dt; it.y += it.v * dt * 0.55; it.t += dt;
+        if (it.y >= 1) { it.y = 1; it.done = true; $("t-" + it.k).textContent = B.fmt(it.t, 2) + " s"; }
+      }
+      var x = items.length > 1 ? w * (0.25 + it.lane * 0.25) : w * 0.5;
+      ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, ground); ctx.stroke();
+      var sway = it.k === "pena" && air ? Math.sin(it.t * 6) * 14 : 0;
+      ctx.font = "32px serif"; ctx.textAlign = "center";
+      ctx.fillText(o.emo, x + sway, top + 26 + it.y * H);
+    });
+    ctx.textAlign = "left";
+    if (items.length && items.every(function (i) { return i.done; }) && dropping) {
+      dropping = false;
+      if (air) tried.ar = true; else tried.sem = true;
+      if (!air) B.discover("disc", "Sem ar, a pena, a maçã e a pedra caem juntas e chegam ao chão ao mesmo tempo. A gravidade puxa todas do mesmo jeito.");
+      else if (items.some(function (i) { return i.k === "pena"; })) B.discover("disc", "Com ar, a pena cai devagar porque o ar a segura. A maçã e a pedra quase não sentem isso. Desligue o ar e compare!");
+      if (tried.ar && tried.sem) B.discover("disc", "A gravidade puxa tudo igual: sem ar, pena e pedra chegam juntas. O que muda com ar é o ar segurando os objetos leves e largos, como a pena.");
+    }
+    if (!items.length) { ctx.fillStyle = "rgba(236,238,240,.5)"; ctx.textAlign = "center"; ctx.fillText("Escolha e aperte Soltar", w / 2, h / 2); ctx.textAlign = "left"; }
+  }
+
+  // seesaw
+  var see = $("seesaw"), placed = [], wt = 1, tilt = 0, challenge = false;
+  B.press("#weights", "data-wt", function (v) { wt = +v; });
+  $("see-clear").addEventListener("click", function () { placed = []; challenge = false; $("see-msg").textContent = "Gangorra limpa."; });
+  $("see-challenge").addEventListener("click", function () { placed = [{ pos: -3, w: 3, fixed: true }]; challenge = true; $("see-msg").textContent = "Há um peso 3 no lado esquerdo, a 3 passos do meio. Coloque pesos no lado direito para equilibrar."; });
+  see.addEventListener("click", function (e) {
+    var r = see.getBoundingClientRect(), x = e.clientX - r.left;
+    var w = see.clientWidth, cx = w / 2, step = (w / 2 - 30) / 4.5;
+    var pos = Math.round((x - cx) / step);
+    if (pos === 0 || Math.abs(pos) > 4) return;
+    placed = placed.filter(function (p) { return p.pos !== pos; });
+    placed.push({ pos: pos, w: wt });
+  });
+  function torques() { var l = 0, r = 0; placed.forEach(function (p) { if (p.pos < 0) l += p.w * -p.pos; else r += p.w * p.pos; }); return [l, r]; }
+  function drawSee() {
+    var tq = torques();
+    var target = Math.max(-0.28, Math.min(0.28, (tq[1] - tq[0]) * 0.05));
+    tilt += (target - tilt) * 0.08;
+    var f = B.fit(see), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#0d1319"; ctx.fillRect(0, 0, w, h);
+    var cx = w / 2, cy = h * 0.62, step = (w / 2 - 30) / 4.5, half = step * 4.5;
+    // fulcrum
+    ctx.fillStyle = "#8a6a3a"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 22, cy + 50); ctx.lineTo(cx + 22, cy + 50); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+    ctx.fillStyle = "#c9a063"; ctx.fillRect(-half, -8, half * 2, 12);
+    for (var p = -4; p <= 4; p++) {
+      var x = p * step;
+      ctx.fillStyle = p === 0 ? "#F2D79B" : "rgba(20,20,20,.6)"; ctx.fillRect(x - 1, -8, 2, 12);
+      ctx.fillStyle = "rgba(20,20,20,.8)"; ctx.font = "10px sans-serif"; ctx.textAlign = "center"; if (p !== 0) ctx.fillText(String(Math.abs(p)), x, 2);
+    }
+    placed.forEach(function (q) {
+      var x = q.pos * step, size = 16 + q.w * 6;
+      ctx.fillStyle = q.fixed ? "#8E84C9" : "#34A899";
+      ctx.fillRect(x - size / 2, -8 - size, size, size);
+      ctx.fillStyle = "#0B0E11"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(String(q.w), x, -8 - size / 2 + 4);
+    });
+    ctx.restore();
+    ctx.textAlign = "left";
+    $("tq-l").textContent = tq[0]; $("tq-r").textContent = tq[1];
+    var balanced = placed.length > 0 && tq[0] === tq[1];
+    $("see-state").textContent = !placed.length ? "Vazia" : balanced ? "Equilibrada!" : tq[0] > tq[1] ? "Desce à esquerda" : "Desce à direita";
+    $("see-state").style.color = balanced ? "#7FD8A8" : "";
+    if (balanced && placed.some(function (q) { return q.pos < 0; }) && placed.some(function (q) { return q.pos > 0; })) {
+      B.discover("disc", challenge ? "Equilibrou! Um peso pequeno longe do meio pode segurar um peso grande perto do meio, porque o que conta é peso × distância." : "Equilíbrio acontece quando peso × distância é igual dos dois lados. Por isso mudar um peso de lugar muda tudo.");
+    }
+  }
+  B.loop(function (dt) { drawFall(dt); drawSee(); });
+})();
+</script>
+</body>
+</html>

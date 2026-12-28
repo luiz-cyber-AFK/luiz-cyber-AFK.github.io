@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Água, Ar & Respiração · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #4FC3D9; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">💧</span>Bancada da Água, Ar &amp; Respiração</h1>
+<p class="sub">Sem ar a gente não passa de alguns minutos; sem água, de poucos dias. Aqui você respira junto com um guia, testa o que flutua e o que afunda, dá água a um broto e vê o vento levar sementes.</p>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>1. Respirar com calma</h2>
+    <p class="hint">Acompanhe o círculo: inspire enquanto ele cresce (4 segundos), segure (2 segundos) e solte o ar enquanto ele diminui (6 segundos).</p>
+    <canvas class="stage" id="breath" data-h="230" role="img" aria-label="Círculo guia de respiração"></canvas>
+    <div class="row">
+      <button type="button" class="btn primary" id="breath-btn">▶ Começar a respirar</button>
+    </div>
+    <div class="readout"><div>Agora<b id="breath-phase">Pronto?</b></div><div>Respirações completas<b id="breath-n">0</b></div></div>
+  </div>
+  <div class="panel">
+    <h2>2. Flutua ou afunda?</h2>
+    <p class="hint">Toque num objeto para jogá-lo na água. Depois mude a água: água com sal segura mais as coisas.</p>
+    <canvas class="stage" id="tank" data-h="230" role="img" aria-label="Tanque de água com objetos"></canvas>
+    <div class="seg" id="floaters">
+      <button type="button" data-fl="folha">🍃 Folha</button>
+      <button type="button" data-fl="madeira">🪵 Madeira</button>
+      <button type="button" data-fl="maca">🍎 Maçã</button>
+      <button type="button" data-fl="pedra">🪨 Pedra</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="salt" aria-pressed="false">🧂 Água doce</button>
+      <button type="button" class="btn" id="tank-clear">↺ Esvaziar</button>
+    </div>
+    <p class="msg" id="tank-msg">Jogue um objeto na água.</p>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>3. O broto com sede</h2>
+    <p class="hint">O broto está murcho. Regue aos poucos: pouca água não basta, água demais também afoga as raízes.</p>
+    <canvas class="stage" id="sprout" data-h="210" role="img" aria-label="Broto que precisa de água"></canvas>
+    <div class="row">
+      <button type="button" class="btn primary" id="water-btn">💧 Regar</button>
+      <button type="button" class="btn" id="sprout-reset">↺ Recomeçar</button>
+    </div>
+    <div class="ctl"><label for="soil">Água na terra</label><output id="soil-out">10%</output><input type="range" id="soil" min="0" max="100" value="10" aria-label="Água na terra"></div>
+    <p class="msg" id="sprout-msg">A terra está seca.</p>
+  </div>
+  <div class="panel">
+    <h2>4. O vento e as sementes</h2>
+    <p class="hint">Mude a direção e a força do vento. As sementes voadoras seguem o vento — e é assim que muitas plantas encontram terra nova.</p>
+    <canvas class="stage" id="wind" data-h="210" role="img" aria-label="Vento levando sementes"></canvas>
+    <div class="ctl"><label for="wdir">Direção do vento</label><output id="wdir-out">→ leste</output><input type="range" id="wdir" min="0" max="359" value="0"></div>
+    <div class="ctl"><label for="wspd">Força do vento</label><output id="wspd-out">2</output><input type="range" id="wspd" min="0" max="5" step="1" value="2"></div>
+    <button type="button" class="btn" id="blow">🌼 Soltar sementes</button>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Respire, teste a água, cuide do broto e solte o vento. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var found = {};
+  function note(k, text) { found[k] = true; B.discover("disc", text); }
+
+  // breathing: 4 + 2 + 6 = 12
+  var breathOn = false, bt = 0, cycles = 0;
+  $("breath-btn").addEventListener("click", function () { breathOn = !breathOn; $("breath-btn").textContent = breathOn ? "⏸ Pausar" : "▶ Continuar"; });
+  var breath = $("breath");
+  function drawBreath(dt) {
+    if (breathOn) { var before = Math.floor(bt / 12); bt += dt; if (Math.floor(bt / 12) > before) { cycles++; if (cycles >= 2) note("resp", "Respirar devagar, soltando o ar por mais tempo do que se puxa, acalma o corpo. Ar bom e respiração calma são a primeira coisa para sobreviver."); } }
+    var p = bt % 12, phase, k;
+    if (p < 4) { phase = "Inspire… " + Math.ceil(4 - p); k = p / 4; }
+    else if (p < 6) { phase = "Segure… " + Math.ceil(6 - p); k = 1; }
+    else { phase = "Expire… " + Math.ceil(12 - p); k = 1 - (p - 6) / 6; }
+    if (!breathOn && bt === 0) { phase = "Pronto?"; k = 0.3; }
+    var f = B.fit(breath), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#0b1218"; ctx.fillRect(0, 0, w, h);
+    var R = Math.min(w, h) * (0.16 + 0.24 * k);
+    var g = ctx.createRadialGradient(w / 2, h / 2, R * 0.2, w / 2, h / 2, R * 1.4);
+    g.addColorStop(0, "rgba(120,210,230,.75)"); g.addColorStop(1, "rgba(52,168,153,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(w / 2, h / 2, R * 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(200,240,245,.8)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(w / 2, h / 2, R, 0, Math.PI * 2); ctx.stroke();
+    // ripple rings
+    for (var i = 1; i <= 3; i++) { ctx.strokeStyle = "rgba(120,210,230," + (0.18 / i) + ")"; ctx.beginPath(); ctx.arc(w / 2, h / 2, R + i * 12, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = "#EAF7F8"; ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(phase, w / 2, h / 2 + 5);
+    ctx.textAlign = "left";
+    $("breath-phase").textContent = breathOn ? phase.replace(/… \d/, "…") : "Pausado";
+    $("breath-n").textContent = cycles;
+  }
+
+  // tank
+  var FL = { folha: { emo: "🍃", d: 0.3 }, madeira: { emo: "🪵", d: 0.6 }, maca: { emo: "🍎", d: 0.85 }, pedra: { emo: "🪨", d: 2.4 } };
+  var objs = [], salt = false;
+  Array.prototype.forEach.call(document.querySelectorAll("#floaters [data-fl]"), function (b) {
+    b.addEventListener("click", function () { var k = b.getAttribute("data-fl"); objs.push({ k: k, x: 0.15 + Math.random() * 0.7, y: -0.1, v: 0, told: false }); if (objs.length > 10) objs.shift(); });
+  });
+  $("salt").addEventListener("click", function () { salt = !salt; $("salt").setAttribute("aria-pressed", String(salt)); $("salt").textContent = salt ? "🧂 Água salgada" : "🧂 Água doce"; });
+  $("tank-clear").addEventListener("click", function () { objs = []; $("tank-msg").textContent = "Jogue um objeto na água."; });
+  var tank = $("tank");
+  function drawTank(dt, time) {
+    var f = B.fit(tank), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#0b1016"; ctx.fillRect(0, 0, w, h);
+    var water = h * 0.28;
+    ctx.fillStyle = salt ? "rgba(70,150,190,.55)" : "rgba(50,120,190,.45)";
+    ctx.beginPath(); ctx.moveTo(0, water);
+    for (var x = 0; x <= w; x += 8) ctx.lineTo(x, water + Math.sin(x * 0.04 + time * 2) * 3);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+    var dens = salt ? 1.12 : 1.0;
+    objs.forEach(function (o) {
+      var fl = FL[o.k];
+      var inWater = o.y > 0.25;
+      var acc = 1.2 - (inWater ? 1.2 * dens / fl.d : 0) * (fl.d < dens ? 1 : 1) - (inWater ? o.v * 1.8 : 0);
+      if (inWater && fl.d < dens) acc = (0.25 - o.y) * 3 - o.v * 2.2; // float near surface
+      else if (inWater) acc = 1.2 * (1 - dens / fl.d) - o.v * 1.5;
+      o.v += acc * dt; o.y += o.v * dt;
+      if (o.y > 0.9) { o.y = 0.9; o.v = 0; }
+      if (!o.told && o.y > 0.3 && (Math.abs(o.v) < 0.05 || o.y >= 0.9)) {
+        o.told = true;
+        var floats = fl.d < dens;
+        $("tank-msg").textContent = (floats ? "Flutuou! " : "Afundou. ") + ({ folha: "A folha", madeira: "A madeira", maca: "A maçã", pedra: "A pedra" })[o.k] + (floats ? " é mais leve que a água que ocupa." : " é mais pesada que a água que ocupa.");
+        note("flutua", "Flutua o que é menos denso que a água. Água salgada é mais densa, por isso segura melhor — e água limpa e doce é a que serve para beber.");
+      }
+      ctx.font = "28px serif"; ctx.textAlign = "center"; ctx.fillText(fl.emo, o.x * w, water * 0 + o.y * h + 10);
+    });
+    ctx.textAlign = "left";
+  }
+
+  // sprout
+  var soil = 10;
+  $("soil").addEventListener("input", function () { soil = +$("soil").value; });
+  $("water-btn").addEventListener("click", function () { soil = Math.min(100, soil + 15); $("soil").value = soil; });
+  $("sprout-reset").addEventListener("click", function () { soil = 10; $("soil").value = 10; });
+  var sprout = $("sprout"), life = 0.2;
+  function drawSprout(dt, time) {
+    soil = Math.max(0, soil - dt * 0.6);
+    $("soil").value = soil;
+    var target = soil < 25 ? 0.15 : soil <= 75 ? 1 : 0.45;
+    life += (target - life) * Math.min(1, dt * 0.8);
+    var f = B.fit(sprout), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#101820"; ctx.fillRect(0, 0, w, h);
+    var ground = h * 0.72;
+    ctx.fillStyle = soil > 80 ? "#2a2218" : soil < 25 ? "#6b5436" : "#4a3622"; ctx.fillRect(0, ground, w, h - ground);
+    if (soil > 80) { ctx.fillStyle = "rgba(80,150,210,.35)"; ctx.fillRect(0, ground, w, 8); }
+    var cx = w / 2, H = 30 + life * 70, droop = (1 - life) * 40;
+    ctx.strokeStyle = life > 0.5 ? "#6cc06a" : "#9a9a55"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(cx, ground); ctx.quadraticCurveTo(cx, ground - H * 0.7, cx + droop, ground - H + droop * 0.6); ctx.stroke();
+    var tx = cx + droop, ty = ground - H + droop * 0.6;
+    ctx.fillStyle = life > 0.5 ? "#5fb86a" : "#a3a05a";
+    ctx.beginPath(); ctx.ellipse(tx - 14, ty + 4, 16, 7, -0.4 + droop * 0.02, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(tx + 14, ty + 4, 16, 7, 0.4 + droop * 0.02, 0, Math.PI * 2); ctx.fill();
+    if (life > 0.9) { ctx.fillStyle = "#f2a0c0"; ctx.beginPath(); ctx.arc(tx, ty - 6, 6, 0, Math.PI * 2); ctx.fill(); }
+    $("soil-out").textContent = B.fmt(soil, 0) + "%";
+    var msg = $("sprout-msg");
+    if (soil < 25) { msg.textContent = "A terra está seca e o broto murcha."; msg.className = "msg warn"; }
+    else if (soil <= 75) { msg.textContent = "Água na medida! O broto fica de pé."; msg.className = "msg ok"; if (life > 0.85) note("broto", "A planta precisa de água, mas na medida certa: terra seca murcha, terra encharcada afoga as raízes."); }
+    else { msg.textContent = "Água demais: as raízes ficam sem ar."; msg.className = "msg warn"; }
+  }
+
+  // wind
+  var seeds = [];
+  var wind = $("wind");
+  function dirName(d) { var n = ["leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste", "norte", "nordeste"]; return n[Math.round(d / 45) % 8]; }
+  $("wdir").addEventListener("input", function () { $("wdir-out").textContent = dirName(+$("wdir").value); });
+  $("wspd").addEventListener("input", function () { $("wspd-out").textContent = $("wspd").value; });
+  $("blow").addEventListener("click", function () { for (var i = 0; i < 8; i++) seeds.push({ x: 0.5, y: 0.45, a: Math.random() * 6, life: 1 }); note("vento", "O vento carrega sementes, cheiros e fumaça. Saber de onde ele vem ajuda a achar abrigo e a entender para onde o fogo ou a chuva vão."); });
+  function drawWind(dt, time) {
+    var f = B.fit(wind), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#16283a"); g.addColorStop(1, "#0c1218"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    var d = +$("wdir").value * Math.PI / 180, s = +$("wspd").value;
+    var vx = Math.cos(d), vy = Math.sin(d);
+    // streaks
+    ctx.strokeStyle = "rgba(200,225,255,.18)"; ctx.lineWidth = 1.5;
+    for (var i = 0; i < 12; i++) {
+      var bx = ((i * 83 + time * s * 40 * vx) % (w + 80) + w + 80) % (w + 80) - 40;
+      var by = ((i * 47 + time * s * 40 * vy) % (h + 80) + h + 80) % (h + 80) - 40;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - vx * (8 + s * 6), by - vy * (8 + s * 6)); ctx.stroke();
+    }
+    ctx.font = "40px serif"; ctx.textAlign = "center"; ctx.fillText("🌼", w * 0.5, h * 0.62);
+    seeds.forEach(function (p) {
+      p.x += (vx * s * 0.12 + Math.sin(time * 3 + p.a) * 0.02) * dt;
+      p.y += (vy * s * 0.12 + 0.03 + Math.cos(time * 2 + p.a) * 0.02) * dt;
+      ctx.font = "16px serif"; ctx.fillText("❁", p.x * w, p.y * h);
+    });
+    seeds = seeds.filter(function (p) { return p.x > -0.1 && p.x < 1.1 && p.y < 1.1; });
+    ctx.textAlign = "left";
+    // compass arrow
+    ctx.save(); ctx.translate(34, 34); ctx.rotate(d); ctx.strokeStyle = "#F2D79B"; ctx.fillStyle = "#F2D79B"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(12, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(8, -5); ctx.lineTo(8, 5); ctx.fill(); ctx.restore();
+  }
+
+  B.loop(function (dt, t) { drawBreath(dt); drawTank(dt, t); drawSprout(dt, t); drawWind(dt, t); });
+})();
+</script>
+</body>
+</html>

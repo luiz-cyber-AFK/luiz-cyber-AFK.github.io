@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Arco-Íris & Cores · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #C58BE0; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🌈</span>Bancada do Arco-Íris &amp; Cores</h1>
+<p class="sub">A luz branca do Sol parece sem cor, mas guarda todas as cores escondidas. Aqui você abre a luz com um prisma de vidro, mistura luzes coloridas e aprende o que cada cor avisa na natureza.</p>
+
+<div class="panel">
+  <h2>1. O prisma que abre a luz</h2>
+  <p class="hint">Mova o controle para mudar o ângulo em que o raio de Sol bate no vidro. Só numa faixa de ângulos a luz se abre bem no arco-íris. Depois, toque numa faixa do arco-íris para ler o que ela conta.</p>
+  <canvas class="stage" id="prism" data-h="300" role="img" aria-label="Prisma de vidro separando a luz do Sol em um arco-íris"></canvas>
+  <div class="ctl"><label for="angle">Ângulo do raio de Sol</label><output id="angle-out">42°</output><input type="range" id="angle" min="10" max="75" step="1" value="42"></div>
+  <div class="swatches" id="bands" role="group" aria-label="Faixas do arco-íris"></div>
+  <div class="readout">
+    <div>Cor escolhida<b id="band-name">Toque numa faixa</b></div>
+    <div>Comprimento de onda<b id="band-wave">—</b></div>
+    <div>Sensação<b id="band-tone">—</b></div>
+  </div>
+  <p class="msg" id="band-cue">Cada cor é uma onda de luz de tamanho diferente. O vidro desvia cada tamanho um pouquinho diferente, e por isso as cores se separam.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Misturador de luzes</h2>
+    <p class="hint">Luz se mistura somando: vermelho + verde dá amarelo, e as três juntas dão branco. É diferente de misturar tinta!</p>
+    <canvas class="stage" id="mixer" data-h="220" role="img" aria-label="Três círculos de luz vermelha, verde e azul se misturando"></canvas>
+    <div class="ctl"><label for="mr" style="color:#FF7B6B">Vermelho</label><output id="mr-out">255</output><input type="range" id="mr" min="0" max="255" value="255" style="accent-color:#FF5A4A"></div>
+    <div class="ctl"><label for="mg" style="color:#7FE0A0">Verde</label><output id="mg-out">0</output><input type="range" id="mg" min="0" max="255" value="0" style="accent-color:#3CCB6E"></div>
+    <div class="ctl"><label for="mb" style="color:#8FB4FF">Azul</label><output id="mb-out">0</output><input type="range" id="mb" min="0" max="255" value="0" style="accent-color:#4A7DFF"></div>
+    <div class="seg" id="mix-presets">
+      <button type="button" data-mix="255,255,0">Amarelo</button>
+      <button type="button" data-mix="0,255,255">Ciano</button>
+      <button type="button" data-mix="255,0,255">Magenta</button>
+      <button type="button" data-mix="255,255,255">Branco</button>
+    </div>
+    <p class="msg" id="mix-name"></p>
+  </div>
+  <div class="panel">
+    <h2>3. Cores que avisam</h2>
+    <p class="hint">Na natureza, a cor muitas vezes é um recado: comida madura, perigo, água, sombra. Toque numa cor.</p>
+    <div class="seg" id="cue-list" style="flex-direction:column"></div>
+    <p class="msg" id="cue-text">Escolha uma cor para ouvir o recado dela.</p>
+    <div class="found" style="margin-top:12px">
+      <div class="lbl">O que você descobriu</div>
+      <p id="disc">Gire o ângulo do prisma, toque nas faixas do arco-íris e misture as luzes. Cada descoberta aparece aqui.</p>
+    </div>
+    <div class="chips" id="disc-chips"></div>
+  </div>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var found = {};
+  var GOALS = { prisma: "abriu a luz", faixa: "leu as faixas", mistura: "misturou luzes", aviso: "leu os avisos" };
+  function mark(k, text) {
+    found[k] = true;
+    if (text) B.discover("disc", text);
+    var box = $("disc-chips"); box.innerHTML = "";
+    Object.keys(GOALS).forEach(function (g) { var s = document.createElement("span"); s.className = "chip" + (found[g] ? " on" : ""); s.textContent = (found[g] ? "✓ " : "") + GOALS[g]; box.appendChild(s); });
+    if (Object.keys(GOALS).every(function (g) { return found[g]; })) B.discover("disc", "Você abriu a luz branca, leu cada faixa, misturou luzes e aprendeu os avisos das cores. A cor é luz com tamanhos de onda diferentes — e, na natureza, muitas vezes é um recado.");
+  }
+  mark("", "");
+
+  var BANDS = [
+    { n: "Vermelho", c: "#FF3B30", w: "cerca de 700 nm", t: "quente", cue: "Vermelho: fruta madura e boa de comer — mas também pode avisar “cuidado, não me coma”, como em alguns bichos e cogumelos." },
+    { n: "Laranja", c: "#FF8C1A", w: "cerca de 620 nm", t: "quente", cue: "Laranja: o céu do amanhecer e do pôr do sol. Mostra que o dia está começando ou acabando, hora de procurar abrigo." },
+    { n: "Amarelo", c: "#FFE03A", w: "cerca de 580 nm", t: "quente", cue: "Amarelo: flores que chamam abelhas e o Sol forte do meio-dia. Calor e luz chegando." },
+    { n: "Verde", c: "#3CCB5A", w: "cerca de 530 nm", t: "fresca", cue: "Verde: folhas vivas, plantas com água. Onde há verde, costuma haver sombra, comida e vida." },
+    { n: "Azul", c: "#2F7BFF", w: "cerca de 470 nm", t: "fria", cue: "Azul: o céu limpo e a água funda. Azul-claro no céu costuma dizer tempo bom." },
+    { n: "Anil", c: "#4B3FD8", w: "cerca de 445 nm", t: "fria", cue: "Anil: o azul escuro do fim da tarde. A luz está indo embora e a noite se aproxima." },
+    { n: "Violeta", c: "#8F3FD6", w: "cerca de 400 nm", t: "fria", cue: "Violeta: a onda mais curta que nossos olhos veem. Logo depois dela vem o ultravioleta, que não vemos mas sentimos na pele." }
+  ];
+  var sel = -1;
+  var bandsBox = $("bands");
+  BANDS.forEach(function (b, i) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.style.background = b.c; btn.title = b.n; btn.setAttribute("aria-label", b.n); btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", function () { pick(i); });
+    bandsBox.appendChild(btn);
+  });
+  function pick(i) {
+    sel = i; var b = BANDS[i];
+    Array.prototype.forEach.call(bandsBox.children, function (c, k) { c.setAttribute("aria-pressed", String(k === i)); });
+    $("band-name").textContent = b.n; $("band-name").style.color = b.c;
+    $("band-wave").textContent = b.w; $("band-tone").textContent = b.t;
+    $("band-cue").textContent = b.cue;
+    mark("faixa", "A faixa " + b.n.toLowerCase() + " tem onda " + b.w.replace("cerca de ", "de ") + ". Ondas mais longas (vermelho) desviam menos no vidro; ondas mais curtas (violeta) desviam mais.");
+  }
+
+  var angle = $("angle");
+  var spread = 0;
+  function quality(a) { var d = Math.abs(a - 42) / 16; return Math.max(0, 1 - d * d); }
+
+  var prism = $("prism"), geo = null;
+  function drawPrism(t) {
+    var f = B.fit(prism), ctx = f.ctx, w = f.w, h = f.h;
+    var a = +angle.value;
+    $("angle-out").textContent = a + "°";
+    spread += (quality(a) - spread) * 0.12;
+    ctx.clearRect(0, 0, w, h);
+    var sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#0d1420"); sky.addColorStop(1, "#070a0e");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    // sun
+    var sx = 34, sy = 40;
+    var glow = ctx.createRadialGradient(sx, sy, 4, sx, sy, 46);
+    glow.addColorStop(0, "rgba(255,240,190,.95)"); glow.addColorStop(0.35, "rgba(255,214,120,.55)"); glow.addColorStop(1, "rgba(255,214,120,0)");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx, sy, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFF3C4"; ctx.beginPath(); ctx.arc(sx, sy, 15, 0, Math.PI * 2); ctx.fill();
+    // prism
+    var cx = w * 0.40, cy = h * 0.52, s = Math.min(w * 0.26, h * 0.46);
+    var p1 = [cx, cy - s * 0.62], p2 = [cx - s * 0.58, cy + s * 0.45], p3 = [cx + s * 0.58, cy + s * 0.45];
+    // incoming beam: angle changes the slope
+    var slope = (a - 42) / 60;
+    var hit = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+    var start = [0, hit[1] - (hit[0]) * (0.18 - slope)];
+    ctx.save();
+    ctx.shadowColor = "rgba(255,250,220,.9)"; ctx.shadowBlur = 14;
+    ctx.strokeStyle = "rgba(255,252,235,.95)"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(start[0], start[1]); ctx.lineTo(hit[0], hit[1]); ctx.stroke();
+    ctx.restore();
+    // glass
+    var g = ctx.createLinearGradient(p2[0], p1[1], p3[0], p3[1]);
+    g.addColorStop(0, "rgba(190,230,255,.30)"); g.addColorStop(0.5, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(170,210,255,.28)");
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = "rgba(220,240,255,.75)"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(p1[0] - 4, p1[1] + 14); ctx.lineTo(p2[0] + 16, p2[1] - 8); ctx.stroke();
+    // inside beam
+    var out = [(p1[0] + p3[0]) / 2, (p1[1] + p3[1]) / 2];
+    ctx.strokeStyle = "rgba(255,250,230,.8)"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(hit[0], hit[1]); ctx.lineTo(out[0], out[1]); ctx.stroke();
+    // rainbow fan
+    var bend = (a - 42) * 0.006;
+    geo = { out: out, w: w, h: h, bend: bend };
+    var reach = w - out[0] + 10;
+    BANDS.forEach(function (b, i) {
+      var k = (i - 3) / 3;
+      var sep = k * spread * 0.42;
+      var base = 0.20 + bend + (a - 42) * 0.004;
+      var ex = w + 10, ey = out[1] + Math.tan(base + sep + 0.25) * reach;
+      ctx.save();
+      ctx.globalAlpha = 0.18 + 0.8 * spread;
+      ctx.strokeStyle = b.c; ctx.lineWidth = Math.max(3, 9 - 5 * (1 - spread)) + (sel === i ? 4 : 0);
+      ctx.shadowColor = b.c; ctx.shadowBlur = sel === i ? 18 : 8;
+      ctx.beginPath(); ctx.moveTo(out[0], out[1]);
+      ctx.quadraticCurveTo(out[0] + reach * 0.5, out[1] + Math.tan(base + sep * 0.4 + 0.25) * reach * 0.5 + 6, ex, ey);
+      ctx.stroke();
+      ctx.restore();
+    });
+    // screen on right edge labels
+    if (spread < 0.25) {
+      ctx.fillStyle = "rgba(236,238,240,.75)"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("A luz quase não se abre neste ângulo", w * 0.62, h - 16);
+    } else if (spread > 0.9) {
+      ctx.fillStyle = "rgba(242,215,155,.9)"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("Arco-íris aberto!", out[0] + 14, 22);
+    }
+    // sparkles
+    if (spread > 0.5) {
+      for (var q = 0; q < 10; q++) {
+        var px = out[0] + ((q * 53 + t * 30) % reach), py = out[1] + 20 + ((q * 37) % (h * 0.5)) + (px - out[0]) * 0.25;
+        ctx.globalAlpha = 0.25 + 0.25 * Math.sin(t * 3 + q);
+        ctx.fillStyle = BANDS[q % 7].c; ctx.beginPath(); ctx.arc(px, py - 30, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  prism.addEventListener("click", function (e) {
+    if (!geo || spread < 0.3) return;
+    var r = prism.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (x < geo.out[0]) return;
+    var best = -1, bd = 1e9;
+    var reach = geo.w - geo.out[0] + 10;
+    BANDS.forEach(function (b, i) {
+      var k = (i - 3) / 3, sep = k * spread * 0.42;
+      var base = 0.20 + geo.bend + (+angle.value - 42) * 0.004;
+      var tt = (x - geo.out[0]) / reach;
+      var ey = geo.out[1] + Math.tan(base + sep + 0.25) * reach;
+      var yy = geo.out[1] + (ey - geo.out[1]) * tt + 6 * (tt - tt * tt) * 4 * 0; 
+      var d = Math.abs(y - yy);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best >= 0 && bd < 40) pick(best);
+  });
+  var openedOnce = false;
+  angle.addEventListener("input", function () {
+    if (!openedOnce && quality(+angle.value) > 0.9) { openedOnce = true; mark("prisma", "No ângulo certo, perto de 42°, o vidro abre a luz branca nas sete cores. Fora dessa faixa, a luz passa quase branca ou se perde."); }
+  });
+
+  // mixer
+  var mr = $("mr"), mg = $("mg"), mb = $("mb"), mixer = $("mixer");
+  function mixName(r, g, b) {
+    var hi = function (v) { return v > 170; }, lo = function (v) { return v < 80; };
+    if (lo(r) && lo(g) && lo(b)) return "Escuro: sem luz, nenhuma cor aparece.";
+    if (hi(r) && hi(g) && hi(b)) return "Branco! As três luzes juntas refazem a luz do Sol.";
+    if (hi(r) && hi(g) && lo(b)) return "Amarelo: vermelho + verde.";
+    if (lo(r) && hi(g) && hi(b)) return "Ciano: verde + azul.";
+    if (hi(r) && lo(g) && hi(b)) return "Magenta: vermelho + azul.";
+    if (hi(r) && lo(g) && lo(b)) return "Vermelho puro.";
+    if (lo(r) && hi(g) && lo(b)) return "Verde puro.";
+    if (lo(r) && lo(g) && hi(b)) return "Azul puro.";
+    return "Uma mistura nova: rgb(" + r + ", " + g + ", " + b + ").";
+  }
+  var mixed = {};
+  function drawMixer() {
+    var f = B.fit(mixer), ctx = f.ctx, w = f.w, h = f.h;
+    var r = +mr.value, g = +mg.value, b = +mb.value;
+    $("mr-out").textContent = r; $("mg-out").textContent = g; $("mb-out").textContent = b;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#05070a"; ctx.fillRect(0, 0, w, h);
+    var R = Math.min(w, h) * 0.30, cx = w / 2, cy = h / 2;
+    ctx.globalCompositeOperation = "lighter";
+    [["255,60,50", r, cx, cy - R * 0.55], ["50,220,100", g, cx - R * 0.62, cy + R * 0.45], ["60,110,255", b, cx + R * 0.62, cy + R * 0.45]].forEach(function (c) {
+      var al = c[1] / 255;
+      var grd = ctx.createRadialGradient(c[2], c[3], R * 0.2, c[2], c[3], R);
+      grd.addColorStop(0, "rgba(" + c[0] + "," + al + ")"); grd.addColorStop(1, "rgba(" + c[0] + "," + al * 0.75 + ")");
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(c[2], c[3], R, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    var name = mixName(r, g, b);
+    $("mix-name").textContent = name;
+    if (/Amarelo|Ciano|Magenta|Branco/.test(name)) { mixed[name.split(/[!:]/)[0]] = 1; }
+    if (Object.keys(mixed).length >= 2 && !found.mistura) mark("mistura", "Luzes se somam: vermelho com verde vira amarelo, e vermelho, verde e azul juntos viram branco. Tintas fazem o contrário: quanto mais tinta, mais escuro.");
+  }
+  [mr, mg, mb].forEach(function (el) { el.addEventListener("input", drawMixer); });
+  Array.prototype.forEach.call(document.querySelectorAll("#mix-presets [data-mix]"), function (btn) {
+    btn.addEventListener("click", function () { var v = btn.getAttribute("data-mix").split(","); mr.value = v[0]; mg.value = v[1]; mb.value = v[2]; drawMixer(); });
+  });
+
+  var cueBox = $("cue-list");
+  BANDS.forEach(function (b, i) {
+    var btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + b.c + ';margin-right:8px;vertical-align:-1px"></span>' + b.n;
+    btn.style.textAlign = "left";
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(cueBox.children, function (c) { c.setAttribute("aria-pressed", String(c === btn)); });
+      $("cue-text").textContent = b.cue;
+      mark("aviso", b.cue);
+    });
+    cueBox.appendChild(btn);
+  });
+
+  window.addEventListener("resize", function () { drawMixer(); });
+  B.loop(function (dt, t) { drawPrism(t); });
+  drawMixer();
+  if (quality(+angle.value) > 0.9) { openedOnce = true; }
+})();
+</script>
+</body>
+</html>

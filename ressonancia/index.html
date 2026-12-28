@@ -439,6 +439,31 @@
     .sound-lab-frame { height: 640px; }
     .res-nav a, .res-nav span { min-width: 22px; height: 24px; padding: 0 4px; font-size: .68rem; }
   }
+  /* PAR-115-BANCADAS:BEGIN */
+  /* PAR-115-BANCADAS: Bancadas dos Sentidos e da Sobrevivência */
+  .survival-benches { margin-top: 14px; }
+  .survival-benches .sound-labs-head h2 { color: var(--text); }
+  .bench-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .bench-cards button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+    padding: 10px 12px; border-radius: 14px; cursor: pointer; font: inherit;
+    border: 1px solid var(--panel-border); background: rgba(255,255,255,.03); color: var(--text-muted);
+  }
+  .bench-cards button .bench-emo { font-size: 1.35rem; line-height: 1; }
+  .bench-cards button .bench-name { font-size: .84rem; color: var(--text); }
+  .bench-cards button .bench-sub { font-size: .7rem; line-height: 1.35; }
+  .bench-cards button[aria-selected="true"] { border-color: var(--gold); background: rgba(214,169,84,.14); box-shadow: 0 0 0 1px rgba(214,169,84,.35) inset; }
+  .bench-cards button:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .bench-frame {
+    display: block; width: 100%; height: 720px; border: 1px solid var(--panel-border); border-radius: 14px;
+    background: rgba(255,255,255,.02);
+  }
+  @media (max-width: 520px) {
+    .survival-benches { padding: 14px 10px 12px; }
+    .bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bench-frame { height: 760px; }
+  }
+  /* PAR-115-BANCADAS:END */
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -653,7 +678,32 @@
       <iframe class="sound-lab-frame" id="sound-lab-frame" title="Exploração sonora" loading="lazy"></iframe>
       <a class="sound-lab-open" id="sound-lab-open" href="./labs/turn-79-exploracao-sonora.html" target="_blank" rel="noopener">Abrir este laboratório em tela separada ↗</a>
     </div>
+  </section>  <!-- PAR-115-BANCADAS:BEGIN section -->
+
+
+  <!-- Bancadas dos Sentidos e da Sobrevivência: sete bancadas táteis, sem senha -->
+  <section id="survival-benches" class="sound-labs survival-benches" aria-labelledby="survival-benches-title">
+    <div class="sound-labs-head">
+      <h2 id="survival-benches-title">Bancadas dos Sentidos e da Sobrevivência</h2>
+      <p>Sete bancadas para mexer, testar e descobrir o que mantém um ser vivo seguro: cores, velocidade, tempo, temperatura, gravidade, água e ar, e os sinais da natureza.</p>
+    </div>
+    <div class="bench-cards" role="tablist" aria-label="Escolher bancada">
+      <button type="button" role="tab" id="bench-tab-0" aria-controls="bench-panel" aria-selected="true" data-bench="0"><span class="bench-emo" aria-hidden="true">🌈</span><span class="bench-name">Arco-Íris &amp; Cores</span><span class="bench-sub">Luz, prisma e avisos das cores</span></button>
+      <button type="button" role="tab" id="bench-tab-1" aria-controls="bench-panel" aria-selected="false" data-bench="1"><span class="bench-emo" aria-hidden="true">💨</span><span class="bench-name">Velocidade</span><span class="bench-sub">Movimento, distância e reação</span></button>
+      <button type="button" role="tab" id="bench-tab-2" aria-controls="bench-panel" aria-selected="false" data-bench="2"><span class="bench-emo" aria-hidden="true">⏳</span><span class="bench-name">Tempo</span><span class="bench-sub">Ritmo, ciclos e espera</span></button>
+      <button type="button" role="tab" id="bench-tab-3" aria-controls="bench-panel" aria-selected="false" data-bench="3"><span class="bench-emo" aria-hidden="true">🌡️</span><span class="bench-name">Temperatura &amp; Energia</span><span class="bench-sub">Calor, frio e zona de vida</span></button>
+      <button type="button" role="tab" id="bench-tab-4" aria-controls="bench-panel" aria-selected="false" data-bench="4"><span class="bench-emo" aria-hidden="true">⚖️</span><span class="bench-name">Gravidade &amp; Equilíbrio</span><span class="bench-sub">Peso, queda e estabilidade</span></button>
+      <button type="button" role="tab" id="bench-tab-5" aria-controls="bench-panel" aria-selected="false" data-bench="5"><span class="bench-emo" aria-hidden="true">💧</span><span class="bench-name">Água, Ar &amp; Respiração</span><span class="bench-sub">O que mantém vivo</span></button>
+      <button type="button" role="tab" id="bench-tab-6" aria-controls="bench-panel" aria-selected="false" data-bench="6"><span class="bench-emo" aria-hidden="true">⛈️</span><span class="bench-name">Sinais &amp; Abrigo</span><span class="bench-sub">Perigo e proteção</span></button>
+    </div>
+    <div id="bench-panel" role="tabpanel" aria-labelledby="bench-tab-0">
+      <p class="sound-lab-desc" id="bench-desc">Mova o ângulo do raio de Sol sobre o prisma de vidro para abrir o arco-íris, toque nas faixas de cor e misture luzes vermelha, verde e azul.</p>
+      <iframe class="bench-frame" id="bench-frame" title="Bancada do Arco-Íris &amp; Cores" loading="lazy"></iframe>
+      <a class="sound-lab-open" id="bench-open" href="./labs/bancada-arco-iris-cores.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+    </div>
   </section>
+  <!-- PAR-115-BANCADAS:END section -->
+
 </div>
 
 <div id="drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
@@ -1915,5 +1965,85 @@
 <script src="../assets/js/jardim-musica.js?v=viva2" defer></script>
 <script src="../assets/js/jardim-shell.js?v=viva2" defer></script>
 <script src="../assets/js/jardim-leitura.js?v=viva2" defer></script>
+<!-- PAR-115-BANCADAS:BEGIN script -->
+<script>
+/* Bancadas dos Sentidos e da Sobrevivência (sem senha) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var BENCHES = [
+    { src: "./labs/bancada-arco-iris-cores.html", title: "Bancada do Arco-Íris & Cores", desc: "Mova o ângulo do raio de Sol sobre o prisma de vidro para abrir o arco-íris, toque nas faixas de cor e misture luzes vermelha, verde e azul." },
+    { src: "./labs/bancada-velocidade.html", title: "Bancada da Velocidade", desc: "Compare a corrida do caracol, da pessoa, da coruja, do vento e do raio, e tente frear antes do obstáculo para ver por que mais velocidade pede mais espaço para parar." },
+    { src: "./labs/bancada-tempo.html", title: "Bancada do Tempo", desc: "Acelere ou desacelere o tempo de 0,25× a 8×, acompanhe o dia, a noite e as estações, toque no ritmo e veja a semente crescer com paciência." },
+    { src: "./labs/bancada-temperatura-energia.html", title: "Bancada da Temperatura & Energia", desc: "Mova o termômetro de −20 °C a +60 °C e use fogueira, casaco, sombra e água para manter o corpo na zona de vida, entre 18 °C e 26 °C." },
+    { src: "./labs/bancada-gravidade-equilibrio.html", title: "Bancada da Gravidade & Equilíbrio", desc: "Solte a pena, a maçã e a pedra com ou sem ar, e coloque pesos na gangorra para descobrir o equilíbrio entre peso e distância." },
+    { src: "./labs/bancada-agua-ar-respiracao.html", title: "Bancada da Água, Ar & Respiração", desc: "Respire com o guia (inspire 4 s, segure 2 s, expire 6 s), veja o que flutua ou afunda, regue o broto e solte sementes ao vento." },
+    { src: "./labs/bancada-sinais-abrigo.html", title: "Bancada dos Sinais da Natureza & Abrigo", desc: "Solte um relâmpago e conte os segundos até o trovão para medir a distância da tempestade, leia os sinais da natureza e monte um abrigo." }
+  ];
+  var frame = document.getElementById("bench-frame");
+  if (!frame) return;
+  var desc = document.getElementById("bench-desc");
+  var openLink = document.getElementById("bench-open");
+  var panel = document.getElementById("bench-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".bench-cards [data-bench]"));
+  var current = -1;
+
+  function fitFrame() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = Math.ceil(h + 4) + "px";
+    } catch (e) {}
+  }
+  function syncSky() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc) doc.documentElement.setAttribute("data-sky", root.getAttribute("data-sky") || "noite");
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncSky(); fitFrame();
+    setTimeout(fitFrame, 250);
+    setTimeout(fitFrame, 900);
+    try {
+      var doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) new ResizeObserver(fitFrame).observe(doc.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fitFrame);
+  if (window.MutationObserver) new MutationObserver(syncSky).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+
+  function showBench(i, updateHash) {
+    if (i < 0 || i >= BENCHES.length) i = 0;
+    if (i !== current) {
+      current = i;
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
+      panel.setAttribute("aria-labelledby", "bench-tab-" + i);
+      desc.textContent = BENCHES[i].desc;
+      frame.title = BENCHES[i].title;
+      openLink.href = BENCHES[i].src;
+      frame.src = BENCHES[i].src;
+    }
+    if (updateHash) { try { history.replaceState(null, "", "#bancada-" + (i + 1)); } catch (e) {} }
+  }
+  tabs.forEach(function (b, k) {
+    b.addEventListener("click", function () { showBench(k, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? k + 1 : e.key === "ArrowLeft" ? k - 1 : null;
+      if (n === null) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus(); showBench(n, true);
+    });
+  });
+  function fromHash() {
+    var m = /^#bancada-(\d)$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0) { showBench(i, false); document.getElementById("survival-benches").scrollIntoView({ block: "start" }); } });
+  var initial = fromHash();
+  showBench(initial >= 0 ? initial : 0, false);
+})();
+</script>
+<!-- PAR-115-BANCADAS:END script -->
 </body>
 </html>

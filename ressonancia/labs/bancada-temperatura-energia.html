@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Temperatura & Energia · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #F08A5B; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🌡️</span>Bancada da Temperatura &amp; Energia</h1>
+<p class="sub">Todo ser vivo só fica bem numa faixa de temperatura. Aqui você mexe no termômetro, vê o mundo mudar do gelo ao deserto e ajuda um pequeno jardineiro a continuar na zona de vida.</p>
+
+<div class="panel">
+  <h2>1. O termômetro do mundo</h2>
+  <p class="hint">Arraste o termômetro de −20 °C até +60 °C. A cena muda: cristais de gelo, campinho agradável, calor de deserto.</p>
+  <canvas class="stage" id="temp" data-h="280" role="img" aria-label="Cena que muda com a temperatura"></canvas>
+  <div class="ctl"><label for="tslider">Temperatura do ambiente</label><output id="tslider-out">22 °C</output><input type="range" id="tslider" min="-20" max="60" step="1" value="22"></div>
+  <div class="readout">
+    <div>Ambiente<b id="t-env">22 °C</b></div>
+    <div>Sensação do corpo<b id="t-body">22 °C</b></div>
+    <div>Estado<b id="t-state">Confortável</b></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>2. Cuidar do corpo</h2>
+  <p class="hint">Quando o ambiente sai da zona de vida (18 °C a 26 °C), use as ações para trazer o corpo de volta. Cada ação gasta um pouco de energia, e descansar recupera.</p>
+  <div class="seg">
+    <button type="button" data-act="fire">🔥 Acender fogueira</button>
+    <button type="button" data-act="coat">🧥 Pôr casaco</button>
+    <button type="button" data-act="shade">🌳 Buscar sombra</button>
+    <button type="button" data-act="water">💧 Beber água</button>
+    <button type="button" data-act="rest">😌 Descansar</button>
+  </div>
+  <div class="chips" id="act-chips"></div>
+  <p class="msg" id="act-msg">O corpo está bem. Experimente esfriar ou esquentar o ambiente.</p>
+  <div class="readout"><div>Energia<b id="t-energy">100%</b></div><div>Tempo na zona de vida<b id="t-zone">0 s</b></div></div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Mude a temperatura e ajude o corpo a voltar para a zona de vida. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var env = 22, body = 22, energy = 100, zone = 0;
+  var on = { fire: false, coat: false, shade: false };
+  var waterCool = 0;
+  var learned = { frio: false, calor: false };
+  var flakes = [];
+  for (var i = 0; i < 60; i++) flakes.push([Math.random(), Math.random(), 0.5 + Math.random()]);
+
+  $("tslider").addEventListener("input", function () { env = +$("tslider").value; $("tslider-out").textContent = env + " °C"; });
+
+  var MSG = {
+    fire: "A fogueira esquenta o ar em volta do corpo.",
+    coat: "O casaco segura o calor que o corpo já produz.",
+    shade: "A sombra tira o corpo do Sol direto.",
+    water: "A água refresca por dentro e repõe o que o calor faz suar.",
+    rest: "Descansar devolve energia para continuar se cuidando."
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var a = btn.getAttribute("data-act");
+      if (a === "rest") { energy = Math.min(100, energy + 25); }
+      else if (a === "water") { waterCool = Math.min(12, waterCool + 6); energy = Math.max(0, energy - 3); }
+      else { on[a] = !on[a]; btn.setAttribute("aria-pressed", String(on[a])); energy = Math.max(0, energy - 4); }
+      $("act-msg").textContent = MSG[a];
+      chips();
+    });
+  });
+  function chips() {
+    var box = $("act-chips"); box.innerHTML = "";
+    [["fire", "🔥 fogueira"], ["coat", "🧥 casaco"], ["shade", "🌳 sombra"]].forEach(function (c) {
+      var s = document.createElement("span"); s.className = "chip" + (on[c[0]] ? " on" : ""); s.textContent = c[1] + (on[c[0]] ? " · ligado" : " · desligado"); box.appendChild(s);
+    });
+  }
+  chips();
+
+  function target() {
+    var t = env;
+    if (on.coat && t < 22) t += (22 - t) * 0.5;
+    if (on.fire) t += 16;
+    if (on.shade && t > 24) t -= (t - 24) * 0.55;
+    t -= waterCool;
+    return t;
+  }
+  function stateOf(t) {
+    if (t < 5) return ["Congelando", "#A9C7E8"];
+    if (t < 18) return ["Com frio", "#8FB4FF"];
+    if (t <= 26) return ["Confortável", "#7FD8A8"];
+    if (t <= 38) return ["Com calor", "#F2D79B"];
+    return ["Calor perigoso", "#F29B8B"];
+  }
+
+  var cv = $("temp");
+  function draw(dt, time) {
+    var tg = target();
+    body += (tg - body) * Math.min(1, dt * 0.8);
+    waterCool = Math.max(0, waterCool - dt * 0.25);
+    var inZone = body >= 18 && body <= 26;
+    if (inZone) zone += dt;
+    if (env < 10) learned.frio = learned.frio || inZone;
+    if (env > 34) learned.calor = learned.calor || inZone;
+    if (learned.frio && learned.calor) B.discover("disc", "O corpo fica bem só numa faixa estreita, mais ou menos de 18 °C a 26 °C. No frio, fogueira e casaco guardam calor; no calor, sombra e água tiram calor. Sobreviver é saber trazer o corpo de volta para essa zona.");
+    else if (env < 10 && !inZone) B.discover("disc", "Está frio demais para o corpo. Tente a fogueira e o casaco para voltar à zona de vida.");
+    else if (env > 34 && !inZone) B.discover("disc", "Está quente demais. Tente a sombra e beber água para o corpo se refrescar.");
+
+    var f = B.fit(cv), ctx = f.ctx, w = f.w, h = f.h;
+    var cold = Math.max(0, Math.min(1, (15 - env) / 35)), hot = Math.max(0, Math.min(1, (env - 28) / 32));
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, hot > 0 ? "rgb(" + Math.round(90 + 120 * hot) + "," + Math.round(120 - 20 * hot) + ",80)" : "rgb(" + Math.round(40 - 10 * cold) + "," + Math.round(70 + 20 * cold) + "," + Math.round(110 + 40 * cold) + ")");
+    g.addColorStop(1, "#0c1014");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    var ground = h * 0.74;
+    ctx.fillStyle = cold > 0.2 ? "#dfe9f2" : hot > 0.3 ? "#c9a063" : "#4f8a4a";
+    ctx.beginPath(); ctx.moveTo(0, ground); ctx.quadraticCurveTo(w * 0.5, ground - 18, w, ground); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+    // sun
+    ctx.save(); ctx.globalAlpha = 0.5 + hot * 0.5; ctx.fillStyle = hot > 0.3 ? "#FFD27A" : "#FFF0B8"; ctx.shadowColor = "#FFD27A"; ctx.shadowBlur = 20 + hot * 30;
+    ctx.beginPath(); ctx.arc(w * 0.82, h * 0.2, 18 + hot * 10, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    if (cold > 0.05) {
+      ctx.fillStyle = "rgba(255,255,255," + (0.4 + cold * 0.5) + ")";
+      flakes.forEach(function (p) { var y = ((p[1] + time * 0.05 * p[2]) % 1) * ground; ctx.beginPath(); ctx.arc(p[0] * w, y, 1.5 * p[2], 0, Math.PI * 2); ctx.fill(); });
+    }
+    if (env < 0) {
+      ctx.strokeStyle = "rgba(220,240,255,.7)"; ctx.lineWidth = 1;
+      for (var k = 0; k < 6; k++) { var x = w * (0.08 + k * 0.16), y = ground - 6; for (var q = 0; q < 6; q++) { var an = q * Math.PI / 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(an) * 8, y + Math.sin(an) * 8); ctx.stroke(); } }
+    }
+    if (hot > 0.2) {
+      ctx.strokeStyle = "rgba(255,220,160," + hot * 0.5 + ")";
+      for (var s = 0; s < 5; s++) { var hx = w * (0.15 + s * 0.17); ctx.beginPath(); for (var yy = ground; yy > ground - 50; yy -= 4) ctx.lineTo(hx + Math.sin(yy * 0.2 + time * 4) * 4, yy); ctx.stroke(); }
+      ctx.font = "30px serif"; ctx.fillText("🌵", w * 0.12, ground + 4);
+    } else if (cold < 0.3) {
+      ctx.font = "34px serif"; ctx.fillText("🌳", w * 0.14, ground + 6);
+      ctx.font = "18px serif"; ctx.fillText("🌼", w * 0.3, ground + 10); ctx.fillText("🌷", w * 0.72, ground + 10);
+    }
+    // shade tree if on
+    if (on.shade) { ctx.font = "54px serif"; ctx.textAlign = "center"; ctx.fillText("🌳", w * 0.5 + 30, ground + 4); ctx.textAlign = "left"; }
+    if (on.fire) {
+      var fx = w * 0.5 - 46;
+      ctx.font = "30px serif"; ctx.fillText("🔥", fx, ground + 2 + Math.sin(time * 9) * 1.5);
+      var fg = ctx.createRadialGradient(fx + 14, ground - 14, 4, fx + 14, ground - 14, 70); fg.addColorStop(0, "rgba(255,160,60,.35)"); fg.addColorStop(1, "rgba(255,160,60,0)");
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx + 14, ground - 14, 70, 0, Math.PI * 2); ctx.fill();
+    }
+    // gardener
+    var shiver = body < 18 ? Math.sin(time * 25) * (18 - body) * 0.08 : 0;
+    ctx.font = "40px serif"; ctx.textAlign = "center";
+    ctx.fillText(body > 32 ? "🥵" : body < 12 ? "🥶" : "🧒", w * 0.5 + shiver, ground + 4);
+    if (on.coat) { ctx.font = "20px serif"; ctx.fillText("🧥", w * 0.5 + 22, ground - 4); }
+    ctx.textAlign = "left";
+
+    // thermometer on right
+    var tx = w - 26, top = 24, bot = h - 30;
+    ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tx - 6, top, 12, bot - top, 6) : ctx.rect(tx - 6, top, 12, bot - top); ctx.fill();
+    var frac = (env + 20) / 80;
+    ctx.fillStyle = env < 10 ? "#8FB4FF" : env > 30 ? "#F2704B" : "#F2D79B";
+    var fy = bot - (bot - top) * frac;
+    ctx.fillRect(tx - 4, fy, 8, bot - fy);
+    ctx.beginPath(); ctx.arc(tx, bot + 6, 9, 0, Math.PI * 2); ctx.fill();
+    var z1 = bot - (bot - top) * (38 / 80), z2 = bot - (bot - top) * (46 / 80);
+    ctx.strokeStyle = "#7FD8A8"; ctx.lineWidth = 2; ctx.strokeRect(tx - 9, z2, 18, z1 - z2);
+
+    var st = stateOf(body);
+    $("t-env").textContent = env + " °C";
+    $("t-body").textContent = B.fmt(body, 1) + " °C";
+    $("t-state").textContent = st[0]; $("t-state").style.color = st[1];
+    $("t-energy").textContent = B.fmt(energy, 0) + "%";
+    $("t-zone").textContent = B.fmt(zone, 0) + " s";
+  }
+  B.loop(draw);
+})();
+</script>
+</body>
+</html>

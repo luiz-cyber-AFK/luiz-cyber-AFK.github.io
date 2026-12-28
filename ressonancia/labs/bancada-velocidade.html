@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Velocidade · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #7FB8E8; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">💨</span>Bancada da Velocidade</h1>
+<p class="sub">Velocidade é o quanto se anda em cada pedaço de tempo. Aqui você compara quem é rápido e quem é lento, vê a distância crescer e descobre por que, quanto mais rápido se vai, mais espaço é preciso para parar.</p>
+
+<div class="panel">
+  <h2>1. A corrida dos viajantes</h2>
+  <p class="hint">Escolha dois viajantes e aperte “Largar”. As marcas no chão mostram a distância. O gráfico embaixo desenha a distância de cada um ao longo do tempo: linha mais inclinada = mais rápido.</p>
+  <canvas class="stage" id="track" data-h="300" role="img" aria-label="Pista de corrida com dois viajantes"></canvas>
+  <div class="grid2" style="margin-top:6px">
+    <div>
+      <div class="seg" id="runner-a" role="group" aria-label="Viajante de cima"></div>
+      <div class="ctl"><label for="spd">Velocidade do viajante de cima</label><output id="spd-out">1,0×</output><input type="range" id="spd" min="0.2" max="3" step="0.1" value="1"></div>
+    </div>
+    <div>
+      <div class="seg" id="runner-b" role="group" aria-label="Viajante de baixo"></div>
+      <div class="ctl"><label for="fric">Atrito do chão</label><output id="fric-out">médio</output><input type="range" id="fric" min="0" max="1" step="0.05" value="0.5"></div>
+    </div>
+  </div>
+  <div class="row">
+    <button type="button" class="btn primary" id="race-go">▶ Largar</button>
+    <button type="button" class="btn" id="race-reset">↺ Recomeçar</button>
+  </div>
+  <div class="readout">
+    <div>Tempo<b id="race-time">0,0 s</b></div>
+    <div id="dist-a-lbl">Viajante de cima<b id="dist-a">0 m</b></div>
+    <div id="dist-b-lbl">Viajante de baixo<b id="dist-b">0 m</b></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>2. Frear antes do obstáculo!</h2>
+  <p class="hint">O viajante corre para a direita. Quando aparecer a placa “FREIE!”, aperte o botão (ou a barra de espaço). Repare: quanto mais rápido, mais longe ele ainda anda depois de frear.</p>
+  <canvas class="stage" id="brake" data-h="220" role="img" aria-label="Desafio de frear antes do obstáculo"></canvas>
+  <div class="ctl"><label for="bspd">Velocidade da corrida</label><output id="bspd-out">média</output><input type="range" id="bspd" min="1" max="5" step="1" value="2"></div>
+  <div class="row">
+    <button type="button" class="btn primary" id="brake-start">Começar desafio</button>
+    <button type="button" class="btn big" id="brake-btn" style="flex:1; min-width:160px; border-color:rgba(242,155,139,.6); background:rgba(242,155,139,.12)">🛑 FREAR!</button>
+  </div>
+  <p class="msg" id="brake-msg">Escolha a velocidade e comece.</p>
+  <div class="chips" id="brake-log"></div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Faça uma corrida e tente frear antes do obstáculo. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var RUN = [
+    { id: "caracol", n: "Caracol", emo: "🐌", v: 0.6, c: "#C9A36B" },
+    { id: "pessoa", n: "Pessoa andando", emo: "🚶", v: 5, c: "#7FD8A8" },
+    { id: "coruja", n: "Coruja voando", emo: "🦉", v: 40, c: "#D6A954" },
+    { id: "vento", n: "Vento", emo: "🌬️", v: 80, c: "#8FB4FF" },
+    { id: "raio", n: "Raio", emo: "⚡", v: 300, c: "#E8D8FF" }
+  ];
+  var a = 1, b = 0;
+  function buildSeg(id, initial, cb) {
+    var box = $(id);
+    RUN.forEach(function (r, i) {
+      var btn = document.createElement("button"); btn.type = "button"; btn.textContent = r.emo + " " + r.n;
+      btn.setAttribute("aria-pressed", String(i === initial));
+      btn.addEventListener("click", function () { Array.prototype.forEach.call(box.children, function (c) { c.setAttribute("aria-pressed", String(c === btn)); }); cb(i); });
+      box.appendChild(btn);
+    });
+  }
+  buildSeg("runner-a", a, function (i) { a = i; resetRace(); });
+  buildSeg("runner-b", b, function (i) { b = i; resetRace(); });
+
+  var track = $("track"), racing = false, rt = 0, hist = [];
+  var WORLD = 100; // metros visíveis base, ajustado
+  function speeds() {
+    var mult = +$("spd").value, fr = +$("fric").value;
+    var slow = 1 - fr * 0.6; // atrito segura quem anda no chão; quem voa sente menos
+    var va = RUN[a].v * mult * (a >= 2 ? 1 - fr * 0.15 : slow);
+    var vb = RUN[b].v * (b >= 2 ? 1 - fr * 0.15 : slow);
+    return [va, vb];
+  }
+  function resetRace() { racing = false; rt = 0; hist = []; $("race-go").textContent = "▶ Largar"; updateRead(); }
+  function updateRead() {
+    var s = speeds();
+    $("race-time").textContent = B.fmt(rt, 1) + " s";
+    $("dist-a").textContent = B.fmt(s[0] * rt, 1) + " m";
+    $("dist-b").textContent = B.fmt(s[1] * rt, 1) + " m";
+    $("dist-a-lbl").firstChild.textContent = RUN[a].emo + " " + RUN[a].n;
+    $("dist-b-lbl").firstChild.textContent = RUN[b].emo + " " + RUN[b].n;
+  }
+  $("race-go").addEventListener("click", function () {
+    if (rt > 0 && !racing && finished()) { rt = 0; hist = []; }
+    racing = !racing; $("race-go").textContent = racing ? "⏸ Pausar" : "▶ Continuar";
+    if (racing) B.discover("disc", "Cada viajante anda a sua velocidade. Em 1 segundo, quem é mais rápido ganha mais metros — e a linha dele no gráfico sobe mais inclinada.");
+  });
+  $("race-reset").addEventListener("click", resetRace);
+  $("spd").addEventListener("input", function () { $("spd-out").textContent = B.fmt(+$("spd").value, 1) + "×"; updateRead(); });
+  $("fric").addEventListener("input", function () { var f = +$("fric").value; $("fric-out").textContent = f < 0.25 ? "escorregadio" : f < 0.7 ? "médio" : "áspero"; updateRead(); });
+  function scaleMax() { var s = speeds(); return Math.max(10, Math.max(s[0], s[1]) * 6); }
+  function finished() { var s = speeds(), m = scaleMax(); return s[0] * rt >= m && s[1] * rt >= m; }
+
+  function drawTrack(dt) {
+    if (racing) {
+      rt += dt;
+      var s = speeds(); hist.push([rt, s[0] * rt, s[1] * rt]);
+      if (finished()) { racing = false; $("race-go").textContent = "▶ De novo"; B.discover("disc", "Fim da corrida! " + (s[0] > s[1] ? RUN[a].n + " chegou mais longe" : s[1] > s[0] ? RUN[b].n + " chegou mais longe" : "Os dois andaram igual") + " no mesmo tempo. Distância = velocidade × tempo."); }
+      updateRead();
+    }
+    var f = B.fit(track), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#101a24"); g.addColorStop(1, "#0a0f14");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    var m = scaleMax(), left = 46, right = w - 24, laneW = right - left;
+    var graphTop = h * 0.60;
+    var s2 = speeds();
+    [0, 1].forEach(function (k) {
+      var y = h * (0.17 + k * 0.2), r = RUN[k ? b : a];
+      ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fillRect(left, y - 20, laneW, 40);
+      ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(left, y + 20); ctx.lineTo(right, y + 20); ctx.stroke(); ctx.setLineDash([]);
+      for (var q = 0; q <= 5; q++) {
+        var x = left + laneW * q / 5;
+        ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(x, y + 16, 1, 8);
+        if (k === 1) { ctx.fillStyle = "rgba(236,238,240,.55)"; ctx.font = "10px sans-serif"; ctx.textAlign = "center"; ctx.fillText(B.fmt(m * q / 5, 0) + " m", x, y + 36); }
+      }
+      var d = Math.min(m, s2[k] * rt);
+      var x = left + laneW * d / m;
+      ctx.strokeStyle = r.c; ctx.globalAlpha = .5; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(left, y + 18); ctx.lineTo(x, y + 18); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.font = "30px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(r.emo, x, y + (racing ? Math.sin(rt * 14 + k) * 2 : 0));
+      ctx.textBaseline = "alphabetic";
+    });
+    // graph
+    var gL = left, gR = right, gB = h - 18, gT = graphTop + 8;
+    ctx.strokeStyle = "rgba(255,255,255,.2)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(gL, gT); ctx.lineTo(gL, gB); ctx.lineTo(gR, gB); ctx.stroke();
+    ctx.fillStyle = "rgba(236,238,240,.5)"; ctx.font = "10px sans-serif"; ctx.textAlign = "left"; ctx.fillText("distância × tempo", gL + 6, gT + 10);
+    var tMax = Math.max(6, rt);
+    [0, 1].forEach(function (k) {
+      var r = RUN[k ? b : a];
+      ctx.strokeStyle = r.c; ctx.lineWidth = 2; ctx.beginPath();
+      hist.forEach(function (p, i) { var x = gL + (gR - gL) * p[0] / tMax, y = gB - (gB - gT) * Math.min(1, p[k + 1] / m); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.stroke();
+    });
+  }
+
+  // brake challenge
+  var brake = $("brake");
+  var st = { phase: "idle", x: 0, v: 0, obs: 0, sign: 0, braking: false, reaction: 0, stopX: 0, result: "", t: 0, wait: 0 };
+  var log = [];
+  function bspeed() { return +$("bspd").value; }
+  $("bspd").addEventListener("input", function () { $("bspd-out").textContent = ["", "bem devagar", "devagar", "média", "rápida", "muito rápida"][bspeed()]; });
+  $("brake-start").addEventListener("click", function () {
+    st.phase = "run"; st.x = 0; st.v = bspeed(); st.braking = false; st.result = ""; st.t = 0; st.wait = 1.2 + Math.random() * 1.6;
+    $("brake-msg").textContent = "Lá vai! Espere a placa “FREIE!”."; $("brake-msg").className = "msg";
+  });
+  function doBrake() {
+    if (st.phase === "run") { st.phase = "early"; st.result = "Cedo demais! Você freou antes da placa."; $("brake-msg").textContent = st.result; $("brake-msg").className = "msg warn"; }
+    else if (st.phase === "signal") { st.phase = "braking"; st.braking = true; }
+  }
+  $("brake-btn").addEventListener("click", doBrake);
+  window.addEventListener("keydown", function (e) { if (e.code === "Space" && (st.phase === "run" || st.phase === "signal")) { e.preventDefault(); doBrake(); } });
+
+  function drawBrake(dt) {
+    var f = B.fit(brake), ctx = f.ctx, w = f.w, h = f.h;
+    var left = 20, right = w - 20, L = right - left;
+    var obsX = L * 0.92;
+    var unit = L / 100; // 100 unidades de pista
+    if (st.phase === "run" || st.phase === "signal" || st.phase === "braking") {
+      st.t += dt;
+      if (st.phase === "run" && st.t > st.wait) { st.phase = "signal"; st.sign = st.x; st.obs = obsX; }
+      if (st.phase === "braking") { st.v = Math.max(0, st.v - 2.2 * dt * 10 / 1); }
+      st.x += st.v * 9 * dt;
+      if (st.phase === "braking" && st.v <= 0) {
+        st.phase = "done";
+        var ok = st.x <= obsX;
+        st.result = ok ? "Parou a tempo! Sobrou " + B.fmt((obsX - st.x) / unit / 10, 1) + " m antes do obstáculo." : "Bateu! Nessa velocidade, o espaço depois da placa não foi suficiente.";
+        $("brake-msg").textContent = st.result; $("brake-msg").className = "msg " + (ok ? "ok" : "bad");
+        log.push({ v: bspeed(), ok: ok }); renderLog();
+        var vs = {}; log.forEach(function (l) { vs[l.v] = 1; });
+        if (Object.keys(vs).length >= 2) B.discover("disc", "Para frear, o corpo (ou o carro) ainda anda um pedaço depois do aviso. Esse pedaço cresce muito quando a velocidade aumenta: dobrar a velocidade pede bem mais que o dobro de espaço para parar.");
+        else B.discover("disc", "Você viu o espaço que se anda depois de frear. Tente outra velocidade e compare o tamanho desse espaço.");
+      }
+      if ((st.phase === "run" || st.phase === "signal") && st.x >= obsX) { st.phase = "done"; st.result = "Passou do obstáculo sem frear. Tente de novo e aperte FREAR quando a placa aparecer."; $("brake-msg").textContent = st.result; $("brake-msg").className = "msg bad"; }
+      if (st.phase === "signal" && st.x > obsX + 5) {}
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#0c1218"; ctx.fillRect(0, 0, w, h);
+    var roadY = h * 0.62;
+    ctx.fillStyle = "#1a222b"; ctx.fillRect(0, roadY, w, h - roadY);
+    ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.setLineDash([12, 12]); ctx.beginPath(); ctx.moveTo(0, roadY + (h - roadY) * 0.6); ctx.lineTo(w, roadY + (h - roadY) * 0.6); ctx.stroke(); ctx.setLineDash([]);
+    // obstacle
+    var ox = left + obsX;
+    ctx.font = "34px serif"; ctx.textAlign = "center"; ctx.fillText("🪨", ox, roadY - 2);
+    if (st.phase === "signal" || st.phase === "braking") {
+      ctx.fillStyle = "#F29B8B"; ctx.font = "bold 18px sans-serif"; ctx.fillText("FREIE!", w / 2, 34);
+    }
+    if (st.phase === "braking" || (st.phase === "done" && st.braking)) {
+      ctx.strokeStyle = "rgba(242,155,139,.8)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(left + st.sign, roadY + 6); ctx.lineTo(left + Math.min(st.x, 110), roadY + 6); ctx.stroke();
+      ctx.fillStyle = "rgba(242,155,139,.9)"; ctx.font = "11px sans-serif"; ctx.fillText("espaço até parar", left + (st.sign + st.x) / 2, roadY + 22);
+    }
+    var px = left + Math.min(st.x, 112);
+    ctx.font = "32px serif"; ctx.fillText("🛴", px, roadY - 2);
+    // speed bars
+    ctx.textAlign = "left"; ctx.font = "12px sans-serif"; ctx.fillStyle = "rgba(236,238,240,.7)";
+    ctx.fillText("velocidade: " + B.fmt(Math.max(0, st.phase === "idle" ? bspeed() : st.v), 1), 12, 20);
+  }
+  function renderLog() {
+    var box = $("brake-log"); box.innerHTML = "";
+    log.slice(-8).forEach(function (l) { var s = document.createElement("span"); s.className = "chip" + (l.ok ? " on" : ""); s.textContent = "vel. " + l.v + (l.ok ? " · parou" : " · bateu"); box.appendChild(s); });
+  }
+
+  B.loop(function (dt) { drawTrack(dt); drawBrake(dt); });
+  updateRead();
+})();
+</script>
+</body>
+</html>
