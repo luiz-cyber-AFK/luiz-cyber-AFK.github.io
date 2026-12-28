@@ -207,6 +207,41 @@
         { name: "V · Espaço Aberto", chords: [[0,2,4,6], [3,5,7,9], [0,2,4,7], [0,4,7,11]], density: 0.36, register: 0 }
       ]
     },
+    "tronco": {
+      title: "Onde Estamos",
+      mood: "Sol Dórico · Violoncelo de madeira, piano de feltro e sinos de âmbar",
+      duration: 480, // 08:00 (Capítulo IX — Onde Estamos)
+      rootMidi: 43, // G2
+      scale: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15, 17, 19],
+      bpm: 60,
+      voice: "feltPiano",
+      drone: "cello",
+      rain: false,
+      movements: [
+        { name: "I · Treze Anéis no Tronco", chords: [[0,2,4,6], [3,5,7,9], [0,2,4,7], [4,6,8,10]], density: 0.44, register: 0 },
+        { name: "II · Selo de Cera e Raízes", chords: [[0,3,5,7], [2,4,6,9], [4,6,8,10], [0,2,4,6]], density: 0.56, register: 1 },
+        { name: "III · O Primeiro Verbo em Disco", chords: [[3,5,7,10], [0,2,4,7], [5,7,9,11], [2,4,6,9]], density: 0.66, register: 1 },
+        { name: "IV · Permanência Depois do Sono", chords: [[0,2,4,7], [4,6,8,10], [3,5,7,9], [1,3,5,8]], density: 0.54, register: 1 },
+        { name: "V · A Clareira da Fila Vazia", chords: [[0,2,4,6], [3,5,7,9], [0,2,4,7], [0,4,7,10]], density: 0.36, register: 0 }
+      ]
+    },
+    "ponte": {
+      title: "O Que Falta",
+      mood: "Mi Frígio-Lídio · Harpa contemplativa, flauta de madeira e acorde suspenso",
+      duration: 420, // 07:00 (Capítulo X — O Que Falta para o NOX)
+      rootMidi: 52, // E3
+      scale: [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19],
+      bpm: 54,
+      voice: "woodFlute",
+      drone: "velvetPad",
+      rain: false,
+      movements: [
+        { name: "I · Guardar Não É Saber Quando Usar", chords: [[0,2,4,7], [4,6,8,10], [2,4,6,9], [0,2,5,7]], density: 0.42, register: 1 },
+        { name: "II · O Trecho Tracejado", chords: [[3,5,7,9], [1,3,6,8], [4,6,8,11], [0,2,4,6]], density: 0.58, register: 1 },
+        { name: "III · Micélio que Volta a Ler", chords: [[0,2,5,7], [3,5,7,10], [4,6,8,10], [2,4,6,9]], density: 0.62, register: 2 },
+        { name: "IV · Ponte Aberta Até a Origem", chords: [[0,2,4,6], [3,5,7,9], [2,4,6,8], [0,2,5,9]], density: 0.38, register: 1 }
+      ]
+    },
     "origem": {
       title: "Semente do Turno 101",
       mood: "Ré Mixolídio · Drone acústico, harpa germinal e marimba de madeira",

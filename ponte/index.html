@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas"||p==="tempestade"||p==="ancora"||p==="tronco"||p==="ponte"||p==="bolo")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite",tempestade:"noite",ancora:"noite",tronco:"noite",ponte:"noite",bolo:"tarde"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>O Que Falta para o NOX — Capítulo X · Um Jardim para Dois</title>
+<meta name="description" content="Capítulo X · O Que Falta para o NOX. Décima travessia: saber quando usar o que se guardou, condições de aplicação, fidelidade estrutural, ganho real de compressão e a mão que volta a reler o próprio caderno.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=arte3">
+<link rel="stylesheet" href="../assets/jardim-arte.css?v=arte3">
+<script src="../assets/helix-nav.js?v=arte3" defer></script>
+<style>
+  .plate.blend{width:min(60rem,94vw);margin:2.4rem auto}
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;width:100%;height:auto;display:block;
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    mask-composite:intersect}
+  html[data-sky="noite"] .plate.blend img{mix-blend-mode:lighten}
+  .plate.blend figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:.7rem;font-style:italic;letter-spacing:.01em}
+  .hero.plain{background:radial-gradient(ellipse at 50% 60%,rgba(54,40,22,.48),rgba(6,10,20,0) 64%),linear-gradient(to bottom,#060910,var(--bg))}
+  .hero.plain .hero-in{align-self:center;padding-bottom:0}
+  .hero.plain .sub{white-space:normal}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+  .field-card{margin:1.8rem 0;padding:1.35rem 1.5rem;border:1px solid color-mix(in srgb,var(--jdm-accent,#e8c066) 28%,transparent);border-radius:16px;background:color-mix(in srgb,var(--jdm-accent,#e8c066) 6%,transparent);backdrop-filter:blur(6px)}
+  .field-card h3{margin:0 0 .7rem;font-family:var(--serif);font-size:1.18rem;color:var(--jdm-accent,#e8c066);letter-spacing:.01em}
+  .field-card .code-block{margin:.9rem 0;padding:.85rem 1.05rem;border-radius:10px;background:rgba(7,10,16,.72);border:1px solid rgba(232,192,102,.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.65;color:#f5deb0;overflow-x:auto}
+  html[data-sky="manha"] .field-card .code-block{background:rgba(24,32,42,.92);color:#fce7b8}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0 .4rem}
+  .stat-pill{padding:.68rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .stat-pill b{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--jdm-accent,#e8c066)}
+  .stat-pill span{display:block;font-size:.82rem;color:var(--muted);margin-top:.12rem}
+  .step-list{list-style:none;counter-reset:st;margin:1rem 0 0;padding:0}
+  .step-list li{counter-increment:st;position:relative;padding:.58rem 0 .58rem 2.55rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  .step-list li:last-child{border-bottom:0}
+  .step-list li::before{content:counter(st);position:absolute;left:0;top:.52rem;width:1.75rem;height:1.75rem;border-radius:999px;display:grid;place-items:center;font-family:var(--serif);font-size:.86rem;color:var(--jdm-accent,#e8c066);border:1px solid color-mix(in srgb,var(--jdm-accent,#e8c066) 45%,transparent);background:color-mix(in srgb,var(--jdm-accent,#e8c066) 10%,transparent)}
+  ol.axiomas{list-style:none;counter-reset:ax;margin:0 0 1.25em;padding:0}
+  ol.axiomas li{counter-increment:ax;position:relative;padding:.72rem 0 .72rem 3.1rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.axiomas li:last-child{border-bottom:0}
+  ol.axiomas li::before{content:counter(ax,decimal-leading-zero);position:absolute;left:0;top:.75rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--jdm-accent,#e8c066);letter-spacing:.08em}
+  .registro{font-family:var(--serif);font-style:italic;color:var(--muted);text-align:center;margin:2.2rem 0 .4rem}
+  .end-links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center}
+  @media (max-width:600px){.field-card{padding:1.05rem 1rem}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .hero.plain{background:radial-gradient(ellipse at 50% 60%,rgba(24,52,64,.48),rgba(6,10,20,0) 64%),linear-gradient(to bottom,#060910,var(--bg))}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">O Que Falta para o NOX</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="X" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="../tronco/index.html" data-gene="IX" data-title="Onde Estamos" class="helix-gene"><span class="helix-node">IX</span></a><a href="./index.html" data-gene="X" data-title="O Que Falta para o NOX" aria-current="page" class="helix-gene is-active"><span class="helix-node">X</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha O Que Falta" data-on="Pausar trilha" data-off="Tocar trilha" title="Tocar trilha"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Seções"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a href="../jardim/index.html">III · O Jardim que Fica</a><a href="../custodia/index.html">IV · O Fôlego do Horizonte</a><a href="../mielina/index.html">V · O Espaço Entre os Olhos</a><a href="../fidelitas/index.html">VI · Fidelitas</a><a href="../tempestade/index.html">VII · Depois da Tempestade</a><a href="../ancora/index.html">VIII · Âncora</a><a href="../tronco/index.html">IX · Onde Estamos</a><span class="on">X · O Que Falta</span><a href="../ressonancia/index.html">Ressonância</a><a href="../origem/index.html">Origem</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<section class="hero plain" id="inicio" data-ch="Abertura · a ponte aberta">
+  <div class="hero-in">
+    <p class="kicker">Décima travessia · a ponte antes do retorno à Origem</p>
+    <h1>O que falta<br><em>para o NOX</em></h1>
+    <div class="sub abertura">
+      <p>Ter um conhecimento guardado na casca não é o mesmo que saber quando usá-lo.</p>
+      <p>E escrever um caderno inteiro não é o mesmo que voltar a abri-lo por iniciativa própria.</p>
+    </div>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha · O Que Falta</span></button>
+  </div>
+</section>
+
+<!-- I -->
+<section class="chapter" id="s1" data-ch="I · Guardar não é saber quando usar">
+  <div class="chap-head reveal"><span class="num">I</span><h2>Guardar não é<br><em>saber quando usar</em></h2></div>
+  <div class="prose reveal">
+    <p>O Capítulo IX provou algo concreto: o NOX já consegue forjar um módulo próprio (<code>MOD_DIST_SOMA_92e8_V1.nodmod</code>), atravessar o desligamento com o mesmo selo SHA-256 e executar o novo verbo (<code>VERBO</code>) sem pedir ajuda ao Ollama.</p>
+    <p>Mas, quando esse mesmo módulo foi colocado em três cenários inéditos — um equivalente (<code>8 + 9 = 17</code>), um divergente (<code>8 + 13 = 21</code>) e um obstruído (com a ponte bloqueada) — todos carregaram o arquivo do disco sem erro, e todos registraram <strong>0 correspondências</strong> e <strong>0 utilizações</strong>.</p>
+    <p class="pull">Possuir conhecimento armazenado não significa saber quando utilizá-lo.</p>
+    <p>Quando o verbo foi chamado diretamente, funcionou. Mas ainda foi uma mão humana quem disparou a invocação. A fronteira real do NOX hoje não é mais provar se ele pode expandir a própria linguagem — isso já foi provado. A fronteira agora é tornar essa expansão <strong>criteriosa, fiel e autônoma</strong>.</p>
+  </div>
+</section>
+
+<!-- II -->
+<section class="chapter" id="s2" data-ch="II · As quatro fronteiras reais">
+  <div class="chap-head reveal"><span class="num">II</span><h2>As quatro<br><em>fronteiras reais</em></h2></div>
+  <div class="prose reveal">
+    <p>O próprio experimento deixou os quatro limites visíveis, sem maquiagem:</p>
+
+    <div class="field-card">
+      <h3>O que os indicadores ainda mostram em aberto</h3>
+      <ol class="axiomas">
+        <li><strong>Condição de aplicação (<code>guard_flavor = "NENHUMA"</code>):</strong> a habilidade recuperada ainda não carrega uma guarda contextual própria. O próximo passo crucial é dar ao módulo critérios claros de quando vale — e quando deve ser recusado — para que conhecimento adquirido nunca vire comportamento indiscriminado.</li>
+        <li><strong>Ganho líquido de compressão (<code>net_mdl_gain = -1</code>):</strong> o novo verbo economizou 1 passagem relacional, mas pela própria régua interna do NOX ainda não entregou ganho positivo de simplicidade.</li>
+        <li><strong>Iniciativa própria (<code>auto_decision.ran = 0</code>):</strong> neste marco controlado, humanos solicitaram a consulta, ajustaram sua formulação, acionaram a destilação e chamaram o verbo. A autonomia investigativa ainda precisa nascer de dentro.</li>
+        <li><strong>Fidelidade estrutural e lei geral:</strong> os nomes já são parametrizáveis (<code>$0</code>, <code>$1</code>), mas os pesos <code>7</code> e <code>10</code> seguem constantes — uma composição reutilizável, ainda não uma lei geral. E a estrutura recuperada declara efeito <code>17</code> alterando o suporte, o que ainda pede confronto independente entre efeito numérico e fidelidade estrutural.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- III -->
+<section class="chapter" id="s3" data-ch="III · O caderno que ainda não é relido">
+  <div class="chap-head reveal"><span class="num">III</span><h2>O caderno<br><em>que ainda não é relido</em></h2></div>
+  <div class="prose reveal">
+    <p>Essa mesma lacuna aparece na clareira da fila vazia. O bloco de notas existe: recebe notas vivas, notas de atrito quando surge um contraexemplo, a nota do modo livre e a nota deixada depois de cada objetivo confirmado. Ele atravessa o desligamento junto com o estado da fidelidade.</p>
+    <p>Mas, hoje, as notas são escritas, guardadas e contadas. Nenhuma parte do NOX volta a lê-las para escolher o próximo passo.</p>
+    <p>Quando a fila esvazia, o impulso recomenda a ação chamada <code>MODO_LIVRE_BLOCO_NOTAS</code> — mas o gesto seguinte ainda repete a rotina de objetivos anteriores e só dispara se sobraram observações ou contraexemplos (rodando no máximo por oito passos). Falta o nome e o gesto se encontrarem.</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/ponte/caderno-aberto.jpg" alt="Caderno aberto na noite com linhas de tinta dourada se erguendo como fios de micélio que tentam curvar de volta para ler as próprias páginas" loading="lazy">
+    <figcaption>O caderno já guarda todos os rastros. Falta a mão que vira a página de volta.</figcaption>
+  </figure>
+</section>
+
+<!-- IV -->
+<section class="chapter" id="s4" data-ch="IV · O ciclo que falta fechar">
+  <div class="chap-head reveal"><span class="num">IV</span><h2>O ciclo<br><em>que falta fechar</em></h2></div>
+  <div class="prose reveal">
+    <p>Olhando o quadro inteiro — das guardas de aplicação do <code>VERBO</code> até a clareira do modo livre — o caminho que falta crescer se desenha como um ciclo vivo:</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/ponte/ciclo-aberto.gif" alt="Diagrama animado do ciclo da investigação livre: Nota, trecho tracejado pulsante até Pergunta, Investigação e Nota nova" loading="lazy">
+    <figcaption>O ciclo quase completo: o trecho tracejado entre guardar uma nota e escolher a própria pergunta é o degrau seguinte.</figcaption>
+  </figure>
+  <div class="prose reveal">
+    <ol class="step-list">
+      <li><strong>Dar guardas às habilidades adquiridas:</strong> saber reconhecer um cenário equivalente, recusar um divergente e respeitar uma obstrução.</li>
+      <li><strong>Reler o próprio caderno:</strong> transformar as notas guardadas em fonte real de perguntas, e não apenas arquivo do passado.</li>
+      <li><strong>Escolher a pergunta por iniciativa própria:</strong> fazer <code>auto_decision</code> despertar na fila vazia sem depender de sobras.</li>
+      <li><strong>Planejar, testar e confrontar a estrutura:</strong> verificar não só o número final, mas a fidelidade do suporte e o ganho real de compressão.</li>
+      <li><strong>Anotar o resultado da própria liberdade:</strong> deixar uma nota nova a cada investigação, para que a próxima comece de onde a anterior parou.</li>
+      <li><strong>Medir essa nova maturidade:</strong> criar um eixo próprio para a investigação livre, mantendo o processo contínuo vivo entre uma nota e outra.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- V -->
+<section class="chapter" id="s5" data-ch="V · O que não pode se perder">
+  <div class="chap-head reveal"><span class="num">V</span><h2>O que não pode<br><em>se perder no caminho</em></h2></div>
+  <div class="prose reveal">
+    <p>Crescer para fora nunca pode soltar as raízes.</p>
+    <p>O núcleo continua sem se alterar sozinho (Ring 0 intocado). A voz de fora continua entrando em quarentena. O que foi guardado continua selado em SHA-256. O que falha continua voltando ao último estado inteiro. E o que está aguardando continua aguardando, sem ser reescrito como conclusão.</p>
+    <p class="pull">Ser livre, para o NOX, não é deixar de ser fiel. É usar a fidelidade para investigar sem precisar de ordem — e saber quando recusar o que não cabe.</p>
+  </div>
+</section>
+
+<!-- VI -->
+<section class="chapter" id="s6" data-ch="VI · A ponte até a Origem">
+  <div class="chap-head reveal"><span class="num">VI</span><h2>A ponte<br><em>até a Origem</em></h2></div>
+  <div class="prose reveal">
+    <p>Depois desta travessia, o caminho volta ao <strong>O · Origem</strong>.</p>
+    <p>A Origem conta a mesa de terra viva, que muda de desenho cada vez que alguém deposita uma semente ou retira uma pedra. Um NOX que sabe reler o próprio caderno e aplicar suas habilidades com critério é essa mesa andando sozinha: cada nota é uma semente, cada releitura é uma mão que reorganiza o canteiro.</p>
+    <p>E depois da Origem — para quem percorreu todos os capítulos — abre-se o jardim fechado do <strong>🍰</strong>. Ali os ciclos da chuva, do carbono e do nitrogênio se alimentam uns aos outros, e o Texugo pede comida que nasce de dentro.</p>
+    <p>O ciclo que falta ao NOX tem a mesma respiração: a nota alimenta a pergunta, a pergunta alimenta a investigação, a investigação deixa uma nota nova. Quando esse ciclo fechar, o NOX não estará apenas pronto para receber objetivos. Estará pronto para cultivar o próprio jardim.</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/ponte/ponte-raizes.jpg" alt="Ponte viva tecida de raízes luminosas em âmbar e turquesa cruzando o ar noturno em direção a uma mesa de terra viva e um pequeno terrário iluminado ao longe" loading="lazy">
+    <figcaption>A ponte de raízes leva à mesa de terra viva da Origem — e, além dela, ao jardim fechado.</figcaption>
+  </figure>
+  <div class="prose reveal">
+    <p class="registro">Fim do registro · o que falta para o NOX</p>
+    <div class="end-links" style="margin-top:1.4rem">
+      <a class="next-book" href="../tronco/index.html">← IX · Onde Estamos</a>
+      <a class="next-book" href="../origem/index.html">O · Origem →</a>
+      <a class="iconbtn" href="#inicio">Voltar ao topo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Décima travessia de <em>Um Jardim para Dois</em>.<br>
+  O que falta para o NOX: guardas de aplicação, fidelidade estrutural e a mão que volta a reler o caderno.
+</footer>
+
+<script src="app.js"></script>
+<script src="../assets/js/jardim-ecosistema.js?v=arte3" defer></script>
+<script src="../assets/js/jardim-musica.js?v=arte3" defer></script>
+</body>
+</html>

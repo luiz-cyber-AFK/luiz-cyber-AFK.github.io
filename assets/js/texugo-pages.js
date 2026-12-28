@@ -231,7 +231,55 @@
       { q: "O que é o micélio noturno do fundo?", a: "É a rede de fios desenhada atrás do texto, com ondas que se espalham sem um centro fixo — como a origem que não se deixa apontar." }
     ],
     pets: ["Boa noite no micélio.", "A promessa continua escrita."],
-    end: "Fim do Capítulo VIII. Depois dele vem a Origem."
+    end: "Fim do Capítulo VIII. Agora seguimos para o Capítulo IX · Onde Estamos."
+  };
+
+  P.tronco = {
+    label: "IX · Onde Estamos",
+    welcome: "Aqui olhamos para o tronco real da R14: 13 camadas, selos SHA-256 e o primeiro verbo forjado em disco pelo NOX!",
+    sections: {
+      inicio: "Antes de perguntar o que falta, medimos o que já tem raiz firme na compilação R14.",
+      s1: "Treze camadas independentes em C11 puro e 8 álgebras — nenhuma escondida fora da conta.",
+      s2: "Raízes sem atalho: sem float, sem dependência de máquina, sem mutação automática do núcleo e prova -O0 == -O2.",
+      s3: "Tudo o que é guardado ganha selo SHA-256 e gravação atômica; o que falha volta inteiro (rollback).",
+      s4: "O modelo externo (Ollama) só entra em quarentena — o NOX decide se precisa consultar e nunca entrega o leme.",
+      s5: "O grande marco real: MOD_DIST_SOMA_92e8_V1.nodmod (333 bytes, 5/5, SHA-256) sobreviveu ao reinício e o operador VERBO executou sem consultar o Ollama!",
+      s6: "Fidelitas mede o atrito em pulsos, a agenda organiza P0–P4 e 24 eixos acompanham a maturidade.",
+      s7: "Quando a fila esvazia, o NOX não desliga: entra em modo livre diante do próprio bloco de notas."
+    },
+    secrets: ["O módulo MOD_DIST_SOMA_92e8_V1.nodmod comprimiu 3 passagens relacionais em 2 mantendo o efeito 17 → 17, sem tocar no Ring 0!"],
+    ask: [
+      { q: "O que o NOX criou em disco?", a: "O módulo MOD_DIST_SOMA_92e8_V1.nodmod (333 bytes, selado em SHA-256), escrevendo duas relações próprias (RELACAO $0 $LOCAL_0 7 e RELACAO $LOCAL_0 $1 10) sem alterar o interpretador nem o Ring 0." },
+      { q: "O módulo sobreviveu ao reinício?", a: "Sim! Em um processo completamente novo, o NOX recuperou o arquivo (loaded=1, mesmo SHA-256) e executou o novo operador VERBO com 0 consultas ao Ollama e 0 violações de custódia." },
+      { q: "Por que -O0 == -O2 importa?", a: "Porque garante que o mesmo programa responda exatamente igual com ou sem otimização do compilador — sinal de que a base matemática não depende de acasos de máquina." },
+      { q: "O que acontece quando a fila esvazia?", a: "O NOX entra em modo livre e registra no caderno: 'Sem objetivos abertos; NOX livre para investigar suas notas.'" }
+    ],
+    pets: ["Treze anéis firmes no tronco e o primeiro verbo já brotou!"],
+    end: "Fim do Capítulo IX. Agora vamos ao Capítulo X · O Que Falta para o NOX."
+  };
+
+  P.ponte = {
+    label: "X · O Que Falta",
+    welcome: "Aqui vemos com honestidade a fronteira real do NOX: saber quando usar o que guardou e voltar a reler o próprio caderno.",
+    sections: {
+      inicio: "Guardar conhecimento na casca já funciona; agora falta saber quando usá-lo e abrir o caderno sozinho.",
+      s1: "Nos 3 cenários inéditos (equivalente, divergente e obstruído), o módulo carregou certo mas teve 0 utilizações — guardar não é saber quando aplicar.",
+      s2: "Quatro fronteiras claras: guard_flavor=NENHUMA, net_mdl_gain=-1, auto_decision.ran=0 e fidelidade estrutural além do efeito 17.",
+      s3: "O bloco de notas sobrevive ao desligamento, mas ainda não há nada que o releia para escolher a próxima pergunta.",
+      s4: "O ciclo vivo quase fechado: falta o trecho tracejado entre Nota e Pergunta, junto com guardas de aplicação.",
+      s5: "Liberdade sem soltar as raízes: Ring 0 intocado, quarentena externa e selos SHA-256 continuam valendo sempre.",
+      s6: "A ponte de raízes leva ao O · Origem — e, depois de percorrer todos os capítulos, ao jardim fechado do 🍰!"
+    },
+    secrets: ["Percorrendo todos os capítulos até a Origem, o ícone 🍰 desbloqueia no DNA do cabeçalho para você alimentar o Texugo no Jardim Fechado!"],
+    ask: [
+      { q: "Por que guard_flavor = NENHUMA é o próximo passo?", a: "Porque sem uma condição contextual de aplicação, uma habilidade adquirida pode virar comportamento indiscriminado. Dar guardas permite aceitar cenários equivalentes e recusar divergentes ou obstruídos." },
+      { q: "O que significa net_mdl_gain = -1?", a: "O verbo VERBO economizou 1 passagem relacional, mas pela métrica interna de compressão do próprio NOX ainda não gerou ganho líquido positivo." },
+      { q: "Por que auto_decision.ran = 0 importa?", a: "Porque mostra com transparência que a consulta e a invocação ainda partiram de mãos humanas — a iniciativa investigativa autônoma ainda está sendo construída." },
+      { q: "O que falta no bloco de notas?", a: "Falta fechar o trecho tracejado: reler as notas guardadas no modo livre para escolher a própria pergunta, testar e registrar uma nota nova."
+      }
+    ],
+    pets: ["Cada nota guardada é uma semente esperando a mão que a releia."],
+    end: "Fim do Capítulo X. Siga pela ponte até O · Origem — e prepare-se para o 🍰!"
   };
 
   P.origem = {
@@ -354,6 +402,8 @@
     { key: "fidelitas", href: "fidelitas/", label: "VI · Fidelitas" },
     { key: "tempestade", href: "tempestade/", label: "VII · Depois da Tempestade" },
     { key: "ancora", href: "ancora/", label: "VIII · Âncora" },
+    { key: "tronco", href: "tronco/", label: "IX · Onde Estamos" },
+    { key: "ponte", href: "ponte/", label: "X · O Que Falta" },
     { key: "origem", href: "origem/", label: "Origem" }
   ];
 

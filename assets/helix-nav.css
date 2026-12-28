@@ -2331,3 +2331,111 @@ nav.helix-nav.has-cake-gene a.helix-gene-cake.is-active .helix-node {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
 }
+
+
+/* ==========================================================================
+   11-gene (I-X + O) & 12-gene (I-X + O + 🍰) responsive header tuning
+   Guarantees zero horizontal overflow and zero header overlap 360px..1440px
+   ========================================================================== */
+nav.books.helix-nav,
+nav.nav-links.helix-nav {
+  gap: 0 !important;
+}
+nav.helix-nav > a.helix-gene {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+  font-size: 0.56rem !important;
+  letter-spacing: -0.05em !important;
+}
+nav.helix-nav > a.helix-gene[data-gene="IX"] > span.helix-node,
+nav.helix-nav > a.helix-gene[data-gene="X"] > span.helix-node {
+  font-size: 0.62rem !important;
+  letter-spacing: -0.03em !important;
+}
+@media (min-width: 861px) {
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav {
+    width: clamp(238px, 26vw, 310px) !important;
+    min-width: 238px !important;
+    max-width: 310px !important;
+  }
+  nav.helix-nav > a.helix-gene > span.helix-node {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.62rem !important;
+  }
+  nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.58rem !important;
+  }
+}
+@media (min-width: 521px) and (max-width: 860px) {
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: clamp(168px, 31vw, 226px) !important;
+    min-width: 168px !important;
+    max-width: 226px !important;
+  }
+  nav.helix-nav > a.helix-gene > span.helix-node {
+    width: 15px !important;
+    height: 15px !important;
+    font-size: 0.5rem !important;
+  }
+  nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node {
+    width: 14px !important;
+    height: 14px !important;
+    font-size: 0.47rem !important;
+  }
+  nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+    font-size: 0.42rem !important;
+    letter-spacing: -0.07em !important;
+  }
+}
+@media (max-width: 520px) {
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: clamp(128px, 40vw, 174px) !important;
+    min-width: 122px !important;
+    max-width: 174px !important;
+  }
+  header nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav > a.helix-gene > span.helix-node {
+    width: 11px !important;
+    height: 11px !important;
+    font-size: 0.41rem !important;
+    line-height: 1 !important;
+  }
+  header nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node {
+    width: 10px !important;
+    height: 10px !important;
+    font-size: 0.38rem !important;
+  }
+  header nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+    font-size: 0.34rem !important;
+    letter-spacing: -0.08em !important;
+  }
+  header nav.helix-nav.has-cake-gene > a.helix-gene-cake > span.helix-node {
+    font-size: 0.52rem !important;
+  }
+}
+
+@media (max-width: 420px) {
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: clamp(104px, 31vw, 136px) !important;
+    min-width: 104px !important;
+    max-width: 136px !important;
+  }
+  header.bar:has(.lang) nav.books.helix-nav > a.helix-gene > span.helix-node {
+    width: 9.5px !important;
+    height: 9.5px !important;
+    font-size: 0.36rem !important;
+  }
+}

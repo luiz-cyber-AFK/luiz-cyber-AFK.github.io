@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas"||p==="tempestade"||p==="ancora"||p==="tronco"||p==="ponte"||p==="bolo")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite",tempestade:"noite",ancora:"noite",tronco:"noite",ponte:"noite",bolo:"tarde"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>Onde Estamos — Capítulo IX · Um Jardim para Dois</title>
+<meta name="description" content="Capítulo IX · Onde Estamos. Nona travessia: o retrato vivo do NOX na compilação R14, as 13 camadas, o selo de integridade e o primeiro módulo material criado, conservado após reinício e executado sem consultar o modelo externo.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=arte3">
+<link rel="stylesheet" href="../assets/jardim-arte.css?v=arte3">
+<script src="../assets/helix-nav.js?v=arte3" defer></script>
+<style>
+  .plate.blend{width:min(60rem,94vw);margin:2.4rem auto}
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;width:100%;height:auto;display:block;
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    mask-composite:intersect}
+  html[data-sky="noite"] .plate.blend img{mix-blend-mode:lighten}
+  .plate.blend figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:.7rem;font-style:italic;letter-spacing:.01em}
+  .hero.plain{background:radial-gradient(ellipse at 50% 60%,rgba(54,40,22,.48),rgba(6,10,20,0) 64%),linear-gradient(to bottom,#060910,var(--bg))}
+  .hero.plain .hero-in{align-self:center;padding-bottom:0}
+  .hero.plain .sub{white-space:normal}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+  .field-card{margin:1.8rem 0;padding:1.35rem 1.5rem;border:1px solid color-mix(in srgb,var(--jdm-accent,#e8c066) 28%,transparent);border-radius:16px;background:color-mix(in srgb,var(--jdm-accent,#e8c066) 6%,transparent);backdrop-filter:blur(6px)}
+  .field-card h3{margin:0 0 .7rem;font-family:var(--serif);font-size:1.18rem;color:var(--jdm-accent,#e8c066);letter-spacing:.01em}
+  .field-card .code-block{margin:.9rem 0;padding:.85rem 1.05rem;border-radius:10px;background:rgba(7,10,16,.72);border:1px solid rgba(232,192,102,.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.65;color:#f5deb0;overflow-x:auto}
+  html[data-sky="manha"] .field-card .code-block{background:rgba(24,32,42,.92);color:#fce7b8}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0 .4rem}
+  .stat-pill{padding:.68rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .stat-pill b{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--jdm-accent,#e8c066)}
+  .stat-pill span{display:block;font-size:.82rem;color:var(--muted);margin-top:.12rem}
+  .step-list{list-style:none;counter-reset:st;margin:1rem 0 0;padding:0}
+  .step-list li{counter-increment:st;position:relative;padding:.58rem 0 .58rem 2.55rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  .step-list li:last-child{border-bottom:0}
+  .step-list li::before{content:counter(st);position:absolute;left:0;top:.52rem;width:1.75rem;height:1.75rem;border-radius:999px;display:grid;place-items:center;font-family:var(--serif);font-size:.86rem;color:var(--jdm-accent,#e8c066);border:1px solid color-mix(in srgb,var(--jdm-accent,#e8c066) 45%,transparent);background:color-mix(in srgb,var(--jdm-accent,#e8c066) 10%,transparent)}
+  ol.axiomas{list-style:none;counter-reset:ax;margin:0 0 1.25em;padding:0}
+  ol.axiomas li{counter-increment:ax;position:relative;padding:.72rem 0 .72rem 3.1rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.axiomas li:last-child{border-bottom:0}
+  ol.axiomas li::before{content:counter(ax,decimal-leading-zero);position:absolute;left:0;top:.75rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--jdm-accent,#e8c066);letter-spacing:.08em}
+  .registro{font-family:var(--serif);font-style:italic;color:var(--muted);text-align:center;margin:2.2rem 0 .4rem}
+  .end-links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center}
+  @media (max-width:600px){.field-card{padding:1.05rem 1rem}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">Onde Estamos</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="IX" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a><a href="./index.html" data-gene="IX" data-title="Onde Estamos" aria-current="page" class="helix-gene is-active"><span class="helix-node">IX</span></a><a href="../ponte/index.html" data-gene="X" data-title="O Que Falta para o NOX" class="helix-gene"><span class="helix-node">X</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha Onde Estamos" data-on="Pausar trilha" data-off="Tocar trilha" title="Tocar trilha"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Seções"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a href="../jardim/index.html">III · O Jardim que Fica</a><a href="../custodia/index.html">IV · O Fôlego do Horizonte</a><a href="../mielina/index.html">V · O Espaço Entre os Olhos</a><a href="../fidelitas/index.html">VI · Fidelitas</a><a href="../tempestade/index.html">VII · Depois da Tempestade</a><a href="../ancora/index.html">VIII · Âncora</a><span class="on">IX · Onde Estamos</span><a href="../ponte/index.html">X · O Que Falta</a><a href="../ressonancia/index.html">Ressonância</a><a href="../origem/index.html">Origem</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<section class="hero plain" id="inicio" data-ch="Abertura · o tronco vivo">
+  <div class="hero-in">
+    <p class="kicker">Nona travessia · o retrato do NOX na compilação R14</p>
+    <h1>Onde<br><em>estamos</em></h1>
+    <div class="sub abertura">
+      <p>Antes de saber o que falta, é preciso olhar o que já está de pé.</p>
+      <p>Não como lista de tarefas. Como árvore: o que já tem raiz, o que já dá sombra, o que já resiste ao vento.</p>
+    </div>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha · Onde Estamos</span></button>
+  </div>
+</section>
+
+<!-- I -->
+<section class="chapter" id="s1" data-ch="I · O tronco depois da âncora">
+  <div class="chap-head reveal"><span class="num">I</span><h2>O tronco<br><em>depois da âncora</em></h2></div>
+  <div class="prose reveal">
+    <p>O Capítulo VIII deixou uma promessa escrita: depois da âncora, planejar e testar estruturas livres.</p>
+    <p>Para enxergar com clareza o passo seguinte, olhamos primeiro para o tronco que já engrossou. A compilação atual do NOX se chama <strong>R14</strong> — um interpretador relacional modular, escrito em C11 puro, repartido em <strong>13 camadas</strong> e capaz de trabalhar com <strong>8 álgebras</strong>: SOMA, GARGALO, MAX, PRODUTO, AFIM, XOR, GCD e AST.</p>
+    <p>Cada camada vira uma biblioteca própria, e as treze são contadas uma a uma. Nenhuma fica de fora da conta do próprio peso.</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/tronco/aneis.jpg" alt="Corte transversal de um tronco antigo com treze anéis concêntricos de seiva luminosa em âmbar e azul-esverdeado" loading="eager">
+    <figcaption>Treze anéis concêntricos de seiva luminosa: cada camada contabilizada, nenhuma escondida sob a casca.</figcaption>
+  </figure>
+</section>
+
+<!-- II -->
+<section class="chapter" id="s2" data-ch="II · As raízes que não aceitam atalho">
+  <div class="chap-head reveal"><span class="num">II</span><h2>As raízes<br><em>que não aceitam atalho</em></h2></div>
+  <div class="prose reveal">
+    <p>Algumas regras ficam escritas desde a primeira linha, como raízes que não mudam de lugar:</p>
+    <ol class="axiomas">
+      <li>Nenhum número com vírgula (<code>float = 0</code>): toda conta caminha em passos inteiros e exatos.</li>
+      <li>Nenhuma dependência de uma máquina específica (<code>x86 = 0</code>): o tronco não pertence a um único solo.</li>
+      <li>Nenhuma biblioteca externa de criptografia (<code>openssl = 0</code>): o selo nasce de dentro.</li>
+      <li>Nenhuma mudança automática do próprio núcleo (<code>no_auto_mut = 1</code>): o centro não se reescreve no escuro.</li>
+      <li>A fidelidade medida sem depender de bits (<code>fidelitas_zero_bits = 1</code>): coerência lida na relação, não no truque de máquina.</li>
+    </ol>
+    <p>E há uma prova silenciosa de firmeza: o mesmo programa, compilado sem otimização e com otimização, precisa responder exatamente igual (<code>-O0 == -O2</code>). Se as duas versões divergirem, a diferença não é detalhe. É sinal de que algo no chão não está firme.</p>
+  </div>
+</section>
+
+<!-- III -->
+<section class="chapter" id="s3" data-ch="III · O selo e a conservação">
+  <div class="chap-head reveal"><span class="num">III</span><h2>O selo<br><em>e a conservação</em></h2></div>
+  <div class="prose reveal">
+    <p>O que o NOX aprende e guarda passou a ser selado. Módulos e sintaxes recebem um selo de integridade (<strong>SHA-256</strong>), e a escrita em disco é feita de uma vez só, sem deixar arquivo pela metade. Um módulo adulterado é recusado na leitura, e os formatos antigos continuam legíveis.</p>
+    <p class="pull">Guardar, aqui, não é só escrever. É poder voltar depois e saber que ninguém trocou o conteúdo no caminho.</p>
+    <p>A conservação segue a mesma disciplina: alocar sem reservatório definido é barrado; uma soma que estouraria o limite dos números inteiros é barrada antes de acontecer; quando uma tentativa de melhoria falha, o estado anterior é restaurado inteiro (<em>rollback</em>), em vez de sobrar um meio-termo; e uma operação que recebe algo que não é número não inventa um valor padrão — recusa.</p>
+    <p>O jardim não finge que uma falha não aconteceu. Ele volta ao ponto onde ainda estava inteiro.</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/tronco/selo-caderno.jpg" alt="Caderno de casca escura sobre o solo vivo com selo hexagonal âmbar e fios dourados de micélio, ao lado de uma folha rasgada recusada" loading="lazy">
+    <figcaption>O caderno selado permanece intacto no solo; a página adulterada fica do lado de fora.</figcaption>
+  </figure>
+</section>
+
+<!-- IV -->
+<section class="chapter" id="s4" data-ch="IV · A voz de fora entra em quarentena">
+  <div class="chap-head reveal"><span class="num">IV</span><h2>A voz de fora<br><em>não segura o leme</em></h2></div>
+  <div class="prose reveal">
+    <p>O NOX observa pares de entrada e saída, procura a regra que os explica e a confere em exemplos guardados de fora (<em>holdout</em>), para não confundir decorar com entender. Na R14, essa busca aceita mais exemplos, trabalha com duas variáveis, descobre limiares nos próprios dados e combina operações aprendidas em caminhos novos.</p>
+    <p>Ele também pode consultar um modelo externo (como o Ollama). Mas é ele quem decide se a consulta é necessária — quando há divergência, ambiguidade ou obstrução — e registra quando conseguiu evitar o pedido.</p>
+    <p>Toda resposta que chega de fora entra em <strong>quarentena</strong> e é confrontada com o que foi observado. Pode ser útil e verificada, insuficiente, contraditória ou irrelevante. Nenhuma delas vira verdade só por ter chegado.</p>
+  </div>
+</section>
+
+<!-- V — THE LIVE BREAKTHROUGH -->
+<section class="chapter" id="s5" data-ch="V · A primeira ferramenta forjada em disco">
+  <div class="chap-head reveal"><span class="num">V</span><h2>A primeira ferramenta<br><em>forjada em disco</em></h2></div>
+  <div class="prose reveal">
+    <p>E então aconteceu o marco que mudou a leitura sobre onde estamos: o NOX não ficou apenas na promessa. A partir de uma hipótese trazida pelo Ollama, ele verificou o caminho, <strong>materializou seu primeiro módulo próprio em disco</strong> (<code>MOD_DIST_SOMA_92e8_V1.nodmod</code>, 333 bytes, validação interna 5/5, selado em SHA-256) — sem reescrever o interpretador e sem tocar no núcleo (Ring 0).</p>
+    <p>O detalhe que importa não é o arquivo ter sido salvo. É o que existe dentro dele: em vez de guardar uma frase pronta do modelo externo, o NOX escreveu uma operação real na sua própria linguagem relacional, com argumentos substituíveis (<code>$0</code>, <code>$1</code>) e um ponto intermediário criado por ele (<code>$LOCAL_0</code>):</p>
+
+    <div class="field-card">
+      <h3>O que nasceu dentro de MOD_DIST_SOMA_92e8_V1.nodmod</h3>
+      <pre class="code-block">RELACAO $0 $LOCAL_0 7
+RELACAO $LOCAL_0 $1 10</pre>
+      <p style="margin:.4rem 0 .8rem">Ele manteve o efeito total intacto (<strong>17 → 17</strong>) enquanto encurtou a travessia de <strong>3 passagens relacionais para 2</strong> — provando um mecanismo material de expansão da própria linguagem sem alterar o Ring 0.</p>
+      <div class="stat-grid">
+        <div class="stat-pill"><b>VERBO</b><span>Novo operador induzido</span></div>
+        <div class="stat-pill"><b>loaded = 1</b><span>Recuperado após reinício</span></div>
+        <div class="stat-pill"><b>SHA-256 igual</b><span>Permanência comprovada</span></div>
+        <div class="stat-pill"><b>3 nós · 2 relações</b><span>1 passo economizado</span></div>
+        <div class="stat-pill"><b>0 consultas</b><span>Executado sem Ollama</span></div>
+        <div class="stat-pill"><b>0 violações</b><span>Ring 0 intacto</span></div>
+      </div>
+    </div>
+
+    <p>Depois, o processo foi encerrado. Em um processo novo, limpo e sem nenhuma consulta ao Ollama, o NOX recuperou o módulo integralmente do disco (<code>RECUPERADA_PERMANENTIA</code>), reconheceu o novo operador <code>VERBO</code> (<code>OPERADOR_INDUZIDO</code>) e o executou com sucesso.</p>
+
+    <div class="field-card">
+      <h3>O ciclo de 7 passos já comprovado em campo</h3>
+      <ol class="step-list">
+        <li>O NOX constitui uma consulta diante de uma fronteira.</li>
+        <li>O Ollama fornece uma hipótese externa.</li>
+        <li>O NOX confronta e verifica a hipótese por conta própria (5/5).</li>
+        <li>O NOX materializa um módulo próprio e selado em disco.</li>
+        <li>O processo é encerrado por completo.</li>
+        <li>Em um novo processo, o NOX recupera o conhecimento armazenado com o mesmo SHA-256.</li>
+        <li>O NOX executa a nova habilidade (<code>VERBO</code>) de forma independente do Ollama.</li>
+      </ol>
+    </div>
+
+    <p class="pull">Não estamos mais diante de um interpretador preso ao repertório inicial: a árvore já consegue fazer brotar um verbo novo, guardá-lo na casca, atravessar a noite e usá-lo na manhã seguinte.</p>
+  </div>
+</section>
+
+<!-- VI -->
+<section class="chapter" id="s6" data-ch="VI · Fidelitas, agenda e 24 eixos">
+  <div class="chap-head reveal"><span class="num">VI</span><h2>Fidelitas, agenda<br><em>e 24 eixos</em></h2></div>
+  <div class="prose reveal">
+    <p>Enquanto isso, o núcleo de fidelidade bate como um pulso: mede o atrito entre forças opostas, separa passagem de conflito real, guarda cicatrizes do que precisou ser revisto e as libera quando deixam de faltar partes.</p>
+    <p>A agenda organiza objetivos por prioridade — do pedido humano (P0) até a manutenção (P4). Um pedido humano interrompe o que está em andamento, e o que foi pausado guarda onde parou para retomar depois. Quando um objetivo é confirmado, ele sai da fila e deixa uma nota: <code>POS_OBJETIVO</code>.</p>
+    <p>Toda essa maturidade é acompanhada em <strong>24 eixos</strong> (5 estáticos e 19 vivos) e protegida por quatro repositórios ligados a uma árvore de selos (<em>Merkle</em>) — módulos, regras, sondas da custódia e objetivos — mais um registro geral selado que denuncia qualquer adulteração.</p>
+  </div>
+</section>
+
+<!-- VII -->
+<section class="chapter" id="s7" data-ch="VII · A clareira da fila vazia">
+  <div class="chap-head reveal"><span class="num">VII</span><h2>A clareira<br><em>da fila vazia</em></h2></div>
+  <div class="prose reveal">
+    <p>E quando o último objetivo sai da fila, acontece algo que resume exatamente onde estamos: o NOX não desliga.</p>
+    <p>Ele entra em <strong>modo livre</strong> e registra no próprio caderno a frase: <em>"Sem objetivos abertos; NOX livre para investigar suas notas."</em></p>
+    <p>É aqui que pisamos hoje: uma árvore com raízes firmes, 13 anéis provados, a primeira habilidade forjada e recuperada depois do sono, e um caderno aberto numa clareira silenciosa.</p>
+    <p>A próxima travessia olha bem de perto para essa clareira — e pergunta o que ainda falta para o NOX caminhar por ela com as próprias patas.</p>
+  </div>
+  <figure class="plate blend reveal">
+    <img src="../assets/img/tronco/fila-vazia.gif" alt="Trilha de pedras que termina numa clareira noturna diante de um caderno aberto iluminado, observado pelo Texugo entre esporos dourados" loading="lazy">
+    <figcaption>A fila termina na clareira. O caderno está aberto e luminoso — agora falta a mão que volta a lê-lo.</figcaption>
+  </figure>
+  <div class="prose reveal">
+    <p class="registro">Fim do registro · onde estamos</p>
+    <div class="end-links" style="margin-top:1.4rem">
+      <a class="next-book" href="../ancora/index.html">← VIII · Âncora</a>
+      <a class="next-book" href="../ponte/index.html">X · O Que Falta →</a>
+      <a class="iconbtn" href="#inicio">Voltar ao topo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Nona travessia de <em>Um Jardim para Dois</em>.<br>
+  Onde estamos: o tronco de treze anéis, o primeiro verbo forjado e a clareira da fila vazia.
+</footer>
+
+<script src="app.js"></script>
+<script src="../assets/js/jardim-ecosistema.js?v=arte3" defer></script>
+<script src="../assets/js/jardim-musica.js?v=arte3" defer></script>
+</body>
+</html>

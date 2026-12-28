@@ -17,6 +17,8 @@
     if (p.indexOf("/fidelitas") !== -1)   return { key: isEn ? "en-fidelitas" : "fidelitas", branch: "fidelitas", en: isEn };
     if (p.indexOf("/tempestade") !== -1)  return { key: "tempestade", branch: "tempestade", en: false };
     if (p.indexOf("/ancora") !== -1)      return { key: "ancora", branch: "ancora", en: false };
+    if (p.indexOf("/tronco") !== -1)      return { key: "tronco", branch: "tronco", en: false };
+    if (p.indexOf("/ponte") !== -1)       return { key: "ponte", branch: "ponte", en: false };
     if (p.indexOf("/origem") !== -1)      return { key: "origem", branch: "origem", en: false };
     if (p.indexOf("/ressonancia") !== -1) return { key: "ressonancia", branch: "ressonancia", en: false };
     if (p.indexOf("/painel") !== -1)      return { key: "painel", branch: "painel", en: false };
@@ -122,6 +124,18 @@
       welcome: "Sem centro fixo e sob céu aberto: o micélio noturno e as ondas acompanham a leitura daquilo que continua vivo.",
       readMin: 6, ecoName: "Micélio Noturno & Ondas Estelares",
       glyph: '<circle cx="14" cy="14" r="3" fill="currentColor"/><circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'
+    },
+    "tronco": {
+      kicker: "Caule · Galho IX", title: "Onde Estamos",
+      welcome: "Treze anéis de seiva, selos de integridade e o primeiro verbo forjado em disco — o retrato vivo do NOX na compilação R14.",
+      readMin: 7, ecoName: "Anéis de Crescimento & Seiva Luminosa",
+      glyph: '<circle cx="14" cy="14" r="3" fill="currentColor"/><circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>'
+    },
+    "ponte": {
+      kicker: "Caule · Galho X", title: "O Que Falta para o NOX",
+      welcome: "Guardas de aplicação, fidelidade estrutural e o micélio que volta a reler o próprio caderno antes do retorno à Origem.",
+      readMin: 6, ecoName: "Micélio que Relê & Ponte de Raízes",
+      glyph: '<path d="M5 18c3-7 15-7 18 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 12c2-4 10-4 12 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="21" cy="18" r="2" fill="currentColor"/>'
     },
     "origem": {
       kicker: "Caule · Raiz Primordial", title: "Origem · Turno 101",
@@ -326,7 +340,7 @@
 
     // Harmonic / water / star ripples
     var ripples = [];
-    if (branch === "ressonancia" || branch === "home" || branch === "ancora" || branch === "painel") {
+    if (branch === "ressonancia" || branch === "home" || branch === "ancora" || branch === "tronco" || branch === "ponte" || branch === "painel") {
       for (var rp = 0; rp < 6; rp++) {
         var sideX = rp % 2 === 0 ? W * (0.08 + rand() * 0.14) : W * (0.78 + rand() * 0.14);
         ripples.push({ x: sideX, y: rand() * H, r: rand() * 120, maxR: 120 + rand() * 150, spd: 0.35 + rand() * 0.32 });
@@ -345,6 +359,8 @@
           case "mielina":     return { a: "24,132,148", b: "184,126,32", alpha: 0.62 };
           case "fidelitas":   return { a: "176,104,36", b: "48,128,84",  alpha: 0.60 };
           case "ancora":      return { a: "52,96,164",  b: "176,122,38", alpha: 0.58 };
+          case "tronco":      return { a: "168,112,32", b: "28,136,124", alpha: 0.62 };
+          case "ponte":       return { a: "36,132,148", b: "174,116,38", alpha: 0.60 };
           default:            return { a: "168,112,28", b: "38,128,96",  alpha: 0.60 };
         }
       }
@@ -354,6 +370,8 @@
           case "tempestade":  return { a: "255,156,78", b: "168,196,248", alpha: 0.78 };
           case "casulo":      return { a: "238,176,248",b: "248,198,114", alpha: 0.76 };
           case "mielina":     return { a: "118,228,236",b: "255,198,96",  alpha: 0.80 };
+          case "tronco":      return { a: "248,196,94", b: "102,216,198", alpha: 0.78 };
+          case "ponte":       return { a: "126,222,232",b: "246,192,102", alpha: 0.78 };
           default:            return { a: "248,188,96", b: "232,134,116", alpha: 0.76 };
         }
       }
@@ -367,6 +385,8 @@
         case "fidelitas":   return { a: "246,180,108", b: "148,222,176", alpha: 0.82 };
         case "tempestade":  return { a: "255,154,74",  b: "152,200,255", alpha: 0.85 };
         case "ancora":      return { a: "162,202,255", b: "245,204,126", alpha: 0.80 };
+        case "tronco":      return { a: "246,194,96",  b: "98,216,198",  alpha: 0.84 };
+        case "ponte":       return { a: "128,226,236", b: "246,194,104", alpha: 0.84 };
         case "origem":      return { a: "248,206,104", b: "134,222,162", alpha: 0.84 };
         case "ressonancia": return { a: "126,230,240", b: "252,198,108", alpha: 0.84 };
         case "painel":      return { a: "134,224,174", b: "242,196,112", alpha: 0.78 };

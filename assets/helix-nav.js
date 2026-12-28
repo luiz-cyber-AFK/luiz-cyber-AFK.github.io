@@ -319,7 +319,7 @@
   const BOLO_UNLOCK_KEY = "jardim_bolo_unlocked";
   const ALL_CHAPTER_IDS = [
     "home", "casulo", "jardim", "custodia", "mielina",
-    "fidelitas", "tempestade", "ancora", "origem"
+    "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem"
   ];
 
   function detectChapterId() {
@@ -797,7 +797,7 @@
     if (root.getAttribute("data-page")) return;
     let p = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
     p = p.split("/").pop();
-    const knownPages = ["jardim", "custodia", "mielina", "casulo", "fidelitas", "tempestade", "ancora", "origem", "painel", "ressonancia", "bolo"];
+    const knownPages = ["jardim", "custodia", "mielina", "casulo", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "bolo"];
     const pg = knownPages.indexOf(p) >= 0 ? p : "home";
     root.setAttribute("data-page", pg);
   }
