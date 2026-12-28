@@ -1,8 +1,9 @@
 /* ==========================================================================
    Origem — Portal de Convergência
    Os dois lados vivos das margens (plantas, raízes e conectores) avançam até o
-   centro, viram as duas fitas do DNA, pareiam as bases nitrogenadas e, da
-   hélice unida, nasce o Jardim Fechado (🍰).
+   centro, viram as duas fitas do DNA, pareiam as bases nitrogenadas; a hélice unida se
+   desenrola em duas fitas paralelas que seguem até as bordas, abrindo a tela
+   para o Jardim Fechado (🍰).
    ========================================================================== */
 (function () {
   "use strict";
@@ -282,14 +283,16 @@
     });
 
     var reduce = reducedMotion();
-    var T1 = 1.0, T2 = 2.2, T3 = 3.05;
-    if (reduce) { T1 = 0.12; T2 = 0.3; T3 = 0.62; }
+    // Timeline (seconds): 0–2.0 convergência · 2.0–3.8 pareamento · 3.8–4.2 pausa luminosa
+    // · 4.2–5.6 desenrolar em duas fitas paralelas · 5.6–7.4 as fitas abrem a tela.
+    var T1 = 2.0, T2 = 3.8, TH = 4.2, T3 = 5.6, T4 = 7.4;
+    if (reduce) { T1 = 0.1; T2 = 0.22; TH = 0.26; T3 = 0.36; T4 = 0.62; }
     var start = performance.now();
-    setTimeout(function () { skip.classList.add("is-shown"); }, reduce ? 80 : 650);
+    setTimeout(function () { skip.classList.add("is-shown"); }, reduce ? 80 : 900);
 
     // deterministic decoration
     var seeds = [];
-    for (var i = 0; i < 90; i++) {
+    for (var i = 0; i < 110; i++) {
       seeds.push({ a: Math.random() * TAU, d: Math.random(), s: 0.6 + Math.random() * 1.4, r: 1.2 + Math.random() * 2.6, ph: Math.random() * TAU });
     }
 
@@ -298,23 +301,39 @@
       var amp = Math.min(W * (narrow ? 0.17 : 0.11), 130);
       var turns = narrow ? 2.2 : 2.6;
       var top = H * 0.06, bot = H * 0.94;
-      return { amp: amp, turns: turns, top: top, bot: bot, cx: W / 2 };
+      var gap = Math.min(W * (narrow ? 0.24 : 0.15), 170); // separation of the two parallel strands
+      return { amp: amp, turns: turns, top: top, bot: bot, cx: W / 2, gap: gap };
     }
 
-    // strand position: side 0 left, 1 right. theta offset pi between strands.
-    function strandX(g, side, y, twist) {
+    // Animation state shared by the drawing helpers.
+    var S = { unwind: 0, open: 0, twist: 0, vine: 1, glow: 0 };
+
+    function helixX(g, side, y) {
       var u = (y - g.top) / (g.bot - g.top);
-      var th = u * g.turns * TAU + twist;
-      var s = Math.sin(th + (side === 0 ? 0 : Math.PI));
-      return g.cx + s * g.amp;
+      var th = u * g.turns * TAU + S.twist;
+      return g.cx + Math.sin(th + (side === 0 ? 0 : Math.PI)) * g.amp;
     }
-    function strandDepth(g, side, y, twist) {
+    function helixDepth(g, side, y) {
       var u = (y - g.top) / (g.bot - g.top);
-      var th = u * g.turns * TAU + twist;
+      var th = u * g.turns * TAU + S.twist;
       return Math.cos(th + (side === 0 ? 0 : Math.PI));
+    }
+    // Backbone x: helix → straight parallel line (unwind) → outward to the page edge (open).
+    function strandX(g, side, y) {
+      var par = g.cx + (side === 0 ? -g.gap / 2 : g.gap / 2);
+      var x = lerp(helixX(g, side, y), par, S.unwind);
+      var edge = side === 0 ? 0 : W;
+      return lerp(x, edge, S.open);
+    }
+    // left/right ordered positions of the two parallel strands (after unwinding)
+    function curtainEdges(g) {
+      var l = lerp(g.cx - g.gap / 2, 0, S.open);
+      var r = lerp(g.cx + g.gap / 2, W, S.open);
+      return { l: l, r: r };
     }
 
     function drawLeaf(x, y, ang, len, col, a) {
+      if (a <= 0.01 || len <= 0.5) return;
       ctx.save();
       ctx.translate(x, y); ctx.rotate(ang);
       ctx.fillStyle = rgba(col, a);
@@ -330,6 +349,7 @@
     }
 
     function glowDot(x, y, r, col, a) {
+      if (a <= 0.01 || r <= 0) return;
       var g = ctx.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, rgba(col, a));
       g.addColorStop(0.4, rgba(col, a * 0.4));
@@ -344,38 +364,41 @@
       var col = side === 0 ? pal.left : pal.right;
       var leafCol = side === 0 ? pal.leafL : pal.leafR;
       var edge = side === 0 ? -10 : W + 10;
-      var twist = time * 0.55;
-      var steps = 90;
-
-      // backbone reveal: grows from the vertical middle outward as the side arrives
+      var steps = 110;
       var reveal = easeInOut(p1);
+      var glowBoost = 1 + S.glow * 0.6;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // main backbone + two companion filaments (sugar-phosphate double line look)
+      function bx(y, f, pass) {
+        var mid = Math.abs(f - 0.5) * 2;
+        var target = strandX(g, side, y);
+        var slide = easeInOut(clamp(p1 * 1.15 - mid * 0.15, 0, 1));
+        var x = lerp(edge + dir * W * 0.06, target, slide);
+        x += Math.sin(f * 9 + time * 0.9 + side) * (1 - slide) * 14;
+        if (pass === 1) x += helixDepth(g, side, y) * 4.5 * (1 - S.unwind) + (side === 0 ? -4.5 : 4.5) * S.unwind;
+        return x;
+      }
+
       for (var pass = 0; pass < 2; pass++) {
         ctx.beginPath();
         var started = false;
         for (var i = 0; i <= steps; i++) {
           var f = i / steps;
-          var y = lerp(g.top, g.bot, f);
-          var mid = Math.abs(f - 0.5) * 2; // 0 at middle, 1 at ends
+          var y = lerp(-4, H + 4, f);
+          // map y into the helix band for reveal purposes
+          var fb = clamp((y - g.top) / (g.bot - g.top), 0, 1);
+          var mid = Math.abs(fb - 0.5) * 2;
           if (mid > reveal * 1.05) { started = false; continue; }
-          var bx = strandX(g, side, y, twist);
-          // before arriving, the strand is still out near its edge and slides inward
-          var slide = easeInOut(clamp(p1 * 1.15 - mid * 0.15, 0, 1));
-          var x = lerp(edge + dir * W * 0.06, bx, slide);
-          var wob = Math.sin(f * 9 + time * 1.3 + side) * (1 - slide) * 14;
-          x += wob;
-          if (pass === 1) x += Math.cos(((y - g.top) / (g.bot - g.top)) * g.turns * TAU + twist + (side ? Math.PI : 0)) * 4.5;
+          var x = bx(y, fb, pass);
           if (!started) { ctx.moveTo(x, y); started = true; }
           else ctx.lineTo(x, y);
         }
-        var depthA = pass === 0 ? 0.95 : 0.45;
+        var depthA = pass === 0 ? 0.95 : 0.5;
         ctx.strokeStyle = rgba(col, depthA * fade);
-        ctx.lineWidth = pass === 0 ? (W < 640 ? 4.2 : 5.4) : 1.6;
-        ctx.shadowColor = rgba(col, 0.8 * fade);
-        ctx.shadowBlur = pal.light ? 6 : 16;
+        ctx.lineWidth = pass === 0 ? (W < 640 ? 4.6 : 6) : 1.8;
+        ctx.shadowColor = rgba(col, 0.85 * fade);
+        ctx.shadowBlur = (pal.light ? 6 : 16) * glowBoost;
         ctx.stroke();
         ctx.shadowBlur = 0;
       }
@@ -387,110 +410,117 @@
         var ly = lerp(g.top, g.bot, lf);
         var lmid = Math.abs(lf - 0.5) * 2;
         if (lmid > reveal * 1.05) continue;
-        var lslide = easeInOut(clamp(p1 * 1.15 - lmid * 0.15, 0, 1));
-        var lx = lerp(edge + dir * W * 0.06, strandX(g, side, ly, twist), lslide);
+        var lx = bx(ly, lf, 0);
         var outward = side === 0 ? Math.PI : 0;
         var up = L % 2 === 0 ? -0.75 : 0.75;
         var grow = easeOut(clamp((reveal - lmid) * 2.2, 0, 1));
         drawLeaf(lx, ly, outward + up * dir * (side === 0 ? 1 : -1) * 0.6, (W < 640 ? 16 : 24) * grow, leafCol, 0.78 * fade);
-        // tiny glowing node (connector bud)
         glowDot(lx, ly, 9, col, 0.55 * fade * grow);
       }
 
       // sweeping vines / roots from the edge toward the strand during phase 1
-      var vines = 5;
-      for (var v = 0; v < vines; v++) {
-        var vf = 0.12 + v * 0.19;
-        var vy = lerp(g.top, g.bot, vf);
-        var arrive = strandX(g, side, vy, twist);
-        var vp = easeOut(clamp(p1 * 1.25 - v * 0.05, 0, 1));
-        var vx1 = lerp(edge, arrive, vp);
-        var bend = (v % 2 ? 1 : -1) * H * 0.08;
-        ctx.strokeStyle = rgba(col, 0.82 * fade * (1 - bloomFade));
-        ctx.lineWidth = W < 640 ? 2.6 : 3.4;
-        ctx.beginPath();
-        ctx.moveTo(edge, vy + bend * 1.6);
-        ctx.bezierCurveTo(edge + dir * W * 0.18, vy + bend * 2.2, lerp(edge, arrive, 0.6), vy - bend, vx1, vy);
-        ctx.stroke();
-        // root hairs
-        for (var h = 1; h <= 3; h++) {
-          var hu = h / 4;
-          if (hu > vp) break;
-          var hx = lerp(edge, vx1, hu);
-          var hy = vy + bend * 1.6 * (1 - hu) * (1 - hu) + (vy - bend) * 0 + Math.sin(hu * Math.PI) * bend * 0.6;
-          ctx.strokeStyle = rgba(leafCol, 0.7 * fade * (1 - bloomFade));
-          ctx.lineWidth = 1.1;
+      if (S.vine > 0.01) {
+        var vines = 5;
+        for (var v = 0; v < vines; v++) {
+          var vf = 0.12 + v * 0.19;
+          var vy = lerp(g.top, g.bot, vf);
+          var arrive = strandX(g, side, vy);
+          var vp = easeOut(clamp(p1 * 1.25 - v * 0.05, 0, 1));
+          var vx1 = lerp(edge, arrive, vp);
+          var bend = (v % 2 ? 1 : -1) * H * 0.08;
+          ctx.strokeStyle = rgba(col, 0.82 * fade * S.vine);
+          ctx.lineWidth = W < 640 ? 2.6 : 3.4;
           ctx.beginPath();
-          ctx.moveTo(hx, hy);
-          ctx.quadraticCurveTo(hx + dir * 6, hy + (h % 2 ? -14 : 14), hx + dir * 16, hy + (h % 2 ? -20 : 20));
+          ctx.moveTo(edge, vy + bend * 1.6);
+          ctx.bezierCurveTo(edge + dir * W * 0.18, vy + bend * 2.2, lerp(edge, arrive, 0.6), vy - bend, vx1, vy);
           ctx.stroke();
-          drawLeaf(hx, hy, (h % 2 ? -1 : 1) * 1.15 + (dir < 0 ? Math.PI : 0), (W < 640 ? 18 : 28) * vp, leafCol, 0.72 * fade * (1 - bloomFade));
+          for (var h = 1; h <= 3; h++) {
+            var hu = h / 4;
+            if (hu > vp) break;
+            var hx = lerp(edge, vx1, hu);
+            var hy = vy + bend * 1.6 * (1 - hu) * (1 - hu) + Math.sin(hu * Math.PI) * bend * 0.6;
+            ctx.strokeStyle = rgba(leafCol, 0.7 * fade * S.vine);
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(hx, hy);
+            ctx.quadraticCurveTo(hx + dir * 6, hy + (h % 2 ? -14 : 14), hx + dir * 16, hy + (h % 2 ? -20 : 20));
+            ctx.stroke();
+            drawLeaf(hx, hy, (h % 2 ? -1 : 1) * 1.15 + (dir < 0 ? Math.PI : 0), (W < 640 ? 18 : 28) * vp, leafCol, 0.72 * fade * S.vine);
+          }
+          glowDot(vx1, vy, 14, side === 0 ? pal.pairB1 : pal.pairB2, 0.7 * fade * vp * S.vine);
         }
-        // luminous connector tip
-        glowDot(vx1, vy, 14, side === 0 ? pal.pairB1 : pal.pairB2, 0.7 * fade * vp);
       }
     }
 
     var PAIRS = ["A·T", "C·G", "T·A", "G·C", "A·T", "G·C", "C·G", "T·A", "A·T", "C·G", "T·A"];
 
     function drawRungs(pal, g, p2, time, fade) {
-      var twist = time * 0.55;
       var n = W < 640 ? 9 : 11;
+      var part = easeInOut(clamp(S.open / 0.35, 0, 1)); // rungs part in the middle as the curtains open
       for (var i = 0; i < n; i++) {
         var f = (i + 0.5) / n;
         var y = lerp(g.top + 10, g.bot - 10, f);
-        var xl = strandX(g, 0, y, twist);
-        var xr = strandX(g, 1, y, twist);
-        if (xl > xr) { var tmp = xl; xl = xr; xr = tmp; }
+        var xa = strandX(g, 0, y);
+        var xb = strandX(g, 1, y);
+        var xl = Math.min(xa, xb), xr = Math.max(xa, xb);
         var span = xr - xl;
-        if (span < 14) continue; // crossing point of the helix, rung seen edge-on
-        // sequential zip from top to bottom
+        if (span < 10 && S.unwind < 0.5) continue; // crossing point of the helix, rung seen edge-on
         var local = clamp((p2 * (n + 3.2) - i * 0.82) / 1.5, 0, 1);
         if (local <= 0) continue;
         var e = easeOut(local);
         var kind = i % 2;
-        var cL = kind === 0 ? pal.pairA1 : pal.pairB1;
-        var cR = kind === 0 ? pal.pairA2 : pal.pairB2;
+        // colour follows the strand the half is attached to
+        var aIsLeft = xa <= xb;
+        var cA = kind === 0 ? pal.pairA1 : pal.pairB1;
+        var cB = kind === 0 ? pal.pairA2 : pal.pairB2;
+        var cL = aIsLeft ? cA : cB;
+        var cR = aIsLeft ? cB : cA;
         var midX = (xl + xr) / 2;
         var lEnd = lerp(xl, midX, e);
         var rEnd = lerp(xr, midX, e);
         var joined = local >= 0.98;
+        var rungFade = fade * (1 - easeInOut(clamp((S.open - 0.25) / 0.6, 0, 1)) * 0.85);
+
+        if (joined && part > 0) {
+          // the bond seam opens: each half retracts toward its own strand
+          lEnd = lerp(midX, xl + span * 0.18, part);
+          rEnd = lerp(midX, xr - span * 0.18, part);
+        }
 
         ctx.lineCap = "round";
         ctx.lineWidth = W < 640 ? 3.2 : 4.2;
-        ctx.strokeStyle = rgba(cL, 0.92 * fade);
-        ctx.shadowColor = rgba(cL, 0.8 * fade); ctx.shadowBlur = pal.light ? 4 : 12;
+        ctx.strokeStyle = rgba(cL, 0.92 * rungFade);
+        ctx.shadowColor = rgba(cL, 0.8 * rungFade); ctx.shadowBlur = (pal.light ? 4 : 12) * (1 + S.glow);
         ctx.beginPath(); ctx.moveTo(xl, y); ctx.lineTo(lEnd, y); ctx.stroke();
-        ctx.strokeStyle = rgba(cR, 0.92 * fade);
-        ctx.shadowColor = rgba(cR, 0.8 * fade);
+        ctx.strokeStyle = rgba(cR, 0.92 * rungFade);
+        ctx.shadowColor = rgba(cR, 0.8 * rungFade);
         ctx.beginPath(); ctx.moveTo(xr, y); ctx.lineTo(rEnd, y); ctx.stroke();
         ctx.shadowBlur = 0;
 
-        // molecular base bodies: rounded capsules near each strand
         var bodyW = Math.min(span * 0.34, 46);
-        capsule(xl + 3, y, Math.min(bodyW, Math.max(0, lEnd - xl - 2)), cL, fade);
-        capsule(xr - 3, y, -Math.min(bodyW, Math.max(0, xr - rEnd - 2)), cR, fade);
+        capsule(xl + 3, y, Math.min(bodyW, Math.max(0, lEnd - xl - 2)), cL, rungFade);
+        capsule(xr - 3, y, -Math.min(bodyW, Math.max(0, xr - rEnd - 2)), cR, rungFade);
 
-        // glowing tips
-        glowDot(lEnd, y, 10, cL, 0.85 * fade);
-        glowDot(rEnd, y, 10, cR, 0.85 * fade);
+        glowDot(lEnd, y, 10, cL, 0.85 * rungFade);
+        glowDot(rEnd, y, 10, cR, 0.85 * rungFade);
 
         if (joined) {
-          // hydrogen-bond sparks: two or three short dashes across the seam
-          var bonds = kind === 0 ? 2 : 3;
-          for (var b = 0; b < bonds; b++) {
-            var by = y + (b - (bonds - 1) / 2) * 5;
-            ctx.strokeStyle = rgba(pal.bond, 0.8 * fade);
-            ctx.lineWidth = 1.3;
-            ctx.setLineDash([3, 3]);
-            ctx.beginPath(); ctx.moveTo(midX - 9, by); ctx.lineTo(midX + 9, by); ctx.stroke();
-            ctx.setLineDash([]);
+          var seam = 1 - part;
+          if (seam > 0.01) {
+            var bonds = kind === 0 ? 2 : 3;
+            for (var b = 0; b < bonds; b++) {
+              var by = y + (b - (bonds - 1) / 2) * 5;
+              ctx.strokeStyle = rgba(pal.bond, 0.8 * rungFade * seam);
+              ctx.lineWidth = 1.3;
+              ctx.setLineDash([3, 3]);
+              ctx.beginPath(); ctx.moveTo(midX - 9, by); ctx.lineTo(midX + 9, by); ctx.stroke();
+              ctx.setLineDash([]);
+            }
           }
           var sparkAge = clamp((p2 * (n + 2) - i - 2.2) / 1.6, 0, 1);
-          var sparkA = (1 - sparkAge) * 0.95 + 0.25;
-          glowDot(midX, y, 16 + sparkAge * 18, pal.spark, sparkA * fade);
-          // star sparkle
-          ctx.strokeStyle = rgba(pal.spark, sparkA * fade);
+          var sparkA = ((1 - sparkAge) * 0.95 + 0.25 + S.glow * 0.35) * seam;
+          glowDot(midX, y, 16 + sparkAge * 18, pal.spark, sparkA * rungFade);
+          ctx.strokeStyle = rgba(pal.spark, sparkA * rungFade);
           ctx.lineWidth = 1.2;
           var sr = 6 + sparkAge * 10;
           ctx.beginPath();
@@ -498,12 +528,11 @@
           ctx.moveTo(midX, y - sr); ctx.lineTo(midX, y + sr);
           ctx.stroke();
 
-          // botanical-molecular glyph
-          if (span > 70) {
+          if (span > 70 && seam > 0.05) {
             ctx.font = (W < 640 ? "600 10px " : "600 12px ") + "system-ui, sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "bottom";
-            ctx.fillStyle = rgba(pal.ink, 0.82 * fade);
+            ctx.fillStyle = rgba(pal.ink, 0.82 * rungFade * seam);
             ctx.fillText(PAIRS[i % PAIRS.length], midX, y - 7);
           }
         }
@@ -511,7 +540,7 @@
     }
 
     function capsule(x, y, w, col, fade) {
-      if (Math.abs(w) < 4) return;
+      if (Math.abs(w) < 4 || fade <= 0.01) return;
       var h = W < 640 ? 9 : 12;
       var x0 = w > 0 ? x : x + w;
       var ww = Math.abs(w);
@@ -530,59 +559,123 @@
       ctx.stroke();
     }
 
-    function drawBloom(pal, g, p3, time, fade) {
-      if (p3 <= 0) return;
-      var e = easeOut(p3);
+    // The radiant closed-garden sanctuary revealed between the opening strands.
+    function drawGarden(pal, g, reveal, time) {
+      if (reveal <= 0) return;
+      var e = easeOut(reveal);
       var cx = g.cx, cy = H / 2;
-      var R = Math.hypot(W, H) * 0.62 * e;
+      var R = Math.hypot(W, H) * 0.7;
 
-      // radiant dew light
-      var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, R));
-      grd.addColorStop(0, rgba(pal.bloom, (pal.light ? 0.55 : 0.62) * fade));
-      grd.addColorStop(0.35, rgba(pal.right, 0.28 * e * fade));
+      // sunlit green-gold ground
+      var base = ctx.createLinearGradient(0, 0, 0, H);
+      if (pal.light) {
+        base.addColorStop(0, "rgb(226,238,196)");
+        base.addColorStop(0.55, "rgb(196,222,160)");
+        base.addColorStop(1, "rgb(168,200,130)");
+      } else if (pal.sky === "tarde") {
+        base.addColorStop(0, "rgb(92,62,40)");
+        base.addColorStop(0.55, "rgb(58,70,40)");
+        base.addColorStop(1, "rgb(34,52,34)");
+      } else {
+        base.addColorStop(0, "rgb(30,58,52)");
+        base.addColorStop(0.55, "rgb(22,52,40)");
+        base.addColorStop(1, "rgb(12,36,30)");
+      }
+      ctx.globalAlpha = e;
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+
+      var grd = ctx.createRadialGradient(cx, cy * 0.9, 0, cx, cy * 0.9, Math.max(1, R));
+      grd.addColorStop(0, rgba(pal.bloom, (pal.light ? 0.7 : 0.62) * e));
+      grd.addColorStop(0.4, rgba(pal.leafR, 0.26 * e));
       grd.addColorStop(1, rgba(pal.bloom, 0));
       ctx.fillStyle = grd;
-      ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, R), 0, TAU); ctx.fill();
+      ctx.fillRect(0, 0, W, H);
 
-      // closed-garden canopy: rings of leaves opening outward
-      var rings = 4;
+      // sunlit rays from above
+      ctx.save();
+      ctx.globalAlpha = 0.16 * e;
+      for (var ry = 0; ry < 7; ry++) {
+        var a0 = -Math.PI / 2 + (ry - 3) * 0.2 + Math.sin(time * 0.3) * 0.02;
+        ctx.fillStyle = rgba(pal.bloom, 0.8);
+        ctx.beginPath();
+        ctx.moveTo(cx, -20);
+        ctx.lineTo(cx + Math.cos(a0 - 0.05) * R * 1.6, -20 + Math.sin(a0 - 0.05) * -R * 1.6);
+        ctx.lineTo(cx + Math.cos(a0 + 0.05) * R * 1.6, -20 + Math.sin(a0 + 0.05) * -R * 1.6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // lush foliage: rings of leaves opening outward
+      var rings = 5;
       for (var r = 0; r < rings; r++) {
-        var rr = R * (0.16 + r * 0.17);
-        var count = 8 + r * 4;
-        var open = easeOut(clamp(p3 * 1.4 - r * 0.12, 0, 1));
+        var rr = R * (0.12 + r * 0.15);
+        var count = 9 + r * 4;
+        var open = easeOut(clamp(reveal * 1.5 - r * 0.1, 0, 1));
         for (var k = 0; k < count; k++) {
-          var ang = (k / count) * TAU + r * 0.35 + time * 0.15 * (r % 2 ? -1 : 1);
+          var ang = (k / count) * TAU + r * 0.35 + time * 0.08 * (r % 2 ? -1 : 1);
           var lx = cx + Math.cos(ang) * rr * open;
           var ly = cy + Math.sin(ang) * rr * open * 0.82;
           var col = (k + r) % 2 ? pal.leafL : pal.leafR;
-          drawLeaf(lx, ly, ang, (26 + r * 12) * open * (W < 640 ? 0.75 : 1), col, 0.8 * fade * open);
+          drawLeaf(lx, ly, ang, (26 + r * 12) * open * (W < 640 ? 0.8 : 1.1), col, 0.85 * e * open);
         }
       }
 
-      // golden spores and dew
+      // golden spores and sunlit dew
       for (var s = 0; s < seeds.length; s++) {
         var sd = seeds[s];
         var dist = sd.d * R * (0.4 + 0.6 * e);
-        var sx = cx + Math.cos(sd.a + time * 0.2 * sd.s) * dist;
-        var sy = cy + Math.sin(sd.a + time * 0.2 * sd.s) * dist * 0.85 - p3 * 30 * sd.s;
+        var sx = cx + Math.cos(sd.a + time * 0.12 * sd.s) * dist;
+        var sy = cy + Math.sin(sd.a + time * 0.12 * sd.s) * dist * 0.85 - reveal * 30 * sd.s;
         var col2 = s % 3 === 0 ? pal.dew : pal.bloom;
-        glowDot(sx, sy, sd.r * 4, col2, 0.7 * fade * e);
-        ctx.fillStyle = rgba(col2, 0.9 * fade * e);
+        glowDot(sx, sy, sd.r * 4, col2, 0.7 * e);
+        ctx.fillStyle = rgba(col2, 0.9 * e);
         ctx.beginPath(); ctx.arc(sx, sy, sd.r, 0, TAU); ctx.fill();
       }
 
       // the cake at the heart of the garden
-      var cakeA = easeOut(clamp((p3 - 0.25) / 0.5, 0, 1));
+      var cakeA = easeOut(clamp((reveal - 0.2) / 0.5, 0, 1));
       if (cakeA > 0) {
-        var size = (W < 640 ? 64 : 92) * (0.6 + 0.4 * cakeA);
-        glowDot(cx, cy, size * 1.6, pal.bloom, 0.55 * cakeA * fade);
+        var size = (W < 640 ? 72 : 104) * (0.6 + 0.4 * cakeA);
+        glowDot(cx, cy, size * 1.7, pal.bloom, 0.6 * cakeA);
         ctx.save();
-        ctx.globalAlpha = cakeA * fade;
+        ctx.globalAlpha = cakeA;
         ctx.font = size + "px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("🍰", cx, cy);
         ctx.restore();
+      }
+    }
+
+    // Dark backdrop curtain that splits right along the two parallel strands.
+    function drawCurtain(pal, g) {
+      var ce = curtainEdges(g);
+      var bgL = ctx.createLinearGradient(0, 0, W, 0);
+      function veil(x0, x1) {
+        if (x1 - x0 <= 0.5) return;
+        var bg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2);
+        bg.addColorStop(0, "rgb(" + pal.bg0 + ")");
+        bg.addColorStop(1, "rgb(" + pal.bg1 + ")");
+        ctx.fillStyle = bg;
+        ctx.fillRect(x0, 0, x1 - x0, H);
+      }
+      if (S.open <= 0) { veil(0, W); return; }
+      veil(0, ce.l);
+      veil(ce.r, W);
+      // soft shadow cast by each curtain edge onto the garden
+      var sw = Math.min(60, W * 0.08);
+      if (ce.l > 0.5) {
+        var gl = ctx.createLinearGradient(ce.l, 0, ce.l + sw, 0);
+        gl.addColorStop(0, "rgba(0,0,0,0.28)"); gl.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gl; ctx.fillRect(ce.l, 0, sw, H);
+      }
+      if (ce.r < W - 0.5) {
+        var gr = ctx.createLinearGradient(ce.r, 0, ce.r - sw, 0);
+        gr.addColorStop(0, "rgba(0,0,0,0.28)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gr; ctx.fillRect(ce.r - sw, 0, sw, H);
       }
     }
 
@@ -594,30 +687,39 @@
       var g = geom();
       var time = t;
 
-      // background veil
-      var bg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2);
-      bg.addColorStop(0, "rgb(" + pal.bg0 + ")");
-      bg.addColorStop(1, "rgb(" + pal.bg1 + ")");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
       var p1 = clamp(t / T1, 0, 1);
       var p2 = clamp((t - T1) / (T2 - T1), 0, 1);
-      var p3 = clamp((t - T2) / (T3 - T2), 0, 1);
-      bloomFade = p3;
+      var unwind = easeInOut(clamp((t - TH) / (T3 - TH), 0, 1));
+      var open = easeInOut(clamp((t - T3) / (T4 - T3), 0, 1));
+      S.unwind = unwind;
+      S.open = open;
+      // gentle rotation while the helix is alive; frozen once it starts to unwind
+      S.twist = reduce ? 0 : Math.min(t, TH) * 0.38;
+      S.vine = 1 - easeInOut(clamp((t - T2) / (TH - T2 + 0.6), 0, 1));
+      // glowing hold once the double helix is united
+      S.glow = t > T2 && t < TH + 0.3 ? Math.sin(clamp((t - T2) / (TH - T2 + 0.3), 0, 1) * Math.PI) : 0;
 
-      var helixFade = 1 - easeInOut(clamp((p3 - 0.55) / 0.45, 0, 1)) * 0.55;
+      var reveal = easeInOut(clamp(open / 0.85, 0, 1));
+      if (open > 0) drawGarden(pal, g, Math.max(reveal, 0.15), time);
+      drawCurtain(pal, g);
+
+      var helixFade = 1;
       drawSide(pal, g, 0, p1, time, helixFade);
       drawSide(pal, g, 1, p1, time, helixFade);
-      if (p2 > 0) drawRungs(pal, g, reduce ? 1 : p2, time, helixFade);
-      drawBloom(pal, g, p3, time, 1);
+      if (p2 > 0) drawRungs(pal, g, reduce ? 1 : p2, time, 1);
+
+      // warm glow breathing over the united helix during the hold
+      if (S.glow > 0.01) {
+        glowDot(g.cx, H / 2, Math.min(W, H) * 0.45, pal.spark, 0.16 * S.glow);
+      }
 
       var label = t < T1 ? "Os dois lados avançam ao centro"
-        : t < T2 ? "As bases nitrogenadas se pareiam"
-        : "O Jardim nasce";
+        : t < TH ? "As bases nitrogenadas se pareiam"
+        : t < T3 ? "A hélice se desenrola em duas fitas paralelas"
+        : "As duas fitas abrem a tela para o Jardim";
       if (caption.textContent !== label) caption.textContent = label;
 
-      if (t >= T3) { finish(); return; }
+      if (t >= T4) { finish(); return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
