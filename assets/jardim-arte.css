@@ -630,3 +630,193 @@ html.txg-still .jdm-divider .jdm-vine {
   .jdm-mini-player { left: 10px; bottom: 10px; max-width: calc(100vw - 86px); }
   .jdm-corner-flora { opacity: 0.28; }
 }
+
+/* ==========================================================================
+   SPACED-OUT DNA SELECTOR (Luiz: "da uma separada no seletor do DNA")
+   Each chapter pill gets a fixed pitch wide enough that the two helix strands
+   and several base-pair rungs are clearly visible between every pair of pills.
+   When the track is wider than its slot, nav.helix-nav scrolls horizontally
+   inside itself (hidden scrollbar, soft edge fades) — never squishing nodes.
+   ========================================================================== */
+header.bar nav.books.helix-nav,
+header.bar nav.nav-links.helix-nav,
+header.bar > nav.books.helix-nav,
+header.bar > nav.nav-links.helix-nav,
+header.bar .bar-l > nav.books.helix-nav,
+header.bar:has(.lang) nav.books.helix-nav,
+header.bar nav.helix-nav.has-cake-gene {
+  --hx-pitch: 46px;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  padding: 0 5px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+header.bar nav.helix-nav::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+header.bar nav.helix-nav > a.helix-gene,
+header.bar nav.helix-nav.has-cake-gene > a.helix-gene,
+header.bar > nav.helix-nav > a.helix-gene,
+header.bar > nav.helix-nav > a.helix-gene[data-gene="VIII"],
+header.bar:has(.lang) nav.books.helix-nav > a.helix-gene,
+header.bar:has(.lang) nav.books.helix-nav > a.helix-gene[data-gene="VIII"],
+header.bar nav.helix-nav > a.helix-gene[data-gene="VIII"] {
+  flex: 0 0 var(--hx-pitch) !important;
+  width: var(--hx-pitch) !important;
+  min-width: var(--hx-pitch) !important;
+  max-width: var(--hx-pitch) !important;
+}
+
+/* Readable pills (mobile rules had shrunk them to 9.5–11px) */
+header.bar nav.helix-nav > a.helix-gene > span.helix-node,
+header.bar:has(.lang) nav.helix-nav > a.helix-gene > span.helix-node,
+header.bar nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+header.bar:has(.lang) nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+header.bar nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node,
+header.bar:has(.lang) nav.books.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node,
+header.bar:has(.lang) nav.books.helix-nav > a.helix-gene > span.helix-node {
+  width: 23px !important;
+  height: 23px !important;
+  font-size: 0.64rem !important;
+  letter-spacing: 0.02em !important;
+}
+header.bar nav.helix-nav.has-cake-gene > a.helix-gene-cake > span.helix-node {
+  font-size: 0.78rem !important;
+}
+
+/* Pixel-sized SVG track that scrolls together with the pills */
+header.bar nav.helix-nav > svg.helix-svg {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-width: none !important;
+}
+
+/* Crisper strands & rungs */
+header.bar nav.helix-nav .helix-strand-a { stroke-width: 2.1; opacity: 0.96; }
+header.bar nav.helix-nav .helix-strand-b { stroke-width: 2.0; opacity: 0.94; }
+header.bar nav.helix-nav .helix-rung { stroke-width: 1.35; opacity: 0.9; }
+header.bar nav.helix-nav .helix-shimmer { stroke-width: 2.2; }
+
+/* Manhã: warm gold × deep teal */
+header.bar nav.helix-nav {
+  --hx-strand-a: #d98a12;
+  --hx-strand-b: #17657f;
+  --hx-rung: rgba(29, 47, 51, 0.55);
+}
+/* Tarde: warm amber × cool cyan (were two pale pinks) */
+html[data-sky="tarde"] header.bar nav.helix-nav {
+  --hx-strand-a: #ffc45c;
+  --hx-strand-b: #6fdcf2;
+  --hx-rung: rgba(255, 240, 226, 0.82);
+  background: rgba(52, 14, 34, 0.34) !important;
+}
+/* Noite: warm gold × cool periwinkle */
+html[data-sky="noite"] header.bar nav.helix-nav {
+  --hx-strand-a: #f6d27f;
+  --hx-strand-b: #a9c4ff;
+  --hx-rung: rgba(214, 226, 255, 0.78);
+  background: rgba(6, 12, 30, 0.38) !important;
+}
+
+/* Soft edge fades only on the side(s) that still have hidden pills */
+header.bar nav.helix-nav.is-scrollable {
+  --fade-l: 0px;
+  --fade-r: 0px;
+}
+header.bar nav.helix-nav.is-scrollable.can-scroll-left { --fade-l: 18px; }
+header.bar nav.helix-nav.is-scrollable.can-scroll-right { --fade-r: 18px; }
+header.bar nav.helix-nav.is-scrollable.can-scroll-left,
+header.bar nav.helix-nav.is-scrollable.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+
+/* Let the flex parents shrink the nav instead of pushing the page wider */
+header.bar .bar-l { min-width: 0 !important; }
+header.bar > nav.helix-nav { min-width: 0 !important; }
+
+@media (max-width: 1100px) {
+  header.bar nav.books.helix-nav,
+  header.bar nav.nav-links.helix-nav,
+  header.bar > nav.books.helix-nav,
+  header.bar > nav.nav-links.helix-nav,
+  header.bar .bar-l > nav.books.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav,
+  header.bar nav.helix-nav.has-cake-gene { --hx-pitch: 42px; }
+}
+@media (max-width: 760px) {
+  header.bar nav.books.helix-nav,
+  header.bar nav.nav-links.helix-nav,
+  header.bar > nav.books.helix-nav,
+  header.bar > nav.nav-links.helix-nav,
+  header.bar .bar-l > nav.books.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav,
+  header.bar nav.helix-nav.has-cake-gene { --hx-pitch: 40px; }
+  header.bar nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+  header.bar nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+    width: 21px !important;
+    height: 21px !important;
+    font-size: 0.6rem !important;
+  }
+}
+@media (max-width: 520px) {
+  header.bar nav.books.helix-nav,
+  header.bar nav.nav-links.helix-nav,
+  header.bar > nav.books.helix-nav,
+  header.bar > nav.nav-links.helix-nav,
+  header.bar .bar-l > nav.books.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav,
+  header.bar nav.helix-nav.has-cake-gene { --hx-pitch: 38px; }
+  header.bar nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav > a.helix-gene > span.helix-node,
+  header.bar nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.helix-nav.has-cake-gene > a.helix-gene > span.helix-node,
+  header.bar nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.56rem !important;
+  }
+}
+
+/* Mobile pills: beat the older :has(.lang) 9.5px shrink at <=420px */
+@media (max-width: 420px) {
+  header.bar:has(.lang) nav.books.helix-nav > a.helix-gene > span.helix-node,
+  header.bar:has(.lang) nav.books.helix-nav.has-cake-gene > a.helix-gene > span.helix-node {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.56rem !important;
+  }
+}
+/* Hover capsules must not inflate the scrollable track while invisible */
+header.bar nav.helix-nav .helix-pop { visibility: hidden; display: none !important; }
+header.bar nav.helix-nav a.helix-gene:hover .helix-pop,
+header.bar nav.helix-nav a.helix-gene:focus-visible .helix-pop { visibility: visible; display: inline-flex !important; }
+header.bar nav.helix-nav .helix-rung { stroke-width: 1.6; opacity: 1; }
+html[data-sky="manha"] header.bar nav.helix-nav { --hx-rung: rgba(24, 52, 60, 0.62); }
+
+/* Pages whose DNA sits inside .bar-l (e.g. jardim/): let that group shrink so
+   the spaced DNA scrolls inside itself instead of widening the page. */
+header.bar .bar-l {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+header.bar .bar-l > nav.books.helix-nav {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}

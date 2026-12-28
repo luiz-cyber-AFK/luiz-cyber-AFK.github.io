@@ -237,41 +237,99 @@
     header.insertBefore(scene, header.firstChild);
   }
 
-  function buildHelixSvg(activeIndex, geneCount) {
-    const centers = centersFor(geneCount || CENTERS.length);
+  /* Spaced-out DNA: the SVG is drawn in real CSS pixels of the (possibly
+     scrollable) track, so strands and rungs stay crisp and aligned with the
+     chapter pills no matter how wide the track becomes. */
+  function buildHelixSvg(activeIndex, geneCount, geom) {
+    const centers = geom && geom.centers && geom.centers.length
+      ? geom.centers
+      : centersFor(geneCount || CENTERS.length);
+    const svgW = geom && geom.width ? geom.width : W;
+    const svgH = geom && geom.height ? geom.height : H;
+    const cy = svgH / 2;
+    const amp = Math.max(8, Math.min(13.5, svgH / 2 - 4.5));
+    const c0 = centers[0];
     SPACING = centers.length > 1 ? (centers[1] - centers[0]) : 56;
-    const lobeHalf = Math.min(28, SPACING / 2);
+    const nodeR = geom && geom.nodeR ? geom.nodeR : 11;
+    const lobeHalf = Math.min(SPACING / 2, nodeR + SPACING * 0.32);
+
+    function ph(x) {
+      return ((x - c0) / SPACING) * Math.PI + Math.PI / 2;
+    }
+    function strand(startX, endX, sign, step) {
+      const pts = [];
+      for (let x = startX; x <= endX + 0.01; x += step) {
+        const cx = Math.min(x, endX);
+        const y = cy + sign * amp * Math.sin(ph(cx));
+        pts.push((pts.length ? "L" : "M") + cx.toFixed(2) + " " + y.toFixed(2));
+      }
+      return pts.join(" ");
+    }
+
     const svg = el("svg", {
       class: "helix-svg",
-      viewBox: "0 0 " + W + " " + H,
+      viewBox: "0 0 " + svgW.toFixed(2) + " " + svgH.toFixed(2),
+      width: svgW.toFixed(2),
+      height: svgH.toFixed(2),
       preserveAspectRatio: "none",
       "aria-hidden": "true",
     });
 
-    const rungGroup = el("g", { class: "helix-rungs" });
-    for (let i = 0; i < centers.length; i++) {
-      const cx = centers[i];
-      const offsets = [-15, 0, 15];
-      for (let j = 0; j < offsets.length; j++) {
-        const rx = cx + offsets[j];
-        const dy = Math.abs(AMP * Math.sin(phase(rx)));
-        if (dy < 2.2) continue;
-        rungGroup.appendChild(
-          el("line", {
-            class: "helix-rung",
-            x1: rx.toFixed(1),
-            y1: (CY - dy + 1.2).toFixed(1),
-            x2: rx.toFixed(1),
-            y2: (CY + dy - 1.2).toFixed(1),
-            opacity: offsets[j] === 0 ? "0.42" : "0.75",
-          })
-        );
+    // Base-pair rungs: evenly spaced along the whole strand, skipping the
+    // stretch hidden behind each chapter pill, so every gap between two
+    // pills shows several crisp rungs.
+    const rungXs = [];
+    const clear = nodeR + 2.5;
+    function tryRung(x) {
+      if (x < 4 || x > svgW - 4) return;
+      for (let i = 0; i < centers.length; i++) {
+        if (Math.abs(x - centers[i]) < clear) return;
+      }
+      const dy = Math.abs(amp * Math.sin(ph(x)));
+      if (dy < 2.4) return;
+      rungXs.push([x, dy]);
+    }
+    // Leading tail before the first pill and trailing tail after the last.
+    tryRung(c0 - clear - 3);
+    tryRung(centers[centers.length - 1] + clear + 3);
+    // Base pairs inside every gap between two neighbouring pills: placed at
+    // fixed fractions of the gap (away from the crossing point in the middle),
+    // so each gap reliably shows rungs at any pitch or node size.
+    for (let i = 0; i < centers.length - 1; i++) {
+      const a0 = centers[i];
+      const span = centers[i + 1] - a0;
+      const gapLen = span - 2 * nodeR;
+      if (gapLen >= 21) {
+        // wide gap: two base pairs on each side of the central crossing
+        tryRung(a0 + nodeR + 3.5);
+        tryRung(a0 + nodeR + 3.5 + gapLen * 0.2);
+        tryRung(a0 + span - nodeR - 3.5 - gapLen * 0.2);
+        tryRung(a0 + span - nodeR - 3.5);
+      } else {
+        // narrow gap: one base pair on each side of the crossing
+        tryRung(a0 + nodeR + Math.max(3, gapLen * 0.22));
+        tryRung(a0 + span - nodeR - Math.max(3, gapLen * 0.22));
       }
     }
+    rungXs.sort(function (p, q) { return p[0] - q[0]; });
+
+    const rungGroup = el("g", { class: "helix-rungs" });
+    rungXs.forEach(function (r) {
+      rungGroup.appendChild(
+        el("line", {
+          class: "helix-rung",
+          x1: r[0].toFixed(1),
+          y1: (cy - r[1] + 1.1).toFixed(1),
+          x2: r[0].toFixed(1),
+          y2: (cy + r[1] - 1.1).toFixed(1),
+        })
+      );
+    });
+    svg.style.setProperty("width", svgW.toFixed(2) + "px", "important");
     svg.appendChild(rungGroup);
 
-    const dA = strandPath(4, W - 4, -1, 3.5);
-    const dB = strandPath(4, W - 4, 1, 3.5);
+    const dA = strand(2, svgW - 2, -1, 2.5);
+    const dB = strand(2, svgW - 2, 1, 2.5);
     svg.appendChild(el("path", { class: "helix-strand-b", d: dB }));
     svg.appendChild(el("path", { class: "helix-strand-a", d: dA }));
     svg.appendChild(el("path", { class: "helix-shimmer", d: dA }));
@@ -279,36 +337,71 @@
     const lobes = [];
     for (let i = 0; i < centers.length; i++) {
       const cx = centers[i];
-      const x0 = Math.max(4, cx - lobeHalf);
-      const x1 = Math.min(W - 4, cx + lobeHalf);
+      const x0 = Math.max(2, cx - lobeHalf);
+      const x1 = Math.min(svgW - 2, cx + lobeHalf);
       const lobe = el("g", {
         class: "helix-lobe" + (i === activeIndex ? " is-active" : ""),
         "data-lobe": i,
       });
-
-      const offsets = [-15, 0, 15];
-      for (let j = 0; j < offsets.length; j++) {
-        const rx = cx + offsets[j];
-        const dy = Math.abs(AMP * Math.sin(phase(rx)));
-        if (dy < 2.2) continue;
+      rungXs.forEach(function (r) {
+        if (r[0] < x0 || r[0] > x1) return;
         lobe.appendChild(
           el("line", {
             class: "lobe-rung",
-            x1: rx.toFixed(1),
-            y1: (CY - dy + 1.1).toFixed(1),
-            x2: rx.toFixed(1),
-            y2: (CY + dy - 1.1).toFixed(1),
+            x1: r[0].toFixed(1),
+            y1: (cy - r[1] + 1.0).toFixed(1),
+            x2: r[0].toFixed(1),
+            y2: (cy + r[1] - 1.0).toFixed(1),
           })
         );
-      }
-
-      lobe.appendChild(el("path", { class: "lobe-b", d: strandPath(x0, x1, 1, 3) }));
-      lobe.appendChild(el("path", { class: "lobe-a", d: strandPath(x0, x1, -1, 3) }));
+      });
+      lobe.appendChild(el("path", { class: "lobe-b", d: strand(x0, x1, 1, 2) }));
+      lobe.appendChild(el("path", { class: "lobe-a", d: strand(x0, x1, -1, 2) }));
       svg.appendChild(lobe);
       lobes.push(lobe);
     }
 
     return { svg: svg, lobes: lobes };
+  }
+
+  function measureHelixGeometry(nav, links) {
+    const navRect = nav.getBoundingClientRect();
+    // Track width from the pills themselves: invisible hover capsules or a
+    // previously wider SVG must not inflate it (which would fake an overflow).
+    let contentRight = 0;
+    links.forEach(function (a) {
+      contentRight = Math.max(contentRight, a.offsetLeft + a.offsetWidth);
+    });
+    const padRight = parseFloat(getComputedStyle(nav).paddingRight) || 0;
+    const width = Math.max(nav.clientWidth, contentRight + padRight);
+    const height = nav.clientHeight || H;
+    const centers = [];
+    let nodeR = 6;
+    links.forEach(function (a) {
+      const node = a.querySelector(".helix-node") || a;
+      const r = node.getBoundingClientRect();
+      centers.push(r.left - navRect.left + nav.scrollLeft + r.width / 2);
+      if (r.width) nodeR = Math.max(nodeR, r.width / 2);
+    });
+    return { centers: centers, width: width, height: height, nodeR: nodeR };
+  }
+
+  function updateHelixFades(nav) {
+    const max = nav.scrollWidth - nav.clientWidth;
+    const scrollable = max > 2;
+    nav.classList.toggle("is-scrollable", scrollable);
+    nav.classList.toggle("can-scroll-left", scrollable && nav.scrollLeft > 2);
+    nav.classList.toggle("can-scroll-right", scrollable && nav.scrollLeft < max - 2);
+  }
+
+  function centerActiveGene(nav) {
+    const active = nav.querySelector("a.helix-gene.is-active");
+    const max = nav.scrollWidth - nav.clientWidth;
+    if (active && max > 2) {
+      const target = active.offsetLeft + active.offsetWidth / 2 - nav.clientWidth / 2;
+      nav.scrollLeft = Math.max(0, Math.min(max, target));
+    }
+    updateHelixFades(nav);
   }
 
 
@@ -440,8 +533,42 @@
       if (isCurrent) activeIndex = idx;
     });
 
-    const built = buildHelixSvg(activeIndex, links.length);
+    let built = buildHelixSvg(activeIndex, links.length, measureHelixGeometry(nav, links));
     nav.insertBefore(built.svg, nav.firstChild);
+    nav.classList.add("helix-spaced");
+
+    // Keep the pixel-space helix aligned after layout shifts (resize,
+    // font loading, sky/viewport changes) and refresh the edge fades.
+    let relayoutQueued = false;
+    function relayout() {
+      relayoutQueued = false;
+      const fresh = buildHelixSvg(activeIndex, links.length, measureHelixGeometry(nav, links));
+      if (built.svg.parentNode) built.svg.parentNode.replaceChild(fresh.svg, built.svg);
+      built = fresh;
+      links.forEach(function (a, idx) {
+        if (a.matches(":hover") && built.lobes[idx]) built.lobes[idx].classList.add("is-hovered");
+      });
+      updateHelixFades(nav);
+    }
+    function queueRelayout() {
+      if (relayoutQueued) return;
+      relayoutQueued = true;
+      requestAnimationFrame(relayout);
+    }
+    nav.__helixRelayout = queueRelayout;
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver(queueRelayout);
+      ro.observe(nav);
+      links.forEach(function (a) { ro.observe(a); });
+    }
+    window.addEventListener("resize", queueRelayout);
+    window.addEventListener("load", function () { queueRelayout(); centerActiveGene(nav); });
+    nav.addEventListener("scroll", function () { updateHelixFades(nav); }, { passive: true });
+    requestAnimationFrame(function () {
+      relayout();
+      centerActiveGene(nav);
+      setTimeout(function () { relayout(); centerActiveGene(nav); }, 350);
+    });
 
     links.forEach(function (a, idx) {
       const numeral = a.getAttribute("data-gene") || "";
