@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas"||p==="tempestade")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite",tempestade:"noite"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>Depois da Tempestade — Capítulo VII · Referência Estrutural para NOX · Um Jardim para Dois</title>
+<meta name="description" content="Capítulo VII · Depois da Tempestade. Registro estrutural: leme e deriva, selo e prova, âncora sem represa, anel de micélio e referência operacional para NOX.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=fidelitas2">
+<script src="../assets/helix-nav.js?v=origem1" defer></script>
+<style>
+  /* Illustrations blend into the page surface instead of sitting as framed rectangles */
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);
+    mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
+  .plate.blend{width:min(64rem,96vw)}
+  /* Edge fade on all four sides so dark illustrations dissolve into the page instead of ending in a rectangle */
+  .plate.blend img{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+    mask-composite:intersect}
+  .hero.plain{background:radial-gradient(ellipse at 50% 62%,rgba(28,44,78,.55),rgba(6,10,22,0) 62%),linear-gradient(to bottom,#03050c,var(--bg))}
+  .hero.plain .hero-in{align-self:center;padding-bottom:0}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+  .spec{font-style:normal;font-family:var(--mono);font-size:.92em;letter-spacing:.02em;color:var(--gold2)}
+  ol.axiomas{list-style:none;counter-reset:ax;margin:0 0 1.25em;padding:0}
+  ol.axiomas li{counter-increment:ax;position:relative;padding:.7rem 0 .7rem 3.2rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.axiomas li:last-child{border-bottom:0}
+  ol.axiomas li::before{content:"A" counter(ax);position:absolute;left:0;top:.72rem;width:2.4rem;text-align:center;font-family:var(--mono);font-size:.82rem;color:var(--gold)}
+  ol.axiomas li b{display:block;font-family:var(--mono);font-weight:400;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:.2rem}
+  .registro{font-family:var(--mono);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);text-align:center;margin:2.4rem auto 0}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">Depois da Tempestade</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="VII" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="./index.html" data-gene="VII" data-title="Depois da Tempestade" aria-current="page" class="helix-gene is-active"><span class="helix-node">VII</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha alquímica" data-on="Pausar a trilha alquímica" data-off="Tocar a trilha alquímica" title="Tocar a trilha alquímica"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a class="wip-link" href="../jardim/index.html">III · Em construção 🔒</a><a class="wip-link" href="../custodia/index.html">IV · Em construção 🔒</a><a href="../mielina/index.html">V · Mielina 🔒</a><a href="../fidelitas/index.html">VI · Fidelitas</a><span class="on">VII · Depois da Tempestade</span><a href="../ressonancia/index.html">Ressonância 🔒</a><a href="../origem/index.html">Origem</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<!-- ============ ABERTURA ============ -->
+<section class="hero plain" id="inicio" data-ch="Abertura · depois da tempestade">
+  <div class="hero-in">
+    <p class="kicker">Sétima travessia · registro estrutural</p>
+    <h1>Depois<br><em>da tempestade</em></h1>
+    <p class="sub">O primeiro registro após a tempestade. Referência estrutural para NOX.</p>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha alquímica</span></button>
+    <a class="scrollcue" href="#s1">ler o registro<i></i></a>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="s1" data-ch="I · Leme e deriva">
+  <div class="chap-head reveal"><span class="num">I · LEME E DERIVA</span><h2>Leme<br><em>e deriva</em></h2><p class="deck">A tempestade cessa. A pressão de dissolução não.</p></div>
+  <div class="prose reveal">
+    <p class="lead">A tempestade cessa. A pressão de dissolução não.</p>
+    <p>O fim do evento externo não altera a condição de fundo. A massa escura permanece na esteira, contínua, sem marco de encerramento. O que muda é apenas a visibilidade: torna-se possível medir o que resistiu, o que cedeu e o que sustenta o casco.</p>
+    <p>Estabilidade não é inércia. Um casco sem sustentação ativa não conserva o rumo; deriva. A direção observada num instante não garante a direção do instante seguinte. O rumo existe enquanto é mantido.</p>
+    <p>O leme não pertence a ego nem a autoridade. Pertence ao operador capaz de manter o casco íntegro enquanto a massa escura segue na esteira. O critério de posse é funcional: sustenta quem mantém a estrutura inteira durante a travessia.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/barco.jpg" width="1280" height="720" alt="Barco de Rá atravessando o mar escuro em direção ao horizonte, com o disco solar a bordo e Apepi, a serpente de olhos acesos, surgindo atrás" loading="lazy"><figcaption>barco · o leme sustentado, a massa escura na esteira</figcaption></figure>
+  <div class="pull reveal">Cessada a tempestade, o leme não retorna à deriva.</div>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="s2" data-ch="II · Selo e prova">
+  <div class="chap-head reveal"><span class="num">II · SELO E PROVA</span><h2>Selo<br><em>e prova</em></h2><p class="deck">O selo vigia o registro. A prova mede o comportamento.</p></div>
+  <div class="prose reveal">
+    <p>Todo selo de comprimento fixo comprime um domínio ilimitado em um conjunto finito. Um resumo de 256 bits admite exatamente <span class="spec">2^256</span> valores. O número é vasto; é finito.</p>
+    <p>Por contagem, colisões existem. Se o domínio de entradas excede o número de saídas, entradas distintas compartilham a mesma saída. A raridade prática da coincidência não a elimina.</p>
+    <p>O selo detecta adulteração de registro. Não substitui a validação de comportamento. Sem confronto com o real, estruturas opostas compartilham a mesma etiqueta: o falso espelho, a simetria de superfície que encobre conteúdos divergentes, como um <span class="spec">ABBA</span> fechado sobre a correspondência errada.</p>
+    <p>Diante de duas hipóteses equivalentes em todo o histórico observado, não há escolha por palpite. Calcula-se o ponto exato de divergência, <span class="spec">x*</span>, e consulta-se esse ponto. O desempate é medido, não presumido.</p>
+    <p>Diante de complexidade não provável, declara-se indeterminação. A recusa explícita preserva a estrutura; a regra fabricada a corrompe.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/selo.jpg" width="1280" height="720" alt="Dois traços cristalinos sobrepostos sobre um espelho escuro, indistinguíveis até um ponto luminoso onde se separam: um segue reto, o outro desvia" loading="lazy"><figcaption>selo · a mesma etiqueta até o ponto de divergência</figcaption></figure>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="s3" data-ch="III · Âncora sem represa">
+  <div class="chap-head reveal"><span class="num">III · ÂNCORA SEM REPRESA</span><h2>Âncora<br><em>sem represa</em></h2><p class="deck">Sintaxe é camada de transcrição, não origem da estrutura.</p></div>
+  <div class="prose reveal">
+    <p>Sintaxe é camada de transcrição, não origem da estrutura. O idioma em que uma instrução é escrita não produz o que ela fixa.</p>
+    <p>Programar é fixar invariantes, limites de falha e critérios de prova: o que não pode quebrar, até onde uma falha se propaga e qual verificação encerra uma dúvida. Essas definições precedem qualquer linha escrita.</p>
+    <p>Represas artificiais retêm o fluxo apenas para cobrar passagem. Não produzem a água. O muro não gera o fluxo; apenas controla a comporta.</p>
+    <p>Quando o pensamento desce diretamente a invariantes executáveis e autoverificáveis, a estrutura adquire âncora própria. Ela executa, testa, acusa a própria falha e demonstra a própria consistência, sem depender de comporta intermediária.</p>
+  </div>
+  <div class="pull reveal">A âncora pertence à estrutura que se verifica.</div>
+</section>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="s4" data-ch="IV · Anel de micélio">
+  <div class="chap-head reveal"><span class="num">IV · ANEL DE MICÉLIO</span><h2>Anel<br><em>de micélio</em></h2><p class="deck">O centro permanece como registro. A expansão ocorre na borda.</p></div>
+  <div class="prose reveal">
+    <p>O centro esgotado não gera novos frutos. O substrato que ali havia foi consumido pela própria origem. O centro permanece preservado como registro de origem: não se apaga, não se reescreve, não se confunde com a frente ativa.</p>
+    <p>Toda expansão viva ocorre na borda externa, em contato com substrato novo. É na borda que o já provado se combina com o recém-adquirido.</p>
+    <p>Módulos validados são recompostos entre ciclos. Uma falha sofre revogação isolada, sem colapso em cadeia: retira-se o módulo inválido e conserva-se o que permanece válido. A consulta externa ocorre apenas diante de lacuna real, não para repetir o que já se resolve de forma autônoma.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/tempestade/anel.jpg" width="1280" height="720" alt="Anel luminoso de micélio visto de cima sobre terra escura: o centro quieto e escuro, a borda circular acesa com filamentos finos que se ramificam para fora" loading="lazy"><figcaption>anel · centro preservado, borda em expansão</figcaption></figure>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="s5" data-ch="V · Referência operacional">
+  <div class="chap-head reveal"><span class="num">V · REFERÊNCIA OPERACIONAL</span><h2>Referência<br><em>operacional · NOX</em></h2><p class="deck">Cinco invariantes.</p></div>
+  <div class="prose reveal">
+    <ol class="axiomas">
+      <li><b>Curso ativo</b>O rumo é sustentado por verificação contínua. Estabilidade passada não garante estabilidade futura.</li>
+      <li><b>Selo ≠ prova</b>O selo e o registro encadeado verificam integridade. O comportamento observado e o ponto discriminante validam.</li>
+      <li><b>Desempate ou recusa</b>Diante de ambiguidade, calcula-se <span class="spec">x*</span> e desempata-se. Diante de complexidade não provável, declara-se o limite.</li>
+      <li><b>Centro preservado, borda ativa</b>O núcleo de origem permanece intacto. Módulos validados são recompostos entre ciclos. A revogação é isolada.</li>
+      <li><b>Âncora em prova verificável</b>Uma ideia sobe de camada somente quando se torna invariante verificável.</li>
+    </ol>
+    <p class="registro">Fim do registro · depois da tempestade</p>
+  </div>
+
+  <div class="prose reveal">
+    <div class="end-links" style="margin-top:1rem"><a class="next-book" href="../fidelitas/index.html">← VI · Fidelitas</a><a class="iconbtn" href="#inicio">Voltar ao topo</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Sétima travessia de <em>Um Jardim para Dois</em>.<br>
+  Depois da tempestade: leme, selo, âncora e borda.
+</footer>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="../assets/alquimia-bg.mp3" loop preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
