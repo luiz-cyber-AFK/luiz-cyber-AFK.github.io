@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>🍰 O Jardim Fechado · Jardim do Texugo</title>
-  <meta name="description" content="O jardim fechado em equilíbrio: ciclo da chuva, ciclo do carbono, ciclo do nitrogênio, a coruja obedecendo cada clique e o Texugo esperando comida.">
+  <meta name="description" content="Fase 1: cuide dos ciclos da chuva, do carbono e do nitrogênio até o próprio espaço acreditar que a abundância é normal e o bolo verdadeiro nascer para o Texugo. Fase 2: construa a própria vila.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=bolo1">
+  <link rel="stylesheet" href="./style.css?v=jogo2">
   <script>
     window.JardimPage = { key: "bolo", branch: "bolo", en: false };
     try {
@@ -18,14 +18,14 @@
     } catch (e) {}
   </script>
   <script src="../assets/js/jardim-musica.js?v=arte3" defer></script>
-  <script src="./game.js?v=bolo1" defer></script>
+  <script src="./game.js?v=jogo2" defer></script>
 </head>
-<body>
-  <canvas id="gardenCanvas" aria-label="O Jardim Fechado — Terrário interativo com ciclos da chuva, carbono e nitrogênio, coruja e Texugo"></canvas>
+<body data-scene="fase1">
+  <canvas id="gardenCanvas" aria-label="O Jardim Fechado — terrário vivo onde os ciclos da chuva, do carbono e do nitrogênio fazem o espaço acreditar que a abundância é normal"></canvas>
 
-  <!-- Minimal Floating HUD: Top Left (Back + Sky + Single Unified Sound) -->
+  <!-- Top Left: Back + Sky + Single Unified Sound -->
   <div class="hud hud-tl" role="toolbar" aria-label="Controles do jardim">
-    <a class="pill pill-link" href="../" title="Voltar ao Jardim do Texugo">← Jardim</a>
+    <a class="pill pill-link" href="../origem/" title="Voltar à Origem">← Origem</a>
     <div class="pill sky-pill" role="group" aria-label="Horário do céu">
       <button type="button" class="sky-btn" data-sky-choice="manha" title="Manhã" aria-pressed="true">☀️</button>
       <button type="button" class="sky-btn" data-sky-choice="tarde" title="Tarde" aria-pressed="false">🌅</button>
@@ -36,61 +36,104 @@
     </button>
   </div>
 
-  <!-- Minimal Floating HUD: Top Center (3 Living Ecological Cycles) -->
-  <div class="hud hud-tc" role="group" aria-label="Ciclos do jardim">
-    <button type="button" class="cycle-pill" data-cycle="rain" aria-expanded="false">
-      <span class="cycle-ico" aria-hidden="true">🌧️</span>
-      <span class="cycle-meta">
-        <span class="cycle-name">Chuva <span class="cycle-check" id="checkRain" hidden>✓</span></span>
-        <span class="cycle-bar"><i id="barRain"></i></span>
-      </span>
-    </button>
-    <button type="button" class="cycle-pill" data-cycle="carbon" aria-expanded="false">
-      <span class="cycle-ico" aria-hidden="true">🌿</span>
-      <span class="cycle-meta">
-        <span class="cycle-name">Carbono <span class="cycle-check" id="checkCarbon" hidden>✓</span></span>
-        <span class="cycle-bar"><i id="barCarbon"></i></span>
-      </span>
-    </button>
-    <button type="button" class="cycle-pill" data-cycle="nitrogen" aria-expanded="false">
-      <span class="cycle-ico" aria-hidden="true">🌱</span>
-      <span class="cycle-meta">
-        <span class="cycle-name">Nitrogênio <span class="cycle-check" id="checkNitrogen" hidden>✓</span></span>
-        <span class="cycle-bar"><i id="barNitrogen"></i></span>
-      </span>
-    </button>
-  </div>
-
-  <!-- Cycle 1-line Plain-Portuguese Tooltip -->
-  <div class="cycle-tip" id="cycleTip" hidden role="status" aria-live="polite"></div>
-
-  <!-- Minimal Floating HUD: Top Right (Texugo Satisfaction + Reset) -->
+  <!-- Top Right: phase tabs (after Phase 2 unlock) + reset -->
   <div class="hud hud-tr">
-    <div class="pill texugo-pill" id="texugoPill" title="Refeições entregues ao Texugo">
-      <span aria-hidden="true">🦡</span>
-      <span id="texugoMeals">0/3</span>
-      <span class="cake-badge" id="cakeBadge" hidden title="Jardim em Equilíbrio!">🍰</span>
+    <div class="pill phase-tabs" id="phaseTabs" role="tablist" aria-label="Fases" hidden>
+      <button type="button" class="tab-btn" data-scene="fase1" role="tab">🌱 Jardim</button>
+      <button type="button" class="tab-btn" data-scene="final" role="tab">🍰 Bolo</button>
+      <button type="button" class="tab-btn" data-scene="vila" role="tab">🏘️ Vila</button>
     </div>
-    <button type="button" class="pill pill-icon" id="resetBtn" title="Recomeçar jardim">↺</button>
+    <div class="pill clock-pill" id="clockPill" title="Tempo cuidando do jardim"><span aria-hidden="true">⏱️</span><span id="clockTxt">0:00</span></div>
+    <button type="button" class="pill pill-icon" id="resetBtn" title="Recomeçar o jogo">↺</button>
   </div>
 
-  <!-- Floating Contextual Hover Hint -->
-  <div class="hover-hint" id="hoverHint" hidden></div>
+  <!-- Phase 1: Four pillars -->
+  <section class="pillars" id="pillars" aria-label="Os quatro pilares do bolo verdadeiro">
+    <div class="pillar" data-pillar="water">
+      <div class="pillar-top"><span class="pillar-ico" aria-hidden="true">💧</span><span class="pillar-name">Água</span><span class="pillar-val" id="valWater">0</span></div>
+      <div class="pillar-bar"><i id="barWater"></i></div>
+      <div class="pillar-rate" id="rateWater">+0/s</div>
+    </div>
+    <div class="pillar" data-pillar="carbon">
+      <div class="pillar-top"><span class="pillar-ico" aria-hidden="true">🌿</span><span class="pillar-name"><span class="long">Carbono</span><span class="short">Carb.</span></span><span class="pillar-val" id="valCarbon">0</span></div>
+      <div class="pillar-bar"><i id="barCarbon"></i></div>
+      <div class="pillar-rate" id="rateCarbon">+0/s</div>
+    </div>
+    <div class="pillar" data-pillar="nitrogen">
+      <div class="pillar-top"><span class="pillar-ico" aria-hidden="true">🍄</span><span class="pillar-name"><span class="long">Nitrogênio</span><span class="short">Nitro.</span></span><span class="pillar-val" id="valNitrogen">0</span></div>
+      <div class="pillar-bar"><i id="barNitrogen"></i></div>
+      <div class="pillar-rate" id="rateNitrogen">+0/s</div>
+    </div>
+    <div class="pillar pillar-normal" data-pillar="normal">
+      <div class="pillar-top"><span class="pillar-ico" aria-hidden="true">✨</span><span class="pillar-name"><span class="long">Normalidade</span><span class="short">Normal</span></span><span class="pillar-val" id="valNormal">0%</span></div>
+      <div class="pillar-bar"><i id="barNormal"></i></div>
+      <div class="pillar-rate" id="whisperNormal">O espaço ainda desconfia.</div>
+    </div>
+  </section>
 
-  <!-- Compact Bottom-Center Action Dock -->
-  <div class="hud hud-bc" role="toolbar" aria-label="Ordens para a Coruja">
-    <button type="button" class="dock-btn is-active" data-tool="auto" title="Clique direto no jardim e a Coruja sabe o que fazer">
-      <span aria-hidden="true">✨</span><span>Auto</span>
+  <!-- Phase 1: tool dock -->
+  <div class="hud hud-tools" id="toolDock" role="toolbar" aria-label="Ferramentas de cuidado">
+    <button type="button" class="dock-btn is-active" data-tool="regar" title="Regar: cada clique rende mais Água"><span aria-hidden="true">💧</span><span>Regar</span></button>
+    <button type="button" class="dock-btn" data-tool="cultivar" title="Cultivar: cada clique rende mais Carbono"><span aria-hidden="true">🌿</span><span>Cultivar</span></button>
+    <button type="button" class="dock-btn" data-tool="adubar" title="Adubar: cada clique rende mais Nitrogênio"><span aria-hidden="true">🍄</span><span>Adubar</span></button>
+  </div>
+
+  <!-- Phase 1: upgrades + recipe drawer -->
+  <aside class="drawer" id="drawer" aria-label="Aprimoramentos e receita do bolo verdadeiro">
+    <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerBody">
+      <span aria-hidden="true">🛠️</span><span class="drawer-title">Aprimorar &amp; Receita</span><span class="drawer-caret" aria-hidden="true">▾</span>
     </button>
-    <button type="button" class="dock-btn" data-tool="clover" title="Plantar Trevo Fixador (Ciclo do Nitrogênio)">
-      <span aria-hidden="true">🍀</span><span>Trevo</span>
-    </button>
-    <button type="button" class="dock-btn" data-tool="berry" title="Plantar Amoreira da Chuva (Carbono + Comida)">
-      <span aria-hidden="true">🫐</span><span>Amora</span>
-    </button>
-    <button type="button" class="dock-btn" data-tool="mushroom" title="Plantar Cogumelo Dourado (Micélio + Comida)">
-      <span aria-hidden="true">🍄</span><span>Cogumelo</span>
-    </button>
+    <div class="drawer-body" id="drawerBody">
+      <div class="recipe" id="recipe" aria-label="Receita do Bolo Verdadeiro">
+        <div class="recipe-title">📜 Receita do Bolo Verdadeiro</div>
+        <ul class="recipe-list" id="recipeList"></ul>
+      </div>
+      <div class="shop-tabs" role="tablist" aria-label="Tipos de aprimoramento">
+        <button type="button" class="shop-tab is-active" data-shop="click" role="tab">✋ Clique</button>
+        <button type="button" class="shop-tab" data-shop="auto" role="tab">⏳ Automático</button>
+      </div>
+      <div class="shop-list" id="shopList"></div>
+      <button type="button" class="bake-btn" id="bakeBtn" disabled>🔒 Assar o Bolo Verdadeiro</button>
+    </div>
+  </aside>
+
+  <!-- Finale overlay controls -->
+  <div class="finale-ui" id="finaleUI" hidden>
+    <div class="finale-caption" id="finaleCaption">O espaço acreditou. O bolo agora é real.</div>
+    <div class="finale-actions">
+      <button type="button" class="big-btn bite-btn" id="biteBtn">🍰 Dar mordida</button>
+      <button type="button" class="big-btn village-btn" id="toVillageBtn">🏘️ Fase 2 · Construir a Própria Vila →</button>
+    </div>
+  </div>
+
+  <!-- Phase 2: village resources + build panel -->
+  <section class="vila-res" id="vilaRes" aria-label="Recursos da vila" hidden>
+    <span class="vres" data-r="water">💧 <b id="vWater">0</b></span>
+    <span class="vres" data-r="carbon">🌿 <b id="vCarbon">0</b></span>
+    <span class="vres" data-r="nitrogen">🍄 <b id="vNitrogen">0</b></span>
+    <span class="vres" data-r="joy">🍰 <b id="vJoy">0</b></span>
+  </section>
+
+  <aside class="build-panel" id="buildPanel" hidden aria-label="Construir na vila">
+    <button type="button" class="build-close" id="buildClose" aria-label="Fechar">✕</button>
+    <div class="build-head"><span class="build-ico" id="buildIco"></span><div><div class="build-name" id="buildName"></div><div class="build-lvl" id="buildLvl"></div></div></div>
+    <p class="build-desc" id="buildDesc"></p>
+    <div class="build-cost" id="buildCost"></div>
+    <button type="button" class="big-btn build-btn" id="buildBtn">Construir</button>
+  </aside>
+
+  <div class="vila-hint" id="vilaHint" hidden>Toque num terreno marcado para construir. Cada construção deixa a vila mais viva.</div>
+
+  <!-- Reset confirmation -->
+  <div class="modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="resetTitle">Recomeçar o jardim?</div>
+      <p>Isso apaga o progresso da Fase 1, do bolo e da vila. O céu e o som continuam como estão.</p>
+      <div class="modal-actions">
+        <button type="button" class="big-btn" id="resetCancel">Continuar jogando</button>
+        <button type="button" class="big-btn danger" id="resetConfirm">Sim, recomeçar</button>
+      </div>
+    </div>
   </div>
 </body>
 </html>
