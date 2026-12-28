@@ -2066,3 +2066,79 @@ header.bar:not(:has(.lang)) > .ressonancia-util-link { margin-left: auto !import
   html[lang^="en"] header .sky-switch .sky-opt-label { display: none !important; }
   html[lang^="en"] header .sky-switch .sky-opt { padding: 0 0.42rem !important; }
 }
+
+/* Nine chapter genes (I–VIII + Origem): keep the mobile header inside 360px and 390px,
+   and give VIII enough room to stay legible. */
+@media (max-width: 520px) {
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  body.warm header.bar,
+  header.topbar,
+  header.bar:has(.lang) {
+    padding-left: 46px !important;
+    padding-right: 3px !important;
+    gap: 1px !important;
+  }
+  nav.books.helix-nav,
+  nav.nav-links.helix-nav,
+  header.bar:has(.lang) nav.books.helix-nav {
+    width: 106px !important;
+    min-width: 106px !important;
+    max-width: 106px !important;
+  }
+  header nav.helix-nav > a.helix-gene[data-gene="VIII"],
+  header.bar:has(.lang) nav.books.helix-nav > a.helix-gene[data-gene="VIII"] {
+    flex: 1.4 1 0 !important;
+  }
+  header nav.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node,
+  header.bar:has(.lang) nav.books.helix-nav > a.helix-gene[data-gene="VIII"] > span.helix-node {
+    width: 14px !important;
+    max-width: calc(100% - 0.5px) !important;
+    letter-spacing: -0.05em !important;
+  }
+  .sky-switch { margin-left: 0 !important; margin-right: 0 !important; padding: 1px !important; }
+  .sky-switch .sky-opt { width: 15px !important; }
+  header.bar .lang { padding: 0 0.16rem !important; gap: 0.12rem !important; }
+  header #warm, header #menu, header #lockBtn,
+  header.bar .iconbtn, header.bar .sound, header.bar .soundbtn,
+  header.bar .sound .soundbtn {
+    width: 23px !important;
+    min-width: 23px !important;
+  }
+  .painel-util-link,
+  .ressonancia-util-link {
+    width: 23px !important;
+    min-width: 23px !important;
+    height: 23px !important;
+  }
+}
+
+/* 360px-class screens: the home header also carries PT|EN, so compact the right-side controls
+   a little instead of moving the chapter pill over the owl. */
+@media (max-width: 380px) {
+  header.bar,
+  header.bar.solid,
+  header.bar.wip,
+  body.warm header.bar,
+  header.topbar,
+  header.bar:has(.lang) {
+    padding-left: 47px !important;
+    padding-right: 3px !important;
+    gap: 1px !important;
+  }
+  .sky-switch .sky-opt { width: 14px !important; }
+  header.bar .lang { padding: 0 0.1rem !important; gap: 0.1rem !important; }
+  header #warm, header #menu, header #lockBtn,
+  header.bar .iconbtn, header.bar .sound, header.bar .soundbtn,
+  header.bar .sound .soundbtn {
+    width: 21px !important;
+    min-width: 21px !important;
+  }
+  .painel-util-link,
+  .ressonancia-util-link {
+    width: 21px !important;
+    min-width: 21px !important;
+    height: 21px !important;
+  }
+}

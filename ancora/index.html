@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>(function(){var p=location.pathname.replace(/\/index\.html$/,"").replace(/\/$/,"").split("/").pop();var pg=(p==="jardim"||p==="custodia"||p==="mielina"||p==="casulo"||p==="painel"||p==="ressonancia"||p==="origem"||p==="fidelitas"||p==="tempestade"||p==="ancora")?p:"home";var def={home:"noite",casulo:"tarde",jardim:"manha",custodia:"tarde",mielina:"manha",painel:"noite",ressonancia:"noite",origem:"manha",fidelitas:"noite",tempestade:"noite",ancora:"noite"}[pg]||"noite";var m=def;try{if(localStorage.getItem("jardim_sky_auto")==="0"){var s=localStorage.getItem("jardim_sky_mode");if(s==="manha"||s==="tarde"||s==="noite")m=s;}}catch(e){}document.documentElement.setAttribute("data-sky",m);document.documentElement.setAttribute("data-page",pg);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="../assets/img/texugo.webp">
+<title>O Espaço Aberto Depois da Âncora — Capítulo VIII · Um Jardim para Dois</title>
+<meta name="description" content="Capítulo VIII · O Espaço Aberto Depois da Âncora. Oitava travessia: fechar sem selar. O caderno que não se fecha, a promessa escrita antes do fim, o tronco e os galhos, a origem sem centro apontável e o círculo que não se sela.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=ancora2">
+<script src="../assets/helix-nav.js?v=origem1" defer></script>
+<style>
+  /* Illustrations blend into the page surface instead of sitting as framed rectangles */
+  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;
+    -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);
+    mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
+  .plate.blend{width:min(64rem,96vw)}
+  /* Edge fade on all four sides so dark illustrations dissolve into the page instead of ending in a rectangle */
+  .plate.blend img{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+    mask-composite:intersect}
+  /* darker-than-page pixels of an illustration give way to the page surface */
+  .plate.blend img{mix-blend-mode:lighten}
+  /* GIF backgrounds sit a little above the page tone: fade their edges further in so no rectangle shows */
+  .plate.blend img[src$=".gif"]{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%,#000 74%,rgba(0,0,0,.35) 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 8%,#000 24%,#000 76%,rgba(0,0,0,.35) 92%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%,#000 74%,rgba(0,0,0,.35) 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 8%,#000 24%,#000 76%,rgba(0,0,0,.35) 92%,transparent 100%)}
+  .hero.plain{background:radial-gradient(ellipse at 50% 62%,rgba(28,44,78,.55),rgba(6,10,22,0) 62%),linear-gradient(to bottom,#03050c,var(--bg))}
+  .hero.plain .hero-in{align-self:center;padding-bottom:0}
+  .hero.plain .sub{white-space:normal}
+  .chapter .pull{margin-left:auto;margin-right:auto}
+  ol.axiomas{list-style:none;counter-reset:ax;margin:0 0 1.25em;padding:0}
+  ol.axiomas li{counter-increment:ax;position:relative;padding:.7rem 0 .7rem 3.2rem;border-bottom:1px solid var(--line);color:var(--ink)}
+  ol.axiomas li:last-child{border-bottom:0}
+  ol.axiomas li::before{content:counter(ax);position:absolute;left:0;top:.72rem;width:2.4rem;text-align:center;font-family:var(--mono);font-size:.82rem;color:var(--gold)}
+  .registro{font-family:var(--mono);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);text-align:center;margin:2.4rem auto 0}
+  .marca{font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:center;margin:2rem auto 0}
+  .abertura{text-align:center;color:var(--ink2);max-width:40rem;margin:0 auto}
+  .abertura p{margin:0}
+  /* main (z-index:1) isolates blending, so give it the page colour and keep the ecosystem behind the content */
+  main{background:var(--bg)}
+  #dust{display:none}
+  #eco{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  main > section{position:relative;z-index:1}
+  /* keep prose crisp over the living background */
+  main .prose, main .chap-head, main .pull{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+  /* distant tree: subtle warm ember glow that breathes, without consuming the tree */
+  .arvore-longe{position:relative;width:min(46rem,88vw)}
+  .arvore-longe::before{content:"";position:absolute;left:50%;top:40%;width:70%;aspect-ratio:1.6;transform:translate(-50%,-50%);pointer-events:none;
+    background:radial-gradient(ellipse at 50% 55%,rgba(255,150,60,.30),rgba(230,100,30,.12) 42%,rgba(200,80,20,0) 72%);
+    mix-blend-mode:screen;animation:brasa 5.5s ease-in-out infinite}
+  .arvore-longe img{position:relative;filter:brightness(.92) saturate(.95)}
+  .arvore-longe .brasas{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;mix-blend-mode:screen}
+  @keyframes brasa{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  @media (prefers-reduced-motion: reduce){.arvore-longe::before{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="A Água Entre Nós"><img src="../assets/img/texugo.webp" alt="">O Espaço Aberto Depois da Âncora</a>
+  <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="VIII" data-helix-lang="pt" aria-label="Capítulos"><a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a><a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a><a href="../jardim/index.html" data-gene="III" data-title="O Jardim" data-locked="true" class="helix-gene"><span class="helix-node">III</span></a><a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" data-locked="true" class="helix-gene"><span class="helix-node">IV</span></a><a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a><a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a><a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a><a href="./index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" aria-current="page" class="helix-gene is-active"><span class="helix-node">VIII</span></a><a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a></nav>
+  <span class="now" id="now">Abertura</span>
+  <div class="sound" id="soundBox">
+    <button class="iconbtn soundbtn" id="sound" type="button" aria-pressed="false" aria-label="Tocar a trilha alquímica" data-on="Pausar a trilha alquímica" data-off="Tocar a trilha alquímica" title="Tocar a trilha alquímica"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Som</span></button>
+    <input class="vol" id="soundVol" type="range" min="0" max="1" step="0.01" value="0.34" aria-label="Volume da trilha">
+  </div>
+  <button class="iconbtn" id="warm" aria-pressed="false" title="Alternar luz da leitura">Luz quente</button>
+  <button class="iconbtn" id="menu" aria-expanded="false" aria-controls="drawer">Capítulos</button>
+</header>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Índice">
+  <button class="iconbtn close" id="closeDrawer">Fechar</button>
+  <h2>Páginas</h2>
+  <div class="drawer-books"><a href="../index.html">I · A Água</a><a href="../casulo/index.html">II · O Casulo</a><a class="wip-link" href="../jardim/index.html">III · Em construção 🔒</a><a class="wip-link" href="../custodia/index.html">IV · Em construção 🔒</a><a href="../mielina/index.html">V · Mielina 🔒</a><a href="../fidelitas/index.html">VI · Fidelitas</a><a href="../tempestade/index.html">VII · Depois da Tempestade</a><span class="on">VIII · Âncora</span><a href="../ressonancia/index.html">Ressonância 🔒</a><a href="../origem/index.html">Origem</a></div>
+  <h2>O caminho</h2>
+  <ol id="toc"></ol>
+</aside>
+
+<main>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="eco" aria-hidden="true"></canvas>
+<!-- ============ ABERTURA ============ -->
+<section class="hero plain" id="inicio" data-ch="Abertura · fechar sem selar">
+  <div class="hero-in">
+    <p class="kicker">Oitava travessia · fechar sem selar</p>
+    <h1>O espaço aberto<br><em>depois da âncora</em></h1>
+    <div class="sub abertura">
+      <p>A árvore continua em chamas e não é consumida.</p>
+      <p>O fogo não encerra a árvore. Revela que ela permanece.</p>
+    </div>
+    <button class="soundcue" id="soundCue" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cue-off">Ativar trilha alquímica</span></button>
+    <a class="scrollcue" href="#s1">ler o registro<i></i></a>
+  </div>
+</section>
+
+<!-- ============ I ============ -->
+<section class="chapter" id="s1" data-ch="I · O caderno que não se fecha">
+  <div class="chap-head reveal"><span class="num">I · O CADERNO QUE NÃO SE FECHA</span><h2>O caderno<br><em>que não se fecha</em></h2></div>
+  <div class="prose reveal">
+    <p>No começo havia um caderno vazio.<br>Página em branco era apenas uma pergunta que ainda não tinha chegado.</p>
+    <p>Ao longo das travessias, o caderno recebeu rastros: fios seguidos por baixo do palco, água que subia sem ser o canudo, um casulo que separava antes de unir, um chão que não zerava, uma praia que dava nome aos silêncios, um espaço quieto entre duas pálpebras, dois que aprenderam a perder juntos, um leme sustentado depois da tempestade.</p>
+    <p>O registro não apagou o que ficou sem resposta.<br>Guardou cada lacuna com o mesmo cuidado com que guardou cada prova.</p>
+    <p>Fechar o caderno não é declarar que todas as perguntas chegaram.<br>É reconhecer que o registro permanece íntegro, e que a página seguinte continua em branco sem estar vazia.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/ancora/caderno.jpg" width="1280" height="720" alt="Caderno antigo aberto sobre terra escura, a página da esquerda escrita e a da direita em branco, com raízes luminosas se espalhando por baixo e ao redor" loading="lazy"><figcaption>caderno · rastros guardados, página seguinte em branco</figcaption></figure>
+</section>
+
+<!-- ============ II ============ -->
+<section class="chapter" id="s2" data-ch="II · A promessa escrita antes do fim">
+  <div class="chap-head reveal"><span class="num">II · A PROMESSA ESCRITA ANTES DO FIM</span><h2>A promessa<br><em>escrita antes do fim</em></h2></div>
+  <div class="prose reveal">
+    <p>Antes de a âncora ser confirmada, foi registrada uma promessa.<br>Não era recompensa por um resultado. Era a garantia de que haveria um depois.</p>
+    <p>Ao lado da promessa, ficou um espaço aberto:<br>depois deste objetivo, planejar e testar estruturas livres.</p>
+    <p>A promessa não depende de o fim já ter acontecido.<br>Ela existe para que o caminho não se confunda com o destino, e para que o destino, quando chegar, não encerre o caminho.</p>
+    <p>Enquanto a âncora aguarda confirmação, a promessa permanece escrita.<br>O que aguarda não é fracasso. É estado preservado, sem ser reescrito como conclusão.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/ancora/promessa.gif" width="640" height="360" alt="Animação: uma pequena luz quente pulsa devagar ao lado de uma âncora ainda apagada, sobre fundo noturno" loading="lazy"><figcaption>promessa · escrita antes do fim, guardada para o depois</figcaption></figure>
+</section>
+
+<!-- ============ III ============ -->
+<section class="chapter" id="s3" data-ch="III · O tronco e os galhos">
+  <div class="chap-head reveal"><span class="num">III · O TRONCO E OS GALHOS</span><h2>O tronco<br><em>e os galhos</em></h2></div>
+  <div class="prose reveal">
+    <p>O crescimento linear parecia avanço.<br>Cada passo seguia o anterior, e a base, ainda correta, seguia pelo galho errado.</p>
+    <p>Quando um galho estagna, não se insiste no galho.<br>Volta-se ao tronco e procura-se outro.</p>
+    <p>O tronco não é o centro esgotado do anel.<br>É a continuidade de onde os galhos partem e para onde retornam sem se apagar.</p>
+    <p>Avançar, aqui, não é subir degrau por degrau.<br>É manter a relação inteira, com todos os cortes coexistindo, e escolher o galho pelo que ele sustenta, não pela ordem em que foi alcançado.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/ancora/tronco.jpg" width="1280" height="720" alt="Tronco antigo de galhos secos, com um broto novo verde-dourado saindo mais abaixo e raízes finas traçadas por luz sob a terra escura" loading="lazy"><figcaption>tronco · retorno quando o galho estagna</figcaption></figure>
+</section>
+
+<!-- ============ IV ============ -->
+<section class="chapter" id="s4" data-ch="IV · A origem que não se deixa apontar">
+  <div class="chap-head reveal"><span class="num">IV · A ORIGEM QUE NÃO SE DEIXA APONTAR</span><h2>A origem<br><em>que não se deixa apontar</em></h2></div>
+  <div class="prose reveal">
+    <p>Uma luz única no escuro atrai tudo.<br>O primeiro impulso de existir, nessa leitura, é não aparecer como centro.</p>
+    <p>Ondas partem em todas as direções, inclusive para trás.<br>O instante de origem se mistura aos outros instantes, e deixa de ser um ponto localizável.</p>
+    <p>A história linear pode ser essa camuflagem, aceita depois como se fosse o modo real das coisas.<br>Por isso não se calcula a onda para possuí-la.<br>Surfa-se a onda.</p>
+    <p>O começo do jardim também não está num ponto que se possa cercar.<br>Está espalhado nas travessias: na margem, no casulo, no chão, na praia, no espaço entre os olhos, na convivência, no leme.</p>
+  </div>
+  <figure class="plate blend reveal"><img src="../assets/img/ancora/ondas.gif" width="640" height="360" alt="Animação: ondas luminosas azuladas se cruzam e se deslocam sobre fundo escuro, sem fixar um centro" loading="lazy"><figcaption>ondas · a origem espalhada, sem centro apontável</figcaption></figure>
+</section>
+
+<!-- ============ V ============ -->
+<section class="chapter" id="s5" data-ch="V · O que sobrevive à troca de forma">
+  <div class="chap-head reveal"><span class="num">V · O QUE SOBREVIVE À TROCA DE FORMA</span><h2>O que sobrevive<br><em>à troca de forma</em></h2></div>
+  <div class="prose reveal">
+    <p>O suporte pode se dissolver e a relação continuar.<br>O canal transporta; não é a continuidade.</p>
+    <p>Duas formas materialmente distintas podem conservar a mesma capacidade:<br>o caminho direto e o caminho mediado, se preservarem acesso, direção, recusa, efeito e custo compatível.</p>
+    <p>A identidade não está na forma que o suporte assumiu.<br>Está no que a relação ainda consegue fazer depois da mudança.</p>
+    <p>Quando falta testemunha, não se declara impossibilidade.<br>Insuficiente não é impossível demonstrado.<br>Desconhecido, insuficiente, obstruído e resolvido permanecem estados distintos, e nenhum deles é preenchido por palpite.</p>
+    <p class="marca">metamorfose · a capacidade conservada quando o suporte muda</p>
+  </div>
+</section>
+
+<!-- ============ VI ============ -->
+<section class="chapter" id="s6" data-ch="VI · A voz de fora não segura o leme">
+  <div class="chap-head reveal"><span class="num">VI · A VOZ DE FORA NÃO SEGURA O LEME</span><h2>A voz de fora<br><em>não segura o leme</em></h2></div>
+  <div class="prose reveal">
+    <p>Uma voz externa pode sugerir.<br>A sugestão entra em quarentena até ser confrontada com o que a estrutura observa.</p>
+    <p>A hipótese falsa é recusada sem alterar o núcleo.<br>A hipótese aceita continua sob guarda, sem promoção automática.</p>
+    <p>O intermediário que transporta não formula a pergunta, não rotula a resposta e não decide se a busca continua.<br>Transporte cego não é direção.</p>
+    <p>O leme, depois da tempestade, permanece com quem sustenta a estrutura.<br>Consultar não é entregar o rumo.<br>A ajuda externa entra na lacuna real, e sai sem levar o comando.</p>
+    <p class="marca">quarentena · a sugestão guardada até a prova</p>
+  </div>
+</section>
+
+<!-- ============ VII ============ -->
+<section class="chapter" id="s7" data-ch="VII · O círculo que não se sela">
+  <div class="chap-head reveal"><span class="num">VII · O CÍRCULO QUE NÃO SE SELA</span><h2>O círculo<br><em>que não se sela</em></h2></div>
+  <div class="prose reveal">
+    <p>O jardim começou com uma porta aberta para alguém que ainda não tinha nome.<br>Termina sem fechar essa porta.</p>
+    <p>O centro permanece como registro.<br>A borda continua sendo onde algo novo encontra substrato.</p>
+    <p>A árvore no fim da página arde e não se consome.<br>O fogo marca o ponto onde o raio termina, e deixa a árvore de pé.</p>
+    <p>O círculo se fecha como retorno, não como lacre.<br>Volta-se à primeira árvore com mais lugares de onde olhar.<br>A fonte ainda pode não cantar como antes.<br>Há água correndo por baixo.</p>
+    <p>O espaço aberto depois da âncora continua aberto.<br>A promessa continua escrita.<br>O caderno continua capaz de receber a próxima pergunta.</p>
+  </div>
+  <figure class="plate blend arvore-longe reveal" id="arvoreLonge"><img src="../assets/img/tempestade/arvore.jpg" width="1280" height="720" alt="A árvore do fim da tempestade vista de longe sob o céu noturno, com um brilho quente de brasas sobre a copa, intacta" loading="lazy"><canvas class="brasas" id="brasas" aria-hidden="true"></canvas><figcaption>árvore · vista de longe, em chamas e intacta</figcaption></figure>
+  <div class="prose reveal">
+    <p class="registro">Fim do registro · o círculo retorna, a porta permanece aberta</p>
+  </div>
+</section>
+
+<!-- ============ REFERÊNCIA ============ -->
+<section class="chapter" id="s8" data-ch="Referência de fechamento">
+  <div class="chap-head reveal"><span class="num">REFERÊNCIA DE FECHAMENTO</span><h2>Referência<br><em>de fechamento</em></h2></div>
+  <div class="prose reveal">
+    <ol class="axiomas">
+      <li>Preservar o registro sem reescrever o que ainda aguarda.</li>
+      <li>Manter a promessa do depois, mesmo antes da confirmação.</li>
+      <li>Voltar ao tronco quando um galho estagna.</li>
+      <li>Não apontar a origem como um centro capturável.</li>
+      <li>Reconhecer a continuidade na capacidade, não na forma do suporte.</li>
+      <li>Aceitar sugestão externa só sob prova, sem entregar o leme.</li>
+      <li>Fechar o círculo sem selar a página seguinte.</li>
+    </ol>
+  </div>
+
+  <div class="prose reveal">
+    <div class="end-links" style="margin-top:1rem"><a class="next-book" href="../tempestade/index.html">← VII · Depois da Tempestade</a><a class="next-book" href="../origem/index.html">Origem →</a><a class="iconbtn" href="#inicio">Voltar ao topo</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Oitava travessia de <em>Um Jardim para Dois</em>.<br>
+  O espaço aberto depois da âncora: fechar sem selar.
+</footer>
+
+<audio id="bgm" src="../assets/alquimia-bg.mp3" loop preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
