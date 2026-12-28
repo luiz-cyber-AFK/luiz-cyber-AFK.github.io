@@ -308,7 +308,7 @@ addEventListener("resize", () => { init(); if (reduce) draw(); });
     const roots = ((u-0.5)/0.27)**2 + ((v-0.76)/0.15)**2 <= 1;
     return crown || trunk || roots;
   }
-  const IGNORE = "a, button, input, select, textarea, label, summary, header, nav, .drawer, .scrim, .rail, .sound, audio, video, [role=button]";
+  const IGNORE = "a, button, input, select, textarea, label, summary, header, nav, .drawer, .scrim, .rail, .sound, audio, video, [role=button], .txc-root, .txg-panel, .txg-whisper";
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest(IGNORE)) return;
     const dr = document.getElementById("drawer"); if (dr && dr.classList.contains("open")) return;

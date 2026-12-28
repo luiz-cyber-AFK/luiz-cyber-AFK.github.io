@@ -670,11 +670,11 @@
     if (!document.querySelector('link[href*="texugo-clippy.css"]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = base + "texugo-clippy.css?v=txc3";
+      link.href = base + "texugo-clippy.css?v=txp1";
       document.head.appendChild(link);
     }
     const s = document.createElement("script");
-    s.src = base + "texugo-clippy.js?v=txc3";
+    s.src = base + "texugo-clippy.js?v=txp1";
     s.defer = true;
     s.setAttribute("data-texugo-clippy-loader", "1");
     document.head.appendChild(s);

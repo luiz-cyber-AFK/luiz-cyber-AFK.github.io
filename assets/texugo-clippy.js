@@ -772,10 +772,35 @@
     }
   };
 
+  function loadPanelAsset(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    document.head.appendChild(el);
+  }
+  function loadPanel() {
+    var scripts = document.querySelectorAll('script[src*="texugo-clippy.js"]');
+    var src = scripts.length ? scripts[scripts.length - 1].getAttribute("src") : "";
+    var base = src ? src.split("texugo-clippy.js")[0] : "/assets/";
+    if (!document.querySelector('link[href*="texugo-companion.css"]')) {
+      loadPanelAsset("link", { rel: "stylesheet", href: base + "texugo-companion.css?v=txp1" });
+    }
+    if (window.TexugoPages) {
+      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp1", defer: "defer" });
+      return;
+    }
+    if (document.querySelector('script[src*="texugo-pages.js"]')) return;
+    var pg = document.createElement("script");
+    pg.src = base + "js/texugo-pages.js?v=txp1";
+    pg.onload = function () {
+      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp1", defer: "defer" });
+    };
+    document.head.appendChild(pg);
+  }
+
   function boot() {
-    try {
-      if (localStorage.getItem(KEY_ON) === "1") mountCompanion(false);
-    } catch (e) {}
+    // O Texugo companheiro aparece em todas as páginas de leitura.
+    mountCompanion(false);
+    loadPanel();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
