@@ -15,18 +15,18 @@
 <script src="../assets/helix-nav.js?v=viva3" defer></script>
 <style>
   /* Illustrations blend into the page surface instead of sitting as framed rectangles */
-  .plate.blend img{border:0;border-radius:0;box-shadow:none;background:transparent;
+  .plate.blend img,.plate.blend video{border:0;border-radius:0;box-shadow:none;background:transparent;
     -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);
     mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
   .plate.blend{width:min(64rem,96vw)}
   /* Edge fade on all four sides so dark illustrations dissolve into the page instead of ending in a rectangle */
-  .plate.blend img{
+  .plate.blend img,.plate.blend video{
     -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
     mask-composite:intersect}
   /* darker-than-page pixels of an illustration give way to the page surface */
-  .plate.blend img{mix-blend-mode:lighten}
+  .plate.blend img,.plate.blend video{mix-blend-mode:lighten}
   .hero.plain{background:radial-gradient(ellipse at 50% 62%,rgba(28,44,78,.55),rgba(6,10,22,0) 62%),linear-gradient(to bottom,#03050c,var(--bg))}
   .hero.plain .hero-in{align-self:center;padding-bottom:0}
   .chapter .pull{margin-left:auto;margin-right:auto}
@@ -125,7 +125,7 @@
     </div>
     <p class="ref-note">Na mitologia egípcia, o sol não atravessava o céu sozinho — viajava em duas barcas solares, a <em>Mandjet</em> (barca dos milhões de anos, durante o dia) e a <em>Mesektet</em> (durante a noite, pelo submundo). Rá seguia sentado com o disco solar sobre a cabeça, o <em>ankh</em> (símbolo da vida) na mão e remos de direção à popa, enquanto a serpente Apepi tentava interromper a travessia noturna para impedir o amanhecer.</p>
   </aside>
-  <figure class="plate blend reveal"><img src="../assets/img/tempestade/leme.gif" width="960" height="540" alt="Animação: o barco mantém o rumo por uma linha dourada de curso enquanto a corrente escura se move na esteira" loading="lazy"><figcaption>leme · o rumo mantido enquanto a esteira se move</figcaption></figure>
+  <figure class="plate blend reveal"><video loop muted playsinline preload="none" data-lod-poster="../assets/lod/leme-poster.webp" width="960" height="540" data-lod-sm="../assets/lod/leme-sm.mp4" data-lod-mid="../assets/lod/leme-mid.mp4" data-lod-full="../assets/lod/leme-full.mp4" aria-label="Animação: o barco mantém o rumo por uma linha dourada de curso enquanto a corrente escura se move na esteira"></video><figcaption>leme · o rumo mantido enquanto a esteira se move</figcaption></figure>
   <div class="pull reveal">Cessada a tempestade, o leme não retorna à deriva.</div>
 </section>
 
@@ -140,7 +140,7 @@
     <p>Diante de complexidade não provável, declara-se indeterminação. A recusa explícita preserva a estrutura; a regra fabricada a corrompe.</p>
   </div>
   <figure class="plate blend reveal"><img src="../assets/img/tempestade/selo.jpg" width="1280" height="720" alt="Dois traços cristalinos sobrepostos sobre um espelho escuro, indistinguíveis até um ponto luminoso onde se separam: um segue reto, o outro desvia" loading="lazy"><figcaption>selo · a mesma etiqueta até o ponto de divergência</figcaption></figure>
-  <figure class="plate blend reveal"><img src="../assets/img/tempestade/desempate.gif" width="960" height="540" alt="Animação: dois traços seguem juntos até um ponto luminoso, o ponto de divergência, onde um continua reto e o outro se separa" loading="lazy"><figcaption>desempate · o ponto de divergência consultado</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/lod/desempate-mid.webp" width="960" height="540" alt="Animação: dois traços seguem juntos até um ponto luminoso, o ponto de divergência, onde um continua reto e o outro se separa" loading="lazy" srcset="../assets/lod/desempate-sm.webp 420w, ../assets/lod/desempate-mid.webp 640w, ../assets/lod/desempate-full.webp 960w" sizes="(max-width: 600px) 96vw, min(64rem, 96vw)" decoding="async" data-lod-anim="1"><figcaption>desempate · o ponto de divergência consultado</figcaption></figure>
 </section>
 
 <!-- ============ III ============ -->
@@ -165,7 +165,7 @@
     <p>Módulos validados são recompostos entre ciclos. Uma falha sofre revogação isolada, sem colapso em cadeia: retira-se o módulo inválido e conserva-se o que permanece válido. A consulta externa ocorre apenas diante de lacuna real, não para repetir o que já se resolve de forma autônoma.</p>
   </div>
   <figure class="plate blend reveal"><img src="../assets/img/tempestade/anel.jpg" width="1280" height="720" alt="Anel luminoso de micélio visto de cima sobre terra escura: o centro quieto e escuro, a borda circular acesa com filamentos finos que se ramificam para fora" loading="lazy"><figcaption>anel · centro preservado, borda em expansão</figcaption></figure>
-  <figure class="plate blend reveal"><img src="../assets/img/tempestade/micelio.gif" width="960" height="540" alt="Animação: anel de micélio com o centro escuro e quieto, e filamentos finos crescendo para fora a partir da borda" loading="lazy"><figcaption>micélio · a borda cresce, o centro permanece</figcaption></figure>
+  <figure class="plate blend reveal"><video loop muted playsinline preload="none" data-lod-poster="../assets/lod/micelio-poster.webp" width="960" height="540" data-lod-sm="../assets/lod/micelio-sm.mp4" data-lod-mid="../assets/lod/micelio-mid.mp4" data-lod-full="../assets/lod/micelio-full.mp4" aria-label="Animação: anel de micélio com o centro escuro e quieto, e filamentos finos crescendo para fora a partir da borda"></video><figcaption>micélio · a borda cresce, o centro permanece</figcaption></figure>
 </section>
 
 <!-- ============ V ============ -->
@@ -218,5 +218,6 @@
 <script src="../assets/js/jardim-musica.js?v=som5" defer></script>
 <script src="../assets/js/jardim-shell.js?v=som5" defer></script>
 <script src="../assets/js/jardim-leitura.js?v=viva2" defer></script>
+<script src="../assets/js/jardim-media-lod.js?v=lod1" defer></script>
 </body>
 </html>

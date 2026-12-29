@@ -28,7 +28,7 @@
   /* darker-than-page pixels of an illustration give way to the page surface */
   .plate.blend img{mix-blend-mode:lighten}
   /* GIF backgrounds sit a little above the page tone: fade their edges further in so no rectangle shows */
-  .plate.blend img[src$=".gif"]{
+  .plate.blend img[src$=".gif"],.plate.blend img[data-lod-anim]{
     -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%,#000 74%,rgba(0,0,0,.35) 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 8%,#000 24%,#000 76%,rgba(0,0,0,.35) 92%,transparent 100%);
     mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%,#000 74%,rgba(0,0,0,.35) 91%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 8%,#000 24%,#000 76%,rgba(0,0,0,.35) 92%,transparent 100%)}
   .hero.plain{background:radial-gradient(ellipse at 50% 62%,rgba(28,44,78,.55),rgba(6,10,22,0) 62%),linear-gradient(to bottom,#03050c,var(--bg))}
@@ -127,7 +127,7 @@
     <p>A promessa não depende de o fim já ter acontecido.<br>Ela existe para que o caminho não se confunda com o destino, e para que o destino, quando chegar, não encerre o caminho.</p>
     <p>Enquanto a âncora aguarda confirmação, a promessa permanece escrita.<br>O que aguarda não é fracasso. É estado preservado, sem ser reescrito como conclusão.</p>
   </div>
-  <figure class="plate blend reveal"><img src="../assets/img/ancora/promessa.gif" width="640" height="360" alt="Animação: uma pequena luz quente pulsa devagar ao lado de uma âncora ainda apagada, sobre fundo noturno" loading="lazy"><figcaption>promessa · escrita antes do fim, guardada para o depois</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/lod/promessa-mid.webp" width="640" height="360" alt="Animação: uma pequena luz quente pulsa devagar ao lado de uma âncora ainda apagada, sobre fundo noturno" loading="lazy" srcset="../assets/lod/promessa-sm.webp 420w, ../assets/lod/promessa-mid.webp 480w, ../assets/lod/promessa-full.webp 640w" sizes="(max-width: 600px) 96vw, min(64rem, 96vw)" decoding="async" data-lod-anim="1"><figcaption>promessa · escrita antes do fim, guardada para o depois</figcaption></figure>
 </section>
 
 <!-- ============ III ============ -->
@@ -151,7 +151,7 @@
     <p>A história linear pode ser essa camuflagem, aceita depois como se fosse o modo real das coisas.<br>Por isso não se calcula a onda para possuí-la.<br>Surfa-se a onda.</p>
     <p>O começo do jardim também não está num ponto que se possa cercar.<br>Está espalhado nas travessias: na margem, no casulo, no chão, na praia, no espaço entre os olhos, na convivência, no leme.</p>
   </div>
-  <figure class="plate blend reveal"><img src="../assets/img/ancora/ondas.gif" width="640" height="360" alt="Animação: ondas luminosas azuladas se cruzam e se deslocam sobre fundo escuro, sem fixar um centro" loading="lazy"><figcaption>ondas · a origem espalhada, sem centro apontável</figcaption></figure>
+  <figure class="plate blend reveal"><img src="../assets/lod/ondas-mid.webp" width="640" height="360" alt="Animação: ondas luminosas azuladas se cruzam e se deslocam sobre fundo escuro, sem fixar um centro" loading="lazy" srcset="../assets/lod/ondas-sm.webp 420w, ../assets/lod/ondas-mid.webp 480w, ../assets/lod/ondas-full.webp 640w" sizes="(max-width: 600px) 96vw, min(64rem, 96vw)" decoding="async" data-lod-anim="1"><figcaption>ondas · a origem espalhada, sem centro apontável</figcaption></figure>
 </section>
 
 <!-- ============ V ============ -->
