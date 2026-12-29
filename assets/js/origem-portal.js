@@ -15,6 +15,8 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
   function easeInOut(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // smootherstep: começa e termina devagar, sem salto de velocidade
+  function easeSmooth(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function rgba(c, a) { return "rgba(" + c + "," + clamp(a, 0, 1).toFixed(3) + ")"; }
 
@@ -319,13 +321,14 @@
       if (!holding && (e.key === "Escape")) holdRevealed();
     });
 
-    var reduce = reducedMotion();
-    // Timeline (seconds): 0–5.5 convergência · 5.5–11.2 pareamento · 11.2–12.2 pausa luminosa
-    // · 12.2–17.2 desenrolar em duas fitas paralelas · 17.2–22.5 as fitas abrem a tela.
-    var T1 = 5.5, T2 = 11.2, TH = 12.2, T3 = 17.2, T4 = 22.5;
-    if (reduce) { T1 = 0.1; T2 = 0.22; TH = 0.26; T3 = 0.36; T4 = 0.62; }
+    // Abertura pedida pelo usuário: sempre roda inteira e devagar, mesmo com o
+    // "Movimento da página" desligado ou com prefers-reduced-motion. O botão Pular continua.
+    // Timeline (seconds): 0–9.4 convergência · 9.4–19.0 pareamento · 19.0–21.6 pausa luminosa
+    // · 21.6–30.2 desenrolar em duas fitas paralelas · 30.2–38.5 as fitas abrem a tela.
+    var T1 = 9.4, T2 = 19.0, TH = 21.6, T3 = 30.2, T4 = 38.5;
+    var MOTION = 1 / 1.7; // balanço, giro e partículas acompanham o ritmo mais lento
     var start = performance.now();
-    setTimeout(function () { skip.classList.add("is-shown"); }, reduce ? 80 : 900);
+    setTimeout(function () { skip.classList.add("is-shown"); }, 900);
 
     // deterministic decoration
     var seeds = [];
@@ -402,7 +405,7 @@
       var leafCol = side === 0 ? pal.leafL : pal.leafR;
       var edge = side === 0 ? -10 : W + 10;
       var steps = 110;
-      var reveal = easeInOut(p1);
+      var reveal = easeSmooth(p1);
       var glowBoost = 1 + S.glow * 0.6;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -410,9 +413,9 @@
       function bx(y, f, pass) {
         var mid = Math.abs(f - 0.5) * 2;
         var target = strandX(g, side, y);
-        var slide = easeInOut(clamp(p1 * 1.15 - mid * 0.15, 0, 1));
+        var slide = easeSmooth(clamp(p1 * 1.15 - mid * 0.15, 0, 1));
         var x = lerp(edge + dir * W * 0.06, target, slide);
-        x += Math.sin(f * 9 + time * 0.9 + side) * (1 - slide) * 14;
+        x += Math.sin(f * 9 + time * 0.9 * MOTION + side) * (1 - slide) * 14;
         if (pass === 1) x += helixDepth(g, side, y) * 4.5 * (1 - S.unwind) + (side === 0 ? -4.5 : 4.5) * S.unwind;
         return x;
       }
@@ -450,7 +453,7 @@
         var lx = bx(ly, lf, 0);
         var outward = side === 0 ? Math.PI : 0;
         var up = L % 2 === 0 ? -0.75 : 0.75;
-        var grow = easeOut(clamp((reveal - lmid) * 2.2, 0, 1));
+        var grow = easeSmooth(clamp((reveal - lmid) * 2.2, 0, 1));
         drawLeaf(lx, ly, outward + up * dir * (side === 0 ? 1 : -1) * 0.6, (W < 640 ? 16 : 24) * grow, leafCol, 0.78 * fade);
         glowDot(lx, ly, 9, col, 0.55 * fade * grow);
       }
@@ -462,7 +465,7 @@
           var vf = 0.12 + v * 0.19;
           var vy = lerp(g.top, g.bot, vf);
           var arrive = strandX(g, side, vy);
-          var vp = easeOut(clamp(p1 * 1.25 - v * 0.05, 0, 1));
+          var vp = easeSmooth(clamp(p1 * 1.25 - v * 0.05, 0, 1));
           var vx1 = lerp(edge, arrive, vp);
           var bend = (v % 2 ? 1 : -1) * H * 0.08;
           ctx.strokeStyle = rgba(col, 0.82 * fade * S.vine);
@@ -493,7 +496,7 @@
 
     function drawRungs(pal, g, p2, time, fade) {
       var n = W < 640 ? 9 : 11;
-      var part = easeInOut(clamp(S.open / 0.35, 0, 1)); // rungs part in the middle as the curtains open
+      var part = easeSmooth(clamp(S.open / 0.35, 0, 1)); // rungs part in the middle as the curtains open
       for (var i = 0; i < n; i++) {
         var f = (i + 0.5) / n;
         var y = lerp(g.top + 10, g.bot - 10, f);
@@ -504,7 +507,7 @@
         if (span < 10 && S.unwind < 0.5) continue; // crossing point of the helix, rung seen edge-on
         var local = clamp((p2 * (n + 3.2) - i * 0.82) / 1.5, 0, 1);
         if (local <= 0) continue;
-        var e = easeOut(local);
+        var e = easeSmooth(local);
         var kind = i % 2;
         // colour follows the strand the half is attached to
         var aIsLeft = xa <= xb;
@@ -516,7 +519,7 @@
         var lEnd = lerp(xl, midX, e);
         var rEnd = lerp(xr, midX, e);
         var joined = local >= 0.98;
-        var rungFade = fade * (1 - easeInOut(clamp((S.open - 0.25) / 0.6, 0, 1)) * 0.85);
+        var rungFade = fade * (1 - easeSmooth(clamp((S.open - 0.25) / 0.6, 0, 1)) * 0.85);
 
         if (joined && part > 0) {
           // the bond seam opens: each half retracts toward its own strand
@@ -599,7 +602,7 @@
     // The radiant closed-garden sanctuary revealed between the opening strands.
     function drawGarden(pal, g, reveal, time) {
       if (reveal <= 0) return;
-      var e = easeOut(reveal);
+      var e = easeSmooth(reveal);
       var cx = g.cx, cy = H / 2;
       var R = Math.hypot(W, H) * 0.7;
 
@@ -634,7 +637,7 @@
       ctx.save();
       ctx.globalAlpha = 0.16 * e;
       for (var ry = 0; ry < 7; ry++) {
-        var a0 = -Math.PI / 2 + (ry - 3) * 0.2 + Math.sin(time * 0.3) * 0.02;
+        var a0 = -Math.PI / 2 + (ry - 3) * 0.2 + Math.sin(time * 0.3 * MOTION) * 0.02;
         ctx.fillStyle = rgba(pal.bloom, 0.8);
         ctx.beginPath();
         ctx.moveTo(cx, -20);
@@ -650,9 +653,9 @@
       for (var r = 0; r < rings; r++) {
         var rr = R * (0.12 + r * 0.15);
         var count = 9 + r * 4;
-        var open = easeOut(clamp(reveal * 1.5 - r * 0.1, 0, 1));
+        var open = easeSmooth(clamp(reveal * 1.5 - r * 0.1, 0, 1));
         for (var k = 0; k < count; k++) {
-          var ang = (k / count) * TAU + r * 0.35 + time * 0.08 * (r % 2 ? -1 : 1);
+          var ang = (k / count) * TAU + r * 0.35 + time * 0.08 * MOTION * (r % 2 ? -1 : 1);
           var lx = cx + Math.cos(ang) * rr * open;
           var ly = cy + Math.sin(ang) * rr * open * 0.82;
           var col = (k + r) % 2 ? pal.leafL : pal.leafR;
@@ -664,8 +667,8 @@
       for (var s = 0; s < seeds.length; s++) {
         var sd = seeds[s];
         var dist = sd.d * R * (0.4 + 0.6 * e);
-        var sx = cx + Math.cos(sd.a + time * 0.12 * sd.s) * dist;
-        var sy = cy + Math.sin(sd.a + time * 0.12 * sd.s) * dist * 0.85 - reveal * 30 * sd.s;
+        var sx = cx + Math.cos(sd.a + time * 0.12 * MOTION * sd.s) * dist;
+        var sy = cy + Math.sin(sd.a + time * 0.12 * MOTION * sd.s) * dist * 0.85 - reveal * 30 * sd.s;
         var col2 = s % 3 === 0 ? pal.dew : pal.bloom;
         glowDot(sx, sy, sd.r * 4, col2, 0.7 * e);
         ctx.fillStyle = rgba(col2, 0.9 * e);
@@ -673,7 +676,7 @@
       }
 
       // the cake at the heart of the garden
-      var cakeA = easeOut(clamp((reveal - 0.2) / 0.5, 0, 1));
+      var cakeA = easeSmooth(clamp((reveal - 0.2) / 0.5, 0, 1));
       if (cakeA > 0) {
         var size = (W < 640 ? 72 : 104) * (0.6 + 0.4 * cakeA);
         glowDot(cx, cy, size * 1.7, pal.bloom, 0.6 * cakeA);
@@ -728,24 +731,24 @@
 
       var p1 = clamp(t / T1, 0, 1);
       var p2 = clamp((t - T1) / (T2 - T1), 0, 1);
-      var unwind = easeInOut(clamp((t - TH) / (T3 - TH), 0, 1));
-      var open = easeInOut(clamp((t - T3) / (T4 - T3), 0, 1));
+      var unwind = easeSmooth(clamp((t - TH) / (T3 - TH), 0, 1));
+      var open = easeSmooth(clamp((t - T3) / (T4 - T3), 0, 1));
       S.unwind = unwind;
       S.open = open;
       // gentle rotation while the helix is alive; frozen once it starts to unwind
-      S.twist = reduce ? 0 : Math.min(t, TH) * 0.13;
-      S.vine = 1 - easeInOut(clamp((t - T2) / (TH - T2 + 0.6), 0, 1));
+      S.twist = Math.min(t, TH) * 0.13 * MOTION;
+      S.vine = 1 - easeSmooth(clamp((t - T2) / (TH - T2 + 1.0), 0, 1));
       // glowing hold once the double helix is united
       S.glow = t > T2 && t < TH + 0.3 ? Math.sin(clamp((t - T2) / (TH - T2 + 0.3), 0, 1) * Math.PI) : 0;
 
-      var reveal = easeInOut(clamp(open / 0.85, 0, 1));
+      var reveal = easeSmooth(clamp(open / 0.85, 0, 1));
       if (open > 0) drawGarden(pal, g, Math.max(reveal, 0.15), time);
       drawCurtain(pal, g);
 
       var helixFade = 1;
       drawSide(pal, g, 0, p1, time, helixFade);
       drawSide(pal, g, 1, p1, time, helixFade);
-      if (p2 > 0) drawRungs(pal, g, reduce ? 1 : p2, time, 1);
+      if (p2 > 0) drawRungs(pal, g, p2, time, 1);
 
       // warm glow breathing over the united helix during the hold
       if (S.glow > 0.01) {
