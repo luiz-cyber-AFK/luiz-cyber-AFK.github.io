@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite" data-page="placa">
+<head>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("jardim-embedded");}catch(e){document.documentElement.classList.add("jardim-embedded");}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Placa · O Que Precisaria Ir num Recado Mínimo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Crect x='10' y='15' width='44' height='34' rx='4' fill='none' stroke='%23E5B95C' stroke-width='3'/%3E%3Ccircle cx='24' cy='32' r='6' fill='none' stroke='%23E5B95C' stroke-width='2.5'/%3E%3Cline x1='35' y1='25' x2='47' y2='25' stroke='%233EC6B3' stroke-width='2.5'/%3E%3Cline x1='35' y1='32' x2='45' y2='32' stroke='%23E5B95C' stroke-width='2.5'/%3E%3Cline x1='35' y1='39' x2='47' y2='39' stroke='%23E5B95C' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/helix-nav.css?v=viva2">
+<script src="../../assets/helix-nav.js?v=viva2" defer></script>
+<link rel="stylesheet" href="../../assets/jardim-arte.css?v=viva2">
+<link rel="stylesheet" href="../../assets/jardim-shell.css?v=viva2">
+<link rel="stylesheet" href="../../assets/jardim-leitura.css?v=viva2">
+<style>
+  :root {
+    --bg-deep: #07090d;
+    --bg-mid: #0e131a;
+    --panel: rgba(16, 20, 27, 0.92);
+    --panel-soft: rgba(24, 29, 38, 0.78);
+    --border: rgba(229, 185, 92, 0.22);
+    --border-strong: rgba(229, 185, 92, 0.55);
+    --gold: #e5b95c;
+    --gold-bright: #fae39e;
+    --gold-dim: #9b7326;
+    --jade: #3ec6b3;
+    --jade-soft: rgba(62, 198, 179, 0.16);
+    --violet: #a296e0;
+    --coral: #e57c68;
+    --text: #f3ede0;
+    --text-muted: #b3b9c2;
+    --text-dim: #7b8491;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+  html[data-sky="manha"] { --bg-deep: #0b111c; --bg-mid: #141e2e; }
+  html[data-sky="tarde"] { --bg-deep: #130e14; --bg-mid: #1f1620; }
+  html[data-sky="noite"] { --bg-deep: #06080c; --bg-mid: #0d1219; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg-deep); color: var(--text);
+    font-family: var(--font-sans); line-height: 1.55;
+    overflow-x: hidden;
+  }
+  #cosmos-bg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .placa-shell {
+    position: relative; z-index: 1;
+    max-width: 1180px; margin: 0 auto;
+    padding: 16px 18px 56px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+
+  /* Breadcrumb & Hero */
+  .placa-crumb {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(229, 185, 92, 0.1);
+    border: 1px solid rgba(229, 185, 92, 0.32);
+    color: var(--gold-bright); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500;
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .back-btn:hover {
+    background: rgba(229, 185, 92, 0.2);
+    border-color: var(--gold);
+    transform: translateX(-2px);
+  }
+  .placa-badge {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--jade); background: var(--jade-soft);
+    border: 1px solid rgba(62, 198, 179, 0.35);
+    padding: 5px 12px; border-radius: 999px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 20px 22px 16px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(20, 24, 33, 0.88), rgba(13, 17, 23, 0.92));
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3.3vw, 2.45rem);
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    background: linear-gradient(135deg, #fff3c7 0%, #e5b95c 52%, #c99235 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    margin: 0 auto; max-width: 760px;
+    color: var(--text-muted); font-size: clamp(0.94rem, 1.5vw, 1.05rem);
+  }
+  .hero .hint {
+    margin-top: 12px; font-size: 0.84rem; color: var(--gold-bright);
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 13px; border-radius: 999px;
+    background: rgba(229, 185, 92, 0.1);
+    border: 1px solid rgba(229, 185, 92, 0.25);
+  }
+
+  /* Engraved Plaque Stage */
+  .plaque-stage {
+    position: relative;
+    border-radius: 22px;
+    padding: 14px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(229, 185, 92, 0.14), transparent 65%),
+                rgba(11, 14, 20, 0.94);
+    border: 1px solid rgba(229, 185, 92, 0.36);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 240, 190, 0.18);
+  }
+  #golden-plaque {
+    width: 100%; height: auto; display: block;
+    border-radius: 14px;
+    filter: drop-shadow(0 10px 28px rgba(0,0,0,0.65));
+    user-select: none;
+  }
+  .plaque-region {
+    cursor: pointer;
+    transition: opacity 0.22s ease;
+    outline: none;
+  }
+  .plaque-region .region-plate {
+    fill: rgba(26, 18, 6, 0.16);
+    stroke: rgba(58, 38, 10, 0.55);
+    stroke-width: 1.5;
+    transition: fill 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease;
+  }
+  .plaque-region:hover .region-plate,
+  .plaque-region:focus-visible .region-plate {
+    fill: rgba(255, 244, 196, 0.22);
+    stroke: #fff3c2;
+    stroke-width: 2.5;
+  }
+  .plaque-region.is-active .region-plate {
+    fill: rgba(255, 245, 202, 0.28);
+    stroke: #fff7d6;
+    stroke-width: 3.2;
+    filter: url(#gold-glow);
+  }
+  .plaque-region .region-dot {
+    fill: #4b310a;
+    stroke: #fbe6a2;
+    stroke-width: 1.5;
+    transition: fill 0.22s ease, r 0.22s ease;
+  }
+  .plaque-region.is-active .region-dot {
+    fill: #3ec6b3;
+    stroke: #ffffff;
+  }
+  .plaque-region .engrave {
+    stroke: #2e1d05;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.22s ease;
+  }
+  .plaque-region .engrave-fill {
+    fill: #2e1d05;
+    transition: fill 0.22s ease;
+  }
+  .plaque-region.is-active .engrave {
+    stroke: #1b1102;
+  }
+  .plaque-region .region-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    fill: #2b1a04;
+    letter-spacing: 0.03em;
+  }
+  .plaque-region .region-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    fill: #fbe6a2;
+  }
+
+  /* Quick-jump pills for all 8 parts (great on mobile + desktop) */
+  .part-pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .part-pill {
+    appearance: none;
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 11px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(229, 185, 92, 0.2);
+    color: var(--text-muted);
+    font-family: inherit; font-size: 0.84rem; font-weight: 500;
+    text-align: left; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .part-pill:hover {
+    background: rgba(229, 185, 92, 0.12);
+    color: var(--text);
+    border-color: rgba(229, 185, 92, 0.48);
+  }
+  .part-pill.is-active {
+    background: linear-gradient(135deg, rgba(229, 185, 92, 0.24), rgba(62, 198, 179, 0.14));
+    border-color: var(--gold-bright);
+    color: #fff8e2;
+    box-shadow: 0 4px 16px rgba(229, 185, 92, 0.2);
+  }
+  .part-pill .p-num {
+    flex: 0 0 auto;
+    min-width: 28px; height: 24px; padding: 0 6px;
+    border-radius: 7px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+    background: rgba(229, 185, 92, 0.16); color: var(--gold-bright);
+  }
+  .part-pill.is-active .p-num {
+    background: var(--gold); color: #1a1103;
+  }
+  .part-pill .p-lbl {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* Active Part Inspector & Interactive Lab */
+  .part-panel {
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    padding: 22px 24px 24px;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.5);
+  }
+  .part-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+    padding-bottom: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid rgba(229, 185, 92, 0.18);
+  }
+  .part-kicker {
+    font-family: var(--font-mono); font-size: 0.76rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--jade); margin-bottom: 4px;
+  }
+  .part-head h2 {
+    margin: 0; font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.4vw, 1.72rem);
+    color: var(--gold-bright);
+  }
+  .part-nav-btns {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(229, 185, 92, 0.34);
+    background: rgba(229, 185, 92, 0.1);
+    color: var(--text);
+    padding: 8px 14px; border-radius: 10px;
+    font-family: inherit; font-size: 0.86rem; font-weight: 500;
+    cursor: pointer; transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(229, 185, 92, 0.22); border-color: var(--gold); }
+  .btn.primary {
+    background: linear-gradient(135deg, #e5b95c, #c48d2b);
+    color: #1a1102; border-color: #fae39e; font-weight: 700;
+  }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.jade {
+    background: rgba(62, 198, 179, 0.16);
+    border-color: rgba(62, 198, 179, 0.55);
+    color: #a9f4e9;
+  }
+  .btn.jade:hover { background: rgba(62, 198, 179, 0.28); }
+  .btn.is-on {
+    background: rgba(62, 198, 179, 0.24);
+    border-color: var(--jade);
+    color: #d8fff9;
+  }
+
+  .part-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .part-story p {
+    margin: 0 0 12px; color: var(--text); font-size: 0.98rem;
+  }
+  .part-story .dna-note {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(62, 198, 179, 0.09);
+    border-left: 3px solid var(--jade);
+    color: #d8f2ee; font-size: 0.9rem;
+  }
+  .part-story .dna-note strong { color: var(--jade); }
+
+  .demo-box {
+    background: rgba(9, 12, 18, 0.82);
+    border: 1px solid rgba(229, 185, 92, 0.26);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .demo-title {
+    margin: 0 0 10px; font-size: 0.84rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .demo-status {
+    margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    font-size: 0.9rem; color: var(--text);
+  }
+  .demo-status.ok {
+    background: rgba(62, 198, 179, 0.14);
+    border-color: rgba(62, 198, 179, 0.5);
+    color: #d8fff8;
+  }
+  .demo-status.warn {
+    background: rgba(229, 124, 104, 0.14);
+    border-color: rgba(229, 124, 104, 0.5);
+    color: #ffdcd5;
+  }
+
+  /* Demo 1: Binary */
+  .bit-row {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 12px;
+  }
+  .bit-btn {
+    appearance: none; cursor: pointer;
+    border-radius: 12px; padding: 10px 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(229, 185, 92, 0.26);
+    color: var(--text-muted); font-family: var(--font-mono);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .bit-btn .b-sym { font-size: 1.45rem; font-weight: 700; line-height: 1; }
+  .bit-btn .b-val { font-size: 0.72rem; opacity: 0.8; }
+  .bit-btn.on {
+    background: linear-gradient(180deg, rgba(229, 185, 92, 0.34), rgba(186, 130, 38, 0.22));
+    border-color: var(--gold-bright);
+    color: #fff8de;
+    box-shadow: 0 0 14px rgba(229, 185, 92, 0.25);
+  }
+  .dots-tray {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    min-height: 36px; padding: 8px; border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    margin: 10px 0;
+  }
+  .dot-pip {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff5c7, #d69d36);
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+
+  /* Demo 2 & 4 & 6 Sliders */
+  .ctrl-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  .ctrl-row input[type="range"] {
+    flex: 1 1 160px; accent-color: var(--gold); cursor: pointer;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .chip {
+    appearance: none; cursor: pointer;
+    padding: 6px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(229, 185, 92, 0.25);
+    color: var(--text-muted); font-size: 0.82rem; font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { color: var(--text); border-color: var(--gold); }
+  .chip.active {
+    background: rgba(229, 185, 92, 0.25);
+    border-color: var(--gold-bright);
+    color: #fff6d4; font-weight: 600;
+  }
+
+  /* Demo 3: Pulsar Map */
+  .pulsar-canvas {
+    width: 100%; height: 220px; display: block;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 50%, #141c29, #080b11);
+    border: 1px solid rgba(229, 185, 92, 0.25);
+    cursor: crosshair; touch-action: none;
+  }
+
+  /* Demo 5: Living Cell */
+  .cell-toggles {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cell-toggle {
+    appearance: none; cursor: pointer;
+    padding: 9px 11px; border-radius: 11px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--text-muted); font-family: inherit; font-size: 0.85rem;
+    text-align: left; display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.16s ease;
+  }
+  .cell-toggle.on {
+    background: rgba(62, 198, 179, 0.16);
+    border-color: var(--jade); color: #e2fffb;
+  }
+
+  /* Demo 7: Innate Layers */
+  .layer-tabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    margin-bottom: 12px;
+  }
+  .layer-tab {
+    appearance: none; cursor: pointer;
+    padding: 8px 10px; border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(229, 185, 92, 0.2);
+    color: var(--text-muted); font-family: inherit; font-size: 0.82rem;
+    text-align: left; transition: all 0.16s ease;
+  }
+  .layer-tab.active {
+    background: rgba(229, 185, 92, 0.22);
+    border-color: var(--gold-bright); color: #fff7dc; font-weight: 600;
+  }
+  .layer-list {
+    margin: 0 0 10px; padding-left: 18px;
+    color: var(--text); font-size: 0.88rem;
+  }
+  .layer-list li { margin-bottom: 5px; }
+
+  /* Demo 8: Learn Loop */
+  .loop-steps {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    margin-bottom: 12px;
+  }
+  .loop-step {
+    padding: 7px 6px; border-radius: 9px; text-align: center;
+    font-size: 0.78rem; font-weight: 600;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+  .loop-step.active {
+    background: rgba(229, 185, 92, 0.25);
+    border-color: var(--gold-bright); color: #fff8de;
+  }
+
+  /* Final Challenge Section */
+  .challenge-section {
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(20, 24, 34, 0.94), rgba(11, 14, 21, 0.96));
+    border: 1px solid rgba(229, 185, 92, 0.42);
+    padding: 24px 24px 26px;
+    box-shadow: 0 22px 58px rgba(0,0,0,0.55);
+  }
+  .challenge-head {
+    margin-bottom: 18px;
+  }
+  .challenge-head h2 {
+    margin: 4px 0 8px; font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+    color: var(--gold-bright);
+  }
+  .challenge-head p { margin: 0; color: var(--text-muted); max-width: 780px; }
+
+  .challenge-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 20px; align-items: start;
+  }
+  .symbol-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+  }
+  .sym-card {
+    appearance: none; cursor: pointer;
+    padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(229, 185, 92, 0.22);
+    color: var(--text); font-family: inherit;
+    text-align: left; display: flex; align-items: flex-start; gap: 9px;
+    transition: all 0.16s ease;
+  }
+  .sym-card:hover {
+    background: rgba(229, 185, 92, 0.12);
+    border-color: rgba(229, 185, 92, 0.5);
+  }
+  .sym-card.picked {
+    background: linear-gradient(135deg, rgba(229, 185, 92, 0.26), rgba(62, 198, 179, 0.16));
+    border-color: var(--gold-bright);
+    box-shadow: 0 4px 16px rgba(229, 185, 92, 0.2);
+  }
+  .sym-card .s-ico {
+    font-size: 1.25rem; line-height: 1.1; flex: 0 0 auto;
+  }
+  .sym-card .s-name { font-size: 0.86rem; font-weight: 600; display: block; color: #fff6dc; }
+  .sym-card .s-sub { font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+  .mini-plaque-wrap {
+    background: rgba(8, 11, 16, 0.85);
+    border: 1px solid rgba(229, 185, 92, 0.3);
+    border-radius: 16px; padding: 16px;
+  }
+  .slot-counter {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-size: 0.86rem; color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .mini-plaque {
+    border-radius: 12px; padding: 14px;
+    background: linear-gradient(135deg, #f3d78a 0%, #cf9a3b 48%, #a36f1c 100%);
+    border: 2px solid #fbe6a4;
+    box-shadow: inset 0 0 0 3px rgba(56, 36, 8, 0.38), 0 8px 24px rgba(0,0,0,0.45);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    min-height: 92px;
+  }
+  .mini-slot {
+    border-radius: 8px;
+    border: 1.5px dashed rgba(48, 30, 5, 0.55);
+    background: rgba(48, 30, 5, 0.1);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6px 4px; text-align: center; color: #2b1a04;
+    font-size: 0.72rem; font-weight: 700; min-height: 68px;
+  }
+  .mini-slot.filled {
+    border-style: solid;
+    border-color: #2b1a04;
+    background: rgba(255, 246, 206, 0.36);
+  }
+  .mini-slot .ms-ico { font-size: 1.3rem; line-height: 1; margin-bottom: 3px; }
+  .meter-bar {
+    height: 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden; margin: 12px 0 8px;
+  }
+  .meter-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #e57c68, #e5b95c, #3ec6b3);
+    transition: width 0.3s ease;
+  }
+  .eval-list {
+    margin: 8px 0 0; padding-left: 18px;
+    font-size: 0.87rem; color: var(--text);
+  }
+  .eval-list li { margin-bottom: 5px; }
+
+  .footer-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding-top: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .part-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .part-grid { grid-template-columns: 1fr; }
+    .challenge-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .placa-shell { padding: 12px 12px 44px; gap: 16px; }
+    .plaque-stage { padding: 9px; }
+    .part-panel, .challenge-section { padding: 16px 14px 18px; }
+    .symbol-grid { grid-template-columns: 1fr; }
+    .mini-plaque { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 9px; }
+    .mini-slot { font-size: 0.64rem; padding: 4px 2px; min-height: 58px; }
+    .bit-row { gap: 5px; }
+    .bit-btn .b-sym { font-size: 1.2rem; }
+    .layer-tabs, .cell-toggles { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cosmos-bg" aria-hidden="true"></canvas>
+
+<div class="placa-shell">
+  <header class="topbar">
+    <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="O" data-helix-lang="pt" aria-label="Capítulos">
+      <a href="../../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a>
+      <a href="../../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a>
+      <a href="../../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a>
+      <a href="../../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a>
+      <a href="../../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a>
+      <a href="../../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a>
+      <a href="../../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a>
+      <a href="../../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a>
+      <a href="../../tronco/index.html" data-gene="IX" data-title="Onde Estamos" class="helix-gene"><span class="helix-node">IX</span></a>
+      <a href="../../ponte/index.html" data-gene="X" data-title="O Que Falta para o NOX" class="helix-gene"><span class="helix-node">X</span></a>
+      <a href="../../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a>
+    </nav>
+  </header>
+
+  <div class="placa-crumb">
+    <a class="back-btn" href="../index.html">← Voltar à Ressonância</a>
+    <span class="placa-badge">Continuação da Ressonância · Recado Mínimo</span>
+  </div>
+
+  <section class="hero">
+    <h1>A Placa: o que precisaria ir num recado mínimo</h1>
+    <p>Assim como uma placa dourada enviada para o espaço — e exatamente como o DNA dentro de cada célula —, o desafio aqui é dizer o máximo possível no menor espaço, para alguém que nunca ouviu a nossa língua.</p>
+    <div class="hint">✦ Toque em qualquer uma das 8 regiões gravadas na placa para acendê-la e experimentar</div>
+  </section>
+
+  <!-- THE ENGRAVED GOLDEN PLAQUE -->
+  <section class="plaque-stage" aria-label="Placa dourada gravada com 8 regiões interativas">
+    <svg id="golden-plaque" viewBox="0 0 1120 680" role="img" aria-label="Placa dourada gravada em 8 partes: Contar, Régua Universal, Onde Estamos, Quem Somos, Receita da Vida, Os Ciclos, O Que Já Vem Pronto e Como Aprender o Resto">
+      <defs>
+        <linearGradient id="gold-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7e2a0"/>
+          <stop offset="22%" stop-color="#dfb256"/>
+          <stop offset="48%" stop-color="#c38d2e"/>
+          <stop offset="72%" stop-color="#ebca76"/>
+          <stop offset="100%" stop-color="#9e6d1c"/>
+        </linearGradient>
+        <linearGradient id="gold-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff4cb"/>
+          <stop offset="50%" stop-color="#b98324"/>
+          <stop offset="100%" stop-color="#6e490d"/>
+        </linearGradient>
+        <radialGradient id="rivet-grad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fff6cf"/>
+          <stop offset="55%" stop-color="#b68023"/>
+          <stop offset="100%" stop-color="#4e3208"/>
+        </radialGradient>
+        <pattern id="brushed" width="160" height="8" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="2" x2="160" y2="2" stroke="#fff7d4" stroke-opacity="0.08" stroke-width="1"/>
+          <line x1="0" y1="6" x2="160" y2="6" stroke="#3a2304" stroke-opacity="0.07" stroke-width="1"/>
+        </pattern>
+        <filter id="gold-glow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#fff1b8" flood-opacity="0.75"/>
+        </filter>
+      </defs>
+
+      <!-- Outer Anodized Gold Plate -->
+      <rect x="8" y="8" width="1104" height="664" rx="22" fill="url(#gold-metal)" stroke="url(#gold-bevel)" stroke-width="5"/>
+      <rect x="8" y="8" width="1104" height="664" rx="22" fill="url(#brushed)"/>
+      <!-- Inner Engraved Frame -->
+      <rect x="24" y="24" width="1072" height="632" rx="14" fill="none" stroke="#3e2606" stroke-width="2" stroke-opacity="0.75"/>
+      <rect x="30" y="30" width="1060" height="620" rx="11" fill="none" stroke="#fff3c4" stroke-width="1" stroke-opacity="0.5"/>
+
+      <!-- Fine engraved compass ticks along top & bottom edges -->
+      <g stroke="#3e2606" stroke-opacity="0.45" stroke-width="1.2">
+        <line x1="160" y1="24" x2="160" y2="33"/><line x1="280" y1="24" x2="280" y2="33"/>
+        <line x1="400" y1="24" x2="400" y2="33"/><line x1="560" y1="24" x2="560" y2="36"/>
+        <line x1="720" y1="24" x2="720" y2="33"/><line x1="840" y1="24" x2="840" y2="33"/>
+        <line x1="960" y1="24" x2="960" y2="33"/>
+        <line x1="160" y1="647" x2="160" y2="656"/><line x1="280" y1="647" x2="280" y2="656"/>
+        <line x1="400" y1="647" x2="400" y2="656"/><line x1="560" y1="644" x2="560" y2="656"/>
+        <line x1="720" y1="647" x2="720" y2="656"/><line x1="840" y1="647" x2="840" y2="656"/>
+        <line x1="960" y1="647" x2="960" y2="656"/>
+      </g>
+
+      <!-- Four Corner Rivets -->
+      <g>
+        <circle cx="44" cy="44" r="9" fill="url(#rivet-grad)" stroke="#3b2406" stroke-width="1.5"/>
+        <line x1="39" y1="44" x2="49" y2="44" stroke="#3b2406" stroke-width="1.5"/>
+        <circle cx="1076" cy="44" r="9" fill="url(#rivet-grad)" stroke="#3b2406" stroke-width="1.5"/>
+        <line x1="1071" y1="44" x2="1081" y2="44" stroke="#3b2406" stroke-width="1.5"/>
+        <circle cx="44" cy="636" r="9" fill="url(#rivet-grad)" stroke="#3b2406" stroke-width="1.5"/>
+        <line x1="39" y1="636" x2="49" y2="636" stroke="#3b2406" stroke-width="1.5"/>
+        <circle cx="1076" cy="636" r="9" fill="url(#rivet-grad)" stroke="#3b2406" stroke-width="1.5"/>
+        <line x1="1071" y1="636" x2="1081" y2="636" stroke="#3b2406" stroke-width="1.5"/>
+      </g>
+
+      <!-- Top & Bottom Engraved Inscriptions -->
+      <text x="560" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="4" fill="#3a2305" opacity="0.82">RECADO MÍNIMO · SEM PALAVRAS · DO JARDIM PARA O ESPAÇO</text>
+      <text x="560" y="638" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" letter-spacing="3" fill="#3a2305" opacity="0.78">· | · | · · | · · · | · · · · |  —  TOQUE UMA REGIÃO PARA ACENDER</text>
+
+      <!-- REGION 1: CONTAR (top-left) -->
+      <g class="plaque-region is-active" data-part="1" tabindex="0" role="button" aria-pressed="true" aria-label="Parte I: Contar">
+        <rect class="region-plate" x="48" y="68" width="246" height="268" rx="12"/>
+        <rect x="60" y="80" width="32" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="76" y="95" text-anchor="middle" font-size="12">I</text>
+        <text class="region-title" x="102" y="96" font-size="15">CONTAR</text>
+        <circle class="region-dot" cx="276" cy="91" r="5"/>
+        <!-- Engraved Tally & Binary Art -->
+        <g class="engrave" stroke-width="2.2">
+          <!-- Tally 1..5 -->
+          <line x1="72" y1="126" x2="72" y2="152"/>
+          <line x1="92" y1="126" x2="92" y2="152"/><line x1="100" y1="126" x2="100" y2="152"/>
+          <line x1="122" y1="126" x2="122" y2="152"/><line x1="130" y1="126" x2="130" y2="152"/><line x1="138" y1="126" x2="138" y2="152"/>
+          <!-- Gate of 5 -->
+          <line x1="164" y1="126" x2="164" y2="152"/><line x1="173" y1="126" x2="173" y2="152"/><line x1="182" y1="126" x2="182" y2="152"/><line x1="191" y1="126" x2="191" y2="152"/>
+          <line x1="158" y1="147" x2="197" y2="131"/>
+          <!-- Doubling arcs -->
+          <path d="M 74 176 Q 112 162 150 176 T 226 176" stroke-dasharray="4 4"/>
+          <!-- Binary strip -->
+          <rect x="68" y="196" width="206" height="58" rx="8" stroke-width="1.8"/>
+          <line x1="102" y1="210" x2="102" y2="240" stroke-width="3.2"/>
+          <circle cx="136" cy="225" r="7" stroke-width="2.4"/>
+          <line x1="171" y1="210" x2="171" y2="240" stroke-width="3.2"/>
+          <line x1="205" y1="210" x2="205" y2="240" stroke-width="3.2"/>
+          <circle cx="240" cy="225" r="7" stroke-width="2.4"/>
+          <!-- Dots cluster below -->
+          <g class="engrave-fill">
+            <circle cx="88" cy="284" r="3.5"/><circle cx="104" cy="284" r="3.5"/><circle cx="120" cy="284" r="3.5"/><circle cx="136" cy="284" r="3.5"/>
+            <circle cx="152" cy="284" r="3.5"/><circle cx="168" cy="284" r="3.5"/><circle cx="184" cy="284" r="3.5"/><circle cx="200" cy="284" r="3.5"/>
+            <circle cx="216" cy="284" r="3.5"/><circle cx="232" cy="284" r="3.5"/><circle cx="248" cy="284" r="3.5"/>
+          </g>
+        </g>
+        <text x="171" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">1 · 2 · 4 · 8 · 16</text>
+      </g>
+
+      <!-- REGION 2: RÉGUA UNIVERSAL (top-mid-left) -->
+      <g class="plaque-region" data-part="2" tabindex="0" role="button" aria-pressed="false" aria-label="Parte II: Uma régua que vale em qualquer lugar">
+        <rect class="region-plate" x="308" y="68" width="246" height="268" rx="12"/>
+        <rect x="320" y="80" width="32" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="336" y="95" text-anchor="middle" font-size="12">II</text>
+        <text class="region-title" x="362" y="96" font-size="15">RÉGUA UNIVERSAL</text>
+        <circle class="region-dot" cx="536" cy="91" r="5"/>
+        <!-- Hydrogen spin flip + 21 cm wave -->
+        <g class="engrave" stroke-width="2">
+          <!-- Left H atom (parallel) -->
+          <circle cx="378" cy="172" r="34"/>
+          <circle cx="378" cy="172" r="5" class="engrave-fill"/>
+          <line x1="378" y1="126" x2="378" y2="146" stroke-width="2.4"/>
+          <polyline points="373,132 378,125 383,132"/>
+          <line x1="378" y1="198" x2="378" y2="218" stroke-width="2.4"/>
+          <polyline points="373,204 378,197 383,204"/>
+          <!-- Bridge -->
+          <line x1="412" y1="172" x2="450" y2="172" stroke-width="2.2"/>
+          <circle cx="431" cy="172" r="3.5" class="engrave-fill"/>
+          <!-- Right H atom (antiparallel) -->
+          <circle cx="484" cy="172" r="34"/>
+          <circle cx="484" cy="172" r="5" class="engrave-fill"/>
+          <line x1="484" y1="126" x2="484" y2="146" stroke-width="2.4"/>
+          <polyline points="479,132 484,125 489,132"/>
+          <line x1="484" y1="198" x2="484" y2="218" stroke-width="2.4"/>
+          <polyline points="479,212 484,219 489,212"/>
+          <!-- Sine wave ruler below -->
+          <path d="M 332 262 Q 354 234 376 262 T 420 262 T 464 262 T 508 262 T 532 262" stroke-width="2.5"/>
+          <line x1="332" y1="288" x2="532" y2="288" stroke-width="1.8"/>
+          <line x1="332" y1="281" x2="332" y2="295"/><line x1="532" y1="281" x2="532" y2="295"/>
+        </g>
+        <text x="431" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">1 ONDA = 21 cm · 1 PULSO</text>
+      </g>
+
+      <!-- REGION 3: ONDE ESTAMOS (top-mid-right) -->
+      <g class="plaque-region" data-part="3" tabindex="0" role="button" aria-pressed="false" aria-label="Parte III: Onde estamos">
+        <rect class="region-plate" x="568" y="68" width="246" height="268" rx="12"/>
+        <rect x="580" y="80" width="36" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="598" y="95" text-anchor="middle" font-size="12">III</text>
+        <text class="region-title" x="624" y="96" font-size="15">ONDE ESTAMOS</text>
+        <circle class="region-dot" cx="796" cy="91" r="5"/>
+        <!-- Pulsar Starburst Map -->
+        <g class="engrave" stroke-width="1.8">
+          <circle cx="690" cy="206" r="14" stroke-width="2.2"/>
+          <circle cx="690" cy="206" r="4" class="engrave-fill"/>
+          <!-- Rays to blinking beacons -->
+          <line x1="690" y1="206" x2="604" y2="132"/><circle cx="604" cy="132" r="4" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="652" y2="118"/><circle cx="652" cy="118" r="3.5" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="764" y2="128"/><circle cx="764" cy="128" r="4" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="796" y2="184"/><circle cx="796" cy="184" r="3.5" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="782" y2="270"/><circle cx="782" cy="270" r="4" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="718" y2="294"/><circle cx="718" cy="294" r="3" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="612" y2="282"/><circle cx="612" cy="282" r="4" class="engrave-fill"/>
+          <line x1="690" y1="206" x2="588" y2="216"/><circle cx="588" cy="216" r="3.5" class="engrave-fill"/>
+          <!-- Binary tick notches on rays -->
+          <line x1="635" y1="154" x2="643" y2="162" stroke-width="3"/>
+          <line x1="730" y1="164" x2="736" y2="156" stroke-width="3"/>
+          <line x1="646" y1="252" x2="654" y2="246" stroke-width="3"/>
+          <!-- Orbital rings -->
+          <circle cx="690" cy="206" r="52" stroke-dasharray="3 5" stroke-opacity="0.6"/>
+        </g>
+        <text x="690" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">FARÓIS QUE PISCAM NO ESCURO</text>
+      </g>
+
+      <!-- REGION 4: QUEM SOMOS (top-right) -->
+      <g class="plaque-region" data-part="4" tabindex="0" role="button" aria-pressed="false" aria-label="Parte IV: Quem somos">
+        <rect class="region-plate" x="828" y="68" width="244" height="268" rx="12"/>
+        <rect x="840" y="80" width="36" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="858" y="95" text-anchor="middle" font-size="12">IV</text>
+        <text class="region-title" x="884" y="96" font-size="15">QUEM SOMOS</text>
+        <circle class="region-dot" cx="1054" cy="91" r="5"/>
+        <!-- Stylized non-sexual cloaked traveler + Texugo & Coruja + scale bar -->
+        <g class="engrave" stroke-width="2.1">
+          <!-- Height ruler bracket on left -->
+          <line x1="858" y1="132" x2="858" y2="294"/>
+          <line x1="850" y1="132" x2="866" y2="132"/>
+          <line x1="850" y1="294" x2="866" y2="294"/>
+          <!-- 8 tick marks -->
+          <line x1="854" y1="152" x2="862" y2="152"/><line x1="854" y1="172" x2="862" y2="172"/>
+          <line x1="854" y1="192" x2="862" y2="192"/><line x1="854" y1="213" x2="862" y2="213"/>
+          <line x1="854" y1="233" x2="862" y2="233"/><line x1="854" y1="253" x2="862" y2="253"/>
+          <line x1="854" y1="274" x2="862" y2="274"/>
+          <!-- Stylized geometric traveler silhouette (cloaked, waving) -->
+          <circle cx="928" cy="148" r="14"/>
+          <path d="M 906 170 Q 928 162 950 170 L 964 252 L 892 252 Z"/>
+          <!-- Waving arm -->
+          <path d="M 946 182 Q 968 164 974 144"/>
+          <circle cx="975" cy="140" r="3" class="engrave-fill"/>
+          <!-- Legs -->
+          <line x1="916" y1="252" x2="914" y2="294"/><line x1="940" y1="252" x2="942" y2="294"/>
+          <!-- Coruja perched on branch / circle -->
+          <path d="M 1004 202 C 1004 184 1036 184 1036 202 L 1034 228 Q 1020 236 1006 228 Z"/>
+          <circle cx="1014" cy="198" r="3.2"/><circle cx="1026" cy="198" r="3.2"/>
+          <polyline points="1018,203 1020,208 1022,203"/>
+          <!-- Texugo silhouette at ground -->
+          <path d="M 982 292 Q 984 268 1012 266 Q 1038 266 1048 278 Q 1054 286 1046 292 Z"/>
+          <path d="M 1032 271 L 1045 280" stroke-width="2.6"/>
+          <circle cx="1038" cy="279" r="2" class="engrave-fill"/>
+          <!-- Ground line -->
+          <line x1="882" y1="294" x2="1056" y2="294"/>
+        </g>
+        <text x="950" y="318" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">| · · · = 8 RÉGUAS</text>
+      </g>
+
+      <!-- REGION 5: O QUE FAZ UM SER VIVO (bottom-left) -->
+      <g class="plaque-region" data-part="5" tabindex="0" role="button" aria-pressed="false" aria-label="Parte V: O que faz um ser vivo">
+        <rect class="region-plate" x="48" y="350" width="246" height="268" rx="12"/>
+        <rect x="60" y="362" width="32" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="76" y="377" text-anchor="middle" font-size="12">V</text>
+        <text class="region-title" x="102" y="378" font-size="15">RECEITA DA VIDA</text>
+        <circle class="region-dot" cx="276" cy="373" r="5"/>
+        <!-- Cell with membrane, DNA helix, energy ray, division arrow -->
+        <g class="engrave" stroke-width="2">
+          <!-- Membrane -->
+          <ellipse cx="154" cy="486" rx="66" ry="52" stroke-width="2.8"/>
+          <ellipse cx="154" cy="486" rx="59" ry="45" stroke-dasharray="4 4" stroke-width="1.3"/>
+          <!-- DNA inside -->
+          <path d="M 128 466 C 142 454, 166 496, 180 484" stroke-width="2.2"/>
+          <path d="M 128 484 C 142 496, 166 454, 180 466" stroke-width="2.2"/>
+          <line x1="138" y1="468" x2="138" y2="482"/><line x1="154" y1="468" x2="154" y2="482"/><line x1="170" y1="468" x2="170" y2="482"/>
+          <!-- Energy sun entering from top-left -->
+          <circle cx="84" cy="422" r="10"/>
+          <path d="M 94 432 L 116 452"/><polyline points="108,452 117,453 116,444"/>
+          <!-- Copy / budding arrow to right -->
+          <path d="M 220 486 L 244 486"/><polyline points="237,480 245,486 237,492"/>
+          <circle cx="264" cy="486" r="16" stroke-dasharray="3 3"/>
+        </g>
+        <text x="171" y="598" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">BORDA · ENERGIA · RECEITA · CÓPIA</text>
+      </g>
+
+      <!-- REGION 6: OS CICLOS (bottom-mid-left) -->
+      <g class="plaque-region" data-part="6" tabindex="0" role="button" aria-pressed="false" aria-label="Parte VI: Os ciclos">
+        <rect class="region-plate" x="308" y="350" width="246" height="268" rx="12"/>
+        <rect x="320" y="362" width="36" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="338" y="377" text-anchor="middle" font-size="12">VI</text>
+        <text class="region-title" x="364" y="378" font-size="15">OS CICLOS</text>
+        <circle class="region-dot" cx="536" cy="373" r="5"/>
+        <!-- Four interlocking cycle circles -->
+        <g class="engrave" stroke-width="2">
+          <!-- Outer ring with arrows -->
+          <circle cx="431" cy="486" r="70" stroke-dasharray="14 6"/>
+          <!-- Top: Day/Night -->
+          <circle cx="431" cy="436" r="20"/>
+          <path d="M 431 416 A 20 20 0 0 1 431 456 Z" class="engrave-fill" opacity="0.75"/>
+          <!-- Right: Year/Orbit -->
+          <circle cx="481" cy="486" r="20"/>
+          <ellipse cx="481" cy="486" rx="14" ry="7" transform="rotate(-25 481 486)"/>
+          <circle cx="481" cy="486" r="3" class="engrave-fill"/>
+          <!-- Bottom: Water -->
+          <circle cx="431" cy="536" r="20"/>
+          <path d="M 431 522 Q 441 536 431 547 Q 421 536 431 522 Z"/>
+          <!-- Left: Carbon / Leaf -->
+          <circle cx="381" cy="486" r="20"/>
+          <path d="M 372 495 Q 374 476 392 475 Q 390 494 372 495 Z"/>
+          <line x1="372" y1="495" x2="387" y2="480"/>
+          <!-- Center dot -->
+          <circle cx="431" cy="486" r="6" class="engrave-fill"/>
+        </g>
+        <text x="431" y="598" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">DIA · ANO · ÁGUA · CARBONO</text>
+      </g>
+
+      <!-- REGION 7: O QUE JÁ VEM PRONTO (bottom-mid-right) -->
+      <g class="plaque-region" data-part="7" tabindex="0" role="button" aria-pressed="false" aria-label="Parte VII: O que já vem pronto">
+        <rect class="region-plate" x="568" y="350" width="246" height="268" rx="12"/>
+        <rect x="580" y="362" width="40" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="600" y="377" text-anchor="middle" font-size="12">VII</text>
+        <text class="region-title" x="624" y="377" font-size="12.2">O QUE JÁ VEM PRONTO</text>
+        <circle class="region-dot" cx="796" cy="373" r="5"/>
+        <!-- 6-petal innate survival wheel -->
+        <g class="engrave" stroke-width="1.9">
+          <circle cx="691" cy="486" r="24" stroke-width="2.4"/>
+          <!-- Heartbeat inside center -->
+          <polyline points="673,486 683,486 688,475 693,497 698,486 709,486" stroke-width="2.2"/>
+          <!-- 6 outer glyph medallions -->
+          <circle cx="691" cy="422" r="16"/><path d="M 684 422 Q 691 413 698 422 Q 691 431 684 422 Z"/><circle cx="691" cy="422" r="3" class="engrave-fill"/>
+          <circle cx="748" cy="454" r="16"/><polyline points="742,459 748,447 754,459"/><line x1="748" y1="447" x2="748" y2="462"/>
+          <circle cx="748" cy="518" r="16"/><path d="M 740 521 Q 748 511 756 521"/><circle cx="744" cy="513" r="2" class="engrave-fill"/><circle cx="752" cy="513" r="2" class="engrave-fill"/>
+          <circle cx="691" cy="550" r="16"/><circle cx="685" cy="550" r="4"/><circle cx="697" cy="550" r="4"/>
+          <circle cx="634" cy="518" r="16"/><path d="M 627 518 L 641 518 M 634 511 L 634 525"/>
+          <circle cx="634" cy="454" r="16"/><polygon points="634,444 643,460 625,460"/>
+          <!-- Spokes -->
+          <line x1="691" y1="462" x2="691" y2="438"/><line x1="712" y1="474" x2="734" y2="462"/>
+          <line x1="712" y1="498" x2="734" y2="510"/><line x1="691" y1="510" x2="691" y2="534"/>
+          <line x1="670" y1="498" x2="648" y2="510"/><line x1="670" y1="474" x2="648" y2="462"/>
+        </g>
+        <text x="691" y="598" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">6 CAMADAS DE FÁBRICA NO DNA</text>
+      </g>
+
+      <!-- REGION 8: COMO APRENDER O RESTO (bottom-right) -->
+      <g class="plaque-region" data-part="8" tabindex="0" role="button" aria-pressed="false" aria-label="Parte VIII: Como aprender o resto">
+        <rect class="region-plate" x="828" y="350" width="244" height="268" rx="12"/>
+        <rect x="840" y="362" width="44" height="22" rx="6" fill="#3b2406"/>
+        <text class="region-num" x="862" y="377" text-anchor="middle" font-size="12">VIII</text>
+        <text class="region-title" x="888" y="377" font-size="13">APRENDER O RESTO</text>
+        <circle class="region-dot" cx="1054" cy="373" r="5"/>
+        <!-- Spiral learning loop: Guess -> Test -> Look -> Adjust -->
+        <g class="engrave" stroke-width="2.2">
+          <path d="M 950 426 A 60 60 0 1 1 898 456" stroke-width="2.6"/>
+          <polyline points="894,466 898,454 910,458"/>
+          <path d="M 950 448 A 38 38 0 1 1 916 486" stroke-dasharray="4 4"/>
+          <!-- 4 nodes on loop -->
+          <circle cx="950" cy="426" r="10" fill="#e5b95c"/>
+          <circle cx="1010" cy="486" r="10" fill="#e5b95c"/>
+          <circle cx="950" cy="546" r="10" fill="#e5b95c"/>
+          <circle cx="890" cy="486" r="10" fill="#e5b95c"/>
+          <!-- Center spark -->
+          <line x1="950" y1="472" x2="950" y2="500"/>
+          <line x1="936" y1="486" x2="964" y2="486"/>
+          <line x1="941" y1="477" x2="959" y2="495"/>
+          <line x1="959" y1="477" x2="941" y2="495"/>
+        </g>
+        <text x="950" y="598" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#3a2305">CHUTAR · TESTAR · OLHAR · AJUSTAR</text>
+      </g>
+    </svg>
+
+    <!-- Quick-select pills -->
+    <div class="part-pills" role="tablist" aria-label="Partes da placa">
+      <button type="button" class="part-pill is-active" data-part="1" role="tab" aria-selected="true"><span class="p-num">I</span><span class="p-lbl">Contar</span></button>
+      <button type="button" class="part-pill" data-part="2" role="tab" aria-selected="false"><span class="p-num">II</span><span class="p-lbl">Régua Universal</span></button>
+      <button type="button" class="part-pill" data-part="3" role="tab" aria-selected="false"><span class="p-num">III</span><span class="p-lbl">Onde Estamos</span></button>
+      <button type="button" class="part-pill" data-part="4" role="tab" aria-selected="false"><span class="p-num">IV</span><span class="p-lbl">Quem Somos</span></button>
+      <button type="button" class="part-pill" data-part="5" role="tab" aria-selected="false"><span class="p-num">V</span><span class="p-lbl">Receita da Vida</span></button>
+      <button type="button" class="part-pill" data-part="6" role="tab" aria-selected="false"><span class="p-num">VI</span><span class="p-lbl">Os Ciclos</span></button>
+      <button type="button" class="part-pill" data-part="7" role="tab" aria-selected="false"><span class="p-num">VII</span><span class="p-lbl">O Que Já Vem Pronto</span></button>
+      <button type="button" class="part-pill" data-part="8" role="tab" aria-selected="false"><span class="p-num">VIII</span><span class="p-lbl">Aprender o Resto</span></button>
+    </div>
+  </section>
+
+  <!-- ACTIVE PART EXPLANATION & INTERACTIVE LAB -->
+  <section id="part-panel" class="part-panel" aria-live="polite">
+    <div class="part-head">
+      <div>
+        <div id="part-kicker" class="part-kicker">Parte I de VIII</div>
+        <h2 id="part-title">Contar — riscos e pontos, sem nenhuma palavra</h2>
+      </div>
+      <div class="part-nav-btns">
+        <button type="button" id="btn-prev-part" class="btn">← Anterior</button>
+        <button type="button" id="btn-next-part" class="btn primary">Próxima parte →</button>
+      </div>
+    </div>
+    <div class="part-grid">
+      <div id="part-story" class="part-story"></div>
+      <div id="part-demo" class="demo-box"></div>
+    </div>
+  </section>
+
+  <!-- FINAL CHALLENGE: BUILD YOUR OWN PLAQUE -->
+  <section id="desafio-placa" class="challenge-section">
+    <div class="challenge-head">
+      <div class="part-kicker">Desafio Final · Espaço Limitado</div>
+      <h2>Monte a sua própria placa</h2>
+      <p>Na placa — e no DNA — não cabe tudo. Você só tem <strong>5 espaços</strong> para gravar o seu recado. Escolha até 5 símbolos abaixo e teste se alguém de fora, que não fala a nossa língua, conseguiria entender quem somos e como continuar vivo.</p>
+    </div>
+    <div class="challenge-layout">
+      <div>
+        <div id="symbol-grid" class="symbol-grid" role="group" aria-label="Símbolos disponíveis para gravar"></div>
+      </div>
+      <div class="mini-plaque-wrap">
+        <div class="slot-counter">
+          <span>Sua placa dourada</span>
+          <span id="slot-count">0 / 5 espaços usados</span>
+        </div>
+        <div id="mini-plaque" class="mini-plaque" aria-label="Prévia dos 5 espaços da sua placa"></div>
+        <div class="preset-row" style="margin-top:12px;">
+          <button type="button" id="btn-eval-plaque" class="btn primary">✦ Testar se alguém de fora entende</button>
+          <button type="button" id="btn-suggest-plaque" class="btn jade">Ver recado mínimo</button>
+          <button type="button" id="btn-clear-plaque" class="btn">Limpar</button>
+        </div>
+        <div class="meter-bar" aria-hidden="true"><div id="eval-meter" class="meter-fill"></div></div>
+        <div id="eval-result" class="demo-status">Escolha de 1 a 5 símbolos à esquerda e clique em testar para ver o que alguém de fora conseguiria ler.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="footer-nav" aria-label="Navegação da página">
+    <a class="back-btn" href="../index.html">← Voltar para a Ressonância e as Bancadas</a>
+    <a class="back-btn" href="../../index.html">Início · Jardim do Texugo</a>
+  </nav>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------ Starfield Background */
+  var bg = document.getElementById("cosmos-bg");
+  if (bg && bg.getContext) {
+    var ctx = bg.getContext("2d");
+    var stars = [];
+    function resizeBg() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bg.width = Math.floor(window.innerWidth * dpr);
+      bg.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = [];
+      var count = Math.min(140, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 0.5 + Math.random() * 1.4,
+          a: 0.2 + Math.random() * 0.65,
+          sp: 0.4 + Math.random() * 1.2,
+          ph: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.24
+        });
+      }
+    }
+    resizeBg();
+    window.addEventListener("resize", resizeBg);
+    var rafId = 0;
+    function drawBg(t) {
+      var w = window.innerWidth, h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var tw = s.a * (0.65 + 0.35 * Math.sin(t * 0.001 * s.sp + s.ph));
+        ctx.fillStyle = s.gold ? "rgba(245, 212, 130, " + tw.toFixed(3) + ")" : "rgba(220, 232, 248, " + tw.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(drawBg);
+    }
+    rafId = requestAnimationFrame(drawBg);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) cancelAnimationFrame(rafId);
+      else rafId = requestAnimationFrame(drawBg);
+    });
+  }
+
+  /* ------------------------------------------------ Helpers */
+  function toBinarySymbols(n, bits) {
+    var out = [];
+    for (var i = bits - 1; i >= 0; i--) out.push((n >> i) & 1 ? "|" : "·");
+    return out.join(" ");
+  }
+
+  /* ------------------------------------------------ Part Definitions */
+  var PARTS = {
+    1: {
+      kicker: "Parte I de VIII · A primeira língua",
+      title: "Contar — riscos e pontos, sem nenhuma palavra",
+      story: [
+        "Antes de explicar qualquer coisa, precisamos combinar como escrever números. Quem recebe a placa não sabe o que significa o desenho '5' — isso é só um rabisco combinado na Terra.",
+        "Mas um risco vale um em qualquer lugar do universo. E se usarmos só dois sinais — ponto (0) e barra (1) — dobrando o valor a cada casa (1, 2, 4, 8, 16, 32), conseguimos escrever qualquer número grande num espacinho minúsculo."
+      ],
+      dna: "No DNA acontece a mesma coisa: com apenas 4 letras químicas, em combinações curtas, a célula escreve números, medidas e receitas inteiras."
+    },
+    2: {
+      kicker: "Parte II de VIII · Tamanho e tempo universais",
+      title: "Uma régua que vale em qualquer lugar",
+      story: [
+        "Centímetro e segundo só existem porque a Terra tem o tamanho e a rotação dela. Para alguém de outro planeta, '1 metro' não diz nada.",
+        "A saída é usar o tijolo mais simples e abundante de todo o universo: o átomo de hidrogênio. Quando o giro dele vira de lado, ele solta uma onda de luz com um tamanho sempre igual (cerca de 21 cm) e um ritmo de tempo sempre igual. Essa única onda vira a nossa régua e o nosso relógio."
+      ],
+      dna: "O corpo também carrega relógios internos feitos de moléculas que sobem e descem num ritmo fixo — sem precisar olhar para um relógio de parede."
+    },
+    3: {
+      kicker: "Parte III de VIII · Nosso endereço no escuro",
+      title: "Onde estamos — faróis que piscam num ritmo fixo",
+      story: [
+        "No espaço não há placas de rua, e as estrelas mudam devagar de posição. Como mostrar de onde a placa saiu?",
+        "Usamos estrelas muito densas que giram e piscam como faróis, cada uma num ritmo próprio e exato. Gravando a direção, a distância e o ritmo binário de vários desses faróis, existe apenas um ponto no céu onde todos se cruzam ao mesmo tempo: o nosso Sol."
+      ],
+      dna: "Aves, tartarugas e abelhas nascem com mapas embutidos — usam o Sol, as estrelas e o campo magnético da Terra como faróis para saber onde estão."
+    },
+    4: {
+      kicker: "Parte IV de VIII · Escala do corpo",
+      title: "Quem somos — nosso corpo comparado à régua",
+      story: [
+        "Agora que quem lê já sabe contar (Parte I) e já conhece o tamanho da régua do hidrogênio (Parte II), podemos desenhar a nossa silhueta ao lado de uma barra com o número binário 8 (| · · ·).",
+        "Sem escrever uma única palavra, mostramos nossa altura (cerca de 8 ondas de 21 cm), que ficamos em pé, temos dois olhos voltados para frente, mãos para segurar e dividir o mundo com outros bichos do jardim."
+      ],
+      dna: "O DNA não guarda uma foto pronta do corpo: guarda proporções — quantas vezes uma parte cresce em relação à outra, da cabeça até a ponta dos dedos."
+    },
+    5: {
+      kicker: "Parte V de VIII · A fronteira entre pedra e vida",
+      title: "O que faz um ser vivo — a receita mínima",
+      story: [
+        "Como explicar a diferença entre um ser vivo, uma pedra e uma chama de fogo? Todo ser vivo precisa de quatro peças funcionando juntas ao mesmo tempo.",
+        "Uma borda que separa o dentro do fora; energia puxada do ambiente; instruções guardadas para saber como se montar; e a capacidade de fazer cópias antes de se desgastar. Se faltar uma só, a vida para."
+      ],
+      dna: "Essas quatro peças são o resumo da primeira célula: membrana, metabolismo, código e reprodução."
+    },
+    6: {
+      kicker: "Parte VI de VIII · Regras que se repetem",
+      title: "Os ciclos — nada se joga fora na natureza",
+      story: [
+        "Viver num planeta é entrar no compasso das voltas dele. A luz vai e volta todo dia; o calor e o frio giram ao longo do ano; a água sobe como vapor e desce como chuva; o carbono passa do ar para a planta, da planta para o bicho e volta ao solo.",
+        "Quem entende os ciclos consegue prever o amanhã: guardar comida antes do frio, procurar água onde ela corre e plantar na época certa."
+      ],
+      dna: "Nossos hormônios, o sono, o crescimento das plantas e a migração dos bichos seguem esses ciclos sem ninguém precisar explicar."
+    },
+    7: {
+      kicker: "Parte VII de VIII · Instruções de fábrica",
+      title: "O que já vem pronto — sem precisar aprender",
+      story: [
+        "Um bebê — ou qualquer filhote — não nasce vazio. Antes de ouvir a primeira palavra, já vem com seis camadas de instruções gravadas para mantê-lo vivo até conseguir aprender o resto.",
+        "Toque em cada camada ao lado para ver os sinais, reflexos, gostos, medos rápidos, vínculos e a física básica que já vêm prontos."
+      ],
+      dna: "É a parte mais antiga do nosso recado: regras testadas por milhões de gerações para evitar erros fatais logo no primeiro dia."
+    },
+    8: {
+      kicker: "Parte VIII de VIII · O segredo do espaço curto",
+      title: "Como aprender o resto — testar, errar e ajustar",
+      story: [
+        "Nenhuma placa e nenhum DNA consegue prever tudo o que vai acontecer no futuro. O mundo muda, surgem plantas novas, climas novos e problemas que nunca existiram antes.",
+        "Por isso, a instrução mais poderosa não é uma lista gigante de respostas — é um jeito de descobrir respostas sozinho: chutar uma ideia, testar no mundo, olhar o que aconteceu de verdade e ajustar."
+      ],
+      dna: "Curiosidade e brincadeira vêm prontas no DNA justamente para ligar esse motor: quem testa e ajusta sobrevive onde as regras fixas não bastam."
+    }
+  };
+
+  /* ------------------------------------------------ Active State & Cleanup */
+  var activePart = 1;
+  var activeCleanup = null;
+
+  var kickerEl = document.getElementById("part-kicker");
+  var titleEl = document.getElementById("part-title");
+  var storyEl = document.getElementById("part-story");
+  var demoEl = document.getElementById("part-demo");
+  var regions = Array.prototype.slice.call(document.querySelectorAll(".plaque-region"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".part-pill"));
+
+  function selectPart(num, scrollToPanel) {
+    if (num < 1) num = 8;
+    if (num > 8) num = 1;
+    activePart = num;
+    if (activeCleanup) { try { activeCleanup(); } catch (e) {} activeCleanup = null; }
+
+    regions.forEach(function (g) {
+      var on = parseInt(g.getAttribute("data-part"), 10) === num;
+      g.classList.toggle("is-active", on);
+      g.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    pills.forEach(function (p) {
+      var on = parseInt(p.getAttribute("data-part"), 10) === num;
+      p.classList.toggle("is-active", on);
+      p.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    var info = PARTS[num];
+    kickerEl.textContent = info.kicker;
+    titleEl.textContent = info.title;
+    storyEl.innerHTML =
+      info.story.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
+      '<div class="dna-note"><strong>Ligação com o DNA:</strong> ' + info.dna + "</div>";
+
+    demoEl.innerHTML = "";
+    renderDemo(num);
+
+    if (scrollToPanel) {
+      var panel = document.getElementById("part-panel");
+      if (panel && window.innerWidth < 900) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  /* ------------------------------------------------ Interactive Demos 1..8 */
+  function renderDemo(num) {
+    if (num === 1) renderDemo1();
+    else if (num === 2) renderDemo2();
+    else if (num === 3) renderDemo3();
+    else if (num === 4) renderDemo4();
+    else if (num === 5) renderDemo5();
+    else if (num === 6) renderDemo6();
+    else if (num === 7) renderDemo7();
+    else if (num === 8) renderDemo8();
+  }
+
+  /* DEMO 1: Binary & Dots */
+  function renderDemo1() {
+    var bits = [0, 0, 1, 1, 0, 1]; // starts at 13
+    var vals = [32, 16, 8, 4, 2, 1];
+    var target = 13;
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: monte números só com pontos e barras</div>' +
+      '<div class="bit-row" id="d1-bits"></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">' +
+        '<div>Número montado: <strong id="d1-num" style="font-size:1.35rem;color:var(--gold-bright);">13</strong></div>' +
+        '<div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--jade);" id="d1-code">· · | | · |</div>' +
+      '</div>' +
+      '<div class="dots-tray" id="d1-dots" aria-label="Pontos correspondentes ao número"></div>' +
+      '<div class="preset-row">' +
+        '<button type="button" class="chip" data-n="5">5 (mão)</button>' +
+        '<button type="button" class="chip" data-n="8">8 (altura)</button>' +
+        '<button type="button" class="chip" data-n="21">21 (onda)</button>' +
+        '<button type="button" class="chip" data-n="42">42</button>' +
+        '<button type="button" class="chip" data-n="0">Zerar</button>' +
+      '</div>' +
+      '<div class="demo-status" id="d1-status"></div>';
+
+    var bitsEl = document.getElementById("d1-bits");
+    var numEl = document.getElementById("d1-num");
+    var codeEl = document.getElementById("d1-code");
+    var dotsEl = document.getElementById("d1-dots");
+    var statusEl = document.getElementById("d1-status");
+
+    function update() {
+      var sum = 0;
+      bitsEl.innerHTML = "";
+      for (var i = 0; i < 6; i++) {
+        if (bits[i]) sum += vals[i];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "bit-btn" + (bits[i] ? " on" : "");
+        b.setAttribute("data-idx", String(i));
+        b.innerHTML = '<span class="b-sym">' + (bits[i] ? "|" : "·") + '</span><span class="b-val">' + vals[i] + "</span>";
+        b.addEventListener("click", (function (idx) {
+          return function () { bits[idx] = bits[idx] ? 0 : 1; update(); };
+        })(i));
+        bitsEl.appendChild(b);
+      }
+      numEl.textContent = String(sum);
+      codeEl.textContent = bits.map(function (v) { return v ? "|" : "·"; }).join(" ");
+      dotsEl.innerHTML = "";
+      for (var d = 0; d < sum; d++) {
+        var pip = document.createElement("span");
+        pip.className = "dot-pip";
+        dotsEl.appendChild(pip);
+      }
+      if (sum === 0) dotsEl.innerHTML = '<span style="color:var(--text-dim);font-size:0.82rem;">Nenhum ponto (zero)</span>';
+      if (sum === target) {
+        statusEl.className = "demo-status ok";
+        statusEl.textContent = "✦ Perfeito! " + sum + " pontos = " + codeEl.textContent + ". Qualquer ser que saiba contar até 2 entende esse número.";
+      } else {
+        statusEl.className = "demo-status";
+        statusEl.textContent = "Meta rápida: tente montar o número " + target + " clicando nas casas (dica: 8 + 4 + 1).";
+      }
+    }
+
+    Array.prototype.forEach.call(demoEl.querySelectorAll(".chip[data-n]"), function (c) {
+      c.addEventListener("click", function () {
+        var n = parseInt(c.getAttribute("data-n"), 10);
+        for (var i = 0; i < 6; i++) bits[i] = (n & vals[i]) ? 1 : 0;
+        update();
+      });
+    });
+    update();
+  }
+
+  /* DEMO 2: Universal Hydrogen Ruler */
+  function renderDemo2() {
+    var flipped = false;
+    var items = [
+      { id: "mao", name: "Mão aberta", waves: 1, cm: "21 cm" },
+      { id: "texugo", name: "Texugo", waves: 3, cm: "63 cm" },
+      { id: "pessoa", name: "Pessoa adulta", waves: 8, cm: "1,68 m" },
+      { id: "arvore", name: "Árvore jovem", waves: 24, cm: "5,0 m" },
+      { id: "baleia", name: "Baleia", waves: 60, cm: "12,6 m" }
+    ];
+    var cur = items[2];
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: virar o átomo e medir coisas com a onda dele</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
+        '<button type="button" id="d2-flip" class="btn jade">↻ Virar o giro do hidrogênio</button>' +
+        '<span id="d2-spin-lbl" style="font-size:0.84rem;color:var(--gold-bright);">Estado: giros alinhados (↑ ↑)</span>' +
+      '</div>' +
+      '<svg id="d2-svg" viewBox="0 0 460 120" style="width:100%;height:auto;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,92,0.2);"></svg>' +
+      '<div class="chip-row" id="d2-chips" style="margin-top:10px;"></div>' +
+      '<div class="demo-status" id="d2-status"></div>';
+
+    var svg = document.getElementById("d2-svg");
+    var spinLbl = document.getElementById("d2-spin-lbl");
+    var chipsEl = document.getElementById("d2-chips");
+    var statusEl = document.getElementById("d2-status");
+
+    function draw() {
+      var waveColor = flipped ? "#3ec6b3" : "#e5b95c";
+      var shownWaves = Math.min(cur.waves, 10);
+      var wavePath = "M 130 62";
+      var step = 300 / shownWaves;
+      for (var i = 0; i < shownWaves; i++) {
+        var x1 = 130 + i * step;
+        var xm = x1 + step * 0.5;
+        var x2 = x1 + step;
+        wavePath += " Q " + (x1 + step * 0.25).toFixed(1) + " 34 " + xm.toFixed(1) + " 62 Q " + (xm + step * 0.25).toFixed(1) + " 90 " + x2.toFixed(1) + " 62";
+      }
+      var arrow2 = flipped ? "M 88 76 L 88 94 M 83 89 L 88 95 L 93 89" : "M 88 94 L 88 76 M 83 81 L 88 75 L 93 81";
+      svg.innerHTML =
+        '<circle cx="64" cy="60" r="34" fill="none" stroke="' + waveColor + '" stroke-width="2"/>' +
+        '<circle cx="64" cy="60" r="6" fill="' + waveColor + '"/>' +
+        '<path d="M 40 46 L 40 28 M 35 33 L 40 27 L 45 33" stroke="#fae39e" stroke-width="2.2" fill="none"/>' +
+        '<path d="' + arrow2 + '" stroke="' + waveColor + '" stroke-width="2.2" fill="none"/>' +
+        '<path d="' + wavePath + '" fill="none" stroke="' + waveColor + '" stroke-width="2.5"/>' +
+        '<line x1="130" y1="104" x2="430" y2="104" stroke="#b3b9c2" stroke-width="1.5"/>' +
+        '<text x="280" y="20" text-anchor="middle" fill="#fae39e" font-size="12" font-family="ui-monospace, monospace">' +
+          cur.name + " = " + cur.waves + " réguas (" + toBinarySymbols(cur.waves, 6) + ")" +
+        "</text>";
+
+      spinLbl.textContent = flipped ? "✦ Giro virou (↑ ↓) — soltou a onda de 21 cm!" : "Estado: giros alinhados (↑ ↑)";
+      statusEl.className = flipped ? "demo-status ok" : "demo-status";
+      statusEl.textContent = cur.name + " mede cerca de " + cur.waves + " ondas de hidrogênio (" + cur.cm + "). Em binário na placa: " + toBinarySymbols(cur.waves, 6) + ".";
+    }
+
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (it.id === cur.id ? " active" : "");
+      b.textContent = it.name;
+      b.addEventListener("click", function () {
+        cur = it;
+        Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.remove("active"); });
+        b.classList.add("active");
+        draw();
+      });
+      chipsEl.appendChild(b);
+    });
+
+    document.getElementById("d2-flip").addEventListener("click", function () {
+      flipped = !flipped;
+      draw();
+    });
+    draw();
+  }
+
+  /* DEMO 3: Pulsar Alignment */
+  function renderDemo3() {
+    var targetX = 0.56, targetY = 0.48;
+    var aimX = 0.25, aimY = 0.72;
+    var beacons = [
+      { x: 0.14, y: 0.20, hz: 2.1, label: "Farol A" },
+      { x: 0.84, y: 0.22, hz: 3.4, label: "Farol B" },
+      { x: 0.86, y: 0.78, hz: 1.5, label: "Farol C" },
+      { x: 0.18, y: 0.82, hz: 2.8, label: "Farol D" },
+      { x: 0.52, y: 0.12, hz: 4.1, label: "Farol E" }
+    ];
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: alinhe o cruzamento dos faróis para achar nosso Sol</div>' +
+      '<canvas id="d3-canvas" class="pulsar-canvas" width="520" height="220"></canvas>' +
+      '<div class="ctrl-row">' +
+        '<label style="font-size:0.8rem;color:var(--text-muted);">Leste/Oeste</label>' +
+        '<input id="d3-rx" type="range" min="10" max="90" value="25">' +
+        '<label style="font-size:0.8rem;color:var(--text-muted);">Norte/Sul</label>' +
+        '<input id="d3-ry" type="range" min="15" max="85" value="72">' +
+      '</div>' +
+      '<div class="demo-status" id="d3-status">Toque ou arraste no mapa (ou use os controles) até os anéis dourados travarem no ponto certo.</div>';
+
+    var c = document.getElementById("d3-canvas");
+    var cx = c.getContext("2d");
+    var rx = document.getElementById("d3-rx");
+    var ry = document.getElementById("d3-ry");
+    var statusEl = document.getElementById("d3-status");
+    var dragging = false;
+    var raf = 0;
+
+    function setAim(nx, ny) {
+      aimX = Math.max(0.08, Math.min(0.92, nx));
+      aimY = Math.max(0.12, Math.min(0.88, ny));
+      rx.value = String(Math.round(aimX * 100));
+      ry.value = String(Math.round(aimY * 100));
+    }
+
+    function pointerPos(e) {
+      var r = c.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    }
+    c.addEventListener("pointerdown", function (e) { dragging = true; var p = pointerPos(e); setAim(p.x, p.y); });
+    c.addEventListener("pointermove", function (e) { if (!dragging) return; var p = pointerPos(e); setAim(p.x, p.y); });
+    window.addEventListener("pointerup", function () { dragging = false; });
+    rx.addEventListener("input", function () { aimX = parseInt(rx.value, 10) / 100; });
+    ry.addEventListener("input", function () { aimY = parseInt(ry.value, 10) / 100; });
+
+    function loop(t) {
+      var w = c.width, h = c.height;
+      cx.clearRect(0, 0, w, h);
+      var dist = Math.hypot(aimX - targetX, aimY - targetY);
+      var locked = dist < 0.065;
+
+      // Draw rays from each beacon
+      beacons.forEach(function (b) {
+        var bx = b.x * w, by = b.y * h;
+        var pulse = 0.45 + 0.55 * Math.pow(Math.max(0, Math.sin(t * 0.004 * b.hz)), 4);
+        // True distance ring around beacon
+        var trueR = Math.hypot((targetX - b.x) * w, (targetY - b.y) * h);
+        cx.strokeStyle = locked ? "rgba(62, 198, 179, 0.42)" : "rgba(229, 185, 92, 0.2)";
+        cx.lineWidth = locked ? 1.5 : 1;
+        cx.beginPath();
+        cx.arc(bx, by, trueR, 0, Math.PI * 2);
+        cx.stroke();
+
+        // Line to current aim
+        cx.strokeStyle = locked ? "rgba(62, 198, 179, 0.7)" : "rgba(229, 185, 92, 0.35)";
+        cx.beginPath();
+        cx.moveTo(bx, by);
+        cx.lineTo(aimX * w, aimY * h);
+        cx.stroke();
+
+        // Beacon star
+        cx.fillStyle = "rgba(250, 227, 158, " + (0.4 + 0.6 * pulse).toFixed(2) + ")";
+        cx.beginPath();
+        cx.arc(bx, by, 3.2 + 3.2 * pulse, 0, Math.PI * 2);
+        cx.fill();
+      });
+
+      // Aim reticle
+      var ax = aimX * w, ay = aimY * h;
+      cx.strokeStyle = locked ? "#3ec6b3" : "#fae39e";
+      cx.lineWidth = 2;
+      cx.beginPath();
+      cx.arc(ax, ay, locked ? 13 : 10, 0, Math.PI * 2);
+      cx.stroke();
+      cx.beginPath();
+      cx.moveTo(ax - 16, ay); cx.lineTo(ax + 16, ay);
+      cx.moveTo(ax, ay - 16); cx.lineTo(ax, ay + 16);
+      cx.stroke();
+
+      if (locked) {
+        cx.fillStyle = "#3ec6b3";
+        cx.beginPath();
+        cx.arc(targetX * w, targetY * h, 5, 0, Math.PI * 2);
+        cx.fill();
+        statusEl.className = "demo-status ok";
+        statusEl.textContent = "✦ Travou! Os 5 faróis se cruzam exatamente aqui: nosso Sol, 3º planeta (Terra).";
+      } else {
+        var pct = Math.max(0, Math.round((1 - dist / 0.6) * 100));
+        statusEl.className = "demo-status";
+        statusEl.textContent = "Proximidade do cruzamento: " + pct + "%. Procure onde os arcos dourados se encontram todos num ponto.";
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    raf = requestAnimationFrame(loop);
+    activeCleanup = function () { cancelAnimationFrame(raf); };
+  }
+
+  /* DEMO 4: Who We Are / Scale Comparison */
+  function renderDemo4() {
+    var figs = [
+      { id: "viajante", name: "Pessoa adulta", waves: 8, height: 120, note: "8 réguas de hidrogênio (~1,68 m). Em pé, dois olhos para frente, mãos livres para criar." },
+      { id: "crianca", name: "Criança", waves: 5, height: 76, note: "5 réguas (~1,05 m). Cresce devagar porque passa anos aprendendo." },
+      { id: "texugo", name: "Texugo", waves: 3, height: 46, note: "3 réguas (~0,63 m). Corpo baixo, forte para cavar e abrir caminho." },
+      { id: "coruja", name: "Coruja", waves: 2, height: 34, note: "2 réguas (~0,42 m). Olhos grandes para enxergar no escuro e voo silencioso." }
+    ];
+    var cur = figs[0];
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: compare tamanhos na mesma régua universal</div>' +
+      '<div class="chip-row" id="d4-chips"></div>' +
+      '<svg id="d4-svg" viewBox="0 0 460 155" style="width:100%;height:auto;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,92,0.2);"></svg>' +
+      '<div class="demo-status" id="d4-status"></div>';
+
+    var chipsEl = document.getElementById("d4-chips");
+    var svg = document.getElementById("d4-svg");
+    var statusEl = document.getElementById("d4-status");
+
+    function draw() {
+      var base = 138;
+      var top = base - cur.height;
+      var ticks = "";
+      for (var i = 0; i <= cur.waves; i++) {
+        var y = base - (cur.height / cur.waves) * i;
+        ticks += '<line x1="72" y1="' + y.toFixed(1) + '" x2="88" y2="' + y.toFixed(1) + '" stroke="#e5b95c" stroke-width="1.6"/>';
+      }
+      var sil = "";
+      if (cur.id === "viajante" || cur.id === "crianca") {
+        var sc = cur.height / 120;
+        sil =
+          '<g transform="translate(220,' + base + ') scale(' + sc.toFixed(2) + ')" fill="none" stroke="#fae39e" stroke-width="2.4">' +
+            '<circle cx="0" cy="-106" r="12"/>' +
+            '<path d="M -20 -88 Q 0 -95 20 -88 L 28 -26 L -28 -26 Z"/>' +
+            '<path d="M 18 -78 Q 36 -92 40 -108"/>' +
+            '<line x1="-10" y1="-26" x2="-12" y2="0"/><line x1="10" y1="-26" x2="12" y2="0"/>' +
+          "</g>";
+      } else if (cur.id === "texugo") {
+        sil =
+          '<g transform="translate(220,' + base + ')" fill="none" stroke="#fae39e" stroke-width="2.4">' +
+            '<path d="M -42 -2 Q -38 -36 0 -38 Q 34 -38 46 -22 Q 52 -12 44 -2 Z"/>' +
+            '<line x1="22" y1="-32" x2="40" y2="-18" stroke="#3ec6b3" stroke-width="3"/>' +
+            '<circle cx="32" cy="-21" r="2.5" fill="#fae39e"/>' +
+          "</g>";
+      } else {
+        sil =
+          '<g transform="translate(220,' + base + ')" fill="none" stroke="#fae39e" stroke-width="2.4">' +
+            '<path d="M -16 -24 C -16 -42 16 -42 16 -24 L 14 -2 Q 0 4 -14 -2 Z"/>' +
+            '<circle cx="-6" cy="-27" r="3.5"/><circle cx="6" cy="-27" r="3.5"/>' +
+            '<polyline points="-2,-21 0,-16 2,-21"/>' +
+          "</g>";
+      }
+
+      svg.innerHTML =
+        '<line x1="36" y1="' + base + '" x2="424" y2="' + base + '" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>' +
+        '<line x1="80" y1="' + top + '" x2="80" y2="' + base + '" stroke="#e5b95c" stroke-width="2"/>' +
+        ticks +
+        '<line x1="88" y1="' + top + '" x2="220" y2="' + top + '" stroke="rgba(229,185,92,0.4)" stroke-dasharray="4 4"/>' +
+        sil +
+        '<text x="342" y="64" text-anchor="middle" fill="#fae39e" font-size="14" font-family="ui-monospace, monospace">' + toBinarySymbols(cur.waves, 4) + '</text>' +
+        '<text x="342" y="86" text-anchor="middle" fill="#3ec6b3" font-size="12" font-family="sans-serif">' + cur.waves + ' ondas de hidrogênio</text>';
+
+      statusEl.textContent = cur.note;
+    }
+
+    figs.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (f.id === cur.id ? " active" : "");
+      b.textContent = f.name;
+      b.addEventListener("click", function () {
+        cur = f;
+        Array.prototype.forEach.call(chipsEl.children, function (c) { c.classList.remove("active"); });
+        b.classList.add("active");
+        draw();
+      });
+      chipsEl.appendChild(b);
+    });
+    draw();
+  }
+
+  /* DEMO 5: Minimal Recipe for Life */
+  function renderDemo5() {
+    var st = { borda: true, energia: true, receita: true, copia: true };
+    var defs = [
+      { k: "borda", name: "1. Borda (membrana)", fail: "Sem borda, tudo se espalha na água — não existe mais 'dentro' nem 'fora'." },
+      { k: "energia", name: "2. Energia", fail: "Sem energia, a célula para e esfria — vira um grão imóvel como areia." },
+      { k: "receita", name: "3. Instruções (receita)", fail: "Sem receita guardada, cada peça se junta ao acaso e nada se mantém." },
+      { k: "copia", name: "4. Cópia", fail: "Sem cópia, vive uma vez só e desaparece para sempre — a vida não continua." }
+    ];
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: desligue uma peça e veja o que quebra</div>' +
+      '<div class="cell-toggles" id="d5-toggles"></div>' +
+      '<svg id="d5-svg" viewBox="0 0 460 130" style="width:100%;height:auto;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,92,0.2);"></svg>' +
+      '<div class="demo-status" id="d5-status"></div>';
+
+    var togEl = document.getElementById("d5-toggles");
+    var svg = document.getElementById("d5-svg");
+    var statusEl = document.getElementById("d5-status");
+
+    function draw() {
+      togEl.innerHTML = "";
+      defs.forEach(function (d) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cell-toggle" + (st[d.k] ? " on" : "");
+        b.innerHTML = '<span>' + d.name + '</span><strong>' + (st[d.k] ? "ON" : "OFF") + "</strong>";
+        b.addEventListener("click", function () { st[d.k] = !st[d.k]; draw(); });
+        togEl.appendChild(b);
+      });
+
+      var missing = defs.filter(function (d) { return !st[d.k]; });
+      var alive = missing.length === 0;
+      var borderDash = st.borda ? "" : 'stroke-dasharray="5 9" opacity="0.35"';
+      var borderCol = alive ? "#3ec6b3" : (st.borda ? "#e5b95c" : "#e57c68");
+      var sun = st.energia ? '<circle cx="56" cy="36" r="12" fill="#fae39e"/><path d="M 72 44 L 122 58" stroke="#fae39e" stroke-width="2.2" marker-end=""/>' : '<text x="56" y="42" text-anchor="middle" fill="#7b8491" font-size="11">sem luz</text>';
+      var dna = st.receita ? '<path d="M 170 55 C 185 40, 210 90, 225 75 M 170 75 C 185 90, 210 40, 225 55" stroke="#fae39e" stroke-width="2.4" fill="none"/>' : '<circle cx="185" cy="62" r="3" fill="#7b8491"/><circle cx="204" cy="70" r="3" fill="#7b8491"/><circle cx="216" cy="54" r="3" fill="#7b8491"/>';
+      var bud = st.copia ? '<path d="M 278 65 L 320 65 M 312 59 L 321 65 L 312 71" stroke="#3ec6b3" stroke-width="2.2" fill="none"/><ellipse cx="372" cy="65" rx="34" ry="26" fill="rgba(62,198,179,0.12)" stroke="#3ec6b3" stroke-width="2" stroke-dasharray="4 3"/>' : '<text x="366" y="69" text-anchor="middle" fill="#e57c68" font-size="12">sem cópia</text>';
+
+      svg.innerHTML =
+        sun +
+        '<ellipse cx="198" cy="65" rx="74" ry="44" fill="' + (alive ? "rgba(62,198,179,0.14)" : "rgba(229,124,104,0.08)") + '" stroke="' + borderCol + '" stroke-width="3" ' + borderDash + "/>" +
+        dna + bud;
+
+      if (alive) {
+        statusEl.className = "demo-status ok";
+        statusEl.textContent = "✦ Célula viva! Ela se protege, pega energia, lembra como se montar e se multiplica.";
+      } else {
+        statusEl.className = "demo-status warn";
+        statusEl.textContent = "⚠ " + missing.map(function (m) { return m.fail; }).join(" ");
+      }
+    }
+    draw();
+  }
+
+  /* DEMO 6: The Four Cycles */
+  function renderDemo6() {
+    var cycles = [
+      {
+        id: "dia", name: "Dia e Noite",
+        phases: [
+          "Amanhecer: o planeta gira para o Sol, a luz volta e os bichos diurnos acordam.",
+          "Meio-dia: luz e calor no ponto mais alto; as plantas produzem alimento.",
+          "Entardecer: a sombra cresce e o corpo começa a baixar o ritmo.",
+          "Noite: hora de descansar, reparar o corpo e esperar a próxima volta."
+        ]
+      },
+      {
+        id: "ano", name: "Ano e Estações",
+        phases: [
+          "Primavera: mais luz e chuva, sementes brotam e filhotes nascem.",
+          "Verão: dias longos e muita energia; tempo de crescer e acumular.",
+          "Outono: folhas caem e frutos maduros ajudam a guardar reserva.",
+          "Inverno: dias curtos e frio; tempo de poupar energia e se abrigar."
+        ]
+      },
+      {
+        id: "agua", name: "Ciclo da Água",
+        phases: [
+          "Evaporação: o calor do Sol levanta água invisível dos rios e oceanos.",
+          "Nuvens: no alto frio, o vapor junta em gotinhas e viaja com o vento.",
+          "Chuva: as gotas ficam pesadas e caem molhando a terra.",
+          "Rios e raízes: a água corre pelo solo, mata a sede e volta para o mar."
+        ]
+      },
+      {
+        id: "carbono", name: "Ciclo do Carbono",
+        phases: [
+          "No ar: o carbono flutua como gás invisível ao redor do planeta.",
+          "Na planta: com luz do Sol, a folha puxa o carbono e vira madeira e fruta.",
+          "No bicho: ao comer, o carbono vira corpo e energia; ao respirar, parte volta ao ar.",
+          "No solo: folhas e restos se desmancham, adubam a terra e alimentam a próxima planta."
+        ]
+      }
+    ];
+    var cur = cycles[0];
+    var pct = 0;
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: gire a roda de cada ciclo</div>' +
+      '<div class="chip-row" id="d6-chips"></div>' +
+      '<svg id="d6-svg" viewBox="0 0 460 120" style="width:100%;height:auto;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(229,185,92,0.2);"></svg>' +
+      '<div class="ctrl-row">' +
+        '<label style="font-size:0.8rem;color:var(--text-muted);">Posição no ciclo</label>' +
+        '<input id="d6-range" type="range" min="0" max="99" value="0">' +
+        '<button type="button" id="d6-step" class="btn">Avançar fase →</button>' +
+      '</div>' +
+      '<div class="demo-status" id="d6-status"></div>';
+
+    var chipsEl = document.getElementById("d6-chips");
+    var svg = document.getElementById("d6-svg");
+    var range = document.getElementById("d6-range");
+    var statusEl = document.getElementById("d6-status");
+
+    function draw() {
+      var angle = (pct / 100) * Math.PI * 2 - Math.PI / 2;
+      var px = 110 + Math.cos(angle) * 40;
+      var py = 60 + Math.sin(angle) * 40;
+      var idx = Math.min(3, Math.floor((pct / 100) * 4));
+      svg.innerHTML =
+        '<circle cx="110" cy="60" r="40" fill="none" stroke="rgba(229,185,92,0.4)" stroke-width="2" stroke-dasharray="6 4"/>' +
+        '<circle cx="110" cy="60" r="8" fill="#e5b95c"/>' +
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="9" fill="#3ec6b3" stroke="#fff" stroke-width="2"/>' +
+        '<text x="200" y="42" fill="#fae39e" font-size="14" font-weight="700">' + cur.name + " · Fase " + (idx + 1) + "/4</text>" +
+        '<text x="200" y="68" fill="#b3b9c2" font-size="12">Volta completa: ' + pct + '%</text>' +
+        '<text x="200" y="92" fill="#3ec6b3" font-size="11.5">Regra que se repete sem parar</text>';
+      statusEl.textContent = cur.phases[idx];
+    }
+
+    cycles.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (c.id === cur.id ? " active" : "");
+      b.textContent = c.name;
+      b.addEventListener("click", function () {
+        cur = c;
+        Array.prototype.forEach.call(chipsEl.children, function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        draw();
+      });
+      chipsEl.appendChild(b);
+    });
+    range.addEventListener("input", function () { pct = parseInt(range.value, 10); draw(); });
+    document.getElementById("d6-step").addEventListener("click", function () {
+      pct = (pct + 25) % 100;
+      range.value = String(pct);
+      draw();
+    });
+    draw();
+  }
+
+  /* DEMO 7: Innate DNA Instructions (all 6 layers) */
+  function renderDemo7() {
+    var layers = [
+      {
+        name: "1. Manter o corpo vivo",
+        items: [
+          "Respirar e bater o coração sem precisar pensar.",
+          "Regular a temperatura: tremer no frio, suar no calor.",
+          "Ritmo de dormir e acordar perto de 24 horas.",
+          "Fome, sede e cansaço como alarmes pedindo cuidado."
+        ],
+        btn: "Simular alarme de frio",
+        sim: "Temperatura caiu → o corpo treme sozinho para gerar calor e pede abrigo."
+      },
+      {
+        name: "2. Reflexos de proteção",
+        items: [
+          "Puxar a mão da dor antes de o pensamento chegar.",
+          "Piscar quando algo vem rápido no olho; susto com barulho alto.",
+          "Desviar do que cresce rápido na vista (sinal de algo chegando).",
+          "Medo de beira e altura; tosse e engasgo para expulsar o que entrou errado."
+        ],
+        btn: "Simular objeto crescendo na vista",
+        sim: "Algo aumentou rápido diante dos olhos → desvio automático em fração de segundo!"
+      },
+      {
+        name: "3. Gosto e nojo",
+        items: [
+          "Doce atrai, porque avisa que há energia rápida.",
+          "Amargo repele, porque na natureza costuma ser veneno.",
+          "Nojo de coisa podre, fezes e cheiro estragado: evita doença sem saber o que é micróbio."
+        ],
+        btn: "Simular gosto amargo",
+        sim: "Língua detectou amargo forte → careta e recusa imediata para não engolir veneno."
+      },
+      {
+        name: "4. Atenção para o que importa",
+        items: [
+          "Olhar primeiro para rostos e olhos.",
+          "Notar movimento, principalmente o que parece vivo.",
+          "Facilidade de aprender rápido a temer cobra, aranha e escuro."
+        ],
+        btn: "Simular vulto se mexendo",
+        sim: "Movimento no canto do olho → atenção trava na hora antes de qualquer outra coisa."
+      },
+      {
+        name: "5. Ligar-se aos outros",
+        items: [
+          "Chorar para chamar ajuda e se apegar a quem cuida.",
+          "Imitar caras e gestos para aprender convivendo.",
+          "Brincar — que é treinar a sobrevivência sem risco."
+        ],
+        btn: "Simular sorriso e imitação",
+        sim: "Rosto próximo sorriu → bebê imita a expressão e fortalece o vínculo com quem protege."
+      },
+      {
+        name: "6. Física e conta de fábrica",
+        items: [
+          "Saber que coisas são sólidas, caem quando soltas e não somem do nada.",
+          "Diferenciar 1, 2 e 3 de relance, e ver qual monte é maior sem contar.",
+          "Curiosidade: a vontade de mexer, que é o motor de todo o resto."
+        ],
+        btn: "Simular objeto escondido",
+        sim: "A bola sumiu atrás do pano → o olhar continua esperando ela lá: o mundo não some quando fecha os olhos."
+      }
+    ];
+    var curIdx = 0;
+
+    demoEl.innerHTML =
+      '<div class="demo-title">As 6 camadas que já vêm prontas no DNA</div>' +
+      '<div class="layer-tabs" id="d7-tabs"></div>' +
+      '<ul class="layer-list" id="d7-list"></ul>' +
+      '<button type="button" id="d7-sim-btn" class="btn jade"></button>' +
+      '<div class="demo-status" id="d7-status">Toque no botão acima para testar o reflexo desta camada.</div>';
+
+    var tabsEl = document.getElementById("d7-tabs");
+    var listEl = document.getElementById("d7-list");
+    var simBtn = document.getElementById("d7-sim-btn");
+    var statusEl = document.getElementById("d7-status");
+
+    function draw() {
+      var L = layers[curIdx];
+      tabsEl.innerHTML = "";
+      layers.forEach(function (lay, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "layer-tab" + (i === curIdx ? " active" : "");
+        b.textContent = lay.name;
+        b.addEventListener("click", function () {
+          curIdx = i;
+          statusEl.className = "demo-status";
+          statusEl.textContent = "Toque no botão acima para testar o reflexo desta camada.";
+          draw();
+        });
+        tabsEl.appendChild(b);
+      });
+      listEl.innerHTML = L.items.map(function (it) { return "<li>" + it + "</li>"; }).join("");
+      simBtn.textContent = "⚡ " + L.btn;
+    }
+
+    simBtn.addEventListener("click", function () {
+      statusEl.className = "demo-status ok";
+      statusEl.textContent = "✦ " + layers[curIdx].sim;
+    });
+    draw();
+  }
+
+  /* DEMO 8: Learn the Rest (Test, Err, Adjust) */
+  function renderDemo8() {
+    var secretLight = 2; // 1=pouca, 2=média, 3=muita
+    var secretWater = 3; // 1=pouca, 2=média, 3=muita
+    var light = 1, water = 1, tries = 0, step = 0;
+    var labels = ["", "Pouca", "Média", "Muita"];
+
+    demoEl.innerHTML =
+      '<div class="demo-title">Experimente: descubra do que a semente desconhecida precisa</div>' +
+      '<div class="loop-steps" id="d8-steps">' +
+        '<div class="loop-step active">1. Chutar</div>' +
+        '<div class="loop-step">2. Testar</div>' +
+        '<div class="loop-step">3. Olhar</div>' +
+        '<div class="loop-step">4. Ajustar</div>' +
+      '</div>' +
+      '<div class="ctrl-row">' +
+        '<span style="font-size:0.84rem;min-width:58px;">Luz:</span>' +
+        '<button type="button" class="chip" data-l="1">Pouca</button>' +
+        '<button type="button" class="chip" data-l="2">Média</button>' +
+        '<button type="button" class="chip" data-l="3">Muita</button>' +
+      '</div>' +
+      '<div class="ctrl-row">' +
+        '<span style="font-size:0.84rem;min-width:58px;">Água:</span>' +
+        '<button type="button" class="chip" data-w="1">Pouca</button>' +
+        '<button type="button" class="chip" data-w="2">Média</button>' +
+        '<button type="button" class="chip" data-w="3">Muita</button>' +
+      '</div>' +
+      '<div class="preset-row">' +
+        '<button type="button" id="d8-test" class="btn primary">🌱 Testar combinação</button>' +
+        '<button type="button" id="d8-new" class="btn">Nova semente</button>' +
+      '</div>' +
+      '<div class="demo-status" id="d8-status">Escolha um nível de Luz e um de Água, depois clique em Testar.</div>';
+
+    var stepsEls = demoEl.querySelectorAll(".loop-step");
+    var statusEl = document.getElementById("d8-status");
+
+    function syncChips() {
+      Array.prototype.forEach.call(demoEl.querySelectorAll("[data-l]"), function (b) {
+        b.classList.toggle("active", parseInt(b.getAttribute("data-l"), 10) === light);
+      });
+      Array.prototype.forEach.call(demoEl.querySelectorAll("[data-w]"), function (b) {
+        b.classList.toggle("active", parseInt(b.getAttribute("data-w"), 10) === water);
+      });
+      Array.prototype.forEach.call(stepsEls, function (el, i) {
+        el.classList.toggle("active", i === step);
+      });
+    }
+
+    Array.prototype.forEach.call(demoEl.querySelectorAll("[data-l]"), function (b) {
+      b.addEventListener("click", function () { light = parseInt(b.getAttribute("data-l"), 10); step = 3; syncChips(); });
+    });
+    Array.prototype.forEach.call(demoEl.querySelectorAll("[data-w]"), function (b) {
+      b.addEventListener("click", function () { water = parseInt(b.getAttribute("data-w"), 10); step = 3; syncChips(); });
+    });
+
+    document.getElementById("d8-test").addEventListener("click", function () {
+      tries++;
+      step = 2;
+      syncChips();
+      if (light === secretLight && water === secretWater) {
+        statusEl.className = "demo-status ok";
+        statusEl.textContent = "✦ Brotou em " + tries + " tentativa(s)! Luz " + labels[light] + " + Água " + labels[water] + ". Mesmo sem vir na placa, você descobriu testando e ajustando.";
+      } else {
+        var clues = [];
+        if (light < secretLight) clues.push("folhas pálidas (precisa de mais luz)");
+        else if (light > secretLight) clues.push("pontas queimadas (luz demais)");
+        else clues.push("a luz está na medida certa");
+        if (water < secretWater) clues.push("terra seca (falta água)");
+        else if (water > secretWater) clues.push("raiz encharcada (água demais)");
+        else clues.push("a água está na medida certa");
+        statusEl.className = "demo-status warn";
+        statusEl.textContent = "Tentativa " + tries + " — Você observou: " + clues.join("; ") + ". Ajuste e teste de novo!";
+      }
+    });
+
+    document.getElementById("d8-new").addEventListener("click", function () {
+      secretLight = 1 + Math.floor(Math.random() * 3);
+      secretWater = 1 + Math.floor(Math.random() * 3);
+      tries = 0; step = 0;
+      statusEl.className = "demo-status";
+      statusEl.textContent = "Nova semente misteriosa pronta! Chute uma combinação de Luz e Água e teste.";
+      syncChips();
+    });
+    syncChips();
+  }
+
+  /* ------------------------------------------------ Bind Plaque & Pills */
+  regions.forEach(function (g) {
+    var num = parseInt(g.getAttribute("data-part"), 10);
+    g.addEventListener("click", function () { selectPart(num, true); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPart(num, true); }
+    });
+  });
+  pills.forEach(function (p) {
+    var num = parseInt(p.getAttribute("data-part"), 10);
+    p.addEventListener("click", function () { selectPart(num, true); });
+  });
+  document.getElementById("btn-prev-part").addEventListener("click", function () { selectPart(activePart - 1, false); });
+  document.getElementById("btn-next-part").addEventListener("click", function () { selectPart(activePart + 1, false); });
+
+  selectPart(1, false);
+
+  /* ------------------------------------------------ Final Challenge: Build Your Plaque */
+  var MAX_SLOTS = 5;
+  var SYMBOLS = [
+    { id: "contar", ico: "·|", name: "Contar", sub: "Riscos, pontos e binário" },
+    { id: "regua", ico: "〰", name: "Régua do átomo", sub: "Tamanho e tempo universais" },
+    { id: "mapa", ico: "✦", name: "Mapa dos faróis", sub: "Onde fica o nosso Sol" },
+    { id: "corpo", ico: "🧍", name: "Corpo e escala", sub: "Quem somos e nossa altura" },
+    { id: "vida", ico: "🧬", name: "Receita da vida", sub: "Borda, energia, receita e cópia" },
+    { id: "ciclos", ico: "⟳", name: "Os ciclos", sub: "Dia, ano, água e carbono" },
+    { id: "instinto", ico: "⚡", name: "O que já vem pronto", sub: "Fome, dor, nojo e reflexos" },
+    { id: "aprender", ico: "🔍", name: "Como aprender", sub: "Chutar, testar, olhar, ajustar" },
+    { id: "ritmo", ico: "♫", name: "Ritmo e som", sub: "Ondas que vibram juntas" },
+    { id: "vinculo", ico: "🦉", name: "Rosto e vínculo", sub: "Cuidar, imitar e brincar" }
+  ];
+  var picked = [];
+  var symGrid = document.getElementById("symbol-grid");
+  var miniPlaque = document.getElementById("mini-plaque");
+  var slotCountEl = document.getElementById("slot-count");
+  var meterEl = document.getElementById("eval-meter");
+  var evalEl = document.getElementById("eval-result");
+
+  function renderChallenge() {
+    symGrid.innerHTML = "";
+    SYMBOLS.forEach(function (s) {
+      var isPicked = picked.indexOf(s.id) >= 0;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sym-card" + (isPicked ? " picked" : "");
+      b.setAttribute("aria-pressed", isPicked ? "true" : "false");
+      b.innerHTML = '<span class="s-ico" aria-hidden="true">' + s.ico + '</span><span><span class="s-name">' + s.name + '</span><span class="s-sub">' + s.sub + "</span></span>";
+      b.addEventListener("click", function () {
+        var idx = picked.indexOf(s.id);
+        if (idx >= 0) picked.splice(idx, 1);
+        else if (picked.length < MAX_SLOTS) picked.push(s.id);
+        renderChallenge();
+      });
+      symGrid.appendChild(b);
+    });
+
+    slotCountEl.textContent = picked.length + " / " + MAX_SLOTS + " espaços usados";
+    miniPlaque.innerHTML = "";
+    for (var i = 0; i < MAX_SLOTS; i++) {
+      var div = document.createElement("div");
+      if (picked[i]) {
+        var sym = SYMBOLS.filter(function (x) { return x.id === picked[i]; })[0];
+        div.className = "mini-slot filled";
+        div.innerHTML = '<span class="ms-ico">' + sym.ico + '</span><span>' + sym.name + "</span>";
+      } else {
+        div.className = "mini-slot";
+        div.innerHTML = '<span style="opacity:0.55;">Espaço ' + (i + 1) + "</span>";
+      }
+      miniPlaque.appendChild(div);
+    }
+  }
+
+  function evaluatePlaque() {
+    if (picked.length === 0) {
+      meterEl.style.width = "0%";
+      evalEl.className = "demo-status warn";
+      evalEl.textContent = "Sua placa está vazia! Quem achar só verá um pedaço de metal brilhante.";
+      return;
+    }
+    var has = function (id) { return picked.indexOf(id) >= 0; };
+    var score = 0;
+    var notes = [];
+    var missing = [];
+
+    if (has("contar")) { score += 25; notes.push("Quem receber consegue ler quantidades sem precisar da nossa língua."); }
+    else { missing.push("Falta <strong>Contar</strong>: sem números, o mapa e as medidas ficam impossíveis de decifrar."); }
+
+    if (has("regua")) { score += 25; notes.push("Com a <strong>Régua do átomo</strong>, tamanho e tempo passam a valer em qualquer lugar do universo."); }
+    else { missing.push("Falta a <strong>Régua do átomo</strong>: sem uma unidade comum, ninguém sabe se somos do tamanho de um grão ou de uma montanha."); }
+
+    if (has("vida")) { score += 20; notes.push("A <strong>Receita da vida</strong> deixa claro que o recado veio de seres vivos, não de uma pedra."); }
+    else { missing.push("Falta a <strong>Receita da vida</strong>: quem abrir não sabe o que nos mantém vivos."); }
+
+    if (has("aprender")) { score += 18; notes.push("Com <strong>Como aprender</strong>, quem recebe consegue descobrir sozinho tudo o que não coube na placa."); }
+    else { missing.push("Sem <strong>Como aprender</strong>, o recado fica preso só ao que coube nos 5 espaços."); }
+
+    if (has("mapa") || has("corpo")) {
+      if (has("contar") && has("regua")) {
+        score += 12;
+        notes.push("Como você incluiu números e régua, " + (has("mapa") && has("corpo") ? "o mapa e o corpo podem ser lidos" : (has("mapa") ? "o mapa dos faróis pode ser lido" : "o tamanho do corpo pode ser lido")) + " na escala exata!");
+      } else {
+        score += 4;
+        missing.push("Você colocou " + (has("mapa") ? "mapa" : "corpo") + ", mas sem Contar + Régua quem lê só vê um desenho sem escala.");
+      }
+    } else if (has("ciclos") || has("instinto") || has("vinculo") || has("ritmo")) {
+      score += 10;
+      notes.push("Você acrescentou um detalhe rico sobre como vivemos no nosso mundo.");
+    }
+
+    score = Math.min(100, score);
+    meterEl.style.width = score + "%";
+
+    var verdict = score >= 85
+      ? "✦ Recado mínimo excelente! Alguém de fora conseguiria decifrar a placa e seguir adiante."
+      : score >= 55
+        ? "◐ Bom começo! Parte do recado faz sentido, mas ainda há lacunas para quem não fala nossa língua."
+        : "⚠ Difícil de decifrar de fora. Comece garantindo Contar e a Régua do átomo.";
+
+    evalEl.className = score >= 85 ? "demo-status ok" : (score >= 55 ? "demo-status" : "demo-status warn");
+    evalEl.innerHTML =
+      "<strong>Compreensão estimada: " + score + "%</strong> — " + verdict +
+      '<ul class="eval-list">' +
+        notes.map(function (n) { return "<li>✓ " + n + "</li>"; }).join("") +
+        missing.map(function (m) { return "<li>✗ " + m + "</li>"; }).join("") +
+      "</ul>";
+  }
+
+  document.getElementById("btn-eval-plaque").addEventListener("click", evaluatePlaque);
+  document.getElementById("btn-clear-plaque").addEventListener("click", function () {
+    picked = [];
+    meterEl.style.width = "0%";
+    evalEl.className = "demo-status";
+    evalEl.textContent = "Placa limpa. Escolha até 5 símbolos e teste novamente.";
+    renderChallenge();
+  });
+  document.getElementById("btn-suggest-plaque").addEventListener("click", function () {
+    picked = ["contar", "regua", "corpo", "vida", "aprender"];
+    renderChallenge();
+    evaluatePlaque();
+  });
+
+  renderChallenge();
+})();
+</script>
+<script src="../../assets/js/jardim-ecosistema.js?v=viva2" defer></script>
+<script src="../../assets/js/jardim-musica.js?v=som5" defer></script>
+<script src="../../assets/js/jardim-shell.js?v=som5" defer></script>
+<script src="../../assets/js/jardim-leitura.js?v=viva2" defer></script>
+</body>
+</html>

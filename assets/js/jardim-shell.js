@@ -14,7 +14,7 @@
   var root = document.documentElement;
   if (EMBEDDED) root.classList.add("jardim-embedded");
 
-  var CHAPTER_DIRS = ["", "casulo", "jardim", "custodia", "mielina", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia"];
+  var CHAPTER_DIRS = ["", "casulo", "jardim", "custodia", "mielina", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "ressonancia/placa"];
 
   function siteRoot() {
     var sc = document.querySelector('script[src*="jardim-shell.js"]');

@@ -280,6 +280,24 @@
         { name: "IV · Eco Entre as Fitas", chords: [[0,2,4,6], [0,2,4,7], [4,6,8,10], [0,4,7,11]], density: 0.38, register: 0 }
       ]
     },
+    "placa": {
+      title: "Recado Gravado no Ouro",
+      mood: "Mi Lídio · Marimba estelar, pulsos de farol e ar de espaço",
+      duration: 480, // 08:00 (A Placa — recado mínimo)
+      rootMidi: 52, // E3
+      scale: [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19],
+      bpm: 72,
+      voice: "starMarimba",
+      drone: "airPad",
+      rain: false,
+      movements: [
+        { name: "I · Riscos no Silêncio", chords: [[0,2,4,6], [4,6,8,10], [0,2,4,7], [3,5,7,9]], density: 0.46, register: 0 },
+        { name: "II · A Régua do Hidrogênio", chords: [[0,2,4,6], [1,3,5,7], [4,6,8,11], [0,2,4,7]], density: 0.58, register: 1 },
+        { name: "III · Faróis de Pulso", chords: [[3,5,7,10], [2,4,6,9], [4,6,8,10], [0,2,5,7]], density: 0.66, register: 2 },
+        { name: "IV · A Receita da Vida", chords: [[0,2,4,7], [3,5,7,9], [1,3,5,8], [4,6,8,10]], density: 0.60, register: 1 },
+        { name: "V · O Que Já Vem Pronto", chords: [[0,2,4,6], [4,6,8,10], [0,2,4,7], [0,4,7,11]], density: 0.42, register: 0 }
+      ]
+    },
     "bolo": {
       title: "O Jardim Fechado",
       mood: "Fá Maior Lídio · Kalimba de madeira, cordas veludo e chuva mansa no vidro",
@@ -356,7 +374,7 @@
     rootMidi: 47, scale: [0,2,3,5,7,8,10,12,14,15,17,19],
     bpm: 100, voice: "glassMarimba", drone: "glassChoir"
   });
-  var SIGNATURES = {"home": [0, 2, 4, 2, 7, 4, 5, 4], "en-home": [7, 5, 4, 7, 9, 7, 4, 2], "casulo": [4, 7, 9, 7, 4, 2, 4, 0], "en-casulo": [9, 7, 5, 2, 5, 7, 10, 7], "jardim": [0, 4, 5, 7, 9, 7, 5, 2], "custodia": [2, 4, 6, 4, 2, 0, 4, 6], "mielina": [0, 7, 1, 7, 4, 8, 4, 7], "fidelitas": [0, 2, 3, 5, 3, 2, 1, 2], "en-fidelitas": [5, 3, 1, 3, 6, 5, 3, 0], "tempestade": [0, 1, 3, 1, 0, 4, 3, 1], "ancora": [7, 9, 11, 9, 7, 4, 2, 4], "tronco": [0, 0, 4, 2, 0, 3, 2, 1], "ponte": [2, 3, 5, 7, 5, 3, 7, 9], "origem": [0, 3, 4, 7, 4, 3, 6, 7], "ressonancia": [0, 4, 7, 11, 7, 4, 9, 7], "bolo": [4, 5, 7, 5, 9, 8, 7, 4], "painel": [0, 3, 2, 5, 3, 6, 5, 2]};
+  var SIGNATURES = {"home": [0, 2, 4, 2, 7, 4, 5, 4], "en-home": [7, 5, 4, 7, 9, 7, 4, 2], "casulo": [4, 7, 9, 7, 4, 2, 4, 0], "en-casulo": [9, 7, 5, 2, 5, 7, 10, 7], "jardim": [0, 4, 5, 7, 9, 7, 5, 2], "custodia": [2, 4, 6, 4, 2, 0, 4, 6], "mielina": [0, 7, 1, 7, 4, 8, 4, 7], "fidelitas": [0, 2, 3, 5, 3, 2, 1, 2], "en-fidelitas": [5, 3, 1, 3, 6, 5, 3, 0], "tempestade": [0, 1, 3, 1, 0, 4, 3, 1], "ancora": [7, 9, 11, 9, 7, 4, 2, 4], "tronco": [0, 0, 4, 2, 0, 3, 2, 1], "ponte": [2, 3, 5, 7, 5, 3, 7, 9], "origem": [0, 3, 4, 7, 4, 3, 6, 7], "ressonancia": [0, 4, 7, 11, 7, 4, 9, 7], "placa": [0, 6, 7, 11, 7, 4, 2, 0], "bolo": [4, 5, 7, 5, 9, 8, 7, 4], "painel": [0, 3, 2, 5, 3, 6, 5, 2]};
   Object.keys(SIGNATURES).forEach(function (k) { SCORES[k].motif = SIGNATURES[k]; });
 
   var TRACK_INFO = {
@@ -372,6 +390,7 @@
     "ponte": ["ponte/", "X · Ponte", "X · Bridge"],
     "origem": ["origem/", "O · Origem", "O · Origin"],
     "ressonancia": ["ressonancia/", "Ressonância", "Resonance"],
+    "placa": ["ressonancia/placa/", "A Placa", "The Plaque"],
     "bolo": ["bolo/", "Jardim Fechado", "Closed Garden"],
     "painel": ["painel/", "Painel", "Dashboard"],
     "en-home": ["en/", "EN · Início", "EN · Home"],

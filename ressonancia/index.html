@@ -539,6 +539,41 @@
     .mundo-frame { height: 760px; }
   }
   /* PAR-120-MUNDO:END */
+  /* PAR-121-PLACA:BEGIN */
+  .next-placa-card {
+    margin-top: 8px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(214, 169, 84, 0.16) 0%, rgba(18, 22, 29, 0.92) 55%, rgba(52, 168, 153, 0.14) 100%);
+    border: 1px solid rgba(214, 169, 84, 0.45);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap;
+  }
+  .next-placa-kicker {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--jade); margin-bottom: 4px;
+  }
+  .next-placa-title {
+    margin: 0 0 6px; font-family: var(--font-serif);
+    font-size: 1.32rem; color: #fae39e;
+  }
+  .next-placa-desc {
+    margin: 0; color: var(--text-muted); font-size: 0.92rem; max-width: 640px;
+  }
+  .next-placa-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 12px;
+    background: linear-gradient(135deg, #e5b95c, #c48d2b);
+    color: #1a1102; font-weight: 700; font-size: 0.94rem;
+    text-decoration: none; white-space: nowrap;
+    border: 1px solid #fae39e;
+    box-shadow: 0 6px 20px rgba(214, 169, 84, 0.28);
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+  .next-placa-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  /* PAR-121-PLACA:END */
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -859,6 +894,16 @@
     </div>
   </section>
   <!-- PAR-120-MUNDO:END section -->
+  <!-- PAR-121-PLACA:BEGIN section -->
+  <section class="next-placa-card" aria-label="Próxima página: A Placa">
+    <div>
+      <div class="next-placa-kicker">Próxima página · Continuação da Ressonância</div>
+      <h2 class="next-placa-title">A Placa: o que precisaria ir num recado mínimo</h2>
+      <p class="next-placa-desc">Como mandar o máximo possível no menor espaço, igual a uma placa dourada no espaço e ao DNA: contar sem palavras, a régua do átomo, os faróis no céu, a receita da vida, o que já vem pronto e um desafio para montar a sua própria placa.</p>
+    </div>
+    <a class="next-placa-btn" href="./placa/">Abrir A Placa →</a>
+  </section>
+  <!-- PAR-121-PLACA:END section -->
 
 
 
@@ -2121,8 +2166,8 @@
 })();
 </script>
 <script src="../assets/js/jardim-ecosistema.js?v=viva2" defer></script>
-<script src="../assets/js/jardim-musica.js?v=som4" defer></script>
-<script src="../assets/js/jardim-shell.js?v=som4" defer></script>
+<script src="../assets/js/jardim-musica.js?v=som5" defer></script>
+<script src="../assets/js/jardim-shell.js?v=som5" defer></script>
 <script src="../assets/js/jardim-leitura.js?v=viva2" defer></script>
 <!-- PAR-115-BANCADAS:BEGIN script -->
 <script>
