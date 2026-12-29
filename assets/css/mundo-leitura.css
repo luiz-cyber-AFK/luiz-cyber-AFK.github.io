@@ -1,10 +1,9 @@
 /* ==========================================================================
-   Superfície de leitura semitransparente (legibilidade sobre os fundos dos mundos)
-   Pedido: "está um pouco difícil de ler com o fundo, acho que opacidade já resolve".
-   Cada bloco de leitura ganha uma folha da cor do próprio mundo (--m-bg, sempre
-   opaca) a ~86–92%, com leve desfoque atrás, para a textura do mundo continuar
-   aparecendo em volta e, de leve, através dela. Bordas, molduras e tipografia de
-   cada mundo ficam como estão. Escopo: body[data-mundo] main/footer.
+   Superfície de leitura semitransparente (sem alterar o layout)
+   Cada bloco de leitura recebe uma folha da cor do próprio mundo (--m-bg) a
+   ~90–94%, com leve desfoque atrás, desenhada via pseudo-elemento ::after ou
+   fundo/sombra direta — sem mexer em padding, margin, width, max-width,
+   display ou text-align de nenhum elemento.
    ========================================================================== */
 
 html[data-sky] body[data-mundo][data-mundo],
@@ -13,11 +12,60 @@ html:not([data-sky]) body[data-mundo][data-mundo] {
   --m-read-strong: color-mix(in srgb, var(--m-bg) 93%, transparent);
   --m-read-blur: blur(7px) saturate(1.04);
   --m-read-radius: 14px;
+  --m-read-inset-y: -12px;
+  --m-read-inset-x: -18px;
 }
 
-/* blocos de leitura corrida, títulos de seção, citações, fim de capítulo */
-html[data-sky] body[data-mundo][data-mundo] main :is(.prose, .chap-head, .pull, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top),
-html:not([data-sky]) body[data-mundo][data-mundo] main :is(.prose, .chap-head, .pull, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top),
+@media (max-width: 760px) {
+  html[data-sky] body[data-mundo][data-mundo],
+  html:not([data-sky]) body[data-mundo][data-mundo] {
+    --m-read-inset-y: -8px;
+    --m-read-inset-x: -6px;
+  }
+}
+
+/* blocos de leitura corrida, títulos de seção, fim de capítulo:
+   folha desenhada atrás via ::after (nenhuma alteração de geometria) */
+html[data-sky] body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top),
+html:not([data-sky]) body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top) {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-sky] body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top)::after,
+html:not([data-sky]) body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .persp, .end .in, .hero.plain .hero-in, .end-links, .wip-top)::after {
+  content: "";
+  position: absolute;
+  inset: var(--m-read-inset-y) var(--m-read-inset-x);
+  z-index: -1;
+  background-color: var(--m-read);
+  -webkit-backdrop-filter: var(--m-read-blur);
+  backdrop-filter: var(--m-read-blur);
+  border-radius: var(--m-read-radius);
+  pointer-events: none;
+}
+
+/* moderno-ia (tronco): .prose já é um cartão próprio com borda e sombra */
+html[data-sky] body[data-mundo="moderno-ia"][data-mundo] main .prose::after,
+html:not([data-sky]) body[data-mundo="moderno-ia"][data-mundo] main .prose::after {
+  content: none;
+}
+html[data-sky] body[data-mundo="moderno-ia"][data-mundo] main .prose,
+html:not([data-sky]) body[data-mundo="moderno-ia"][data-mundo] main .prose {
+  background-color: var(--m-read) !important;
+  -webkit-backdrop-filter: var(--m-read-blur) !important;
+  backdrop-filter: var(--m-read-blur) !important;
+}
+
+/* citações (.pull): já têm borda e caixa próprias em cada mundo */
+html[data-sky] body[data-mundo][data-mundo] main .pull,
+html:not([data-sky]) body[data-mundo][data-mundo] main .pull {
+  background-color: var(--m-read) !important;
+  -webkit-backdrop-filter: var(--m-read-blur) !important;
+  backdrop-filter: var(--m-read-blur) !important;
+}
+
+/* origem, painéis de jardim/custódia, minijogos e rodapé já têm caixa própria */
 html[data-sky] body[data-mundo][data-mundo] main.origem-page,
 html:not([data-sky]) body[data-mundo][data-mundo] main.origem-page {
   background-color: var(--m-read) !important;
@@ -26,40 +74,12 @@ html:not([data-sky]) body[data-mundo][data-mundo] main.origem-page {
   border-radius: var(--m-read-radius) !important;
 }
 
-/* respiro lateral: a folha passa um pouco além do texto (sem mudar a largura do texto) */
-html[data-sky] body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .end .in),
-html:not([data-sky]) body[data-mundo][data-mundo] main :is(.prose, .chap-head, .split .flow, .end .in) {
-  padding-left: clamp(.8rem, 2.2vw, 1.6rem) !important;
-  padding-right: clamp(.8rem, 2.2vw, 1.6rem) !important;
-}
-html[data-sky] body[data-mundo][data-mundo] main .hero.plain .hero-in,
-html:not([data-sky]) body[data-mundo][data-mundo] main .hero.plain .hero-in {
-  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2.4rem) !important;
-  width: fit-content;
-  max-width: min(64rem, 94vw);
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-html[data-sky] body[data-mundo][data-mundo] main .end-links,
-html:not([data-sky]) body[data-mundo][data-mundo] main .end-links {
-  padding: .7rem .9rem !important;
-}
-html[data-sky] body[data-mundo][data-mundo] main .wip-top,
-html:not([data-sky]) body[data-mundo][data-mundo] main .wip-top {
-  padding-left: clamp(.8rem, 2vw, 1.4rem) !important;
-  padding-right: clamp(.8rem, 2vw, 1.4rem) !important;
-  padding-bottom: 1rem !important;
-}
-
-/* painéis de jardim/custódia (história | especificação): folha mais opaca */
+/* article.panel: sem backdrop-filter para não criar containing block em p.note fixed */
 html[data-sky] body[data-mundo][data-mundo] main article.panel,
 html:not([data-sky]) body[data-mundo][data-mundo] main article.panel {
   background-color: var(--m-read) !important;
-  -webkit-backdrop-filter: var(--m-read-blur) !important;
-  backdrop-filter: var(--m-read-blur) !important;
 }
 
-/* minijogos do capítulo I: o painel era escuro com texto que virou tinta do mundo */
 html[data-sky] body[data-mundo][data-mundo] main .mg,
 html:not([data-sky]) body[data-mundo][data-mundo] main .mg {
   background-color: var(--m-read-strong) !important;
@@ -68,16 +88,16 @@ html:not([data-sky]) body[data-mundo][data-mundo] main .mg {
   backdrop-filter: var(--m-read-blur) !important;
 }
 
-/* legendas soltas sobre imagens/vídeos */
+/* legendas sobre imagens/vídeos: fundo + sombra sem mudar position, width ou padding */
 html[data-sky] body[data-mundo][data-mundo] main :is(.wide, .split .pin) figure figcaption,
-html:not([data-sky]) body[data-mundo][data-mundo] main :is(.wide, .split .pin) figure figcaption {
+html:not([data-sky]) body[data-mundo][data-mundo] main :is(.wide, .split .pin) figure figcaption,
+html[data-sky] body[data-mundo][data-mundo] main figure.plate figcaption,
+html:not([data-sky]) body[data-mundo][data-mundo] main figure.plate figcaption {
   background-color: var(--m-read-strong) !important;
   -webkit-backdrop-filter: var(--m-read-blur) !important;
   backdrop-filter: var(--m-read-blur) !important;
-  border-radius: 8px;
-  padding: .25rem .6rem !important;
-  width: fit-content;
-  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 0 0 5px var(--m-read-strong);
 }
 
 /* rodapé */
@@ -86,18 +106,29 @@ html:not([data-sky]) body[data-mundo][data-mundo] > footer {
   background-color: var(--m-read) !important;
 }
 
-/* atlas (mielina): título e subtítulo da zona do rosto */
+/* atlas (mielina): título e subtítulo da zona do rosto via ::after */
 html[data-sky] body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub),
 html:not([data-sky]) body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub) {
-  background-color: var(--m-read) !important;
-  -webkit-backdrop-filter: var(--m-read-blur) !important;
-  backdrop-filter: var(--m-read-blur) !important;
-  width: fit-content;
-  max-width: 100%;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: .2rem .9rem !important;
+  position: relative;
+  isolation: isolate;
+}
+html[data-sky] body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub)::after,
+html:not([data-sky]) body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub)::after {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+  z-index: -1;
+  background-color: var(--m-read);
+  -webkit-backdrop-filter: var(--m-read-blur);
+  backdrop-filter: var(--m-read-blur);
   border-radius: 12px;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  html[data-sky] body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub)::after,
+  html:not([data-sky]) body[data-mundo="atlas"][data-mundo] main .face-zone > :is(.kicker, .page-title, .page-sub)::after {
+    inset: -3px -4px;
+  }
 }
 
 /* cantos de cada mundo */
@@ -114,7 +145,7 @@ body[data-mundo="brutalista"] { --m-read-radius: 0px; }
 body[data-mundo="codice"] { --m-read-radius: 18px; }
 
 /* ==========================================================================
-   Ajustes pontuais de leitura (depois da folha semitransparente)
+   Ajustes pontuais de contraste (apenas cores, sem mexer em geometria)
    ========================================================================== */
 
 /* 1. ponte (brutalista): numerais I–VI ficam com a tinta do próprio bloco */
@@ -177,20 +208,13 @@ html:not([data-sky]) body[data-mundo="atlas"][data-mundo] main .tool-btn .badge 
   color: #5a3a06 !important;
 }
 
-/* 5. ancora (carta náutica): "Oitava travessia" ficava sob a sombra do galho do cabeçalho */
-html[data-sky] body[data-mundo="nautica"][data-mundo] main .hero.plain,
-html:not([data-sky]) body[data-mundo="nautica"][data-mundo] main .hero.plain {
-  padding-top: 2.25rem !important;
-}
-body[data-mundo="nautica"] main .hero .kicker { scroll-margin-top: 9rem; }
-
-/* 6. jardim (manuscrito) e custódia (pixel art): painéis menos transparentes */
+/* 5. jardim (manuscrito) e custódia (pixel art): painéis menos transparentes */
 html[data-sky] body:is([data-mundo="manuscrito"], [data-mundo="pixelart"], [data-mundo="pixel"])[data-mundo] main article.panel,
 html:not([data-sky]) body:is([data-mundo="manuscrito"], [data-mundo="pixelart"], [data-mundo="pixel"])[data-mundo] main article.panel {
   background-color: color-mix(in srgb, var(--m-bg) 94%, transparent) !important;
 }
 
-/* 7. código na linha do texto, Manhã: tronco e ponte */
+/* 6. código na linha do texto, Manhã: tronco e ponte */
 html[data-sky="manha"] body:is([data-mundo="moderno-ia"], [data-mundo="brutalista"])[data-mundo] main :is(p, li, td, dd) code,
 html:not([data-sky]) body:is([data-mundo="moderno-ia"], [data-mundo="brutalista"])[data-mundo] main :is(p, li, td, dd) code {
   color: #06302c !important;
