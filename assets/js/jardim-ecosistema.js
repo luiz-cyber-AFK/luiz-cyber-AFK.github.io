@@ -20,6 +20,7 @@
     if (p.indexOf("/tronco") !== -1)      return { key: "tronco", branch: "tronco", en: false };
     if (p.indexOf("/ponte") !== -1)       return { key: "ponte", branch: "ponte", en: false };
     if (p.indexOf("/origem") !== -1)      return { key: "origem", branch: "origem", en: false };
+    if (p.indexOf("/ressonancia/placa") !== -1) return { key: "placa", branch: "ressonancia", en: false };
     if (p.indexOf("/ressonancia") !== -1) return { key: "ressonancia", branch: "ressonancia", en: false };
     if (p.indexOf("/painel") !== -1)      return { key: "painel", branch: "painel", en: false };
     return { key: isEn ? "en-home" : "home", branch: "home", en: isEn };
@@ -148,6 +149,13 @@
       welcome: "Escute as fitas, explore os laboratórios interativos e observe como frequências convivem sem se apagar.",
       readMin: 5, ecoName: "Ondas Harmônicas & Fios Vibrantes",
       glyph: '<circle cx="14" cy="14" r="3" fill="currentColor"/><circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".8"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/>'
+    },
+    "placa": {
+      kicker: "Caule · Galho Sonoro",
+      title: "A Placa · O Que Precisaria Ir num Recado Mínimo",
+      welcome: "Monte um recado curto, feito de poucas peças, que alguém de fora consiga entender sem conhecer a nossa língua.",
+      readMin: 4, ecoName: "Ondas Harmônicas & Fios Vibrantes",
+      glyph: '<rect x="3" y="6" width="22" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M16 11h6M16 14h5M16 17h6" stroke="currentColor" stroke-width="1.2" opacity=".8"/>'
     },
     "painel": {
       kicker: "Caule · Mapa Vivo", title: "Painel · Sopa Primordial",

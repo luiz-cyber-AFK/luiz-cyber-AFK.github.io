@@ -48,10 +48,26 @@
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 0; pointer-events: none;
   }
+  .placa-main {
+    display: flex; flex-direction: column; gap: 22px;
+    min-width: 0;
+  }
+  /* keep the reading/soundtrack banner above the page content, as before */
+  .placa-main > .jdm-banner { order: -1; margin-top: 0; }
+  /* morning sky rule paints .hero h1 dark; the hero panel here stays dark, so keep the gold title */
+  html[data-sky="manha"] .hero h1 {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background: linear-gradient(135deg, #fff3c7 0%, #e5b95c 52%, #c99235 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    text-shadow: none !important;
+  }
+  html.jardim-embedded .placa-shell { padding-top: 16px; }
   .placa-shell {
     position: relative; z-index: 1;
     max-width: 1180px; margin: 0 auto;
-    padding: 16px 18px 56px;
+    padding: calc(var(--meadow-h, 94px) + 16px) 18px 56px;
     display: flex; flex-direction: column; gap: 22px;
   }
 
@@ -569,7 +585,9 @@
     .challenge-layout { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .placa-shell { padding: 12px 12px 44px; gap: 16px; }
+    .placa-shell { padding: calc(var(--meadow-h, 86px) + 12px) 12px 44px; gap: 16px; }
+    html.jardim-embedded .placa-shell { padding-top: 12px; }
+    .placa-main { gap: 16px; }
     .plaque-stage { padding: 9px; }
     .part-panel, .challenge-section { padding: 16px 14px 18px; }
     .symbol-grid { grid-template-columns: 1fr; }
@@ -583,9 +601,6 @@
 </head>
 <body>
 
-<canvas id="cosmos-bg" aria-hidden="true"></canvas>
-
-<div class="placa-shell">
   <header class="topbar">
     <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="O" data-helix-lang="pt" aria-label="Capítulos">
       <a href="../../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a>
@@ -601,6 +616,12 @@
       <a href="../../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a>
     </nav>
   </header>
+
+<canvas id="cosmos-bg" aria-hidden="true"></canvas>
+
+<div class="placa-shell">
+
+  <main class="placa-main">
 
   <div class="placa-crumb">
     <a class="back-btn" href="../index.html">← Voltar à Ressonância</a>
@@ -991,6 +1012,7 @@
     <a class="back-btn" href="../index.html">← Voltar para a Ressonância e as Bancadas</a>
     <a class="back-btn" href="../../index.html">Início · Jardim do Texugo</a>
   </nav>
+  </main>
 </div>
 <script>
 (function () {
@@ -2012,7 +2034,7 @@
   renderChallenge();
 })();
 </script>
-<script src="../../assets/js/jardim-ecosistema.js?v=viva2" defer></script>
+<script src="../../assets/js/jardim-ecosistema.js?v=eco3" defer></script>
 <script src="../../assets/js/jardim-musica.js?v=som5" defer></script>
 <script src="../../assets/js/jardim-shell.js?v=som5" defer></script>
 <script src="../../assets/js/jardim-leitura.js?v=viva2" defer></script>
