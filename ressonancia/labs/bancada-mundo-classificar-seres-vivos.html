@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada de Classificar Seres Vivos · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #8BCB6B; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+
+  /* O Mundo e o Outro: peças extras */
+  .mgrid { display: grid; gap: 6px; margin: 8px 0; }
+  .mcell { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); display: grid; place-items: center; font-size: 22px; cursor: pointer; padding: 0; color: inherit; position: relative; min-width: 0; }
+  .mcell.path { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcell.wall { background: rgba(0,0,0,.35); cursor: default; }
+  .mcell .pn { position: absolute; right: 3px; bottom: 1px; font-size: 10px; color: var(--text); opacity: .8; }
+  .tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 10px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); min-height: 70px; }
+  .mcard { min-width: 64px; min-height: 64px; padding: 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: inherit; cursor: grab; font-size: 28px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .mcard small { font-size: 11px; color: var(--muted); }
+  .mcard.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcard.good { border-color: #7FD8A8; } .mcard.bad { border-color: #F29B8B; }
+  .dz { border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 96px; text-align: center; transition: background .15s; }
+  .dz.over { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .dz h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .dz .tray { background: transparent; border: 0; padding: 2px; min-height: 64px; }
+  .dzs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ghost { position: fixed; z-index: 99; pointer-events: none; opacity: .9; transform: translate(-50%, -50%) scale(1.05); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .tbl th, .tbl td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+  .face { width: 150px; height: 150px; display: block; margin: 4px auto; }
+  .faces { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .faces button { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 4px; cursor: pointer; color: inherit; width: 92px; }
+  .faces button svg { width: 80px; height: 80px; display: block; }
+  .faces button small { font-size: 11px; color: var(--muted); }
+  .faces button.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .faces button.good { border-color: #7FD8A8; } .faces button.bad { border-color: #F29B8B; }
+  .slots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .slots3 .dz { min-height: 110px; display: flex; flex-direction: column; }
+  .slots3 .dz .tray { flex: 1; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 8px 0; }
+  .board .bc { aspect-ratio: 1.25 / 1; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); display: grid; place-items: center; font-size: 20px; position: relative; }
+  .board .bc small { position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--muted); }
+  .board .bc.star { background: rgba(214,169,84,.18); }
+  .board .bc.trap { background: rgba(242,155,139,.16); }
+  .board .bc.bridge { background: rgba(127,184,232,.18); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .tank { position: relative; }
+  .mini { font-size: 12px; color: var(--muted); }
+  @media (max-width: 420px) { .mcard { min-width: 56px; min-height: 58px; font-size: 24px; } .faces button { width: 80px; } .faces button svg { width: 70px; height: 70px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🌱</span>Bancada de Classificar Seres Vivos</h1>
+<p class="sub">O que é vivo e o que não é? Nem tudo que se mexe é vivo, e nem tudo que fica parado está morto. Aqui você faz perguntas para cada coisa e decide.</p>
+
+<div class="panel">
+  <h2>1. Faça as perguntas</h2>
+  <p class="hint">Toque numa coisa da bandeja. Depois toque nas quatro perguntas para ver a resposta de cada uma. No fim, mande a coisa para <b>Vivos</b> ou <b>Não vivos</b> (arrastando ou tocando no grupo).</p>
+  <div class="tray" id="tray"></div>
+  <div class="stage-box" style="margin-top:10px; text-align:center">
+    <div id="cur-emo" style="font-size:52px; line-height:1.1">❓</div>
+    <div id="cur-name" style="font-size:15px; margin-bottom:6px">Escolha uma coisa</div>
+    <div class="tiles" id="checks"></div>
+  </div>
+  <div class="dzs">
+    <div class="dz" id="bin-live" data-bin="live"><h3>🌱 Vivos</h3><div class="tray" id="live-tray"></div></div>
+    <div class="dz" id="bin-non" data-bin="non"><h3>🪨 Não vivos</h3><div class="tray" id="non-tray"></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="live-btn">🌱 É vivo</button><button type="button" class="btn" id="non-btn">🪨 Não é vivo</button><button type="button" class="btn" id="reset-cls">↺ Recomeçar</button></div>
+  <p class="msg" id="cls-msg">Escolha uma coisa da bandeja.</p>
+  <div class="readout"><div>Separadas<b id="cls-done">0 / 9</b></div><div>Certas de primeira<b id="cls-ok">0</b></div></div>
+</div>
+
+<div class="panel">
+  <h2>2. Os casos que enganam</h2>
+  <p class="hint">Algumas coisas parecem vivas e não são. Outras parecem mortas e estão vivas. Responda e veja por quê.</p>
+  <p class="q" id="trick-q"></p>
+  <div class="tiles" id="trick-choices"></div>
+  <p class="msg" id="trick-msg"></p>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn" id="trick-next">➡️ Próximo caso</button></div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Pergunte, separe e descubra os casos que enganam. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  /* respira/precisa de energia, cresce, faz outros como ele, se alimenta */
+  var ITEMS = [
+    { id: "pedra", emo: "🪨", name: "Pedra", live: false, c: [0, 0, 0, 0], why: "A pedra não respira, não cresce, não faz outras pedras e não come. Não é viva." },
+    { id: "fogo", emo: "🔥", name: "Fogo", live: false, c: [1, 1, 0, 1], why: "O fogo cresce e 'come' madeira, por isso engana. Mas ele não faz foguinhos filhos: só passa para outra coisa. Não é vivo." },
+    { id: "nuvem", emo: "☁️", name: "Nuvem", live: false, c: [0, 1, 0, 0], why: "A nuvem cresce juntando gotinhas, mas não respira, não come e não faz filhotes. Não é viva." },
+    { id: "cogumelo", emo: "🍄", name: "Cogumelo", live: true, c: [1, 1, 1, 1], why: "O cogumelo respira, cresce, solta sementinhas e se alimenta do que está no chão. É vivo." },
+    { id: "arvore", emo: "🌳", name: "Árvore", live: true, c: [1, 1, 1, 1], why: "A árvore respira, cresce, faz sementes e se alimenta de luz, água e ar. É viva." },
+    { id: "coruja", emo: "🦉", name: "Coruja", live: true, c: [1, 1, 1, 1], why: "A coruja respira, cresce, põe ovos e come. É viva." },
+    { id: "semente", emo: "🌰", name: "Semente", live: true, c: [1, 0, 1, 0], why: "A semente parece uma pedrinha parada, mas está viva, dormindo. Com água e calor, ela acorda e vira planta." },
+    { id: "rio", emo: "🌊", name: "Rio", live: false, c: [0, 0, 0, 0], why: "O rio se mexe, mas quem mexe é a descida do terreno. Ele não respira, não come e não faz filhotes. Não é vivo." },
+    { id: "robo", emo: "🤖", name: "Robô de brinquedo", live: false, c: [0, 0, 0, 0], why: "O robô anda e faz barulho, mas quem faz isso é a pilha. Ele não cresce e não faz outros robôs sozinho. Não é vivo." }
+  ];
+  var CHECKS = [["💨", "Respira?"], ["📏", "Cresce sozinho?"], ["🐣", "Faz outros como ele?"], ["🍽️", "Se alimenta?"]];
+  var cur = null, placed = {}, firstTry = {}, done = 0, ok = 0, asked = {};
+
+  function item(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; }
+
+  function card(it) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "mcard" + (cur === it.id ? " sel" : "");
+    b.dataset.id = it.id; b.innerHTML = it.emo + "<small>" + it.name + "</small>";
+    b.setAttribute("aria-label", it.name);
+    return b;
+  }
+  function render() {
+    var tray = $("tray"); tray.innerHTML = "";
+    ITEMS.forEach(function (it) { if (!placed[it.id]) { var c = card(it); bindCard(c); tray.appendChild(c); } });
+    if (!tray.children.length) tray.innerHTML = "<span class=\"mini\">Todas as coisas foram separadas.</span>";
+    ["live", "non"].forEach(function (bin) {
+      var t = $(bin + "-tray"); t.innerHTML = "";
+      ITEMS.forEach(function (it) { if (placed[it.id] === bin) { var c = card(it); c.classList.remove("sel"); c.classList.add((bin === "live") === it.live ? "good" : "bad"); c.style.cursor = "pointer"; c.addEventListener("click", function () { select(it.id); }); t.appendChild(c); } });
+    });
+    $("cls-done").textContent = Object.keys(placed).length + " / " + ITEMS.length;
+    $("cls-ok").textContent = ok;
+    renderChecks();
+  }
+  function renderChecks() {
+    var box = $("checks"); box.innerHTML = "";
+    var it = cur ? item(cur) : null;
+    $("cur-emo").textContent = it ? it.emo : "❓";
+    $("cur-name").textContent = it ? it.name : "Escolha uma coisa";
+    CHECKS.forEach(function (q, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.style.fontSize = "24px"; b.style.minWidth = "104px";
+      var key = cur + ":" + i;
+      var ans = it && asked[key] ? (it.c[i] ? "<small style=\"color:#7FD8A8\">sim</small>" : "<small style=\"color:#F29B8B\">não</small>") : "<small>toque</small>";
+      b.innerHTML = q[0] + "<small style=\"color:inherit\">" + q[1] + "</small>" + ans;
+      b.disabled = !it;
+      b.addEventListener("click", function () { asked[key] = true; renderChecks(); });
+      box.appendChild(b);
+    });
+  }
+  function select(id) { cur = id; render(); $("cls-msg").textContent = item(id).name + " escolhida. Faça as perguntas e depois decida."; $("cls-msg").className = "msg"; }
+
+  function place(id, bin) {
+    var it = item(id); if (!it) return;
+    var right = (bin === "live") === it.live;
+    if (!(id in firstTry)) { firstTry[id] = right; if (right) ok++; }
+    placed[id] = bin;
+    cur = id;
+    var m = $("cls-msg");
+    m.textContent = (right ? "Isso! " : "Olhe de novo. ") + it.why;
+    m.className = "msg " + (right ? "ok" : "bad");
+    if (!right) { delete placed[id]; }
+    render();
+    if (Object.keys(placed).length === ITEMS.length) B.discover("disc", "Vivo é o que respira, cresce, se alimenta e faz outros como ele. Mexer, crescer ou parecer parado, sozinhos, enganam: o fogo cresce e não é vivo, a semente fica parada e é viva.");
+  }
+
+  /* arrastar ou tocar */
+  function bindCard(el) {
+    var moved = false, ghost = null, sx = 0, sy = 0;
+    el.addEventListener("pointerdown", function (e) {
+      moved = false; sx = e.clientX; sy = e.clientY;
+      try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!(e.buttons || e.pressure)) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+      moved = true;
+      if (!ghost) { ghost = el.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost); }
+      ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
+      over(e);
+    });
+    function over(e) {
+      var t = document.elementFromPoint(e.clientX, e.clientY);
+      var dz = t && t.closest ? t.closest(".dz") : null;
+      ["bin-live", "bin-non"].forEach(function (b) { $(b).classList.toggle("over", !!dz && dz.id === b); });
+      return dz;
+    }
+    function end(e) {
+      if (ghost) { ghost.remove(); ghost = null; }
+      var dz = moved ? over(e) : null;
+      ["bin-live", "bin-non"].forEach(function (b) { $(b).classList.remove("over"); });
+      if (moved && dz) place(el.dataset.id, dz.dataset.bin);
+      else if (!moved) select(el.dataset.id);
+    }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", function () { if (ghost) { ghost.remove(); ghost = null; } });
+  }
+  $("live-btn").addEventListener("click", function () { if (cur && !placed[cur]) place(cur, "live"); else need(); });
+  $("non-btn").addEventListener("click", function () { if (cur && !placed[cur]) place(cur, "non"); else need(); });
+  function need() { $("cls-msg").textContent = "Primeiro toque numa coisa da bandeja."; $("cls-msg").className = "msg warn"; }
+  $("reset-cls").addEventListener("click", function () { placed = {}; firstTry = {}; ok = 0; cur = null; asked = {}; render(); $("cls-msg").textContent = "Escolha uma coisa da bandeja."; $("cls-msg").className = "msg"; });
+
+  /* 2. casos que enganam */
+  var TRICKS = [
+    { q: "🔥 O fogo cresce, se espalha e precisa de madeira para continuar. Ele é vivo?", a: "Não é vivo", why: "O fogo não faz foguinhos filhos e não tem corpo que nasce e morre. Ele é uma transformação da madeira." },
+    { q: "🌰 A semente fica parada meses dentro do saco. Ela está viva?", a: "Está viva", why: "Ela está dormindo. Plantada com água, acorda e cresce. Uma pedra nunca faria isso." },
+    { q: "🚗 Um carrinho de corda anda sozinho pelo chão. Ele é vivo?", a: "Não é vivo", why: "Quem anda é a corda enrolada. O carrinho não respira, não cresce e não faz filhotes." },
+    { q: "🍂 Uma folha seca caída no chão ainda é viva?", a: "Não está mais viva", why: "Ela fez parte de um ser vivo, mas caiu e parou de funcionar. Agora vai virar terra." },
+    { q: "🌊 O rio corre, faz curvas e fica maior quando chove. Ele é vivo?", a: "Não é vivo", why: "A água corre porque o chão desce. O rio não se alimenta nem tem filhotes." },
+    { q: "🥚 Um ovo fechado, parado no ninho. Tem vida ali dentro?", a: "Tem vida", why: "Dentro do ovo um filhote está crescendo. Parado por fora não quer dizer sem vida." }
+  ];
+  var ti = 0, tDone = false;
+  function showTrick() {
+    var t = TRICKS[ti % TRICKS.length]; tDone = false;
+    $("trick-q").textContent = t.q; $("trick-msg").textContent = ""; $("trick-msg").className = "msg";
+    var box = $("trick-choices"); box.innerHTML = "";
+    var opts = t.a.indexOf("Não") === 0 ? [t.a, t.a === "Não é vivo" ? "É vivo" : "Ainda está viva"] : [t.a, t.a === "Está viva" ? "Não está viva" : "Não tem vida"];
+    if (t.a === "Não está mais viva") opts = ["Não está mais viva", "Ainda está viva"];
+    opts.forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.minHeight = "44px"; b.textContent = o;
+      b.addEventListener("click", function () {
+        if (tDone) return;
+        if (o === t.a) { tDone = true; b.style.borderColor = "#7FD8A8"; $("trick-msg").textContent = "Isso! " + t.why; $("trick-msg").className = "msg ok";
+          B.discover("disc", "Para saber se algo é vivo, não basta olhar se mexe ou se cresce. É preciso ver se ele respira, se alimenta e faz outros como ele."); }
+        else { b.style.borderColor = "#F29B8B"; $("trick-msg").textContent = "Pense nas perguntas: respira? cresce sozinho? faz outros como ele? se alimenta?"; $("trick-msg").className = "msg bad"; }
+      });
+      box.appendChild(b);
+    });
+  }
+  $("trick-next").addEventListener("click", function () { ti++; showTrick(); });
+
+  render(); showTrick();
+})();
+</script>
+
+</body>
+</html>

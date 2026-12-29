@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Trocar e Dividir · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #F2D79B; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+
+  /* O Mundo e o Outro: peças extras */
+  .mgrid { display: grid; gap: 6px; margin: 8px 0; }
+  .mcell { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); display: grid; place-items: center; font-size: 22px; cursor: pointer; padding: 0; color: inherit; position: relative; min-width: 0; }
+  .mcell.path { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcell.wall { background: rgba(0,0,0,.35); cursor: default; }
+  .mcell .pn { position: absolute; right: 3px; bottom: 1px; font-size: 10px; color: var(--text); opacity: .8; }
+  .tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 10px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); min-height: 70px; }
+  .mcard { min-width: 64px; min-height: 64px; padding: 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: inherit; cursor: grab; font-size: 28px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .mcard small { font-size: 11px; color: var(--muted); }
+  .mcard.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcard.good { border-color: #7FD8A8; } .mcard.bad { border-color: #F29B8B; }
+  .dz { border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 96px; text-align: center; transition: background .15s; }
+  .dz.over { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .dz h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .dz .tray { background: transparent; border: 0; padding: 2px; min-height: 64px; }
+  .dzs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ghost { position: fixed; z-index: 99; pointer-events: none; opacity: .9; transform: translate(-50%, -50%) scale(1.05); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .tbl th, .tbl td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+  .face { width: 150px; height: 150px; display: block; margin: 4px auto; }
+  .faces { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .faces button { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 4px; cursor: pointer; color: inherit; width: 92px; }
+  .faces button svg { width: 80px; height: 80px; display: block; }
+  .faces button small { font-size: 11px; color: var(--muted); }
+  .faces button.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .faces button.good { border-color: #7FD8A8; } .faces button.bad { border-color: #F29B8B; }
+  .slots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .slots3 .dz { min-height: 110px; display: flex; flex-direction: column; }
+  .slots3 .dz .tray { flex: 1; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 8px 0; }
+  .board .bc { aspect-ratio: 1.25 / 1; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); display: grid; place-items: center; font-size: 20px; position: relative; }
+  .board .bc small { position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--muted); }
+  .board .bc.star { background: rgba(214,169,84,.18); }
+  .board .bc.trap { background: rgba(242,155,139,.16); }
+  .board .bc.bridge { background: rgba(127,184,232,.18); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .tank { position: relative; }
+  .mini { font-size: 12px; color: var(--muted); }
+  @media (max-width: 420px) { .mcard { min-width: 56px; min-height: 58px; font-size: 24px; } .faces button { width: 80px; } .faces button svg { width: 70px; height: 70px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🍰</span>Bancada do Trocar e Dividir</h1>
+<p class="sub">Dividir de forma justa é dar partes do mesmo tamanho para todos. Trocar de forma justa é cada um dar e receber algo que vale parecido. Aqui você corta o bolo e faz trocas.</p>
+
+<div class="panel">
+  <h2>1. Divida o bolo</h2>
+  <p class="hint">Escolha quantos amigos vão dividir. Arraste as bolinhas na borda do bolo para girar os cortes. As partes ficam verdes quando estão do mesmo tamanho.</p>
+  <div class="seg" id="people">
+    <button type="button" data-people="2" aria-pressed="true">2 amigos</button>
+    <button type="button" data-people="3" aria-pressed="false">3 amigos</button>
+    <button type="button" data-people="4" aria-pressed="false">4 amigos</button>
+  </div>
+  <canvas class="stage" id="cake" data-h="300" role="img" aria-label="Bolo com cortes" style="touch-action:none"></canvas>
+  <div class="bars" id="slice-bars"></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="cake-check">⚖️ Conferir se está justo</button><button type="button" class="btn" id="cake-reset">↺ Embaralhar os cortes</button></div>
+  <p class="msg" id="cake-msg"></p>
+  <div class="readout"><div>Divisões justas<b id="fair-count">0</b></div></div>
+</div>
+
+<div class="panel">
+  <h2>2. Troca justa</h2>
+  <p class="hint">Cada coisa vale um tanto de frutinhas 🫐, como mostra a etiqueta. Toque numa coisa para passá-la para o outro lado. A troca é justa quando os dois lados dão o mesmo valor.</p>
+  <div class="dzs">
+    <div class="dz" id="side-a"><h3>🦡 Texugo dá</h3><div class="tray" id="tray-a"></div><div class="mini" id="val-a"></div></div>
+    <div class="dz" id="side-b"><h3>🦉 Coruja dá</h3><div class="tray" id="tray-b"></div><div class="mini" id="val-b"></div></div>
+  </div>
+  <p class="mini" style="margin-top:8px">Guardadas (não entram na troca):</p>
+  <div class="tray" id="tray-pool"></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="trade-check">🤝 Fazer a troca</button><button type="button" class="btn" id="trade-new">🔄 Outra troca</button></div>
+  <p class="msg" id="trade-msg"></p>
+  <div class="readout"><div>Trocas justas<b id="trade-ok">0</b></div></div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Divida o bolo e faça trocas. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* 1. bolo: cortes são raios a partir do centro; ângulos em graus, 0 = topo, sentido horário */
+  var people = 2, cuts = [], fairCount = 0, counted = false;
+  var FRIENDS = ["🦡", "🦉", "🐻", "🐸"];
+  function scramble() {
+    cuts = [];
+    var guard = 0;
+    do {
+      cuts = [];
+      for (var i = 0; i < people; i++) cuts.push(Math.round(Math.random() * 359));
+      cuts.sort(function (a, b) { return a - b; });
+      guard++;
+    } while (isFair() && guard < 50);
+    counted = false;
+    $("cake-msg").textContent = "Arraste as bolinhas para deixar as partes iguais."; $("cake-msg").className = "msg";
+  }
+  function sizes() {
+    var s = cuts.slice().sort(function (a, b) { return a - b; }), out = [];
+    for (var i = 0; i < s.length; i++) { var d = (s[(i + 1) % s.length] - s[i] + 360) % 360; if (s.length === 1) d = 360; out.push(d / 360 * 100); }
+    return out;
+  }
+  function isFair() { var s = sizes(), t = 100 / people; return s.every(function (x) { return Math.abs(x - t) <= 3.5; }); }
+
+  var geo = { cx: 0, cy: 0, r: 0 };
+  function drawCake() {
+    var f = B.fit($("cake")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 30;
+    geo = { cx: cx, cy: cy, r: r };
+    $("cake").dataset.cuts = cuts.join(",");
+    var s = cuts.slice().sort(function (a, b) { return a - b; });
+    var sz = sizes(), fair = isFair();
+    for (var i = 0; i < s.length; i++) {
+      var a0 = (s[i] - 90) * Math.PI / 180, a1 = (s[(i + 1) % s.length] - 90) * Math.PI / 180;
+      if (s.length === 1) a1 = a0 + Math.PI * 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+      ctx.fillStyle = fair ? "#d9a066" : ["#e8b27a", "#d99a5b", "#c98a4b", "#f0c28e"][i % 4];
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.stroke();
+      var mid = a0 + (((a1 - a0) + Math.PI * 2) % (Math.PI * 2)) / 2;
+      var lx = cx + Math.cos(mid) * r * .58, ly = cy + Math.sin(mid) * r * .58;
+      ctx.fillStyle = "#3a2614"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(B.fmt(sz[i], 0) + "%", lx, ly + 12);
+      ctx.font = "22px sans-serif"; ctx.fillText(FRIENDS[i], lx, ly - 10);
+    }
+    // cobertura
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.lineWidth = 8; ctx.strokeStyle = "#f6e3ea"; ctx.stroke();
+    // cortes e alças
+    cuts.forEach(function (c) {
+      var a = (c - 90) * Math.PI / 180;
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (r + 16), cy + Math.sin(a) * (r + 16), 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#F2D79B"; ctx.fill(); ctx.strokeStyle = "#3a2614"; ctx.lineWidth = 2; ctx.stroke();
+    });
+    ctx.fillStyle = "#c8452f"; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  function renderBars() {
+    var box = $("slice-bars"); box.innerHTML = "";
+    var s = cuts.slice().sort(function (a, b) { return a - b; }), sz = sizes(), fair = isFair();
+    sz.forEach(function (x, i) {
+      var d = document.createElement("div");
+      d.innerHTML = '<div class="bl"><span>' + FRIENDS[i] + ' parte ' + (i + 1) + '</span><b>' + B.fmt(x, 0) + '% do bolo</b></div><div class="bar"><i style="width:' + x.toFixed(1) + '%;' + (fair ? 'background:#7FD8A8' : '') + '"></i></div>';
+      box.appendChild(d);
+    });
+  }
+  var drag = -1;
+  function angleOf(e) {
+    var rect = $("cake").getBoundingClientRect();
+    var x = e.clientX - rect.left - geo.cx, y = e.clientY - rect.top - geo.cy;
+    var a = Math.atan2(y, x) * 180 / Math.PI + 90;
+    return (a + 360) % 360;
+  }
+  $("cake").addEventListener("pointerdown", function (e) {
+    var rect = $("cake").getBoundingClientRect(), px = e.clientX - rect.left, py = e.clientY - rect.top;
+    var best = -1, bd = 40;
+    cuts.forEach(function (c, i) {
+      var a = (c - 90) * Math.PI / 180;
+      var hx = geo.cx + Math.cos(a) * (geo.r + 16), hy = geo.cy + Math.sin(a) * (geo.r + 16);
+      var d = Math.hypot(px - hx, py - hy);
+      var d2 = Math.hypot(px - (geo.cx + Math.cos(a) * geo.r * .8), py - (geo.cy + Math.sin(a) * geo.r * .8));
+      d = Math.min(d, d2 + 10);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best < 0) return;
+    drag = best; try { $("cake").setPointerCapture(e.pointerId); } catch (x) {}
+    e.preventDefault();
+  });
+  $("cake").addEventListener("pointermove", function (e) {
+    if (drag < 0) return;
+    cuts[drag] = Math.round(angleOf(e));
+    counted = false;
+    renderBars();
+    $("cake-msg").textContent = isFair() ? "As partes parecem iguais. Toque em Conferir." : "Continue ajustando os cortes."; $("cake-msg").className = "msg";
+  });
+  function endDrag() { drag = -1; }
+  $("cake").addEventListener("pointerup", endDrag);
+  $("cake").addEventListener("pointercancel", endDrag);
+
+  $("cake-check").addEventListener("click", function () {
+    var sz = sizes(), m = $("cake-msg");
+    if (isFair()) {
+      if (!counted) { fairCount++; counted = true; $("fair-count").textContent = fairCount; }
+      m.textContent = "Justo! Cada um dos " + people + " amigos fica com " + B.fmt(100 / people, people === 3 ? 1 : 0) + "% do bolo."; m.className = "msg ok";
+      B.discover("disc", "Dividir de forma justa é dar partes do mesmo tamanho para todos. Quanto mais amigos, menor fica cada parte.");
+    } else {
+      var big = Math.max.apply(null, sz), small = Math.min.apply(null, sz);
+      m.textContent = "Ainda não está justo: a maior parte tem " + B.fmt(big, 0) + "% e a menor tem " + B.fmt(small, 0) + "%. Quem ficar com a menor pode achar ruim."; m.className = "msg bad";
+    }
+  });
+  $("cake-reset").addEventListener("click", function () { scramble(); renderBars(); });
+  B.press("#people", "data-people", function (v) { people = +v; scramble(); renderBars(); });
+
+  /* 2. trocas */
+  var GOODS = [
+    { id: "mirtilo", emo: "🫐", name: "frutinha", v: 1 },
+    { id: "noz", emo: "🌰", name: "noz", v: 1 },
+    { id: "maca", emo: "🍎", name: "maçã", v: 2 },
+    { id: "mel", emo: "🍯", name: "pote de mel", v: 3 },
+    { id: "pena", emo: "🪶", name: "pena bonita", v: 2 },
+    { id: "concha", emo: "🐚", name: "concha", v: 4 },
+    { id: "flor", emo: "🌼", name: "flor", v: 1 }
+  ];
+  var items = [], tradeOk = 0, tradeN = 0;
+  function newTrade() {
+    tradeN++;
+    var pool = shuffle(GOODS);
+    items = [];
+    // monta alguns itens com dono
+    var picks = shuffle(GOODS).slice(0, 6);
+    picks.forEach(function (g, i) {
+      var n = g.v === 1 ? 2 : 1;
+      for (var k = 0; k < n; k++) items.push({ g: g, uid: g.id + k + "-" + tradeN, side: i < 2 ? "a" : i < 4 ? "b" : "pool" });
+    });
+    renderTrade();
+    $("trade-msg").textContent = "Monte uma troca justa."; $("trade-msg").className = "msg";
+  }
+  function val(side) { return items.filter(function (x) { return x.side === side; }).reduce(function (s, x) { return s + x.g.v; }, 0); }
+  function renderTrade() {
+    ["a", "b", "pool"].forEach(function (side) {
+      var t = $("tray-" + side); t.innerHTML = "";
+      items.filter(function (x) { return x.side === side; }).forEach(function (x) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mcard";
+        b.innerHTML = x.g.emo + "<small>" + x.g.v + " 🫐</small>";
+        b.setAttribute("aria-label", x.g.name + ", vale " + x.g.v);
+        b.addEventListener("click", function () { cycle(x); });
+        t.appendChild(b);
+      });
+      if (!t.children.length) t.innerHTML = "<span class=\"mini\">nada</span>";
+    });
+    $("val-a").textContent = "valor: " + val("a") + " 🫐";
+    $("val-b").textContent = "valor: " + val("b") + " 🫐";
+  }
+  function cycle(x) {
+    x.side = x.side === "pool" ? "a" : x.side === "a" ? "b" : "pool";
+    renderTrade();
+    $("trade-msg").textContent = "Texugo dá " + val("a") + ", coruja dá " + val("b") + "."; $("trade-msg").className = "msg";
+  }
+  $("trade-check").addEventListener("click", function () {
+    var a = val("a"), b = val("b"), m = $("trade-msg");
+    if (a === 0 && b === 0) { m.textContent = "Ninguém colocou nada na troca."; m.className = "msg warn"; return; }
+    if (a === b) { tradeOk++; $("trade-ok").textContent = tradeOk; m.textContent = "Troca justa! Os dois lados dão " + a + " 🫐. Os dois saem contentes."; m.className = "msg ok";
+      B.discover("disc", "Numa troca justa, o que cada um dá vale o mesmo que o que recebe. Coisas diferentes podem ter o mesmo valor."); }
+    else { m.textContent = "Não está justo: o texugo dá " + a + " e a coruja dá " + b + ". " + (a > b ? "A coruja" : "O texugo") + " está recebendo mais do que dá."; m.className = "msg bad"; }
+  });
+  $("trade-new").addEventListener("click", newTrade);
+
+  scramble(); renderBars(); newTrade();
+  B.loop(function () { drawCake(); });
+})();
+</script>
+
+</body>
+</html>

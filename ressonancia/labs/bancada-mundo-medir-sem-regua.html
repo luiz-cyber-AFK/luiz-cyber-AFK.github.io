@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada de Medir sem Régua · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #E0B15A; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+
+  /* O Mundo e o Outro: peças extras */
+  .mgrid { display: grid; gap: 6px; margin: 8px 0; }
+  .mcell { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); display: grid; place-items: center; font-size: 22px; cursor: pointer; padding: 0; color: inherit; position: relative; min-width: 0; }
+  .mcell.path { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcell.wall { background: rgba(0,0,0,.35); cursor: default; }
+  .mcell .pn { position: absolute; right: 3px; bottom: 1px; font-size: 10px; color: var(--text); opacity: .8; }
+  .tray { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 10px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); min-height: 70px; }
+  .mcard { min-width: 64px; min-height: 64px; padding: 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: inherit; cursor: grab; font-size: 28px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .mcard small { font-size: 11px; color: var(--muted); }
+  .mcard.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .mcard.good { border-color: #7FD8A8; } .mcard.bad { border-color: #F29B8B; }
+  .dz { border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 96px; text-align: center; transition: background .15s; }
+  .dz.over { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .dz h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .dz .tray { background: transparent; border: 0; padding: 2px; min-height: 64px; }
+  .dzs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ghost { position: fixed; z-index: 99; pointer-events: none; opacity: .9; transform: translate(-50%, -50%) scale(1.05); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .tbl th, .tbl td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+  .face { width: 150px; height: 150px; display: block; margin: 4px auto; }
+  .faces { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .faces button { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 4px; cursor: pointer; color: inherit; width: 92px; }
+  .faces button svg { width: 80px; height: 80px; display: block; }
+  .faces button small { font-size: 11px; color: var(--muted); }
+  .faces button.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .faces button.good { border-color: #7FD8A8; } .faces button.bad { border-color: #F29B8B; }
+  .slots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .slots3 .dz { min-height: 110px; display: flex; flex-direction: column; }
+  .slots3 .dz .tray { flex: 1; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 8px 0; }
+  .board .bc { aspect-ratio: 1.25 / 1; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); display: grid; place-items: center; font-size: 20px; position: relative; }
+  .board .bc small { position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--muted); }
+  .board .bc.star { background: rgba(214,169,84,.18); }
+  .board .bc.trap { background: rgba(242,155,139,.16); }
+  .board .bc.bridge { background: rgba(127,184,232,.18); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .tank { position: relative; }
+  .mini { font-size: 12px; color: var(--muted); }
+  @media (max-width: 420px) { .mcard { min-width: 56px; min-height: 58px; font-size: 24px; } .faces button { width: 80px; } .faces button svg { width: 70px; height: 70px; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">📏</span>Bancada de Medir sem Régua</h1>
+<p class="sub">Antes de existir régua, todo mundo media com o próprio corpo: palmo, pé, passo. Aqui cada bicho mede o mesmo tronco do seu jeito, e os números não batem. Depois, todos combinam uma medida só.</p>
+
+<div class="panel">
+  <h2>1. Cada um mede do seu jeito</h2>
+  <p class="hint">Escolha quem vai medir e toque em <b>Medir o tronco</b>. Veja quantas vezes a medida de cada um cabe no tronco.</p>
+  <canvas class="stage" id="log" data-h="210" role="img" aria-label="Tronco sendo medido"></canvas>
+  <div class="seg" id="who">
+    <button type="button" data-who="palmo" aria-pressed="true">✋ Palmo da Coruja</button>
+    <button type="button" data-who="pe" aria-pressed="false">🦶 Pé do Texugo</button>
+    <button type="button" data-who="passo" aria-pressed="false">🐾 Passo do Urso</button>
+    <button type="button" data-who="graveto" aria-pressed="false">🪵 Graveto combinado</button>
+  </div>
+  <div class="row"><button type="button" class="btn primary" id="measure">📏 Medir o tronco</button><button type="button" class="btn" id="clear-log">↺ Limpar a tabela</button></div>
+  <p class="msg" id="measure-msg">Quem vai medir primeiro?</p>
+  <table class="tbl" id="results"><thead><tr><th>Quem mediu</th><th>Tamanho da medida</th><th style="text-align:right">Quantas couberam</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="panel">
+  <h2>2. Por que os números são diferentes?</h2>
+  <p class="q" id="why-q">O tronco é o mesmo. Então por que cada um achou um número diferente?</p>
+  <div class="tiles" id="why-choices"></div>
+  <p class="msg" id="why-msg"></p>
+</div>
+
+<div class="panel">
+  <h2>3. Combinar uma medida só</h2>
+  <p class="hint">Os três amigos querem trocar madeira e precisam saber o tamanho do tronco sem brigar. Escolha o que eles vão usar como medida de todos.</p>
+  <div class="seg" id="agree">
+    <button type="button" data-agree="palmo" aria-pressed="false">✋ O palmo da Coruja</button>
+    <button type="button" data-agree="passo" aria-pressed="false">🐾 O passo do Urso</button>
+    <button type="button" data-agree="graveto" aria-pressed="false">🪵 Um graveto guardado para todos</button>
+    <button type="button" data-agree="cada" aria-pressed="false">🤷 Cada um continua com a sua</button>
+  </div>
+  <canvas class="stage" id="agree-canvas" data-h="150" role="img" aria-label="Os três amigos medindo"></canvas>
+  <p class="msg" id="agree-msg">O que eles devem combinar?</p>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Meça o tronco com cada bicho. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var LOG = 300; // comprimento do tronco em "dedos"
+  var UNITS = {
+    palmo:   { name: "Palmo da Coruja", emo: "✋", size: 30, color: "#C58BE0" },
+    pe:      { name: "Pé do Texugo", emo: "🦶", size: 50, color: "#E0B15A" },
+    passo:   { name: "Passo do Urso", emo: "🐾", size: 100, color: "#7FB8E8" },
+    graveto: { name: "Graveto combinado", emo: "🪵", size: 25, color: "#9BC27A" }
+  };
+  var who = "palmo", shown = 0, anim = null, results = {};
+  B.press("#who", "data-who", function (v) { who = v; shown = 0; anim = null; $("measure-msg").textContent = UNITS[v].name + " escolhido. Toque em Medir o tronco."; $("measure-msg").className = "msg"; });
+
+  function count(k) { return LOG / UNITS[k].size; }
+  function drawLog() {
+    var f = B.fit($("log")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var x0 = 24, x1 = w - 24, y = 70, lh = 54;
+    var px = (x1 - x0) / LOG;
+    // tronco
+    var g = ctx.createLinearGradient(0, y, 0, y + lh);
+    g.addColorStop(0, "#9a6a3c"); g.addColorStop(1, "#6b4526");
+    ctx.fillStyle = g; roundRect(ctx, x0, y, x1 - x0, lh, 16); ctx.fill();
+    ctx.fillStyle = "#c99a62"; ctx.beginPath(); ctx.ellipse(x1, y + lh / 2, 9, lh / 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#7a5230"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x1, y + lh / 2, 5, lh / 3.2, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#b98a55"; ctx.beginPath(); ctx.ellipse(x0, y + lh / 2, 7, lh / 2, 0, 0, Math.PI * 2); ctx.fill();
+    // marcas
+    var u = UNITS[who], n = Math.floor(shown + 1e-9);
+    for (var i = 1; i <= n; i++) {
+      var x = x0 + i * u.size * px;
+      ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + lh + 4); ctx.stroke();
+    }
+    // unidades desenhadas embaixo
+    var uy = y + lh + 26;
+    for (var j = 0; j < n; j++) {
+      var a = x0 + j * u.size * px, b = a + u.size * px;
+      ctx.fillStyle = u.color; ctx.globalAlpha = 0.85;
+      roundRect(ctx, a + 2, uy, b - a - 4, 22, 6); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#0B0E11"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(j + 1), (a + b) / 2, uy + 11);
+    }
+    // sobra
+    var rest = LOG - n * u.size;
+    if (anim === null && shown > 0 && rest > 0.01) {
+      var rx = x0 + n * u.size * px;
+      ctx.fillStyle = "rgba(242,155,139,.55)"; ctx.fillRect(rx, uy, rest * px, 22);
+      ctx.fillStyle = "#F29B8B"; ctx.font = "12px sans-serif"; ctx.textAlign = "left"; ctx.fillText("sobra", rx + rest * px + 4 > w - 40 ? rx - 36 : rx + 3, uy + 34);
+    }
+    // rótulo
+    ctx.fillStyle = "#ECEEF0"; ctx.font = "14px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(u.emo + " " + u.name, x0, 34);
+    ctx.textAlign = "right"; ctx.fillStyle = "#F2D79B";
+    ctx.fillText(shown > 0 ? "até agora: " + n : "", x1, 34);
+    ctx.fillStyle = "#9AA3AB"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("o mesmo tronco", (x0 + x1) / 2, h - 8);
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+  $("measure").addEventListener("click", function () { shown = 0; anim = 0; $("measure-msg").textContent = "Medindo com " + UNITS[who].name.toLowerCase() + "…"; $("measure-msg").className = "msg"; });
+  $("clear-log").addEventListener("click", function () { results = {}; renderTable(); $("measure-msg").textContent = "Tabela limpa."; $("measure-msg").className = "msg"; });
+
+  function renderTable() {
+    var tb = $("results").querySelector("tbody"); tb.innerHTML = "";
+    Object.keys(UNITS).forEach(function (k) {
+      if (!(k in results)) return;
+      var tr = document.createElement("tr");
+      var sizeWord = k === "passo" ? "grande" : k === "pe" ? "médio" : k === "palmo" ? "pequeno" : "pequeno e igual para todos";
+      tr.innerHTML = "<td>" + UNITS[k].emo + " " + UNITS[k].name + "</td><td>" + sizeWord + "</td><td class=\"num\">" + B.fmt(results[k], results[k] % 1 ? 1 : 0) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  function finish() {
+    var c = count(who);
+    results[who] = c;
+    renderTable();
+    var m = $("measure-msg");
+    m.textContent = UNITS[who].name + ": coube " + B.fmt(c, c % 1 ? 1 : 0) + (c === 1 ? " vez." : " vezes.");
+    m.className = "msg ok";
+    var ks = Object.keys(results);
+    if (ks.length >= 2) {
+      var vals = ks.map(function (k) { return results[k]; });
+      if (Math.max.apply(null, vals) !== Math.min.apply(null, vals)) {
+        B.discover("disc", "O tronco não mudou de tamanho, mas cada medida deu um número diferente. O número depende do tamanho da medida que se usa.");
+      }
+    }
+  }
+
+  /* 2 */
+  var WHY = [["🤏", "Porque as medidas têm tamanhos diferentes", true], ["🌳", "Porque o tronco cresceu", false], ["🙈", "Porque alguém contou errado", false]];
+  var whyDone = false;
+  WHY.forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.style.fontSize = "14px"; b.style.minWidth = "120px"; b.style.flex = "1 1 120px";
+    b.innerHTML = "<span style=\"font-size:26px\">" + o[0] + "</span><small style=\"color:inherit\">" + o[1] + "</small>";
+    b.addEventListener("click", function () {
+      if (whyDone) return;
+      if (o[2]) { whyDone = true; b.classList.add("good"); $("why-msg").textContent = "Isso! Medida grande cabe poucas vezes, medida pequena cabe muitas. O tronco é o mesmo."; $("why-msg").className = "msg ok"; }
+      else { b.classList.add("bad"); $("why-msg").textContent = "Olhe de novo a tabela: o tronco é o mesmo e todos contaram direito. O que mudou de um para outro?"; $("why-msg").className = "msg bad"; }
+    });
+    $("why-choices").appendChild(b);
+  });
+
+  /* 3 */
+  var agreed = null;
+  function drawAgree() {
+    var f = B.fit($("agree-canvas")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var friends = [["🦉", "Coruja"], ["🦡", "Texugo"], ["🐻", "Urso"]];
+    var keys = ["palmo", "pe", "passo"];
+    for (var i = 0; i < 3; i++) {
+      var cx = w * (i + 0.5) / 3;
+      ctx.font = "40px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(friends[i][0], cx, 46);
+      ctx.font = "12px sans-serif"; ctx.fillStyle = "#9AA3AB"; ctx.fillText(friends[i][1], cx, 80);
+      ctx.fillStyle = "#ECEEF0"; ctx.font = "14px sans-serif";
+      var txt = "?", col = "#ECEEF0";
+      if (agreed === "cada") { var c = count(keys[i]); txt = B.fmt(c, 0) + " " + UNITS[keys[i]].name.split(" ")[0].toLowerCase() + "s"; col = "#F29B8B"; }
+      else if (agreed === "palmo") { txt = "10 palmos"; col = i === 0 ? "#7FD8A8" : "#F2D79B"; }
+      else if (agreed === "passo") { txt = "3 passos"; col = i === 2 ? "#7FD8A8" : "#F2D79B"; }
+      else if (agreed === "graveto") { txt = "12 gravetos"; col = "#7FD8A8"; }
+      ctx.fillStyle = col; ctx.fillText(txt, cx, 108);
+      ctx.fillStyle = "#ECEEF0";
+    }
+    if (agreed) {
+      ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = agreed === "cada" ? "#F29B8B" : "#7FD8A8";
+      ctx.fillText(agreed === "cada" ? "Três números diferentes para o mesmo tronco." : agreed === "graveto" ? "Os três dizem o mesmo número." : "Mesmo número, mas a medida é do corpo de um só.", w / 2, h - 14);
+    }
+  }
+  B.press("#agree", "data-agree", function (v) {
+    agreed = v;
+    var m = $("agree-msg");
+    if (v === "cada") { m.textContent = "Aí ninguém se entende: cada um fala um número e acha que o outro está errado."; m.className = "msg bad"; }
+    else if (v === "graveto") { m.textContent = "Boa escolha! O graveto não cresce nem muda de dono. Todos medem com ele e chegam ao mesmo número."; m.className = "msg ok";
+      B.discover("disc", "Para comparar medidas, todos precisam usar a mesma unidade. Uma medida combinada, guardada e igual para todos, é o começo de toda régua."); }
+    else { m.textContent = "Funciona, todos chegam ao mesmo número. Mas o corpo de um amigo pode crescer ou ir embora. Um graveto guardado fica igual para sempre."; m.className = "msg warn";
+      B.discover("disc", "Combinar uma medida só já resolve a briga. Melhor ainda se a medida não mudar com o tempo, como um graveto guardado."); }
+    drawAgree();
+  });
+
+  B.loop(function (dt) {
+    if (anim !== null) {
+      var target = count(who);
+      anim += dt * 3.2;
+      shown = Math.min(target, anim);
+      if (shown >= target) { anim = null; shown = target; finish(); }
+    }
+    drawLog();
+  });
+  drawAgree();
+})();
+</script>
+
+</body>
+</html>

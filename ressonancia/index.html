@@ -514,6 +514,31 @@
     .atelie-frame { height: 760px; }
   }
   /* PAR-119-ATELIE:END */
+  /* PAR-120-MUNDO:BEGIN */
+  /* PAR-120-MUNDO: O Mundo e o Outro */
+  .mundo-benches { margin-top: 14px; }
+  .mundo-benches .sound-labs-head h2 { color: var(--text); }
+  .mundo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .mundo-cards button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+    padding: 10px 12px; border-radius: 14px; cursor: pointer; font: inherit;
+    border: 1px solid var(--panel-border); background: rgba(255,255,255,.03); color: var(--text-muted);
+  }
+  .mundo-cards button .bench-emo { font-size: 1.35rem; line-height: 1; }
+  .mundo-cards button .bench-name { font-size: .84rem; color: var(--text); }
+  .mundo-cards button .bench-sub { font-size: .7rem; line-height: 1.35; }
+  .mundo-cards button[aria-selected="true"] { border-color: var(--jade); background: rgba(52,168,153,.14); box-shadow: 0 0 0 1px rgba(52,168,153,.35) inset; }
+  .mundo-cards button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .mundo-frame {
+    display: block; width: 100%; height: 720px; border: 1px solid var(--panel-border); border-radius: 14px;
+    background: rgba(255,255,255,.02);
+  }
+  @media (max-width: 520px) {
+    .mundo-benches { padding: 14px 10px 12px; }
+    .mundo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mundo-frame { height: 760px; }
+  }
+  /* PAR-120-MUNDO:END */
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -806,6 +831,35 @@
     </div>
   </section>
   <!-- PAR-119-ATELIE:END section -->
+  <!-- PAR-120-MUNDO:BEGIN section -->
+
+
+  <!-- O Mundo e o Outro: dez bancadas sobre o mundo e a convivência, sem senha -->
+  <section id="mundo-benches" class="sound-labs mundo-benches" aria-labelledby="mundo-benches-title">
+    <div class="sound-labs-head">
+      <h2 id="mundo-benches-title">O Mundo e o Outro</h2>
+      <p>Dez bancadas para entender o mundo e conviver: medir, separar seres vivos, ler mapas, ver ciclos, prever o que flutua, achar sons, ler rostos, dividir e trocar, combinar regras e contar histórias.</p>
+    </div>
+    <div class="mundo-cards" role="tablist" aria-label="Escolher bancada do mundo e do outro">
+      <button type="button" role="tab" id="mundo-tab-0" aria-controls="mundo-panel" aria-selected="true" data-mundo="0"><span class="bench-emo" aria-hidden="true">📏</span><span class="bench-name">Medir sem Régua</span><span class="bench-sub">Cada um mede do seu jeito</span></button>
+      <button type="button" role="tab" id="mundo-tab-1" aria-controls="mundo-panel" aria-selected="false" data-mundo="1"><span class="bench-emo" aria-hidden="true">🌱</span><span class="bench-name">Classificar Seres Vivos</span><span class="bench-sub">O que é vivo e o que não é</span></button>
+      <button type="button" role="tab" id="mundo-tab-2" aria-controls="mundo-panel" aria-selected="false" data-mundo="2"><span class="bench-emo" aria-hidden="true">🗺️</span><span class="bench-name">Mapa e Caminho</span><span class="bench-sub">O jardim visto de cima</span></button>
+      <button type="button" role="tab" id="mundo-tab-3" aria-controls="mundo-panel" aria-selected="false" data-mundo="3"><span class="bench-emo" aria-hidden="true">🔄</span><span class="bench-name">Ciclos</span><span class="bench-sub">O que vai e volta</span></button>
+      <button type="button" role="tab" id="mundo-tab-4" aria-controls="mundo-panel" aria-selected="false" data-mundo="4"><span class="bench-emo" aria-hidden="true">🛁</span><span class="bench-name">Flutua ou Afunda</span><span class="bench-sub">Adivinhe antes de testar</span></button>
+      <button type="button" role="tab" id="mundo-tab-5" aria-controls="mundo-panel" aria-selected="false" data-mundo="5"><span class="bench-emo" aria-hidden="true">👂</span><span class="bench-name">Esconde-Esconde de Som</span><span class="bench-sub">De onde vem o som?</span></button>
+      <button type="button" role="tab" id="mundo-tab-6" aria-controls="mundo-panel" aria-selected="false" data-mundo="6"><span class="bench-emo" aria-hidden="true">😊</span><span class="bench-name">Rostos e Emoções</span><span class="bench-sub">O que o rosto conta</span></button>
+      <button type="button" role="tab" id="mundo-tab-7" aria-controls="mundo-panel" aria-selected="false" data-mundo="7"><span class="bench-emo" aria-hidden="true">🍰</span><span class="bench-name">Trocar e Dividir</span><span class="bench-sub">Partes iguais, trocas justas</span></button>
+      <button type="button" role="tab" id="mundo-tab-8" aria-controls="mundo-panel" aria-selected="false" data-mundo="8"><span class="bench-emo" aria-hidden="true">🎲</span><span class="bench-name">Regras de Jogo</span><span class="bench-sub">Combinar antes de jogar</span></button>
+      <button type="button" role="tab" id="mundo-tab-9" aria-controls="mundo-panel" aria-selected="false" data-mundo="9"><span class="bench-emo" aria-hidden="true">📚</span><span class="bench-name">Contar uma História</span><span class="bench-sub">Começo, meio e fim</span></button>
+    </div>
+    <div id="mundo-panel" role="tabpanel" aria-labelledby="mundo-tab-0">
+      <p class="sound-lab-desc" id="mundo-desc">Meça o mesmo tronco com o palmo da coruja, o pé do texugo e o passo do urso, veja por que os números não batem e combine uma medida igual para todos.</p>
+      <iframe class="mundo-frame" id="mundo-frame" title="Bancada de Medir sem Régua" loading="lazy"></iframe>
+      <a class="sound-lab-open" id="mundo-open" href="./labs/bancada-mundo-medir-sem-regua.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+    </div>
+  </section>
+  <!-- PAR-120-MUNDO:END section -->
+
 
 
 
@@ -2315,5 +2369,88 @@
 })();
 </script>
 <!-- PAR-119-ATELIE:END script -->
+<!-- PAR-120-MUNDO:BEGIN script -->
+<script>
+/* O Mundo e o Outro (sem senha) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var BENCHES = [
+    {"src": "./labs/bancada-mundo-medir-sem-regua.html", "title": "Bancada de Medir sem Régua", "desc": "Meça o mesmo tronco com o palmo da coruja, o pé do texugo e o passo do urso, veja por que os números não batem e combine uma medida igual para todos."},
+    {"src": "./labs/bancada-mundo-classificar-seres-vivos.html", "title": "Bancada de Classificar Seres Vivos", "desc": "Faça perguntas a cada coisa (respira? cresce? faz outros como ele? se alimenta?) e separe pedra, fogo, nuvem, semente, rio e outros entre vivos e não vivos."},
+    {"src": "./labs/bancada-mundo-mapa-e-caminho.html", "title": "Bancada do Mapa e Caminho", "desc": "Troque entre a vista de lado e a vista de cima, desenhe o caminho da toca até o rio desviando dos obstáculos e siga os bilhetes de instruções da coruja."},
+    {"src": "./labs/bancada-mundo-ciclos.html", "title": "Bancada dos Ciclos", "desc": "Gire o tempo no dia e na noite, na lua, na planta e na água, veja cada ciclo voltar ao começo e adivinhe o que vem depois."},
+    {"src": "./labs/bancada-mundo-flutua-ou-afunda.html", "title": "Bancada do Flutua ou Afunda", "desc": "Diga antes se cada coisa vai flutuar ou afundar, jogue na água e conte seus acertos, e molde a massinha em bola ou em barco."},
+    {"src": "./labs/bancada-mundo-esconde-esconde-de-som.html", "title": "Bancada do Esconde-Esconde de Som", "desc": "Ouça o bichinho escondido e descubra se o som veio da esquerda ou da direita, se ele está perto ou longe, e ache a toca certa."},
+    {"src": "./labs/bancada-mundo-rostos-e-emocoes.html", "title": "Bancada dos Rostos e Emoções", "desc": "Leia alegria, medo, raiva, tristeza e surpresa no rosto do texugo e da coruja, ligue situações a sentimentos e veja o mesmo rosto em histórias diferentes."},
+    {"src": "./labs/bancada-mundo-trocar-e-dividir.html", "title": "Bancada do Trocar e Dividir", "desc": "Arraste os cortes para dividir o bolo de forma justa entre 2, 3 ou 4 amigos e monte trocas em que os dois lados dão o mesmo valor."},
+    {"src": "./labs/bancada-mundo-regras-de-jogo.html", "title": "Bancada das Regras de Jogo", "desc": "Escolha as regras, jogue o dado com a coruja no tabuleiro e veja o que acontece quando alguém muda uma regra no meio do jogo."},
+    {"src": "./labs/bancada-mundo-contar-uma-historia.html", "title": "Bancada de Contar uma História", "desc": "Ponha as figuras embaralhadas em começo, meio e fim, veja se a história faz sentido e depois invente a sua própria sequência."}
+  ];
+  var frame = document.getElementById("mundo-frame");
+  if (!frame) return;
+  var desc = document.getElementById("mundo-desc");
+  var openLink = document.getElementById("mundo-open");
+  var panel = document.getElementById("mundo-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".mundo-cards [data-mundo]"));
+  var current = -1;
+
+  function fitFrame() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = Math.ceil(h + 4) + "px";
+    } catch (e) {}
+  }
+  function syncSky() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc) doc.documentElement.setAttribute("data-sky", root.getAttribute("data-sky") || "noite");
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncSky(); fitFrame();
+    setTimeout(fitFrame, 250);
+    setTimeout(fitFrame, 900);
+    try {
+      var doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) new ResizeObserver(fitFrame).observe(doc.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fitFrame);
+  if (window.MutationObserver) new MutationObserver(syncSky).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+
+  function showBench(i, updateHash) {
+    if (i < 0 || i >= BENCHES.length) i = 0;
+    if (i !== current) {
+      current = i;
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
+      panel.setAttribute("aria-labelledby", "mundo-tab-" + i);
+      desc.textContent = BENCHES[i].desc;
+      frame.title = BENCHES[i].title;
+      openLink.href = BENCHES[i].src;
+      frame.src = BENCHES[i].src;
+    }
+    if (updateHash) { try { history.replaceState(null, "", "#mundo-" + (i + 1)); } catch (e) {} }
+  }
+  tabs.forEach(function (b, k) {
+    b.addEventListener("click", function () { showBench(k, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? k + 1 : e.key === "ArrowLeft" ? k - 1 : null;
+      if (n === null) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus(); showBench(n, true);
+    });
+  });
+  function fromHash() {
+    var m = /^#mundo-(\d{1,2})$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0 && i < BENCHES.length) { showBench(i, false); document.getElementById("mundo-benches").scrollIntoView({ block: "start" }); } });
+  var initial = fromHash();
+  showBench(initial >= 0 && initial < BENCHES.length ? initial : 0, false);
+})();
+</script>
+<!-- PAR-120-MUNDO:END script -->
 </body>
 </html>
