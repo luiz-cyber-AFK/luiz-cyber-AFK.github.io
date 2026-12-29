@@ -358,23 +358,57 @@ window.Som = (function () {
     wall.addColorStop(0, "#1d2430"); wall.addColorStop(1, "#141a22");
     ctx.fillStyle = wall; ctx.fillRect(0, 0, w, g.floor);
     ctx.fillStyle = "#3a3128"; ctx.fillRect(0, g.floor, w, h - g.floor);
-    // sombra projetada: sai do pé do objeto e foge da luz, deitada no chão
+    // sombra projetada no chão: mancha preenchida e macia que sai do pé do objeto,
+    // foge da luz e fica mais comprida quanto mais baixa e de lado está a lâmpada.
     var dir = s.dx >= 0 ? 1 : -1;
-    var sl = Math.min(w * 0.42, g.R * (0.5 + s.len * 1.5));
-    var halfW = g.R * 0.9;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, g.floor, w, h - g.floor); ctx.clip();
-    if (Math.abs(s.dx) <= 6) {
-      ctx.fillStyle = "rgba(0,0,0,.5)";
-      ctx.beginPath(); ctx.ellipse(g.cx, g.floor + g.R * 0.12, halfW * 1.2, g.R * 0.3, 0, 0, Math.PI * 2); ctx.fill();
-    } else {
-      var cx2 = g.cx + dir * sl * 0.55;
-      var rx = sl * 0.55 + halfW;
-      var sg = ctx.createRadialGradient(g.cx, g.floor, g.R * 0.3, g.cx, g.floor, rx * 1.6);
-      sg.addColorStop(0, "rgba(0,0,0,.62)"); sg.addColorStop(1, "rgba(0,0,0,.12)");
-      ctx.fillStyle = sg;
-      ctx.beginPath(); ctx.ellipse(cx2, g.floor + g.R * 0.1, rx, g.R * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+    var floorH = h - g.floor;
+    var depth = Math.min(floorH * 0.82, g.R * 1.0);
+    var baseHalf = obj === "cone" ? g.R * 1.0 : obj === "cubo" ? g.R * 0.9 : g.R * 0.8;
+    var overhead = Math.abs(s.dx) <= 6;
+    var sl = overhead ? 0 : Math.min(w * 0.44, g.R * (0.6 + s.len * 1.7));
+    var tipX = g.cx + dir * sl;
+    var yTop = g.floor - 1, yBot = g.floor + depth;
+    function shadowPath(scale, tipScale) {
+      ctx.beginPath();
+      if (overhead) {
+        ctx.ellipse(g.cx, g.floor + depth * 0.4, baseHalf * 1.3 * scale, depth * 0.5 * scale, 0, 0, Math.PI * 2);
+      } else if (obj === "bola" || obj === "cubo" || obj === "cone") {
+        var wide = obj === "cone" ? 1.15 : obj === "cubo" ? 1.05 : 1;
+        ctx.ellipse(g.cx + dir * sl * 0.5 * tipScale, g.floor + depth * 0.42, (sl * 0.5 * tipScale + baseHalf * wide) * scale, depth * 0.46 * scale, 0, 0, Math.PI * 2);
+      } else if (obj === "cubo") {
+        // paralelogramo largo: a borda da frente fica quase na frente do cubo, só um pouco deslocada
+        var bh = baseHalf * scale, tx = g.cx + dir * sl * tipScale;
+        var yb = g.floor + depth * scale;
+        ctx.moveTo(g.cx - bh, yTop);
+        ctx.lineTo(g.cx + bh, yTop);
+        ctx.lineTo(tx + bh + dir * sl * 0.12, yb);
+        ctx.lineTo(tx - bh + dir * sl * 0.12, yb);
+        ctx.closePath();
+      } else {
+        // cone: triângulo largo na base que afina até a ponta
+        var bc = baseHalf * scale, tc = g.cx + dir * sl * tipScale;
+        var yb2 = g.floor + depth * 0.8 * scale;
+        ctx.moveTo(g.cx - bc, yTop);
+        ctx.lineTo(g.cx + bc, yTop);
+        ctx.lineTo(tc, g.floor + depth * 0.5 * scale);
+        ctx.closePath();
+      }
     }
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, g.floor - 1, w, floorH + 1); ctx.clip();
+    var soft = Math.max(2.5, g.R * 0.08);
+    ctx.save();
+    ctx.filter = "blur(" + soft.toFixed(1) + "px)";
+    ctx.fillStyle = "rgba(0,0,0,.66)";
+    shadowPath(1, 1);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.filter = "blur(" + (soft * 0.6).toFixed(1) + "px)";
+    ctx.fillStyle = "rgba(0,0,0,.40)";
+    shadowPath(0.72, 0.82);
+    ctx.fill();
+    ctx.restore();
     ctx.restore();
     // luz vindo da lâmpada: ponto de brilho
     var lx = L.x - g.cx, ly = L.y - g.cy, ll = Math.hypot(lx, ly) || 1;
