@@ -782,17 +782,17 @@
     var src = scripts.length ? scripts[scripts.length - 1].getAttribute("src") : "";
     var base = src ? src.split("texugo-clippy.js")[0] : "/assets/";
     if (!document.querySelector('link[href*="texugo-companion.css"]')) {
-      loadPanelAsset("link", { rel: "stylesheet", href: base + "texugo-companion.css?v=txp1" });
+      loadPanelAsset("link", { rel: "stylesheet", href: base + "texugo-companion.css?v=txp2" });
     }
     if (window.TexugoPages) {
-      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp1", defer: "defer" });
+      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp2", defer: "defer" });
       return;
     }
     if (document.querySelector('script[src*="texugo-pages.js"]')) return;
     var pg = document.createElement("script");
-    pg.src = base + "js/texugo-pages.js?v=txp1";
+    pg.src = base + "js/texugo-pages.js?v=txp2";
     pg.onload = function () {
-      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp1", defer: "defer" });
+      if (!document.querySelector('script[src*="texugo-companion.js"]')) loadPanelAsset("script", { src: base + "js/texugo-companion.js?v=txp2", defer: "defer" });
     };
     document.head.appendChild(pg);
   }

@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Texugo Companion — painel interativo por página
-   Usa o Texugo já existente (.txc-root) e abre um painel com:
-   dica da seção, mapa rápido + progresso + marcador, leitura confortável,
-   bússola do jardim e curiosidades da página.
+   Texugo Companion — painel compacto por página (Guia · Leitura · Curiosidades)
+   Usa o Texugo existente (.txc-root) e funciona tanto em páginas abertas
+   diretamente quanto dentro do quadro persistente do cabeçalho (iframe).
    ========================================================================== */
 (function () {
   "use strict";
@@ -10,8 +9,6 @@
 
   var LS = {
     fs: "jardim_texugo_fs",
-    focus: "jardim_texugo_focus",
-    contrast: "jardim_texugo_contrast",
     still: "jardim_texugo_still",
     mark: "jardim_texugo_mark_",
     seen: "jardim_texugo_seen_"
@@ -31,16 +28,19 @@
   function routeKey() {
     var path = (location.pathname || "/").replace(/\/index\.html$/, "/");
     var en = isEn() || /\/en(\/|$)/.test(path);
+    if (path.indexOf("/ressonancia/placa") >= 0) return "placa";
+    if (path.indexOf("/ressonancia") >= 0) return "ressonancia";
     if (path.indexOf("/casulo") >= 0) return en ? "en-casulo" : "casulo";
     if (path.indexOf("/fidelitas") >= 0) return en ? "en-fidelitas" : "fidelitas";
     if (path.indexOf("/jardim") >= 0) return "jardim";
     if (path.indexOf("/custodia") >= 0) return "custodia";
     if (path.indexOf("/mielina") >= 0) return "mielina";
-    if (path.indexOf("/painel") >= 0) return "painel";
-    if (path.indexOf("/ressonancia") >= 0) return "ressonancia";
     if (path.indexOf("/tempestade") >= 0) return "tempestade";
     if (path.indexOf("/ancora") >= 0) return "ancora";
+    if (path.indexOf("/tronco") >= 0) return "tronco";
+    if (path.indexOf("/ponte") >= 0) return "ponte";
     if (path.indexOf("/origem") >= 0) return "origem";
+    if (path.indexOf("/painel") >= 0) return "painel";
     return en ? "en-home" : "home";
   }
 
@@ -50,27 +50,91 @@
   if (!DATA) return;
 
   var UI = EN ? {
-    name: "Badger", tip: "Tip for this section", map: "Quick page map", read: "Comfortable reading",
-    compass: "Garden compass", ask: "Ask the Badger", prev: "Previous tip", next: "Next tip",
-    save: "Save my place", go: "Go to saved place", clear: "Clear", saved: "Place saved",
-    smaller: "A−", bigger: "A+", focus: "Line focus", contrast: "High contrast", motion: "Page motion",
-    home: "Home", panel: "Panel", prevCh: "Previous", nextCh: "Next", close: "Close panel",
-    hide: "Hide Badger", progress: "Reading", on: "on", off: "off", noMark: "No saved place yet",
-    openLabel: "Badger companion — open the panel", sections: "Sections", here: "you are here"
+    name: "Badger",
+    tabGuide: "Guide",
+    tabRead: "Reading",
+    tabAsk: "Curiosities",
+    tip: "Section tip",
+    map: "Page map",
+    prev: "Previous",
+    next: "Next",
+    save: "Save place",
+    go: "Go back",
+    clear: "Clear",
+    saved: "Saved",
+    noMark: "No saved place yet",
+    textSize: "Text size",
+    resetSize: "Reset text size to 100%",
+    smaller: "A−",
+    bigger: "A+",
+    motion: "Page motion",
+    motionOn: "ON",
+    motionOff: "OFF",
+    motionDescOn: "Animations and slow openings run normally.",
+    motionDescOff: "Animations paused (skips slow openings like Origem).",
+    motionBadgeTitle: "Page motion is off",
+    askTitle: "Ask the Badger",
+    close: "Close panel",
+    hide: "Hide Badger",
+    openLabel: "Badger companion — open panel"
   } : {
-    name: "Texugo", tip: "Dica desta seção", map: "Mapa rápido da página", read: "Modo de leitura confortável",
-    compass: "Bússola do Jardim", ask: "Pergunte ao Texugo", prev: "Dica anterior", next: "Próxima dica",
-    save: "Guardar onde parei", go: "Voltar onde parei", clear: "Apagar", saved: "Lugar guardado",
-    smaller: "A−", bigger: "A+", focus: "Foco na linha", contrast: "Alto contraste", motion: "Movimento da página",
-    home: "Início", panel: "Painel", prevCh: "Anterior", nextCh: "Próximo", close: "Fechar painel",
-    hide: "Esconder o Texugo", progress: "Leitura", on: "ligado", off: "desligado", noMark: "Nenhum lugar guardado ainda",
-    openLabel: "Texugo companheiro — abrir o painel", sections: "Seções", here: "você está aqui"
+    name: "Texugo",
+    tabGuide: "Guia",
+    tabRead: "Leitura",
+    tabAsk: "Curiosidades",
+    tip: "Dica desta seção",
+    map: "Mapa da página",
+    prev: "Anterior",
+    next: "Próxima",
+    save: "Guardar lugar",
+    go: "Voltar",
+    clear: "Apagar",
+    saved: "Guardado",
+    noMark: "Nenhum lugar guardado",
+    textSize: "Tamanho da letra",
+    resetSize: "Voltar tamanho da letra para 100%",
+    smaller: "A−",
+    bigger: "A+",
+    motion: "Movimento da página",
+    motionOn: "LIGADO",
+    motionOff: "DESLIGADO",
+    motionDescOn: "Animações e aberturas rodando normalmente.",
+    motionDescOff: "Animações pausadas (acelera aberturas como a da Origem).",
+    motionBadgeTitle: "Movimento da página está desligado",
+    askTitle: "Pergunte ao Texugo",
+    close: "Fechar painel",
+    hide: "Esconder o Texugo",
+    openLabel: "Texugo companheiro — abrir painel"
   };
+
+  var PRETTY_IDS = EN ? {
+    inicio: "Opening",
+    gate: "Opening",
+    prologo: "Prologue",
+    "universe-stage": "3D Universe",
+    "jornada-bar": "Journey",
+    "sound-labs": "Sound labs"
+  } : {
+    inicio: "Abertura",
+    gate: "Abertura",
+    prologo: "Prólogo",
+    "universe-stage": "Universo 3D",
+    "jornada-bar": "Jornada",
+    "sound-labs": "Laboratórios de som"
+  };
+
+  function niceId(id) {
+    if (PRETTY_IDS[id]) return PRETTY_IDS[id];
+    var s = String(id || "").replace(/[-_]+/g, " ").trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
 
   /* ---------------- sections ---------------- */
   function textOf(el) {
     var c = el.cloneNode(true);
-    Array.prototype.forEach.call(c.querySelectorAll("br"), function (br) { br.parentNode.replaceChild(document.createTextNode(" "), br); });
+    Array.prototype.forEach.call(c.querySelectorAll("br"), function (br) {
+      br.parentNode.replaceChild(document.createTextNode(" "), br);
+    });
     return (c.textContent || "").replace(/\s+/g, " ").trim();
   }
   function visible(el) {
@@ -82,14 +146,12 @@
   var sections = [];
   function buildSections() {
     sections = [];
-    var tip;
     if (DATA.sections) {
       Object.keys(DATA.sections).forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
         var h = el.querySelector("h1, h2");
-        var label = h ? textOf(h) : id;
-        if (id === "inicio" || id === "gate") label = EN ? "Opening" : "Abertura";
+        var label = PRETTY_IDS[id] || (h ? textOf(h) : niceId(id));
         sections.push({ el: el, label: label, tip: DATA.sections[id] });
       });
     }
@@ -139,41 +201,18 @@
   var fsLevel = parseInt(lsGet(LS.fs) || "0", 10) || 0;
   function applyFs() {
     fsLevel = Math.max(-2, Math.min(4, fsLevel));
-    var root = document.documentElement;
-    if (fsLevel === 0) root.style.fontSize = "";
-    else root.style.fontSize = (100 + fsLevel * 8) + "%";
+    var rootEl = document.documentElement;
+    if (fsLevel === 0) rootEl.style.fontSize = "";
+    else rootEl.style.fontSize = (100 + fsLevel * 8) + "%";
     lsSet(LS.fs, String(fsLevel));
-    var out = panel && panel.querySelector("[data-txg-fs]");
-    if (out) out.textContent = (100 + fsLevel * 8) + "%";
-  }
-
-  var focusOn = lsGet(LS.focus) === "1";
-  var focusEl = null, focusY = 0;
-  function applyFocus() {
-    if (focusOn && !focusEl) {
-      focusEl = document.createElement("div");
-      focusEl.className = "txg-focus";
-      focusEl.setAttribute("aria-hidden", "true");
-      document.body.appendChild(focusEl);
-      focusY = window.innerHeight * 0.42;
-      placeFocus();
+    if (panel) {
+      var out = panel.querySelector("[data-txg-fs]");
+      if (out) out.textContent = (100 + fsLevel * 8) + "%";
+      var down = panel.querySelector('[data-txg="fs-down"]');
+      var up = panel.querySelector('[data-txg="fs-up"]');
+      if (down) down.disabled = fsLevel <= -2;
+      if (up) up.disabled = fsLevel >= 4;
     }
-    if (focusEl) focusEl.hidden = !focusOn;
-    lsSet(LS.focus, focusOn ? "1" : "0");
-  }
-  function placeFocus() {
-    if (focusEl && focusOn) focusEl.style.setProperty("--txg-fy", Math.round(focusY) + "px");
-  }
-  window.addEventListener("pointermove", function (e) {
-    if (!focusOn) return;
-    if (e.target && e.target.closest && e.target.closest(".txg-panel, .txc-root")) return;
-    focusY = e.clientY; placeFocus();
-  }, { passive: true });
-
-  var contrastOn = lsGet(LS.contrast) === "1";
-  function applyContrast() {
-    document.documentElement.classList.toggle("txg-contrast", contrastOn);
-    lsSet(LS.contrast, contrastOn ? "1" : "0");
   }
 
   var stillPref = lsGet(LS.still);
@@ -195,41 +234,45 @@
     } else {
       pausedMedia.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
       pausedMedia = [];
+      if (document.getAnimations) {
+        document.getAnimations().forEach(function (a) {
+          var t = a.effect && a.effect.target;
+          if (t && t.closest && t.closest(".txc-root, .txg-panel, .txg-whisper")) return;
+          try { if (a.playState === "paused") a.play(); } catch (e) {}
+        });
+      }
     }
   }
 
   /* ---------------- panel ---------------- */
   var panel = null, whisper = null, root = null, avatar = null;
-  var tipCursor = -1; // index in sections currently shown in tip card
+  var tipCursor = -1;
   var followSection = true;
   var lastSection = -2;
+  var activeTab = "guide";
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
 
-  function chapterLinks() {
-    var order = (window.TexugoPages && window.TexugoPages.order) || [];
-    var baseKey = KEY.replace(/^en-/, "");
-    var idx = -1;
-    for (var i = 0; i < order.length; i++) if (order[i].key === baseKey) idx = i;
-    var depth = (location.pathname.replace(/\/index\.html$/, "/").match(/\//g) || []).length - 1;
-    var prefix = "";
-    for (var d = 0; d < depth; d++) prefix += "../";
-    function hrefFor(item) {
-      if (!item) return null;
-      if (EN) {
-        if (item.key === "home") return prefix + "en/index.html";
-        if (item.key === "casulo") return prefix + "en/casulo/";
-        if (item.key === "fidelitas") return prefix + "en/fidelitas/";
-      }
-      return prefix + item.href;
-    }
-    return {
-      prefix: prefix,
-      prev: idx > 0 ? { href: hrefFor(order[idx - 1]), label: order[idx - 1].label } : null,
-      next: idx >= 0 && idx < order.length - 1 ? { href: hrefFor(order[idx + 1]), label: order[idx + 1].label } : null,
-      home: prefix + (EN ? "en/index.html" : "index.html"),
-      painel: prefix + "painel/"
-    };
+  function hasAsk() {
+    return !!(DATA.ask && DATA.ask.length);
+  }
+
+  function setTab(name) {
+    if (name === "ask" && !hasAsk()) name = "guide";
+    activeTab = name;
+    if (!panel) return;
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-txg-tab]"), function (b) {
+      var on = b.getAttribute("data-txg-tab") === name;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-txg-pane]"), function (p) {
+      p.hidden = p.getAttribute("data-txg-pane") !== name;
+    });
   }
 
   function buildPanel() {
@@ -239,75 +282,94 @@
     panel.hidden = true;
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", UI.name);
-    var links = chapterLinks();
-    var ask = (DATA.ask || []).map(function (c, i) {
+
+    var askChips = (DATA.ask || []).map(function (c, i) {
       return '<button type="button" class="txg-chip" data-txg-ask="' + i + '" aria-expanded="false">' + esc(c.q) + '</button>';
     }).join("");
+
     panel.innerHTML =
       '<header class="txg-head">' +
-        '<span class="txg-title"><span class="txg-dot"></span>' + esc(UI.name) + ' <small>' + esc(DATA.label || "") + '</small></span>' +
+        '<span class="txg-title"><span class="txg-dot"></span><strong>' + esc(UI.name) + '</strong> <small>' + esc(DATA.label || "") + '</small></span>' +
         '<button type="button" class="txg-x" data-txg="close" aria-label="' + esc(UI.close) + '">×</button>' +
       '</header>' +
+      '<nav class="txg-tabs" role="tablist" aria-label="' + esc(UI.name) + '">' +
+        '<button type="button" class="txg-tab is-active" role="tab" aria-selected="true" data-txg-tab="guide">' + esc(UI.tabGuide) + '</button>' +
+        '<button type="button" class="txg-tab" role="tab" aria-selected="false" data-txg-tab="read">' + esc(UI.tabRead) + '<span class="txg-tab-alert" data-txg-motion-dot hidden title="' + esc(UI.motionBadgeTitle) + '"></span></button>' +
+        (hasAsk() ? '<button type="button" class="txg-tab" role="tab" aria-selected="false" data-txg-tab="ask">' + esc(UI.tabAsk) + '</button>' : '') +
+      '</nav>' +
       '<div class="txg-body">' +
-        '<p class="txg-welcome"></p>' +
-        '<section class="txg-card" aria-label="' + esc(UI.tip) + '">' +
-          '<div class="txg-card-h"><span>' + esc(UI.tip) + '</span><span class="txg-secname" data-txg-secname></span></div>' +
-          '<p class="txg-tip" data-txg-tip aria-live="polite"></p>' +
-          '<div class="txg-row">' +
-            '<button type="button" class="txg-btn" data-txg="tip-prev">‹ ' + esc(UI.prev) + '</button>' +
-            '<span class="txg-count" data-txg-count></span>' +
-            '<button type="button" class="txg-btn" data-txg="tip-next">' + esc(UI.next) + ' ›</button>' +
-          '</div>' +
-        '</section>' +
-        '<section class="txg-card" aria-label="' + esc(UI.map) + '">' +
-          '<div class="txg-card-h"><span>' + esc(UI.map) + '</span><span data-txg-pct>0%</span></div>' +
-          '<div class="txg-bar" aria-hidden="true"><i data-txg-bar></i></div>' +
-          '<ol class="txg-toc" data-txg-toc></ol>' +
-          '<div class="txg-row">' +
-            '<button type="button" class="txg-btn gold" data-txg="save">' + esc(UI.save) + '</button>' +
-            '<button type="button" class="txg-btn" data-txg="go">' + esc(UI.go) + '</button>' +
-          '</div>' +
-          '<p class="txg-note" data-txg-mark></p>' +
-        '</section>' +
-        '<section class="txg-card" aria-label="' + esc(UI.read) + '">' +
-          '<div class="txg-card-h"><span>' + esc(UI.read) + '</span></div>' +
-          '<div class="txg-row">' +
-            '<button type="button" class="txg-btn" data-txg="fs-down" aria-label="' + (EN ? "Smaller text" : "Diminuir letra") + '">' + UI.smaller + '</button>' +
-            '<span class="txg-count" data-txg-fs>100%</span>' +
-            '<button type="button" class="txg-btn" data-txg="fs-up" aria-label="' + (EN ? "Bigger text" : "Aumentar letra") + '">' + UI.bigger + '</button>' +
-          '</div>' +
-          '<div class="txg-row wrap">' +
-            '<button type="button" class="txg-toggle" data-txg="focus" aria-pressed="false">' + esc(UI.focus) + '</button>' +
-            '<button type="button" class="txg-toggle" data-txg="contrast" aria-pressed="false">' + esc(UI.contrast) + '</button>' +
-            '<button type="button" class="txg-toggle" data-txg="still" aria-pressed="false">' + esc(UI.motion) + '</button>' +
-          '</div>' +
-        '</section>' +
-        '<section class="txg-card" aria-label="' + esc(UI.compass) + '">' +
-          '<div class="txg-card-h"><span>' + esc(UI.compass) + '</span></div>' +
-          '<div class="txg-compass">' +
-            (links.prev ? '<a class="txg-btn" href="' + esc(links.prev.href) + '">‹ ' + esc(links.prev.label) + '</a>' : '<span></span>') +
-            (links.next ? '<a class="txg-btn gold" href="' + esc(links.next.href) + '">' + esc(links.next.label) + ' ›</a>' : '<span></span>') +
-          '</div>' +
+        '<div class="txg-pane" data-txg-pane="guide">' +
+          '<section class="txg-card" aria-label="' + esc(UI.tip) + '">' +
+            '<div class="txg-card-h"><span>' + esc(UI.tip) + '</span><span class="txg-secname" data-txg-secname></span></div>' +
+            '<p class="txg-tip" data-txg-tip aria-live="polite"></p>' +
+            '<div class="txg-row" data-txg-tipnav>' +
+              '<button type="button" class="txg-btn" data-txg="tip-prev">‹ ' + esc(UI.prev) + '</button>' +
+              '<span class="txg-count" data-txg-count></span>' +
+              '<button type="button" class="txg-btn" data-txg="tip-next">' + esc(UI.next) + ' ›</button>' +
+            '</div>' +
+          '</section>' +
+          '<section class="txg-card" aria-label="' + esc(UI.map) + '">' +
+            '<div class="txg-card-h"><span>' + esc(UI.map) + '</span><span class="txg-pct" data-txg-pct>0%</span></div>' +
+            '<div class="txg-bar" aria-hidden="true"><i data-txg-bar></i></div>' +
+            '<ol class="txg-toc" data-txg-toc></ol>' +
+            '<div class="txg-row txg-mark-row">' +
+              '<button type="button" class="txg-btn gold" data-txg="save">' + esc(UI.save) + '</button>' +
+              '<button type="button" class="txg-btn" data-txg="go">' + esc(UI.go) + '</button>' +
+              '<button type="button" class="txg-btn ghost" data-txg="clear" hidden>' + esc(UI.clear) + '</button>' +
+            '</div>' +
+            '<p class="txg-note" data-txg-mark></p>' +
+          '</section>' +
+        '</div>' +
+        '<div class="txg-pane" data-txg-pane="read" hidden>' +
+          '<section class="txg-card" aria-label="' + esc(UI.textSize) + '">' +
+            '<div class="txg-card-h"><span>' + esc(UI.textSize) + '</span></div>' +
+            '<div class="txg-fs-row">' +
+              '<button type="button" class="txg-btn" data-txg="fs-down" aria-label="' + (EN ? "Smaller text" : "Diminuir letra") + '">' + UI.smaller + '</button>' +
+              '<button type="button" class="txg-fs-val" data-txg="fs-reset" title="' + esc(UI.resetSize) + '" data-txg-fs>100%</button>' +
+              '<button type="button" class="txg-btn" data-txg="fs-up" aria-label="' + (EN ? "Bigger text" : "Aumentar letra") + '">' + UI.bigger + '</button>' +
+            '</div>' +
+          '</section>' +
+          '<section class="txg-card txg-motion-card" data-txg-motion-card aria-label="' + esc(UI.motion) + '">' +
+            '<button type="button" class="txg-switch-row" data-txg="still" role="switch" aria-checked="true">' +
+              '<span class="txg-switch-meta">' +
+                '<span class="txg-switch-label">' + esc(UI.motion) + '</span>' +
+                '<span class="txg-switch-pill" data-txg-motion-pill>' + esc(UI.motionOn) + '</span>' +
+              '</span>' +
+              '<span class="txg-switch-track" aria-hidden="true"><span class="txg-switch-knob"></span></span>' +
+            '</button>' +
+            '<p class="txg-note txg-motion-desc" data-txg-motion-desc>' + esc(UI.motionDescOn) + '</p>' +
+          '</section>' +
           '<div class="txg-row center">' +
-            '<a class="txg-btn" href="' + esc(links.home) + '">' + esc(UI.home) + '</a>' +
-            (KEY === "painel" ? "" : '<a class="txg-btn" href="' + esc(links.painel) + '">' + esc(UI.panel) + '</a>') +
+            '<button type="button" class="txg-btn ghost" data-txg="hide">' + esc(UI.hide) + '</button>' +
           '</div>' +
-        '</section>' +
-        (ask ? '<section class="txg-card" aria-label="' + esc(UI.ask) + '">' +
-          '<div class="txg-card-h"><span>' + esc(UI.ask) + '</span></div>' +
-          '<div class="txg-chips">' + ask + '</div>' +
-          '<p class="txg-answer" data-txg-answer hidden></p>' +
-        '</section>' : '') +
-        ((DATA.secrets && DATA.secrets.length) ? '<section class="txg-card" aria-label="' + (EN ? "Page secrets" : "Segredos da página") + '">' +
-          '<div class="txg-card-h"><span>' + (EN ? "Segredos & interações" : "Segredos & interações") + '</span></div>' +
-          '<ul class="txg-secrets">' + DATA.secrets.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>' +
-        '</section>' : '') +
-        '<div class="txg-row center"><button type="button" class="txg-btn ghost" data-txg="hide">' + esc(UI.hide) + '</button></div>' +
+        '</div>' +
+        (hasAsk() ? '<div class="txg-pane" data-txg-pane="ask" hidden>' +
+          '<p class="txg-welcome"></p>' +
+          '<section class="txg-card" aria-label="' + esc(UI.askTitle) + '">' +
+            '<div class="txg-card-h"><span>' + esc(UI.askTitle) + '</span></div>' +
+            '<div class="txg-chips">' + askChips + '</div>' +
+            '<p class="txg-answer" data-txg-answer hidden></p>' +
+          '</section>' +
+        '</div>' : '') +
       '</div>';
-    panel.querySelector(".txg-welcome").textContent = DATA.welcome || "";
+
+    var welcomeEl = panel.querySelector(".txg-welcome");
+    if (welcomeEl) welcomeEl.textContent = DATA.welcome || "";
     document.body.appendChild(panel);
 
+    populateToc();
+    panel.addEventListener("click", onPanelClick);
+    updateMarkNote();
+    syncToggles();
+    applyFs();
+    setTab(activeTab);
+  }
+
+  function populateToc() {
+    if (!panel) return;
     var toc = panel.querySelector("[data-txg-toc]");
+    if (!toc) return;
+    toc.innerHTML = "";
     sections.forEach(function (s, i) {
       var li = document.createElement("li");
       var b = document.createElement("button");
@@ -318,30 +380,27 @@
       li.appendChild(b);
       toc.appendChild(li);
     });
-    if (!sections.length) toc.innerHTML = "";
-
-    panel.addEventListener("click", onPanelClick);
-    updateMarkNote();
-    syncToggles();
-    applyFs();
+    var nav = panel.querySelector("[data-txg-tipnav]");
+    if (nav) nav.hidden = sections.length <= 1;
   }
 
   function syncToggles() {
     if (!panel) return;
-    function set(name, on, label) {
-      var b = panel.querySelector('[data-txg="' + name + '"]');
-      if (!b) return;
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.classList.toggle("is-on", on);
+    var motionOn = !stillOn;
+    var sw = panel.querySelector('[data-txg="still"]');
+    var pill = panel.querySelector("[data-txg-motion-pill]");
+    var desc = panel.querySelector("[data-txg-motion-desc]");
+    var card = panel.querySelector("[data-txg-motion-card]");
+    var dot = panel.querySelector("[data-txg-motion-dot]");
+    if (sw) {
+      sw.setAttribute("aria-checked", motionOn ? "true" : "false");
+      sw.classList.toggle("is-on", motionOn);
+      sw.classList.toggle("is-off", !motionOn);
     }
-    set("focus", focusOn);
-    set("contrast", contrastOn);
-    var m = panel.querySelector('[data-txg="still"]');
-    if (m) {
-      m.setAttribute("aria-pressed", stillOn ? "false" : "true");
-      m.classList.toggle("is-on", !stillOn);
-      m.textContent = UI.motion + ": " + (stillOn ? UI.off : UI.on);
-    }
+    if (card) card.classList.toggle("is-motion-off", !motionOn);
+    if (pill) pill.textContent = motionOn ? UI.motionOn : UI.motionOff;
+    if (desc) desc.textContent = motionOn ? UI.motionDescOn : UI.motionDescOff;
+    if (dot) dot.hidden = motionOn;
   }
 
   function showTip(i) {
@@ -382,8 +441,12 @@
   function updateMarkNote(msg) {
     if (!panel) return;
     var el = panel.querySelector("[data-txg-mark]");
-    if (msg) { el.textContent = msg; return; }
+    var goBtn = panel.querySelector('[data-txg="go"]');
+    var clrBtn = panel.querySelector('[data-txg="clear"]');
     var raw = lsGet(markKey());
+    if (goBtn) goBtn.disabled = !raw;
+    if (clrBtn) clrBtn.hidden = !raw;
+    if (msg) { el.textContent = msg; return; }
     if (!raw) { el.textContent = UI.noMark; return; }
     try {
       var m = JSON.parse(raw);
@@ -393,24 +456,34 @@
 
   function jumpTo(el) {
     if (!el) return;
-    var top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 72;
+    var embedded = document.documentElement.classList.contains("jardim-embedded");
+    var offset = embedded ? 18 : 72;
+    var top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset;
     window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() || stillOn ? "auto" : "smooth" });
   }
 
   function onPanelClick(e) {
-    var t = e.target.closest("[data-txg], [data-txg-jump], [data-txg-ask]");
+    var t = e.target.closest("[data-txg], [data-txg-jump], [data-txg-ask], [data-txg-tab]");
     if (!t) return;
+    var tab = t.getAttribute("data-txg-tab");
+    if (tab) { setTab(tab); return; }
+
     var jump = t.getAttribute("data-txg-jump");
     if (jump !== null) {
-      var s = sections[parseInt(jump, 10)];
-      if (s) { jumpTo(s.el); followSection = true; showTip(s.i !== undefined ? sections.indexOf(s) : 0); }
+      var idx = parseInt(jump, 10);
+      var s = sections[idx];
+      if (s) { jumpTo(s.el); followSection = true; showTip(idx); }
       return;
     }
+
     var ask = t.getAttribute("data-txg-ask");
     if (ask !== null) {
       var ans = panel.querySelector("[data-txg-answer]");
       var wasOpen = t.getAttribute("aria-expanded") === "true";
-      Array.prototype.forEach.call(panel.querySelectorAll("[data-txg-ask]"), function (c) { c.setAttribute("aria-expanded", "false"); c.classList.remove("is-on"); });
+      Array.prototype.forEach.call(panel.querySelectorAll("[data-txg-ask]"), function (c) {
+        c.setAttribute("aria-expanded", "false");
+        c.classList.remove("is-on");
+      });
       if (wasOpen) { ans.hidden = true; return; }
       t.setAttribute("aria-expanded", "true");
       t.classList.add("is-on");
@@ -419,13 +492,18 @@
       react("happy");
       return;
     }
+
     var act = t.getAttribute("data-txg");
     if (act === "close") { closePanel(); avatar && avatar.focus(); }
     else if (act === "tip-next") { followSection = false; showTip(tipCursor + 1); }
     else if (act === "tip-prev") { followSection = false; showTip(tipCursor - 1); }
     else if (act === "save") {
       var cur = currentIndex();
-      var m = { y: Math.round(window.scrollY || window.pageYOffset || 0), pct: progressPct(), label: cur >= 0 ? sections[cur].label : "" };
+      var m = {
+        y: Math.round(window.scrollY || window.pageYOffset || 0),
+        pct: progressPct(),
+        label: cur >= 0 ? sections[cur].label : ""
+      };
       lsSet(markKey(), JSON.stringify(m));
       updateMarkNote();
       react("happy");
@@ -436,31 +514,27 @@
         var mk = JSON.parse(raw);
         window.scrollTo({ top: mk.y || 0, behavior: reducedMotion() || stillOn ? "auto" : "smooth" });
       } catch (err) {}
+    } else if (act === "clear") {
+      lsDel(markKey());
+      updateMarkNote();
     } else if (act === "fs-down") { fsLevel--; applyFs(); }
     else if (act === "fs-up") { fsLevel++; applyFs(); }
-    else if (act === "focus") { focusOn = !focusOn; applyFocus(); syncToggles(); }
-    else if (act === "contrast") { contrastOn = !contrastOn; applyContrast(); syncToggles(); }
-    else if (act === "still") { stillOn = !stillOn; lsSet(LS.still, stillOn ? "1" : "0"); applyStill(); syncToggles(); }
-    else if (act === "hide") {
+    else if (act === "fs-reset") { fsLevel = 0; applyFs(); }
+    else if (act === "still") {
+      stillOn = !stillOn;
+      lsSet(LS.still, stillOn ? "1" : "0");
+      applyStill();
+      syncToggles();
+    } else if (act === "hide") {
       closePanel();
       if (root) { root.classList.add("is-min"); lsSet("jardim_texugo_clippy_min", "1"); }
     }
   }
 
   function openPanel() {
-    if (!panel) buildPanel();
     buildSections();
-    var toc = panel.querySelector("[data-txg-toc]");
-    if (toc.children.length !== sections.length) {
-      toc.innerHTML = "";
-      sections.forEach(function (s, i) {
-        var li = document.createElement("li");
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "txg-toc-btn"; b.textContent = s.label;
-        b.setAttribute("data-txg-jump", String(i));
-        li.appendChild(b); toc.appendChild(li);
-      });
-    }
+    if (!panel) buildPanel();
+    else populateToc();
     followSection = true;
     lastSection = -2;
     panel.hidden = false;
@@ -472,6 +546,8 @@
     hideWhisper();
     var old = root && root.querySelector(".txc-bubble");
     if (old) old.hidden = true;
+    syncToggles();
+    updateMarkNote();
     updateLive();
   }
   function closePanel() {
@@ -501,26 +577,14 @@
   function hideWhisper() { if (whisper) whisper.hidden = true; }
 
   function react(pose) {
-    if (!root || reducedMotion()) return;
+    if (!root || reducedMotion() || stillOn) return;
     root.setAttribute("data-pose", pose);
-    setTimeout(function () { if (root && root.getAttribute("data-pose") === pose) root.setAttribute("data-pose", "idle"); }, 1100);
+    setTimeout(function () {
+      if (root && root.getAttribute("data-pose") === pose) root.setAttribute("data-pose", "idle");
+    }, 1100);
   }
 
   /* ---------------- organic reactions ---------------- */
-  var petIdx = 0;
-  function pet() {
-    var pets = DATA.pets || [];
-    react("happy");
-    if (panel && !panel.hidden) {
-      var w = panel.querySelector(".txg-welcome");
-      if (pets.length && w) {
-        w.textContent = pets[petIdx % pets.length];
-        petIdx++;
-        w.classList.remove("is-pet"); void w.offsetWidth; w.classList.add("is-pet");
-      }
-    }
-  }
-
   var idleTimer = 0;
   function resetIdle() {
     if (root) root.classList.remove("txg-idle");
@@ -532,7 +596,7 @@
   var lastY = 0, scrollStop = 0;
   function onScroll() {
     var y = window.scrollY || window.pageYOffset || 0;
-    if (root && !reducedMotion()) {
+    if (root && !reducedMotion() && !stillOn) {
       root.classList.toggle("txg-down", y > lastY + 2);
       root.classList.toggle("txg-up", y < lastY - 2);
       if (scrollStop) clearTimeout(scrollStop);
@@ -543,20 +607,20 @@
     else {
       var cur = currentIndex();
       if (cur !== lastSection && cur >= 0 && lastSection >= 0 && sections[cur]) {
-        // subtle section change: ear twitch via pose
-        if (root && !reducedMotion()) { root.classList.remove("txg-twitch"); void root.offsetWidth; root.classList.add("txg-twitch"); }
+        if (root && !reducedMotion() && !stillOn) {
+          root.classList.remove("txg-twitch");
+          void root.offsetWidth;
+          root.classList.add("txg-twitch");
+        }
       }
       lastSection = cur;
     }
     resetIdle();
     if (!endShown && progressPct() >= 97 && y > 200) {
       endShown = true;
-      var links = chapterLinks();
-      var html = '<span>' + esc(DATA.end || "") + '</span>';
-      if (links.next) html += ' <a class="txg-whisper-link" href="' + esc(links.next.href) + '">' + esc(links.next.label) + ' ›</a>';
-      html += ' <button type="button" class="txg-whisper-x" aria-label="' + esc(UI.close) + '">×</button>';
-      if (!(panel && !panel.hidden)) {
-        showWhisper(html, 12000);
+      var html = '<span>' + esc(DATA.end || "") + '</span> <button type="button" class="txg-whisper-x" aria-label="' + esc(UI.close) + '">×</button>';
+      if (DATA.end && !(panel && !panel.hidden)) {
+        showWhisper(html, 10000);
         react("happy");
       }
     }
@@ -587,14 +651,16 @@
         root.classList.remove("is-min");
         lsSet("jardim_texugo_clippy_min", "0");
       }
-      var wasOpen = panel && !panel.hidden;
       togglePanel();
-      if (wasOpen) pet(); else react("happy");
+      if (panel && !panel.hidden) react("happy");
     }, true);
     avatar.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        if (root.classList.contains("is-min")) { root.classList.remove("is-min"); lsSet("jardim_texugo_clippy_min", "0"); }
+        if (root.classList.contains("is-min")) {
+          root.classList.remove("is-min");
+          lsSet("jardim_texugo_clippy_min", "0");
+        }
         togglePanel();
       }
     });
@@ -612,25 +678,19 @@
     });
 
     buildSections();
-    applyFs(); applyFocus(); applyContrast(); applyStill();
+    applyFs();
+    applyStill();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () { buildSections(); if (panel && !panel.hidden) updateLive(); }, { passive: true });
-    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, resetIdle, { passive: true }); });
+    window.addEventListener("resize", function () {
+      buildSections();
+      if (panel && !panel.hidden) updateLive();
+    }, { passive: true });
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, resetIdle, { passive: true });
+    });
     resetIdle();
 
-    // greeting once per session per page
-    var seenKey = LS.seen + KEY;
-    var seen = false;
-    try { seen = sessionStorage.getItem(seenKey) === "1"; } catch (e) {}
-    if (!seen && !root.classList.contains("is-min")) {
-      try { sessionStorage.setItem(seenKey, "1"); } catch (e) {}
-      setTimeout(function () {
-        if (panel && !panel.hidden) return;
-        if (root.classList.contains("is-roaming-gag")) return;
-        showWhisper('<span>' + esc(DATA.welcome || "") + '</span> <button type="button" class="txg-whisper-x" aria-label="' + esc(UI.close) + '">×</button>', 8000);
-      }, 1400);
-    }
-    // offer saved place
+    // Offer saved place when reopening at top of page
     var raw = lsGet(markKey());
     if (raw) {
       try {
@@ -638,14 +698,22 @@
         if (mk.y > 300 && (window.scrollY || 0) < 50) {
           setTimeout(function () {
             if (panel && !panel.hidden) return;
-            showWhisper('<span>' + esc(UI.saved) + (mk.label ? ": " + esc(mk.label) : "") + '</span> <button type="button" class="txg-whisper-link" data-txg-resume="1">' + esc(UI.go) + '</button> <button type="button" class="txg-whisper-x" aria-label="' + esc(UI.close) + '">×</button>', 10000);
-          }, seen ? 1200 : 9800);
+            showWhisper(
+              '<span>' + esc(UI.saved) + (mk.label ? ": " + esc(mk.label) : "") + '</span> ' +
+              '<button type="button" class="txg-whisper-link" data-txg-resume="1">' + esc(UI.go) + '</button> ' +
+              '<button type="button" class="txg-whisper-x" aria-label="' + esc(UI.close) + '">×</button>',
+              9000
+            );
+          }, 1600);
         }
       } catch (e) {}
     }
     document.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest("[data-txg-resume]")) {
-        try { var mk2 = JSON.parse(lsGet(markKey()) || "{}"); window.scrollTo({ top: mk2.y || 0, behavior: reducedMotion() ? "auto" : "smooth" }); } catch (err) {}
+        try {
+          var mk2 = JSON.parse(lsGet(markKey()) || "{}");
+          window.scrollTo({ top: mk2.y || 0, behavior: reducedMotion() || stillOn ? "auto" : "smooth" });
+        } catch (err) {}
         hideWhisper();
       }
     });
@@ -659,8 +727,9 @@
   }
 
   function boot() {
-    // apply saved reading aids even before the panel opens
-    applyFs(); applyContrast();
+    document.documentElement.classList.remove("txg-contrast");
+    applyFs();
+    applyStill();
     waitForRoot(0);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

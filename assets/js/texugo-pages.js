@@ -331,6 +331,23 @@
     end: "Fim da Ressonância."
   };
 
+
+  P.placa = {
+    label: "A Placa · Recado Mínimo",
+    welcome: "Uma placa dourada com 8 partes: o máximo de sentido no menor espaço, para alguém que não fala a nossa língua.",
+    selectors: [
+      ["#golden-plaque", "A Placa Dourada", "Toque em qualquer uma das 8 partes gravadas na placa para acender e abrir a demonstração."],
+      ["#part-panel", "Demonstração da Parte", "Cada parte tem uma bancada para mexer: montar números, medir com hidrogênio, alinhar faróis e testar a receita da vida."],
+      ["#desafio-placa", "Monte a Sua Placa", "Escolha até 5 símbolos e teste se alguém de fora conseguiria entender o seu recado."]
+    ],
+    ask: [
+      { q: "Por que a placa parece com o DNA?", a: "Porque os dois tentam guardar o mínimo que se sustenta sozinho: contar, medir, manter a vida e aprender o que não coube no recado." },
+      { q: "Qual parte ajuda a aprender o resto?", a: "A última parte — testar, errar, olhar e ajustar — permite a quem recebe descobrir sozinho o que não pôde ser gravado." }
+    ],
+    pets: ["Poucos símbolos, muita conversa.", "O que não coube na placa, a gente descobre testando."],
+    end: "Você percorreu toda a Placa. Que tal testar uma combinação nova de 5 símbolos?"
+  };
+
   /* English pages */
   P["en-home"] = {
     label: "I · The Water Between Us",
