@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Chance · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #F08A5B; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🎲</span>Bancada da Chance</h1>
+<p class="sub">Algumas coisas são certas, outras prováveis, outras difíceis e outras impossíveis. Aqui você tira bolinhas de sacos, joga moedas e dados, e descobre por que poucas tentativas podem enganar.</p>
+
+<div class="panel">
+  <h2>1. Certo, provável, improvável ou impossível?</h2>
+  <p class="hint">Olhe o que tem dentro do saco. Sem olhar, você vai tirar uma bolinha. Qual é a chance de sair uma <b>vermelha</b>? Depois tire bolinhas e veja.</p>
+  <div class="stage-box">
+    <div class="tiles" id="bag" style="min-height:70px"></div>
+    <p class="score" id="bag-name" style="text-align:center; margin:8px 0 0"></p>
+  </div>
+  <div class="seg" id="chance-guess" role="group" aria-label="Chance de sair vermelha">
+    <button type="button" data-ch="certo">✅ Certo</button>
+    <button type="button" data-ch="provavel">🙂 Provável</button>
+    <button type="button" data-ch="improvavel">🤔 Improvável</button>
+    <button type="button" data-ch="impossivel">🚫 Impossível</button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn primary" id="draw-1">✋ Tirar 1 bolinha</button>
+    <button type="button" class="btn" id="draw-20">✋ Tirar 20</button>
+    <button type="button" class="btn" id="bag-new">🎒 Outro saco</button>
+  </div>
+  <p class="msg" id="bag-msg">Escolha a chance antes de tirar.</p>
+  <div class="readout"><div>Bolinhas tiradas<b id="drawn">0</b></div><div>Vermelhas<b id="drawn-red">0</b></div><div>Última<b id="drawn-last">—</b></div></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Moeda e dado</h2>
+    <p class="hint">A moeda tem dois lados, o dado tem seis faces. Ninguém sabe o próximo resultado, mas depois de muitos lances dá para ver quanto cada lado costuma sair.</p>
+    <div class="stage-box" style="text-align:center"><div id="coin-face" style="font-size:56px; line-height:1.2">🪙</div><div class="score" id="coin-last">Jogue a moeda ou o dado.</div></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn primary" id="flip-1">🪙 Jogar moeda</button>
+      <button type="button" class="btn" id="flip-100">🪙 Jogar 100 vezes</button>
+      <button type="button" class="btn primary" id="roll-1">🎲 Jogar dado</button>
+      <button type="button" class="btn" id="roll-60">🎲 Jogar 60 vezes</button>
+    </div>
+    <div class="bars">
+      <div><div class="bl"><span>🙂 Cara</span><b id="heads-stat">0</b></div><div class="bar"><i id="heads-bar"></i></div></div>
+      <div><div class="bl"><span>👑 Coroa</span><b id="tails-stat">0</b></div><div class="bar"><i id="tails-bar"></i></div></div>
+    </div>
+    <canvas class="stage" id="dice" data-h="130" role="img" aria-label="Quantas vezes cada face do dado saiu" style="margin-top:10px"></canvas>
+    <p class="msg" id="coin-msg"></p>
+  </div>
+  <div class="panel">
+    <h2>3. Poucas tentativas enganam</h2>
+    <p class="hint">Uma moeda justa dá cara metade das vezes. Mas jogue poucas vezes e veja: pode dar 4 caras em 5. Jogue muitas e veja chegar perto da metade.</p>
+    <canvas class="stage" id="samples" data-h="200" role="img" aria-label="Porcentagem de caras em grupos pequenos e grandes"></canvas>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn" id="small-sample">🤏 10 grupos de 5 jogadas</button>
+      <button type="button" class="btn primary" id="big-sample">👐 10 grupos de 200 jogadas</button>
+    </div>
+    <p class="msg" id="sample-msg">Compare grupos pequenos e grandes.</p>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Tire bolinhas, jogue a moeda e compare. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+
+  /* 1. Sacos */
+  var BAGS = [
+    { balls: ["r", "r", "r", "r", "r"], ans: "certo", name: "Saco só com vermelhas" },
+    { balls: ["r", "r", "r", "r", "b"], ans: "provavel", name: "Saco com 4 vermelhas e 1 azul" },
+    { balls: ["r", "b", "b", "b", "b", "b"], ans: "improvavel", name: "Saco com 1 vermelha e 5 azuis" },
+    { balls: ["b", "b", "g", "g", "y"], ans: "impossivel", name: "Saco sem nenhuma vermelha" },
+    { balls: ["r", "r", "r", "b", "b", "b"], ans: "provavel", name: "Saco com 3 vermelhas e 3 azuis", half: true },
+    { balls: ["r", "r", "y", "y", "y", "y", "y", "y"], ans: "improvavel", name: "Saco com 2 vermelhas e 6 amarelas" }
+  ];
+  var COL = { r: "#F06A5B", b: "#5BA8F0", g: "#7FD8A8", y: "#F2D15B" };
+  var bagIdx = 0, drawn = 0, red = 0, guessed = false;
+  function showBag() {
+    var bag = BAGS[bagIdx], box = $("bag"); box.innerHTML = "";
+    bag.balls.forEach(function (c) { var d = document.createElement("span"); d.className = "dot"; d.style.background = COL[c]; d.style.cursor = "default"; d.style.width = "34px"; d.style.height = "34px"; box.appendChild(d); });
+    $("bag-name").textContent = bag.name;
+    drawn = 0; red = 0; guessed = false; $("drawn").textContent = "0"; $("drawn-red").textContent = "0"; $("drawn-last").textContent = "—";
+    Array.prototype.forEach.call(document.querySelectorAll("#chance-guess button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    $("bag-msg").textContent = "Escolha a chance antes de tirar."; $("bag-msg").className = "msg";
+  }
+  var LABEL = { certo: "certo", provavel: "provável", improvavel: "improvável", impossivel: "impossível" };
+  B.press("#chance-guess", "data-ch", function (v) {
+    var bag = BAGS[bagIdx]; guessed = true;
+    var ok = v === bag.ans || (bag.half && v === "improvavel");
+    if (ok) { $("bag-msg").textContent = bag.half ? "Isso! Metade e metade: tanto faz dizer provável. É uma chance igual." : "Isso! Tirar vermelha desse saco é " + LABEL[bag.ans] + ". Agora tire bolinhas para conferir."; $("bag-msg").className = "msg ok"; }
+    else { $("bag-msg").textContent = "Olhe de novo quantas vermelhas tem no saco. Tire algumas bolinhas e veja o que sai."; $("bag-msg").className = "msg bad"; }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#chance-guess button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  function drawBalls(n) {
+    var bag = BAGS[bagIdx], last = "";
+    for (var i = 0; i < n; i++) { last = bag.balls[Math.floor(Math.random() * bag.balls.length)]; drawn++; if (last === "r") red++; }
+    $("drawn").textContent = drawn; $("drawn-red").textContent = red;
+    $("drawn-last").textContent = { r: "🔴 vermelha", b: "🔵 azul", g: "🟢 verde", y: "🟡 amarela" }[last];
+    var r = bag.balls.filter(function (c) { return c === "r"; }).length;
+    if (r === 0 && drawn > 0) { $("bag-msg").textContent = "Nenhuma vermelha em " + drawn + " tentativas. Se não tem vermelha no saco, é impossível sair vermelha."; $("bag-msg").className = "msg ok"; }
+    else if (r === bag.balls.length) { $("bag-msg").textContent = "Sempre vermelha: quando só tem vermelhas, é certo."; $("bag-msg").className = "msg ok"; }
+    else if (drawn >= 10) { $("bag-msg").textContent = "Em " + drawn + " retiradas saíram " + red + " vermelhas. O saco tem " + r + " vermelhas em " + bag.balls.length + "."; $("bag-msg").className = "msg"; }
+    if (drawn >= 10) B.discover("disc", "A chance depende do que tem dentro. Tudo vermelho: certo. Muitas vermelhas: provável. Poucas: improvável. Nenhuma: impossível.");
+  }
+  $("draw-1").addEventListener("click", function () { drawBalls(1); });
+  $("draw-20").addEventListener("click", function () { drawBalls(20); });
+  $("bag-new").addEventListener("click", function () { bagIdx = (bagIdx + 1) % BAGS.length; showBag(); });
+
+  /* 2. Moeda e dado */
+  var heads = 0, tails = 0, dice = [0, 0, 0, 0, 0, 0];
+  function showCoin() {
+    var t = heads + tails;
+    $("heads-stat").textContent = heads + (t ? " (" + Math.round(100 * heads / t) + "%)" : "");
+    $("tails-stat").textContent = tails + (t ? " (" + Math.round(100 * tails / t) + "%)" : "");
+    $("heads-bar").style.width = (t ? 100 * heads / t : 0) + "%"; $("tails-bar").style.width = (t ? 100 * tails / t : 0) + "%";
+  }
+  function flip(n) {
+    var last = "";
+    for (var i = 0; i < n; i++) { last = Math.random() < 0.5 ? "cara" : "coroa"; if (last === "cara") heads++; else tails++; }
+    $("coin-face").textContent = last === "cara" ? "🙂" : "👑";
+    $("coin-last").textContent = (n > 1 ? n + " jogadas. A última deu " : "Deu ") + last + ".";
+    showCoin();
+    var t = heads + tails;
+    if (t >= 50) { $("coin-msg").textContent = "Depois de " + t + " jogadas, cara saiu " + Math.round(100 * heads / t) + "% das vezes: perto da metade."; $("coin-msg").className = "msg ok";
+      B.discover("disc", "Cada lance é uma surpresa, mas com muitos lances a moeda fica perto de metade cara e metade coroa."); }
+  }
+  $("flip-1").addEventListener("click", function () { flip(1); });
+  $("flip-100").addEventListener("click", function () { flip(100); });
+  function roll(n) {
+    var last = 1;
+    for (var i = 0; i < n; i++) { last = 1 + Math.floor(Math.random() * 6); dice[last - 1]++; }
+    $("coin-face").textContent = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][last - 1];
+    $("coin-last").textContent = (n > 1 ? n + " jogadas. A última deu " : "Deu ") + last + ".";
+  }
+  $("roll-1").addEventListener("click", function () { roll(1); });
+  $("roll-60").addEventListener("click", function () { roll(60); });
+  function drawDice() {
+    var f = B.fit($("dice")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var max = Math.max(1, Math.max.apply(null, dice)), bw = (w - 30) / 6;
+    for (var i = 0; i < 6; i++) {
+      var bh = (h - 40) * dice[i] / max;
+      ctx.fillStyle = "#F08A5B"; ctx.fillRect(15 + i * bw + 4, h - 22 - bh, bw - 8, bh);
+      ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(String(i + 1), 15 + i * bw + bw / 2, h - 7);
+      if (dice[i]) ctx.fillText(String(dice[i]), 15 + i * bw + bw / 2, h - 26 - bh);
+    }
+  }
+
+  /* 3. Amostras */
+  var groups = [], groupSize = 0;
+  function runGroups(size) {
+    groups = []; groupSize = size;
+    for (var g = 0; g < 10; g++) { var hd = 0; for (var i = 0; i < size; i++) if (Math.random() < 0.5) hd++; groups.push(hd / size); }
+    var far = groups.filter(function (p) { return Math.abs(p - 0.5) >= 0.3; }).length;
+    if (size <= 5) { $("sample-msg").textContent = "Grupos de 5: " + far + " de 10 grupos ficaram longe da metade (20% ou menos, ou 80% ou mais de caras). Poucas jogadas enganam."; $("sample-msg").className = "msg warn"; }
+    else { $("sample-msg").textContent = "Grupos de 200: " + far + " de 10 grupos ficaram longe da metade. Com muitas jogadas, todos chegam perto de 50%."; $("sample-msg").className = "msg ok";
+      B.discover("disc", "Poucas tentativas podem dar um resultado estranho por sorte. Muitas tentativas mostram a chance de verdade."); }
+  }
+  $("small-sample").addEventListener("click", function () { runGroups(5); });
+  $("big-sample").addEventListener("click", function () { runGroups(200); });
+  function drawSamples() {
+    var f = B.fit($("samples")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var top = 16, bot = h - 24, mid = (top + bot) / 2;
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(30, mid); ctx.lineTo(w - 10, mid); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "11px sans-serif"; ctx.textAlign = "right"; ctx.fillText("50%", 26, mid + 4); ctx.fillText("100%", 26, top + 4); ctx.fillText("0%", 26, bot + 4);
+    if (!groups.length) { ctx.textAlign = "center"; ctx.fillText("Toque num botão para jogar.", w / 2, mid - 14); return; }
+    var bw = (w - 44) / groups.length;
+    groups.forEach(function (p, i) {
+      var y = bot - (bot - top) * p;
+      ctx.fillStyle = Math.abs(p - 0.5) >= 0.3 ? "#F29B8B" : "#7FD8A8";
+      ctx.beginPath(); ctx.arc(34 + bw * (i + 0.5), y, 6, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.textAlign = "center"; ctx.fillText("cada ponto é um grupo de " + groupSize + " jogadas", w / 2, h - 8);
+  }
+
+  showBag(); showCoin();
+  B.loop(function () { drawDice(); drawSamples(); });
+})();
+</script>
+
+</body>
+</html>

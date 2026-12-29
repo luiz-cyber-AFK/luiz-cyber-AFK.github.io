@@ -464,6 +464,31 @@
     .bench-frame { height: 760px; }
   }
   /* PAR-115-BANCADAS:END */
+  /* PAR-118-PENSAR:BEGIN */
+  /* PAR-118-PENSAR: Bancadas do Pensar — Entender a Realidade */
+  .thinking-benches { margin-top: 14px; }
+  .thinking-benches .sound-labs-head h2 { color: var(--text); }
+  .pensar-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .pensar-cards button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+    padding: 10px 12px; border-radius: 14px; cursor: pointer; font: inherit;
+    border: 1px solid var(--panel-border); background: rgba(255,255,255,.03); color: var(--text-muted);
+  }
+  .pensar-cards button .bench-emo { font-size: 1.35rem; line-height: 1; }
+  .pensar-cards button .bench-name { font-size: .84rem; color: var(--text); }
+  .pensar-cards button .bench-sub { font-size: .7rem; line-height: 1.35; }
+  .pensar-cards button[aria-selected="true"] { border-color: var(--jade); background: rgba(52,168,153,.14); box-shadow: 0 0 0 1px rgba(52,168,153,.35) inset; }
+  .pensar-cards button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .pensar-frame {
+    display: block; width: 100%; height: 720px; border: 1px solid var(--panel-border); border-radius: 14px;
+    background: rgba(255,255,255,.02);
+  }
+  @media (max-width: 520px) {
+    .thinking-benches { padding: 14px 10px 12px; }
+    .pensar-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pensar-frame { height: 760px; }
+  }
+  /* PAR-118-PENSAR:END */
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -702,7 +727,36 @@
       <a class="sound-lab-open" id="bench-open" href="./labs/bancada-arco-iris-cores.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
-  <!-- PAR-115-BANCADAS:END section -->
+  <!-- PAR-115-BANCADAS:END section -->  <!-- PAR-118-PENSAR:BEGIN section -->
+
+
+  <!-- Bancadas do Pensar — Entender a Realidade: onze bancadas para aprender a pensar, sem senha -->
+  <section id="thinking-benches" class="sound-labs thinking-benches" aria-labelledby="thinking-benches-title">
+    <div class="sound-labs-head">
+      <h2 id="thinking-benches-title">Bancadas do Pensar — Entender a Realidade</h2>
+      <p>Onze bancadas para aprender a pensar, como quem ensina um bebê a entender o mundo: causa e efeito, o que está escondido, igual e diferente, padrões, quantidade, antes e depois, ponto de vista, parte e todo, sinal e ruído, chance e testar uma ideia.</p>
+    </div>
+    <div class="pensar-cards" role="tablist" aria-label="Escolher bancada do pensar">
+      <button type="button" role="tab" id="pensar-tab-0" aria-controls="pensar-panel" aria-selected="true" data-pensar="0"><span class="bench-emo" aria-hidden="true">🔗</span><span class="bench-name">Causa e Efeito</span><span class="bench-sub">O que faz o quê acontecer</span></button>
+      <button type="button" role="tab" id="pensar-tab-1" aria-controls="pensar-panel" aria-selected="false" data-pensar="1"><span class="bench-emo" aria-hidden="true">🙈</span><span class="bench-name">Permanência</span><span class="bench-sub">Escondido não é sumido</span></button>
+      <button type="button" role="tab" id="pensar-tab-2" aria-controls="pensar-panel" aria-selected="false" data-pensar="2"><span class="bench-emo" aria-hidden="true">🔷</span><span class="bench-name">Igual e Diferente</span><span class="bench-sub">Separar, comparar, rever</span></button>
+      <button type="button" role="tab" id="pensar-tab-3" aria-controls="pensar-panel" aria-selected="false" data-pensar="3"><span class="bench-emo" aria-hidden="true">🔮</span><span class="bench-name">Padrões e Previsão</span><span class="bench-sub">O que vem depois</span></button>
+      <button type="button" role="tab" id="pensar-tab-4" aria-controls="pensar-panel" aria-selected="false" data-pensar="4"><span class="bench-emo" aria-hidden="true">🔢</span><span class="bench-name">Quantidade</span><span class="bench-sub">Contar, comparar, estimar</span></button>
+      <button type="button" role="tab" id="pensar-tab-5" aria-controls="pensar-panel" aria-selected="false" data-pensar="5"><span class="bench-emo" aria-hidden="true">⏮️</span><span class="bench-name">Antes e Depois</span><span class="bench-sub">A ordem das coisas</span></button>
+      <button type="button" role="tab" id="pensar-tab-6" aria-controls="pensar-panel" aria-selected="false" data-pensar="6"><span class="bench-emo" aria-hidden="true">👀</span><span class="bench-name">Ponto de Vista</span><span class="bench-sub">O que eu vejo, o que o outro vê</span></button>
+      <button type="button" role="tab" id="pensar-tab-7" aria-controls="pensar-panel" aria-selected="false" data-pensar="7"><span class="bench-emo" aria-hidden="true">🧩</span><span class="bench-name">Parte e Todo</span><span class="bench-sub">Pedaços que formam o inteiro</span></button>
+      <button type="button" role="tab" id="pensar-tab-8" aria-controls="pensar-panel" aria-selected="false" data-pensar="8"><span class="bench-emo" aria-hidden="true">📡</span><span class="bench-name">Sinal e Ruído</span><span class="bench-sub">Pista de verdade ou coincidência</span></button>
+      <button type="button" role="tab" id="pensar-tab-9" aria-controls="pensar-panel" aria-selected="false" data-pensar="9"><span class="bench-emo" aria-hidden="true">🎲</span><span class="bench-name">Chance</span><span class="bench-sub">Certo, provável ou impossível</span></button>
+      <button type="button" role="tab" id="pensar-tab-10" aria-controls="pensar-panel" aria-selected="false" data-pensar="10"><span class="bench-emo" aria-hidden="true">💡</span><span class="bench-name">Testar uma Ideia</span><span class="bench-sub">Tentar, olhar, ajustar</span></button>
+    </div>
+    <div id="pensar-panel" role="tabpanel" aria-labelledby="pensar-tab-0">
+      <p class="sound-lab-desc" id="pensar-desc">Empurre a bola, puxe a corda do sino, regue a semente e espere o efeito chegar, e descubra qual interruptor acende a luz na hora e qual acende com atraso.</p>
+      <iframe class="pensar-frame" id="pensar-frame" title="Bancada da Causa e Efeito" loading="lazy"></iframe>
+      <a class="sound-lab-open" id="pensar-open" href="./labs/bancada-pensar-causa-efeito.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+    </div>
+  </section>
+  <!-- PAR-118-PENSAR:END section -->
+
 
 </div>
 
@@ -2045,5 +2099,89 @@
 })();
 </script>
 <!-- PAR-115-BANCADAS:END script -->
+<!-- PAR-118-PENSAR:BEGIN script -->
+<script>
+/* Bancadas do Pensar — Entender a Realidade (sem senha) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var BENCHES = [
+    {"src": "./labs/bancada-pensar-causa-efeito.html", "title": "Bancada da Causa e Efeito", "desc": "Empurre a bola, puxe a corda do sino, regue a semente e espere o efeito chegar, e descubra qual interruptor acende a luz na hora e qual acende com atraso."},
+    {"src": "./labs/bancada-pensar-permanencia.html", "title": "Bancada da Permanência", "desc": "Cubra o brinquedo com o pano, siga a bolinha enquanto os copos trocam de lugar e lembre qual bichinho está em cada caixa fechada."},
+    {"src": "./labs/bancada-pensar-igual-diferente.html", "title": "Bancada do Igual e Diferente", "desc": "Separe as peças por forma, cor ou tamanho, ache a coisa diferente entre quatro e gire o copo para vê-lo de lado e de cima."},
+    {"src": "./labs/bancada-pensar-padroes-previsao.html", "title": "Bancada dos Padrões e Previsão", "desc": "Complete a sequência, repita o ritmo dos tambores, adivinhe a próxima estação e ache o lugar onde o padrão quebrou."},
+    {"src": "./labs/bancada-pensar-quantidade.html", "title": "Bancada da Quantidade", "desc": "Conte as bolinhas tocando uma por uma, diga qual prato tem mais, junte dois montinhos e chute quantas peças há no monte antes de contar."},
+    {"src": "./labs/bancada-pensar-antes-depois.html", "title": "Bancada do Antes e Depois", "desc": "Ponha as figuras da história em ordem, descubra o que precisou acontecer antes e arraste o tempo para ver a maçã antes e depois."},
+    {"src": "./labs/bancada-pensar-ponto-de-vista.html", "title": "Bancada do Ponto de Vista", "desc": "Ande em volta da mesa e veja como ela muda, responda o que a coruja vê do outro lado e mova a luz para mudar a sombra."},
+    {"src": "./labs/bancada-pensar-parte-todo.html", "title": "Bancada da Parte e Todo", "desc": "Monte o quebra-cabeça, use a lupa para ir da folha até o mundo e ligue ou desligue folhas, galhos, tronco e raízes da árvore."},
+    {"src": "./labs/bancada-pensar-sinal-ruido.html", "title": "Bancada do Sinal e Ruído", "desc": "Observe muitos dias para descobrir qual pista avisa a chuva, ache o desenho escondido no meio do ruído e compare uma planta com vinte."},
+    {"src": "./labs/bancada-pensar-chance.html", "title": "Bancada da Chance", "desc": "Diga a chance de tirar uma bolinha vermelha de cada saco, jogue moedas e dados e compare grupos pequenos e grandes de jogadas."},
+    {"src": "./labs/bancada-pensar-testar-ideia.html", "title": "Bancada de Testar uma Ideia", "desc": "Descubra a senha do baú usando as respostas maior e menor, ache a regra da máquina misteriosa e saia do labirinto às escuras."}
+  ];
+  var frame = document.getElementById("pensar-frame");
+  if (!frame) return;
+  var desc = document.getElementById("pensar-desc");
+  var openLink = document.getElementById("pensar-open");
+  var panel = document.getElementById("pensar-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".pensar-cards [data-pensar]"));
+  var current = -1;
+
+  function fitFrame() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = Math.ceil(h + 4) + "px";
+    } catch (e) {}
+  }
+  function syncSky() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc) doc.documentElement.setAttribute("data-sky", root.getAttribute("data-sky") || "noite");
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncSky(); fitFrame();
+    setTimeout(fitFrame, 250);
+    setTimeout(fitFrame, 900);
+    try {
+      var doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) new ResizeObserver(fitFrame).observe(doc.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fitFrame);
+  if (window.MutationObserver) new MutationObserver(syncSky).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+
+  function showBench(i, updateHash) {
+    if (i < 0 || i >= BENCHES.length) i = 0;
+    if (i !== current) {
+      current = i;
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
+      panel.setAttribute("aria-labelledby", "pensar-tab-" + i);
+      desc.textContent = BENCHES[i].desc;
+      frame.title = BENCHES[i].title;
+      openLink.href = BENCHES[i].src;
+      frame.src = BENCHES[i].src;
+    }
+    if (updateHash) { try { history.replaceState(null, "", "#pensar-" + (i + 1)); } catch (e) {} }
+  }
+  tabs.forEach(function (b, k) {
+    b.addEventListener("click", function () { showBench(k, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? k + 1 : e.key === "ArrowLeft" ? k - 1 : null;
+      if (n === null) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus(); showBench(n, true);
+    });
+  });
+  function fromHash() {
+    var m = /^#pensar-(\d{1,2})$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0 && i < BENCHES.length) { showBench(i, false); document.getElementById("thinking-benches").scrollIntoView({ block: "start" }); } });
+  var initial = fromHash();
+  showBench(initial >= 0 && initial < BENCHES.length ? initial : 0, false);
+})();
+</script>
+<!-- PAR-118-PENSAR:END script -->
 </body>
 </html>

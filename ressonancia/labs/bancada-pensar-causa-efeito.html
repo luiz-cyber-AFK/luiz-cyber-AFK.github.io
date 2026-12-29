@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Causa e Efeito · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #F0A35E; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🔗</span>Bancada da Causa e Efeito</h1>
+<p class="sub">Quando você faz uma coisa, outra coisa acontece depois. Aqui você empurra, aperta e espera, para descobrir o que causa o quê, e ver que às vezes o efeito demora um pouquinho para aparecer.</p>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>1. Empurre e veja o que segue</h2>
+    <p class="hint">Toque num objeto da mesa. Cada um faz uma coisa diferente acontecer. Depois tente adivinhar o que vai acontecer antes de tocar.</p>
+    <canvas class="stage" id="table" data-h="200" role="img" aria-label="Mesa com uma bola, um interruptor e uma corda de sino"></canvas>
+    <div class="seg" role="group" aria-label="Objetos da mesa">
+      <button type="button" class="btn" id="push-ball">⚽ Empurrar a bola</button>
+      <button type="button" class="btn" id="pull-rope">🔔 Puxar a corda</button>
+      <button type="button" class="btn" id="reset-table">↺ Arrumar a mesa</button>
+    </div>
+    <p class="msg" id="table-msg">A mesa está quieta. Nada acontece sozinho.</p>
+    <div class="readout"><div>Coisas que você fez<b id="acts">0</b></div><div>Coisas que aconteceram depois<b id="effects">0</b></div></div>
+  </div>
+  <div class="panel">
+    <h2>2. O efeito que demora</h2>
+    <p class="hint">Regue a semente. O efeito não aparece na hora: primeiro ela incha, depois racha, depois brota. Aperte o relógio para o tempo passar.</p>
+    <canvas class="stage" id="seed" data-h="200" role="img" aria-label="Vaso com uma semente"></canvas>
+    <div class="row">
+      <button type="button" class="btn primary" id="water">💧 Regar a semente</button>
+      <button type="button" class="btn" id="tick">⏱️ Passar um dia</button>
+      <button type="button" class="btn" id="seed-reset">↺ Nova semente</button>
+    </div>
+    <p class="msg" id="seed-msg">A semente está seca, esperando.</p>
+    <div class="readout"><div>Dias depois de regar<b id="seed-days">—</b></div><div>Estado<b id="seed-state">Seca</b></div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>3. Desafio: qual interruptor acende a luz?</h2>
+  <p class="hint">São três interruptores. Um deles acende a lâmpada na hora. Outro acende, mas só depois de um tempinho. E um não faz nada com a luz. Ligue e desligue <b>um de cada vez</b> e descubra qual é qual.</p>
+  <div class="lamp" id="lamp" aria-label="Lâmpada">💡</div>
+  <p class="msg" id="lamp-state" style="text-align:center">Lâmpada apagada</p>
+  <div class="seg" role="group" aria-label="Interruptores">
+    <button type="button" class="btn switch" data-sw="0" aria-pressed="false"><span class="lever">▽</span>Interruptor A</button>
+    <button type="button" class="btn switch" data-sw="1" aria-pressed="false"><span class="lever">▽</span>Interruptor B</button>
+    <button type="button" class="btn switch" data-sw="2" aria-pressed="false"><span class="lever">▽</span>Interruptor C</button>
+  </div>
+  <ul class="log" id="sw-log" aria-live="polite"></ul>
+  <p class="q" style="margin-top:12px">Qual interruptor acende a luz <b>na hora</b>?</p>
+  <div class="seg" id="guess-now" role="group" aria-label="Palpite: acende na hora">
+    <button type="button" data-g="0">A</button><button type="button" data-g="1">B</button><button type="button" data-g="2">C</button>
+  </div>
+  <p class="q">E qual acende a luz <b>com atraso</b>?</p>
+  <div class="seg" id="guess-late" role="group" aria-label="Palpite: acende com atraso">
+    <button type="button" data-g="0">A</button><button type="button" data-g="1">B</button><button type="button" data-g="2">C</button>
+  </div>
+  <div class="row"><button type="button" class="btn" id="new-round">🎲 Trocar os interruptores de lugar</button></div>
+  <p class="msg" id="guess-msg">Teste primeiro, depois responda.</p>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Empurre, regue e teste os interruptores. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var acts = 0, effects = 0;
+  function did() { acts++; $("acts").textContent = acts; }
+  function happened() { effects++; $("effects").textContent = effects; }
+
+  /* 1. Mesa */
+  var ball = { x: 0.18, v: 0 }, blocks = [1, 1, 1], bell = 0, falling = 0;
+  $("push-ball").addEventListener("click", function () {
+    did(); ball.v = 0.9;
+    $("table-msg").textContent = "Você empurrou a bola…"; $("table-msg").className = "msg";
+  });
+  $("pull-rope").addEventListener("click", function () {
+    did(); bell = 1.2;
+    setTimeout(function () { happened(); $("table-msg").textContent = "Você puxou a corda → o sino tocou: dim-dom!"; $("table-msg").className = "msg ok";
+      B.discover("disc", "Puxar a corda faz o sino tocar. A sua ação é a causa; o som é o efeito."); }, 150);
+  });
+  $("reset-table").addEventListener("click", function () { ball = { x: 0.18, v: 0 }; blocks = [1, 1, 1]; falling = 0; $("table-msg").textContent = "A mesa está quieta de novo."; $("table-msg").className = "msg"; });
+
+  function drawTable(dt) {
+    var f = B.fit($("table")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var floor = h - 34;
+    ctx.fillStyle = "#6b4a2b"; ctx.fillRect(0, floor, w, 10);
+    if (ball.v > 0) {
+      ball.x += ball.v * dt;
+      var hitX = 0.66;
+      if (ball.x >= hitX && blocks[0] === 1) {
+        ball.v = 0; ball.x = hitX; falling = 0.001;
+        happened(); $("table-msg").textContent = "A bola bateu → os blocos caíram!"; $("table-msg").className = "msg ok";
+        B.discover("disc", "A bola derrubou os blocos. Sem o empurrão, eles ficariam em pé: uma coisa causou a outra.");
+      }
+      if (ball.x > 0.95) ball.v = 0;
+    }
+    if (falling > 0 && falling < 1) { falling = Math.min(1, falling + dt * 1.6); blocks = blocks.map(function () { return 1 - falling; }); }
+    // blocks tower
+    var bx = w * 0.74;
+    for (var i = 0; i < 3; i++) {
+      var up = blocks[i];
+      ctx.save();
+      ctx.translate(bx + (1 - up) * (18 + i * 10), floor - 13 - i * 26 * up - (1 - up) * 0);
+      ctx.rotate((1 - up) * (0.9 + i * 0.2));
+      ctx.fillStyle = ["#E39A5B", "#7FB8E8", "#9BC27A"][i];
+      ctx.fillRect(-13, -13, 26, 26);
+      ctx.restore();
+    }
+    // ball
+    ctx.font = "30px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("⚽", w * ball.x, floor - 16);
+    // bell
+    ctx.save(); ctx.translate(w * 0.42, 40); ctx.rotate(Math.sin(bell * 20) * 0.3 * Math.min(1, bell));
+    ctx.font = "34px sans-serif"; ctx.fillText("🔔", 0, 0); ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(w * 0.42, 56); ctx.lineTo(w * 0.42, floor - 40); ctx.stroke();
+    if (bell > 0) { bell -= dt; ctx.fillStyle = "#F2D79B"; ctx.font = "14px sans-serif"; ctx.fillText("♪ ♫", w * 0.42 + 36, 30); }
+    ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.font = "12px sans-serif"; ctx.fillText("corda", w * 0.42, floor - 28);
+  }
+
+  /* 2. Semente com efeito atrasado */
+  var watered = false, days = 0;
+  var STATES = ["Seca", "Inchada", "Rachada", "Brotinho", "Plantinha"];
+  function seedState() { if (!watered) return 0; return Math.min(4, days + 1); }
+  function seedMsg() {
+    var s = seedState();
+    $("seed-state").textContent = STATES[s];
+    $("seed-days").textContent = watered ? days : "—";
+    var t = ["A semente está seca, esperando.", "Você regou. Por fora ainda parece igual… mas por dentro ela começou a beber água.", "A semente inchou.", "A casca rachou e saiu uma pontinha.", "Nasceu um brotinho!", "Virou uma plantinha com folhas."][watered ? s + 1 : 0];
+    $("seed-msg").textContent = t; $("seed-msg").className = "msg" + (s >= 3 ? " ok" : "");
+    if (s >= 3) B.discover("disc", "Você regou no dia 0, mas o broto só apareceu depois de alguns dias. A causa pode vir antes, e o efeito chegar mais tarde.");
+  }
+  $("water").addEventListener("click", function () { if (!watered) { watered = true; days = 0; did(); } seedMsg(); });
+  $("tick").addEventListener("click", function () { if (watered && days < 3) { days++; happened(); } else if (!watered) { $("seed-msg").textContent = "Sem água, os dias passam e a semente continua seca."; $("seed-msg").className = "msg warn"; return; } seedMsg(); });
+  $("seed-reset").addEventListener("click", function () { watered = false; days = 0; seedMsg(); });
+  function drawSeed() {
+    var f = B.fit($("seed")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var cx = w / 2, soil = h * 0.62;
+    ctx.fillStyle = "#5a3d25"; ctx.beginPath(); ctx.moveTo(cx - 70, soil); ctx.lineTo(cx + 70, soil); ctx.lineTo(cx + 55, h - 12); ctx.lineTo(cx - 55, h - 12); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#a35d3a"; ctx.fillRect(cx - 78, soil - 10, 156, 12);
+    ctx.fillStyle = "#4a3019"; ctx.fillRect(cx - 66, soil, 132, h - soil - 16);
+    var s = seedState();
+    var r = s >= 1 ? 13 : 9;
+    ctx.fillStyle = "#c9a26b"; ctx.beginPath(); ctx.ellipse(cx, soil + 30, r, r * 0.7, 0.3, 0, Math.PI * 2); ctx.fill();
+    if (s >= 2) { ctx.strokeStyle = "#3a2614"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 4, soil + 24); ctx.lineTo(cx + 3, soil + 36); ctx.stroke(); }
+    if (s >= 1) { ctx.strokeStyle = "#e8dcc0"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, soil + 38); ctx.lineTo(cx - 6, soil + 60); ctx.stroke(); }
+    if (s >= 3) {
+      var H = s >= 4 ? 80 : 40;
+      ctx.strokeStyle = "#7fc46a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, soil + 24); ctx.quadraticCurveTo(cx + 4, soil - H / 2, cx, soil - H); ctx.stroke();
+      ctx.fillStyle = "#5fb86a";
+      ctx.beginPath(); ctx.ellipse(cx - 14, soil - H + 10, 14, 6, -0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 14, soil - H + 4, 14, 6, 0.5, 0, Math.PI * 2); ctx.fill();
+      if (s >= 4) { ctx.fillStyle = "#e77fa0"; ctx.beginPath(); ctx.arc(cx, soil - H - 6, 8, 0, Math.PI * 2); ctx.fill(); }
+    }
+    if (watered && days === 0) { ctx.fillStyle = "#7FB8E8"; ctx.font = "18px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💧", cx + 40, soil - 30); }
+  }
+
+  /* 3. Interruptores */
+  var roles = [], sw = [false, false, false], lampOn = false, pending = null, tests = 0;
+  var NAMES = ["A", "B", "C"];
+  function shuffleRoles() {
+    roles = ["now", "late", "none"];
+    for (var i = 2; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = roles[i]; roles[i] = roles[j]; roles[j] = t; }
+  }
+  function setLamp(on) { lampOn = on; $("lamp").classList.toggle("on", on); $("lamp-state").textContent = on ? "Lâmpada acesa" : "Lâmpada apagada"; }
+  function log(t) { var li = document.createElement("li"); li.textContent = t; $("sw-log").appendChild(li); $("sw-log").scrollTop = 1e6; }
+  function lampWanted() {
+    var now = roles.indexOf("now"), late = roles.indexOf("late");
+    return { now: sw[now], late: sw[late] };
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sw]"), function (b) {
+    b.addEventListener("click", function () {
+      var i = +b.getAttribute("data-sw");
+      sw[i] = !sw[i]; b.setAttribute("aria-pressed", String(sw[i]));
+      b.querySelector(".lever").textContent = sw[i] ? "△" : "▽";
+      tests++;
+      var before = lampOn;
+      var want = lampWanted();
+      if (pending) { clearTimeout(pending); pending = null; }
+      if (want.now) { setLamp(true); log("Você " + (sw[i] ? "ligou" : "desligou") + " " + NAMES[i] + " → a luz " + (before ? "continuou acesa" : "acendeu na hora") + "."); }
+      else if (want.late) {
+        log("Você " + (sw[i] ? "ligou" : "desligou") + " " + NAMES[i] + " → por enquanto a luz " + (before ? "continua acesa" : "continua apagada") + "…");
+        pending = setTimeout(function () { pending = null; var wnt = lampWanted(); if (!wnt.now) { setLamp(true); log("…um tempinho depois, a luz acendeu."); } }, 1400);
+      } else {
+        setLamp(false);
+        if (before) {
+          // was on due to late? turning off late switch turns off after delay
+          var lateIdx = roles.indexOf("late");
+          if (i === lateIdx && !sw[lateIdx]) { setLamp(true); pending = setTimeout(function () { pending = null; if (!lampWanted().now) { setLamp(false); log("…um tempinho depois, a luz apagou."); } }, 1400); log("Você desligou " + NAMES[i] + " → a luz ainda está acesa…"); }
+          else log("Você " + (sw[i] ? "ligou" : "desligou") + " " + NAMES[i] + " → a luz apagou.");
+        } else log("Você " + (sw[i] ? "ligou" : "desligou") + " " + NAMES[i] + " → nada mudou na luz.");
+      }
+    });
+  });
+  var guessNow = null, guessLate = null;
+  function checkGuess() {
+    if (guessNow === null || guessLate === null) return;
+    var okN = roles[guessNow] === "now", okL = roles[guessLate] === "late";
+    if (okN && okL) { $("guess-msg").textContent = "Isso! " + NAMES[guessNow] + " acende na hora e " + NAMES[guessLate] + " acende com atraso. " + NAMES[roles.indexOf("none")] + " não mexe na luz."; $("guess-msg").className = "msg ok";
+      B.discover("disc", "Para achar a causa, mude uma coisa de cada vez e olhe o que muda, inclusive um pouco depois. O que acontece junto nem sempre é a causa."); }
+    else { $("guess-msg").textContent = (tests < 3 ? "Ainda faltam testes. " : "") + "Quase: " + (okN ? "o da hora certa está certo" : "o da hora certa ainda não") + ", " + (okL ? "o do atraso está certo" : "o do atraso ainda não") + ". Experimente ligar um só e esperar."; $("guess-msg").className = "msg warn"; }
+  }
+  B.press("#guess-now", "data-g", function (v) { guessNow = +v; checkGuess(); });
+  B.press("#guess-late", "data-g", function (v) { guessLate = +v; checkGuess(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#guess-now button, #guess-late button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  function resetSwitches() {
+    sw = [false, false, false]; if (pending) { clearTimeout(pending); pending = null; }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sw]"), function (b) { b.setAttribute("aria-pressed", "false"); b.querySelector(".lever").textContent = "▽"; });
+    setLamp(false); $("sw-log").innerHTML = ""; guessNow = null; guessLate = null; tests = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("#guess-now button, #guess-late button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    $("guess-msg").textContent = "Teste primeiro, depois responda."; $("guess-msg").className = "msg";
+  }
+  $("new-round").addEventListener("click", function () { shuffleRoles(); resetSwitches(); });
+  shuffleRoles();
+
+  B.loop(function (dt) { drawTable(dt); drawSeed(); });
+})();
+</script>
+
+</body>
+</html>

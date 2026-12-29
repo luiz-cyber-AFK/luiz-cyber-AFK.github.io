@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Igual e Diferente · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #4FC3D9; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🔷</span>Bancada do Igual e Diferente</h1>
+<p class="sub">As coisas podem ser iguais num jeito e diferentes noutro: mesma cor, outra forma; mesma forma, outro tamanho. Aqui você separa, acha o diferente e vê a mesma coisa de dois jeitos.</p>
+
+<div class="panel">
+  <h2>1. Separar do seu jeito</h2>
+  <p class="hint">Escolha como separar: por forma, por cor ou por tamanho. Depois toque numa peça e toque na caixa onde ela vai.</p>
+  <div class="seg" id="rule" role="group" aria-label="Separar por">
+    <button type="button" data-rule="shape" aria-pressed="true">Por forma</button>
+    <button type="button" data-rule="color" aria-pressed="false">Por cor</button>
+    <button type="button" data-rule="size" aria-pressed="false">Por tamanho</button>
+  </div>
+  <div class="stage-box"><div class="tiles" id="pieces"></div></div>
+  <div class="bins" id="bins"></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="sort-reset">↺ Trazer as peças de volta</button><span class="score" id="sort-score"></span></div>
+  <p class="msg" id="sort-msg">Toque numa peça para escolher.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Qual é o diferente?</h2>
+    <p class="hint">Quatro coisas. Três combinam e uma é diferente. Toque na diferente.</p>
+    <div class="stage-box"><div class="tiles" id="odd"></div></div>
+    <p class="msg" id="odd-msg">Qual não combina com as outras?</p>
+    <div class="readout"><div>Rodadas<b id="odd-rounds">0</b></div><div>Acertos<b id="odd-ok">0</b></div></div>
+  </div>
+  <div class="panel">
+    <h2>3. A mesma coisa, vista diferente</h2>
+    <p class="hint">Um copo visto de lado parece um retângulo. Visto de cima, parece um círculo. Gire a vista.</p>
+    <canvas class="stage" id="cupview" data-h="190" role="img" aria-label="Um copo visto de lado ou de cima"></canvas>
+    <div class="seg" id="view" role="group" aria-label="De onde olhar">
+      <button type="button" data-view="side" aria-pressed="true">Ver de lado</button>
+      <button type="button" data-view="top" aria-pressed="false">Ver de cima</button>
+    </div>
+    <p class="msg" id="view-msg">De lado, o copo parece um retângulo com asa.</p>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Separe, procure o diferente e gire a vista. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+
+  /* 1. Separar */
+  var SHAPES = { circle: "●", square: "■", triangle: "▲" };
+  var COLORS = { red: "#F06A5B", blue: "#5BA8F0", yellow: "#F2D15B" };
+  var CNAME = { red: "vermelhas", blue: "azuis", yellow: "amarelas" };
+  var SNAME = { circle: "círculos", square: "quadrados", triangle: "triângulos" };
+  var ZNAME = { big: "grandes", small: "pequenos" };
+  var pieces = [], rule = "shape", picked = -1, placed = 0, wrong = 0;
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function newPieces() {
+    pieces = [];
+    var shapes = Object.keys(SHAPES), colors = Object.keys(COLORS);
+    for (var i = 0; i < 9; i++) pieces.push({ shape: rnd(shapes), color: rnd(colors), size: rnd(["big", "small"]), bin: null });
+    // guarantee variety
+    pieces[0].shape = "circle"; pieces[1].shape = "square"; pieces[2].shape = "triangle";
+    pieces[3].color = "red"; pieces[4].color = "blue"; pieces[5].color = "yellow";
+    pieces[6].size = "big"; pieces[7].size = "small";
+    picked = -1; placed = 0; wrong = 0; render();
+  }
+  function keyOf(p) { return rule === "shape" ? p.shape : rule === "color" ? p.color : p.size; }
+  function binsFor() { return rule === "shape" ? Object.keys(SHAPES) : rule === "color" ? Object.keys(COLORS) : ["big", "small"]; }
+  function binName(k) { return rule === "shape" ? SNAME[k] : rule === "color" ? CNAME[k] : ZNAME[k]; }
+  function pieceEl(p, i, inBin) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "tile" + (picked === i ? " sel" : "");
+    b.style.color = COLORS[p.color]; b.style.fontSize = p.size === "big" ? "34px" : "20px";
+    b.textContent = SHAPES[p.shape];
+    b.setAttribute("aria-label", SNAME[p.shape] + " " + CNAME[p.color] + " " + ZNAME[p.size]);
+    if (!inBin) b.addEventListener("click", function () { picked = picked === i ? -1 : i; render(); if (picked >= 0) { $("sort-msg").textContent = "Peça escolhida. Agora toque na caixa dela."; $("sort-msg").className = "msg"; } });
+    else b.disabled = true;
+    return b;
+  }
+  function render() {
+    var box = $("pieces"); box.innerHTML = "";
+    pieces.forEach(function (p, i) { if (p.bin === null) box.appendChild(pieceEl(p, i, false)); });
+    if (placed === pieces.length) box.innerHTML = "<span class='score'>Todas as peças foram separadas!</span>";
+    var bins = $("bins"); bins.innerHTML = "";
+    binsFor().forEach(function (k) {
+      var d = document.createElement("div"); d.className = "bin";
+      d.innerHTML = "<h3>" + binName(k) + "</h3>";
+      var t = document.createElement("div"); t.className = "tiles";
+      pieces.forEach(function (p, i) { if (p.bin === k) t.appendChild(pieceEl(p, i, true)); });
+      d.appendChild(t);
+      d.addEventListener("click", function () { drop(k); });
+      bins.appendChild(d);
+    });
+    $("sort-score").textContent = "Separadas: " + placed + "/" + pieces.length + (wrong ? " · tentativas erradas: " + wrong : "");
+  }
+  function drop(k) {
+    if (picked < 0) { $("sort-msg").textContent = "Primeiro toque numa peça."; $("sort-msg").className = "msg warn"; return; }
+    var p = pieces[picked];
+    if (keyOf(p) === k) {
+      p.bin = k; placed++; picked = -1;
+      $("sort-msg").textContent = "Certo! Essa vai com " + binName(k) + "."; $("sort-msg").className = "msg ok";
+      if (placed === pieces.length) B.discover("disc", "As mesmas peças podem ser separadas por forma, por cor ou por tamanho. Duas peças iguais numa coisa podem ser diferentes noutra.");
+    } else { wrong++; $("sort-msg").textContent = "Essa peça não é " + binName(k) + " quando separamos " + (rule === "shape" ? "por forma" : rule === "color" ? "por cor" : "por tamanho") + ". Olhe de novo."; $("sort-msg").className = "msg bad"; }
+    render();
+  }
+  B.press("#rule", "data-rule", function (v) {
+    rule = v; pieces.forEach(function (p) { p.bin = null; }); placed = 0; picked = -1; wrong = 0; render();
+    $("sort-msg").textContent = "Agora separe " + (rule === "shape" ? "por forma" : rule === "color" ? "por cor" : "por tamanho") + ". As peças voltaram para a mesa."; $("sort-msg").className = "msg";
+    B.discover("disc", "Mudou a regra, mudaram os grupos. Igual e diferente dependem do que você escolhe olhar.");
+  });
+  $("sort-reset").addEventListener("click", newPieces);
+
+  /* 2. Diferente */
+  var oddRounds = 0, oddOk = 0, oddIdx = -1, answered = false;
+  var SETS = [
+    { same: ["🍎", "🍎", "🍎"], odd: "🍌", why: "três maçãs e uma banana" },
+    { same: ["🐶", "🐶", "🐶"], odd: "🐱", why: "três cachorros e um gato" },
+    { same: ["⭐", "⭐", "⭐"], odd: "🌙", why: "três estrelas e uma lua" },
+    { same: ["🟦", "🟦", "🟦"], odd: "🟥", why: "três azuis e um vermelho" },
+    { same: ["🐟", "🐟", "🐟"], odd: "🐦", why: "três peixes e um pássaro" },
+    { same: ["▲", "▲", "▲"], odd: "●", why: "três triângulos e um círculo" },
+    { same: ["🧦", "🧦", "🧦"], odd: "👟", why: "três meias e um sapato" }
+  ];
+  function newOdd() {
+    var s = rnd(SETS), items = s.same.slice();
+    oddIdx = Math.floor(Math.random() * 4); items.splice(oddIdx, 0, s.odd);
+    answered = false;
+    var box = $("odd"); box.innerHTML = "";
+    items.forEach(function (it, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.style.fontSize = "36px"; b.style.minWidth = "64px"; b.style.minHeight = "64px"; b.textContent = it;
+      b.addEventListener("click", function () {
+        if (answered) return;
+        if (i === oddIdx) { answered = true; b.classList.add("good"); oddRounds++; oddOk++; $("odd-msg").textContent = "Isso! São " + s.why + "."; $("odd-msg").className = "msg ok"; setTimeout(newOdd, 1300);
+          B.discover("disc", "Para achar o diferente, você compara: o que se repete e o que muda."); }
+        else { b.classList.add("bad"); $("odd-msg").textContent = "Esse combina com outros. Procure o que não se repete."; $("odd-msg").className = "msg bad"; }
+      });
+      box.appendChild(b);
+    });
+    $("odd-rounds").textContent = oddRounds; $("odd-ok").textContent = oddOk;
+  }
+
+  /* 3. Mesma coisa, outra vista */
+  var view = "side";
+  B.press("#view", "data-view", function (v) {
+    view = v;
+    $("view-msg").textContent = v === "side" ? "De lado, o copo parece um retângulo com asa." : "De cima, o mesmo copo parece um círculo.";
+    $("view-msg").className = "msg ok";
+    B.discover("disc", "É o mesmo copo, mas parece diferente conforme de onde se olha. Parecer diferente não quer dizer ser outra coisa.");
+  });
+  function drawCup() {
+    var f = B.fit($("cupview")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2;
+    if (view === "side") {
+      ctx.fillStyle = "#7FB8E8"; ctx.beginPath(); ctx.moveTo(cx - 45, cy - 55); ctx.lineTo(cx + 40, cy - 55); ctx.lineTo(cx + 34, cy + 55); ctx.lineTo(cx - 39, cy + 55); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#7FB8E8"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx + 48, cy, 22, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      ctx.fillStyle = "#4d7fb0"; ctx.beginPath(); ctx.ellipse(cx - 2, cy - 55, 43, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cfe6fa"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("visto de lado", cx, h - 8);
+    } else {
+      ctx.fillStyle = "#7FB8E8"; ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#3d6488"; ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#7FB8E8"; ctx.fillRect(cx + 58, cy - 12, 26, 24);
+      ctx.fillStyle = "#cfe6fa"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("visto de cima", cx, h - 8);
+    }
+  }
+
+  newPieces(); newOdd();
+  B.loop(function () { drawCup(); });
+})();
+</script>
+
+</body>
+</html>

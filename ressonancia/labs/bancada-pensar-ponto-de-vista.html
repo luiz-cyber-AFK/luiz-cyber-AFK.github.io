@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Ponto de Vista · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #7FB8E8; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">👀</span>Bancada do Ponto de Vista</h1>
+<p class="sub">A mesma cena parece diferente dependendo de onde se olha. Aqui você anda em volta de uma mesa, vê pelos olhos de outro bichinho e descobre como a luz e a sombra mudam o que aparece.</p>
+
+<div class="panel">
+  <h2>1. Ande em volta da mesa</h2>
+  <p class="hint">Em cima da mesa há uma maçã, um copo e uma bola. Gire a sua posição e veja a mesa mudar. O que fica à sua esquerda pode ficar à direita de quem está do outro lado.</p>
+  <canvas class="stage" id="scene" data-h="300" role="img" aria-label="Mesa vista de cima e a vista de quem está olhando"></canvas>
+  <div class="ctl"><label for="angle">Onde você está</label><output id="angle-out">Sul</output><input type="range" id="angle" min="0" max="359" step="1" value="0"></div>
+  <div class="seg" role="group" aria-label="Ir para um lado">
+    <button type="button" class="btn" data-go="0">Sul</button>
+    <button type="button" class="btn" data-go="90">Leste</button>
+    <button type="button" class="btn" data-go="180">Norte</button>
+    <button type="button" class="btn" data-go="270">Oeste</button>
+  </div>
+  <div class="readout"><div>À sua esquerda<b id="left-obj">—</b></div><div>No meio<b id="mid-obj">—</b></div><div>À sua direita<b id="right-obj">—</b></div></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Pelos olhos do outro</h2>
+    <p class="hint">A coruja está do outro lado da mesa. Responda o que <b>ela</b> vê, não o que você vê.</p>
+    <p class="q" id="owl-q">Para a coruja, quem está à esquerda?</p>
+    <div class="seg" id="owl-choices" role="group" aria-label="Resposta"></div>
+    <p class="msg" id="owl-msg"></p>
+    <div class="row"><button type="button" class="btn" id="owl-show">🦉 Ver pelos olhos da coruja</button></div>
+  </div>
+  <div class="panel">
+    <h2>3. Luz, sombra e silhueta</h2>
+    <p class="hint">Mova a luz em volta do objeto. A sombra na parede muda de tamanho e de lado, mas o objeto continua o mesmo.</p>
+    <canvas class="stage" id="shadow" data-h="200" role="img" aria-label="Objeto, luz e sombra na parede"></canvas>
+    <div class="ctl"><label for="lamp-pos">Posição da luz</label><output id="lamp-out">esquerda</output><input type="range" id="lamp-pos" min="-100" max="100" step="1" value="-60"></div>
+    <div class="ctl"><label for="lamp-dist">Distância da luz</label><output id="dist-out">longe</output><input type="range" id="lamp-dist" min="0" max="100" step="1" value="20"></div>
+    <p class="msg" id="shadow-msg">A sombra cai do lado contrário ao da luz.</p>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Gire a vista, olhe pela coruja e mova a luz. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+
+  /* 1. Mesa vista de cima + vista de quem olha */
+  // objetos em coordenadas da mesa: x para leste, y para norte
+  var OBJS = [{ e: "🍎", n: "maçã", x: -0.55, y: 0 }, { e: "🥤", n: "copo", x: 0, y: 0 }, { e: "⚽", n: "bola", x: 0.55, y: 0 }];
+  var angle = 0; // 0 = observador ao sul olhando para o norte
+  function sideName(a) { a = ((a % 360) + 360) % 360; return a < 45 || a >= 315 ? "Sul" : a < 135 ? "Leste" : a < 225 ? "Norte" : "Oeste"; }
+  function viewOrder() {
+    var th = angle * Math.PI / 180;
+    // direção do olhar: do observador para o centro. Observador em (sin th, -cos th)?? definimos: th=0 sul => posição (0,-1), olhando +y
+    var px = Math.sin(th), py = -Math.cos(th);
+    var look = [-px, -py];
+    var right = [look[1], -look[0]]; // vetor direita de quem olha
+    return OBJS.map(function (o) { return { o: o, r: o.x * right[0] + o.y * right[1] }; }).sort(function (a, b) { return a.r - b.r; });
+  }
+  function updateReadout() {
+    var v = viewOrder();
+    $("left-obj").textContent = v[0].o.e + " " + v[0].o.n;
+    $("mid-obj").textContent = v[1].o.e + " " + v[1].o.n;
+    $("right-obj").textContent = v[2].o.e + " " + v[2].o.n;
+    $("angle-out").textContent = sideName(angle) + " (" + angle + "°)";
+  }
+  $("angle").addEventListener("input", function () { angle = +this.value; updateReadout(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
+    b.addEventListener("click", function () { angle = +b.getAttribute("data-go"); $("angle").value = angle; updateReadout();
+      B.discover("disc", "A mesa é a mesma, mas de cada lado ela aparece de outro jeito. O que é esquerda para um pode ser direita para outro."); });
+  });
+  var owlView = false;
+  function drawScene() {
+    var f = B.fit($("scene")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var topH = h * 0.58;
+    var cx = w / 2, cy = topH / 2 + 4, R = Math.min(w * 0.22, topH * 0.36);
+    // bússola
+    ctx.fillStyle = "rgba(255,255,255,.4)"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("N", cx, 12); ctx.fillText("S", cx, topH - 4); ctx.fillText("O", cx - R - 50, cy + 4); ctx.fillText("L", cx + R + 50, cy + 4);
+    ctx.fillStyle = "#6b4a2b"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.2)"; ctx.stroke();
+    OBJS.forEach(function (o) { ctx.font = "24px sans-serif"; ctx.textBaseline = "middle"; ctx.fillText(o.e, cx + o.x * R * 0.9, cy - o.y * R * 0.9); });
+    // observador
+    var th = angle * Math.PI / 180;
+    var ox = cx + Math.sin(th) * (R + 30), oy = cy + Math.cos(th) * (R + 30);
+    ctx.font = "24px sans-serif"; ctx.fillText("🧒", ox, oy);
+    // cone de visão
+    ctx.strokeStyle = "rgba(214,169,84,.45)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.stroke(); ctx.setLineDash([]);
+    // coruja ao norte
+    ctx.font = "24px sans-serif"; ctx.fillText("🦉", cx, cy - R - 28 > 16 ? cy - R - 28 : 18);
+
+    // vista em primeira pessoa
+    var vy = topH + 8, vh = h - vy - 6;
+    ctx.fillStyle = "rgba(255,255,255,.04)"; ctx.fillRect(8, vy, w - 16, vh);
+    var useAngle = owlView ? 180 : angle;
+    var save = angle; angle = useAngle; var v = viewOrder(); angle = save;
+    ctx.fillStyle = "#7a5533"; ctx.fillRect(20, vy + vh * 0.62, w - 40, vh * 0.2);
+    v.forEach(function (it, i) { ctx.font = "34px sans-serif"; ctx.textAlign = "center"; ctx.fillText(it.o.e, 20 + (w - 40) * (i + 0.5) / 3, vy + vh * 0.45); });
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "12px sans-serif";
+    ctx.fillText(owlView ? "o que a coruja vê" : "o que você vê", w / 2, vy + vh - 6);
+    ctx.fillStyle = "rgba(255,255,255,.4)"; ctx.fillText("esquerda", 50, vy + 12); ctx.fillText("direita", w - 50, vy + 12);
+  }
+
+  /* 2. Coruja */
+  var owlAnswered = false;
+  function owlLeft() { var save = angle; angle = 180; var v = viewOrder(); angle = save; return v[0].o; }
+  function askOwl() {
+    var box = $("owl-choices"); box.innerHTML = ""; owlAnswered = false;
+    OBJS.forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o.e + " " + o.n;
+      b.addEventListener("click", function () {
+        if (owlAnswered) return;
+        var mine = viewOrder()[0].o, hers = owlLeft();
+        if (o === hers) { owlAnswered = true; b.style.borderColor = "#7FD8A8";
+          $("owl-msg").textContent = "Isso! Para a coruja, a esquerda é " + hers.n + "." + (hers !== mine ? " Para você, a esquerda é " + mine.n + ". Cada um vê de um lado." : " Agora vocês dois estão do mesmo lado.");
+          $("owl-msg").className = "msg ok";
+          B.discover("disc", "O outro pode ver diferente de você e ainda assim estar certo. Para entender o outro, imagine estar no lugar dele."); }
+        else { $("owl-msg").textContent = o === mine && mine !== hers ? "Essa é a sua esquerda. A coruja está do outro lado: para ela, os lados se invertem." : "Não é essa. Pense como a mesa aparece para quem olha do norte."; $("owl-msg").className = "msg bad"; }
+      });
+      box.appendChild(b);
+    });
+  }
+  $("owl-show").addEventListener("click", function () { owlView = !owlView; this.textContent = owlView ? "🧒 Voltar aos meus olhos" : "🦉 Ver pelos olhos da coruja"; });
+
+  /* 3. Sombra */
+  function drawShadow() {
+    var f = B.fit($("shadow")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    var lp = +$("lamp-pos").value / 100, ld = +$("lamp-dist").value / 100;
+    var floor = h - 22, wallX = w - 26;
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(wallX, 10, 8, floor - 10);
+    ctx.fillStyle = "#5a3d25"; ctx.fillRect(0, floor, w, 6);
+    var objX = w * 0.55, objH = 60, objW = 26;
+    // luz
+    var lx = objX + lp * (w * 0.42), ly = 30 + ld * 10;
+    ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("💡", lx, ly);
+    // sombra: quanto mais perto a luz, e quanto mais de lado, maior. Projeção simples na parede oposta.
+    var dir = lp < 0 ? 1 : -1; // sombra vai para o lado oposto
+    var size = 1 + (1 - ld) * 0.8 + Math.abs(lp) * 0.6;
+    ctx.fillStyle = "rgba(0,0,0,.55)";
+    if (dir > 0) { var sw = Math.min(wallX - (objX + objW / 2), 30 * size); ctx.fillRect(objX + objW / 2, floor - objH * Math.min(size, 1.6), Math.max(6, sw), objH * Math.min(size, 1.6)); }
+    else { var sw2 = Math.min(objX - objW / 2 - 6, 30 * size); ctx.fillRect(objX - objW / 2 - Math.max(6, sw2), floor - objH * Math.min(size, 1.6), Math.max(6, sw2), objH * Math.min(size, 1.6)); }
+    // objeto: coelho simples
+    ctx.font = "44px sans-serif"; ctx.fillText("🐇", objX, floor - 24);
+    $("lamp-out").textContent = lp < -0.2 ? "esquerda" : lp > 0.2 ? "direita" : "em cima";
+    $("dist-out").textContent = ld < 0.35 ? "perto" : ld > 0.7 ? "longe" : "média";
+  }
+  ["lamp-pos", "lamp-dist"].forEach(function (id) { $(id).addEventListener("input", function () {
+    var lp = +$("lamp-pos").value;
+    $("shadow-msg").textContent = "A sombra cai " + (lp < -20 ? "à direita" : lp > 20 ? "à esquerda" : "embaixo, curtinha") + ". O coelho não mudou: mudou de onde vem a luz.";
+    $("shadow-msg").className = "msg";
+    B.discover("disc", "A sombra muda com a luz, mas o objeto é o mesmo. O que aparece depende também de como a luz chega.");
+  }); });
+
+  updateReadout(); askOwl();
+  B.loop(function () { drawScene(); drawShadow(); });
+})();
+</script>
+
+</body>
+</html>

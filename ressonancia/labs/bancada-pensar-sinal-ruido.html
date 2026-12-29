@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Sinal e Ruído · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #8E84C9; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">📡</span>Bancada do Sinal e Ruído</h1>
+<p class="sub">Às vezes uma coisa acontece junto com outra por acaso. Para saber se é uma pista de verdade, é preciso repetir e olhar muitas vezes. Aqui você procura qual pista avisa a chuva, escuta um som no meio do barulho e separa o que se repete do que muda.</p>
+
+<div class="panel">
+  <h2>1. Qual pista avisa a chuva?</h2>
+  <p class="hint">Todo dia de manhã você vê duas coisas: se o céu está com nuvens escuras e se um passarinho cantou. No fim do dia, vê se choveu. Faça vários dias de teste e descubra qual pista é de verdade.</p>
+  <div class="stage-box">
+    <div class="row" style="justify-content:space-around; text-align:center">
+      <div><div style="font-size:44px" id="clue-cloud">❔</div><div class="score">céu</div></div>
+      <div><div style="font-size:44px" id="clue-bird">❔</div><div class="score">passarinho</div></div>
+      <div style="font-size:30px; color:var(--muted)">→</div>
+      <div><div style="font-size:44px" id="clue-rain">❔</div><div class="score">fim do dia</div></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="btn primary" id="day-1">📅 Observar 1 dia</button>
+    <button type="button" class="btn" id="day-10">📅📅 Observar 10 dias</button>
+    <button type="button" class="btn" id="day-reset">↺ Recomeçar</button>
+  </div>
+  <div class="bars">
+    <div><div class="bl"><span>🌑 Nuvens escuras → choveu</span><b id="dark-stat">0 de 0</b></div><div class="bar"><i id="dark-bar"></i></div></div>
+    <div><div class="bl"><span>🌤️ Céu claro → choveu</span><b id="clear-stat">0 de 0</b></div><div class="bar"><i id="clear-bar"></i></div></div>
+    <div><div class="bl"><span>🐦 Passarinho cantou → choveu</span><b id="bird-stat">0 de 0</b></div><div class="bar"><i id="bird-bar"></i></div></div>
+    <div><div class="bl"><span>🤫 Passarinho quieto → choveu</span><b id="nobird-stat">0 de 0</b></div><div class="bar"><i id="nobird-bar"></i></div></div>
+  </div>
+  <ul class="log" id="day-log" aria-live="polite"></ul>
+  <p class="q" style="margin-top:12px">Qual é a pista de verdade para a chuva?</p>
+  <div class="seg" role="group" aria-label="Pista de verdade">
+    <button type="button" class="btn" id="pick-cloud">🌑 As nuvens escuras</button>
+    <button type="button" class="btn" id="pick-bird">🐦 O passarinho</button>
+  </div>
+  <p class="msg" id="clue-msg">Observe alguns dias antes de responder.</p>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>2. Ouvir no meio do barulho</h2>
+    <p class="hint">Existe um desenho escondido no meio dos pontinhos. Com muito ruído ele quase some. Diminua o ruído, ou olhe várias vezes: o que é sinal fica, o ruído muda.</p>
+    <canvas class="stage" id="noise" data-h="200" role="img" aria-label="Desenho escondido no meio de pontinhos"></canvas>
+    <div class="ctl"><label for="noise-lv">Quantidade de ruído</label><output id="noise-out">muito</output><input type="range" id="noise-lv" min="0" max="100" step="1" value="85"></div>
+    <div class="row"><button type="button" class="btn" id="noise-look">👁️ Olhar de novo</button><span class="score" id="noise-looks">olhadas: 0</span></div>
+    <p class="q" style="margin-top:10px">Que desenho está escondido?</p>
+    <div class="seg" role="group" aria-label="Desenho escondido">
+      <button type="button" class="btn" data-shape="heart">❤️ Coração</button>
+      <button type="button" class="btn" data-shape="star">⭐ Estrela</button>
+      <button type="button" class="btn" data-shape="circle">⭕ Círculo</button>
+    </div>
+    <p class="msg" id="noise-msg"></p>
+  </div>
+  <div class="panel">
+    <h2>3. Uma vez ou muitas?</h2>
+    <p class="hint">Uma planta recebeu música e cresceu. Foi a música? Veja uma planta só, ou muitas plantas, com e sem música.</p>
+    <div class="stage-box"><div class="tiles" id="plants" style="min-height:80px"></div></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn" id="plant-one">🌱 Ver 1 planta</button>
+      <button type="button" class="btn primary" id="plant-many">🌿🌿 Ver 20 plantas</button>
+    </div>
+    <p class="msg" id="plant-msg">Escolha quantas plantas ver.</p>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Observe, repita e compare. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+
+  /* 1. Pistas */
+  var days = 0, st = { dark: [0, 0], clear: [0, 0], bird: [0, 0], nobird: [0, 0] };
+  function observe() {
+    var dark = Math.random() < 0.5, bird = Math.random() < 0.5;
+    var rain = Math.random() < (dark ? 0.8 : 0.15);
+    days++;
+    var a = st[dark ? "dark" : "clear"], b = st[bird ? "bird" : "nobird"];
+    a[1]++; b[1]++; if (rain) { a[0]++; b[0]++; }
+    $("clue-cloud").textContent = dark ? "🌑" : "🌤️";
+    $("clue-bird").textContent = bird ? "🐦" : "🤫";
+    $("clue-rain").textContent = rain ? "🌧️" : "🌞";
+    var li = document.createElement("li");
+    li.textContent = "Dia " + days + ": " + (dark ? "nuvens escuras" : "céu claro") + ", " + (bird ? "passarinho cantou" : "passarinho quieto") + " → " + (rain ? "choveu" : "não choveu");
+    $("day-log").appendChild(li); $("day-log").scrollTop = 1e6;
+  }
+  function pct(p) { return p[1] ? Math.round(100 * p[0] / p[1]) : 0; }
+  function showStats() {
+    [["dark", "dark"], ["clear", "clear"], ["bird", "bird"], ["nobird", "nobird"]].forEach(function (k) {
+      var p = st[k[0]];
+      $(k[1] + "-stat").textContent = p[0] + " de " + p[1] + (p[1] ? " (" + pct(p) + "%)" : "");
+      $(k[1] + "-bar").style.width = pct(p) + "%";
+    });
+  }
+  $("day-1").addEventListener("click", function () { observe(); showStats();
+    $("clue-msg").textContent = days < 6 ? "Um dia só pode enganar: o passarinho pode ter cantado justo num dia de chuva. Observe mais." : "Com " + days + " dias, compare as barras."; $("clue-msg").className = "msg"; });
+  $("day-10").addEventListener("click", function () { for (var i = 0; i < 10; i++) observe(); showStats();
+    $("clue-msg").textContent = "Com " + days + " dias, veja qual pista aparece muito mais junto com a chuva."; $("clue-msg").className = "msg"; });
+  $("day-reset").addEventListener("click", function () { days = 0; st = { dark: [0, 0], clear: [0, 0], bird: [0, 0], nobird: [0, 0] }; $("day-log").innerHTML = ""; ["clue-cloud", "clue-bird", "clue-rain"].forEach(function (id) { $(id).textContent = "❔"; }); showStats(); $("clue-msg").textContent = "Observe alguns dias antes de responder."; $("clue-msg").className = "msg"; });
+  $("pick-cloud").addEventListener("click", function () {
+    if (days < 6) { $("clue-msg").textContent = "Pode ser! Mas com tão poucos dias ainda não dá para ter certeza. Observe mais."; $("clue-msg").className = "msg warn"; return; }
+    $("clue-msg").textContent = "Isso! Com nuvens escuras choveu " + pct(st.dark) + "% das vezes; com céu claro, " + pct(st.clear) + "%. As nuvens escuras são um sinal."; $("clue-msg").className = "msg ok";
+    B.discover("disc", "Uma pista de verdade aparece de novo quando você repete o teste. Uma coincidência aparece uma vez e some quando você olha muitas vezes.");
+  });
+  $("pick-bird").addEventListener("click", function () {
+    if (days < 6) { $("clue-msg").textContent = "Talvez o passarinho tenha cantado num dia de chuva, mas isso pode ser coincidência. Observe mais dias."; $("clue-msg").className = "msg warn"; return; }
+    $("clue-msg").textContent = "Olhe as barras: quando o passarinho canta, choveu " + pct(st.bird) + "%; quando fica quieto, " + pct(st.nobird) + "%. Quase igual, então o passarinho não avisa a chuva."; $("clue-msg").className = "msg bad";
+  });
+
+  /* 2. Ruído */
+  var SHAPES = ["heart", "star", "circle"], hidden = SHAPES[Math.floor(Math.random() * 3)], lookSeed = 1, looks = 0, avg = null;
+  function shapeMask(kind, w, h) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.translate(w / 2, h / 2); var s = Math.min(w, h) / 110; x.scale(s, s);
+    x.beginPath();
+    if (kind === "heart") { x.moveTo(0, 35); x.bezierCurveTo(-55, -5, -30, -50, 0, -20); x.bezierCurveTo(30, -50, 55, -5, 0, 35); }
+    else if (kind === "star") { for (var i = 0; i < 10; i++) { var r = i % 2 ? 20 : 46, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); }
+    else { x.arc(0, 0, 40, 0, Math.PI * 2); x.arc(0, 0, 26, 0, Math.PI * 2, true); }
+    x.fill("evenodd");
+    return x.getImageData(0, 0, w, h).data;
+  }
+  function rand() { lookSeed = (lookSeed * 9301 + 49297) % 233280; return lookSeed / 233280; }
+  var maskCache = {};
+  function drawNoise() {
+    var c = $("noise"), f = B.fit(c), ctx = f.ctx, w = f.w, h = f.h;
+    var cell = 6, cols = Math.floor(w / cell), rows = Math.floor(h / cell);
+    var key = hidden + cols + "x" + rows;
+    if (!maskCache[key]) maskCache[key] = shapeMask(hidden, cols, rows);
+    var mask = maskCache[key];
+    var lv = +$("noise-lv").value / 100;
+    if (!avg || avg.length !== cols * rows) avg = new Float32Array(cols * rows);
+    ctx.clearRect(0, 0, w, h);
+    lookSeed = 7 + looks * 101;
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      var inside = mask[(j * cols + i) * 4 + 3] > 100;
+      var p = inside ? 0.9 - lv * 0.45 : 0.08 + lv * 0.45;
+      var on = rand() < p;
+      // média de várias olhadas: o sinal fica
+      var k = j * cols + i;
+      avg[k] = looks <= 1 ? (on ? 1 : 0) : avg[k] * 0.8 + (on ? 0.2 : 0);
+      var a = looks > 1 ? avg[k] : (on ? 1 : 0);
+      if (a > 0.05) { ctx.fillStyle = "rgba(242,215,155," + a.toFixed(2) + ")"; ctx.fillRect(i * cell, j * cell, cell - 1, cell - 1); }
+    }
+    $("noise-out").textContent = lv < 0.3 ? "pouco" : lv < 0.7 ? "médio" : "muito";
+  }
+  $("noise-look").addEventListener("click", function () { looks++; $("noise-looks").textContent = "olhadas: " + looks; if (looks >= 4) { $("noise-msg").textContent = "Olhando várias vezes, o que fica no mesmo lugar é o sinal; o que pula é ruído."; $("noise-msg").className = "msg"; } });
+  $("noise-lv").addEventListener("input", function () { looks = 0; $("noise-looks").textContent = "olhadas: 0"; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-shape]"), function (b) {
+    b.addEventListener("click", function () {
+      if (b.getAttribute("data-shape") === hidden) { $("noise-msg").textContent = "Isso! Era " + b.textContent.trim() + "."; $("noise-msg").className = "msg ok"; $("noise-lv").value = 15; looks = 0;
+        B.discover("disc", "O sinal é o que continua lá; o ruído é o que muda à toa. Tirar o ruído, ou olhar muitas vezes, deixa o sinal aparecer."); }
+      else { $("noise-msg").textContent = "Ainda não. Diminua o ruído ou olhe de novo algumas vezes."; $("noise-msg").className = "msg bad"; }
+    });
+  });
+
+  /* 3. Plantas */
+  $("plant-one").addEventListener("click", function () {
+    var box = $("plants"); box.innerHTML = "<span style='font-size:40px'>🌱🎵</span><span style='font-size:52px'>🌿</span>";
+    $("plant-msg").textContent = "Esta planta ouviu música e cresceu bastante. Mas será que foi a música? Com uma só, não dá para saber."; $("plant-msg").className = "msg warn";
+  });
+  $("plant-many").addEventListener("click", function () {
+    var box = $("plants"); box.innerHTML = "";
+    var music = 0, no = 0;
+    for (var i = 0; i < 20; i++) {
+      var withMusic = i < 10, tall = Math.random() < 0.5;
+      if (tall) { if (withMusic) music++; else no++; }
+      var s = document.createElement("span"); s.style.fontSize = tall ? "30px" : "18px"; s.textContent = tall ? "🌿" : "🌱"; s.title = withMusic ? "com música" : "sem música";
+      s.style.opacity = withMusic ? "1" : ".6";
+      box.appendChild(s);
+    }
+    $("plant-msg").textContent = "20 plantas: as 10 primeiras (mais fortes na cor) com música, as outras sem. Cresceram muito: " + music + " com música e " + no + " sem música. Parecido! A música não fez diferença; aquela planta grande foi sorte."; $("plant-msg").className = "msg ok";
+    B.discover("disc", "Uma observação só pode ser coincidência. Olhar muitas, e comparar com quem não recebeu a mesma coisa, mostra o que é de verdade.");
+  });
+
+  showStats();
+  var lastLooks = -1, lastLv = -1, lastHidden = "";
+  B.loop(function () { var lv = $("noise-lv").value; if (looks !== lastLooks || lv !== lastLv || hidden !== lastHidden) { lastLooks = looks; lastLv = lv; lastHidden = hidden; drawNoise(); } });
+})();
+</script>
+
+</body>
+</html>
