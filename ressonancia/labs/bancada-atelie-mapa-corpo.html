@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada do Mapa do Corpo · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #F08A5B; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+
+  /* Ateliê da Percepção: peças de desenhar e ouvir */
+  .draw { touch-action: none; cursor: crosshair; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .swatch-row button { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,.18); cursor: pointer; padding: 0; }
+  .swatch-row button[aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .swatch-row button.eraser { background: rgba(255,255,255,.06); color: var(--text); font-size: 20px; border-radius: 12px; }
+  .mixbox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mixbox .stage-box { padding: 8px; }
+  .mixbox h3 { margin: 0 0 6px; font-size: 13px; text-align: center; font-weight: 600; color: var(--text); }
+  .seqgrid { display: grid; gap: 6px; margin: 10px 0; }
+  .seqgrid .rowlab { font-size: 20px; display: grid; place-items: center; }
+  .step { min-height: 46px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); cursor: pointer; padding: 0; color: var(--muted); font-size: 18px; position: relative; }
+  .step.on { background: color-mix(in srgb, var(--accent) 55%, transparent); border-color: var(--accent); color: #0B0E11; }
+  .step.beat { border-left: 3px solid rgba(255,255,255,.4); }
+  .step.now { box-shadow: 0 0 0 3px #F2D79B; }
+  .step.target { cursor: default; min-height: 34px; font-size: 15px; }
+  .step.miss { border-color: #F29B8B; background: rgba(242,155,139,.25); }
+  .step.hit { border-color: #7FD8A8; }
+  .cards-nat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .nat { border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 6px; text-align: center; background: rgba(255,255,255,.03); }
+  .nat canvas { display: block; width: 100%; border-radius: 10px; background: rgba(0,0,0,.2); }
+  .nat .nm { font-size: 12.5px; margin: 4px 0; }
+  .nat .seg { margin: 4px 0 0; gap: 4px; }
+  .nat .seg button { min-width: 0; padding: 6px 4px; font-size: 12px; }
+  .nat.good { border-color: #7FD8A8; }
+  .nat.bad { border-color: #F29B8B; }
+  .illus { display: grid; gap: 10px; }
+  .body-wrap { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .body-wrap svg { width: 100%; height: auto; display: block; }
+  .sig { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+  .sig button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 12.5px; min-height: 60px; }
+  .sig button .e { font-size: 24px; }
+  .sig button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .sig button.done::after { content: " ✓"; color: #7FD8A8; }
+  .care { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-top: 8px; }
+  .care button { padding: 8px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 13px; min-height: 44px; }
+  .care button:hover { background: rgba(255,255,255,.09); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair .cap { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+  @media (max-width: 560px) { .body-wrap { grid-template-columns: 1fr; } .body-wrap svg { max-width: 220px; margin: 0 auto; } .cards-nat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .mixbox { grid-template-columns: 1fr 1fr; gap: 6px; } .step { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🫀</span>Bancada do Mapa do Corpo</h1>
+<p class="sub">O corpo manda sinais: o coração bate, a barriga ronca, os olhos pesam. Cada sinal é um pedido. Faça coisas com o bonequinho e descubra o que cada sinal está pedindo.</p>
+
+<div class="panel">
+  <h2>1. O que o corpo está sentindo?</h2>
+  <p class="hint">Escolha uma coisa para o bonequinho fazer, ou toque num sinal. Depois dê a ele o que o corpo está pedindo.</p>
+  <div class="body-wrap">
+    <svg id="body" viewBox="0 0 200 300" role="img" aria-label="Bonequinho com sinais do corpo">
+      <circle cx="100" cy="48" r="30" fill="#e8b98a" stroke="#8a5a34" stroke-width="2"/>
+      <circle cx="90" cy="46" r="3.5" fill="#2b2f36" id="eye-l"/>
+      <circle cx="110" cy="46" r="3.5" fill="#2b2f36" id="eye-r"/>
+      <path id="mouth" d="M90 60 Q100 68 110 60" fill="none" stroke="#2b2f36" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="70" y="82" width="60" height="90" rx="18" fill="#4f8fbf" stroke="#2d5878" stroke-width="2"/>
+      <rect x="44" y="88" width="22" height="76" rx="11" fill="#e8b98a" stroke="#8a5a34" stroke-width="2"/>
+      <rect x="134" y="88" width="22" height="76" rx="11" fill="#e8b98a" stroke="#8a5a34" stroke-width="2"/>
+      <rect x="74" y="172" width="22" height="90" rx="11" fill="#3b4a6b" stroke="#232c42" stroke-width="2"/>
+      <rect x="104" y="172" width="22" height="90" rx="11" fill="#3b4a6b" stroke="#232c42" stroke-width="2"/>
+      <text id="heart" x="112" y="112" font-size="22" text-anchor="middle">❤️</text>
+      <text id="lungs" x="86" y="104" font-size="16" text-anchor="middle" opacity=".0">💨</text>
+      <text id="belly" x="100" y="156" font-size="18" text-anchor="middle" opacity="0">🌀</text>
+      <text id="bubble" x="100" y="20" font-size="13" text-anchor="middle" fill="#F2D79B"></text>
+      <g id="fx"></g>
+    </svg>
+    <div>
+      <div class="sig" role="group" aria-label="Sinais do corpo">
+        <button type="button" data-sig="correr"><span class="e">🏃</span>Correr</button>
+        <button type="button" data-sig="fome"><span class="e">🍽️</span>Ficar sem comer</button>
+        <button type="button" data-sig="sede"><span class="e">☀️</span>Brincar no sol</button>
+        <button type="button" data-sig="cansaco"><span class="e">🌙</span>Ficar acordado até tarde</button>
+        <button type="button" data-sig="frio"><span class="e">❄️</span>Sair na neve</button>
+        <button type="button" data-sig="susto"><span class="e">😮</span>Levar um susto</button>
+      </div>
+      <p class="msg" id="sig-msg">O bonequinho está tranquilo. Escolha uma coisa para ele fazer.</p>
+      <div class="readout"><div>Coração<b id="r-heart">calmo</b></div><div>Respiração<b id="r-breath">calma</b></div><div>Sinal agora<b id="r-sig">nenhum</b></div></div>
+      <p class="q" style="margin-top:12px">O que o corpo está pedindo?</p>
+      <div class="care" role="group" aria-label="Cuidados">
+        <button type="button" data-care="descansar">🛋️ Descansar</button>
+        <button type="button" data-care="comer">🍎 Comer</button>
+        <button type="button" data-care="beber">💧 Beber água</button>
+        <button type="button" data-care="dormir">🛏️ Dormir</button>
+        <button type="button" data-care="agasalho">🧥 Agasalho</button>
+        <button type="button" data-care="respirar">🌬️ Respirar devagar</button>
+      </div>
+      <p class="msg" id="care-msg"></p>
+      <div class="chips" id="care-chips"></div>
+    </div>
+  </div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Faça o bonequinho correr, sentir fome ou frio. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+/* Som do Ateliê: só toca depois de um clique; para tudo ao sair da bancada ou esconder a página. */
+window.Som = (function () {
+  var ctx = null, live = [];
+  function ac() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!ctx) ctx = new C();
+    if (ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function track(n) { live.push(n); n.onended = function () { var i = live.indexOf(n); if (i >= 0) live.splice(i, 1); }; return n; }
+  function tone(freq, when, dur, type, vol) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.25, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.05); track(o);
+    return o;
+  }
+  function noise(when, dur, vol, freq) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    var len = Math.max(1, Math.floor(c.sampleRate * dur));
+    var buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = c.createBufferSource(); s.buffer = buf;
+    var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq || 1800; f.Q.value = 0.8;
+    var g = c.createGain(); g.gain.value = vol || 0.3;
+    s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(t); track(s);
+    return s;
+  }
+  function drum(when, kind) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    if (kind === "grave") {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+      g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.35); track(o);
+    } else if (kind === "agudo") {
+      noise(when, 0.08, 0.35, 6000);
+    } else {
+      noise(when, 0.16, 0.4, 1800);
+      tone(220, when, 0.1, "triangle", 0.2);
+    }
+  }
+  function stopAll() {
+    live.slice().forEach(function (n) { try { n.stop(); } catch (e) {} });
+    live = [];
+    if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} }
+  }
+  window.addEventListener("pagehide", stopAll);
+  window.addEventListener("beforeunload", stopAll);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stopAll(); });
+  return { ac: ac, tone: tone, noise: noise, drum: drum, stopAll: stopAll, now: function () { var c = ac(); return c ? c.currentTime : 0; } };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var SIGS = {
+    correr: { name: "coração acelerado", text: "Depois de correr, o coração bate rápido: tum-tum-tum-tum! E a respiração fica ofegante.", heart: 2.6, breath: 2.2, care: "descansar", ask: "O corpo está pedindo descanso, para o coração voltar ao ritmo calmo.", bubble: "tum-tum-tum!" },
+    fome: { name: "fome", text: "A barriga ronca: groooowl. É o sinal de fome.", heart: 1, breath: 1, care: "comer", ask: "O corpo está pedindo comida.", bubble: "groooowl" },
+    sede: { name: "sede", text: "A boca fica seca e a língua pede água. É o sinal de sede.", heart: 1.1, breath: 1.1, care: "beber", ask: "O corpo está pedindo água.", bubble: "água…" },
+    cansaco: { name: "cansaço", text: "Os olhos pesam e vem o bocejo. É o sinal de cansaço.", heart: 0.85, breath: 0.8, care: "dormir", ask: "O corpo está pedindo sono.", bubble: "bocejo…" },
+    frio: { name: "frio", text: "O corpo treme e os pelos se arrepiam: brrr! É o sinal de frio.", heart: 1.2, breath: 1.2, care: "agasalho", ask: "O corpo está pedindo calor: um agasalho.", bubble: "brrr!" },
+    susto: { name: "susto", text: "Com o susto, o coração dispara e a respiração fica curta.", heart: 2.3, breath: 2.4, care: "respirar", ask: "O corpo está pedindo uma respiração devagar, para se acalmar.", bubble: "!" }
+  };
+  var CARE_NAMES = { descansar: "descansar", comer: "comer", beber: "beber água", dormir: "dormir", agasalho: "um agasalho", respirar: "respirar devagar" };
+  var cur = null, solved = {}, heartRate = 1, breathRate = 1, targetHeart = 1, targetBreath = 1;
+  var calm = true;
+
+  function chips() {
+    var c = $("care-chips"); c.innerHTML = "";
+    Object.keys(SIGS).forEach(function (k) { var s = document.createElement("span"); s.className = "chip" + (solved[k] ? " on" : ""); s.textContent = SIGS[k].name; c.appendChild(s); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sig]"), function (b) {
+    b.addEventListener("click", function () {
+      cur = b.getAttribute("data-sig");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sig]"), function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      var s = SIGS[cur];
+      targetHeart = s.heart; targetBreath = s.breath;
+      $("sig-msg").textContent = s.text; $("sig-msg").className = "msg";
+      $("care-msg").textContent = "O que você dá para ele?"; $("care-msg").className = "msg";
+      $("r-sig").textContent = s.name;
+      $("bubble").textContent = s.bubble;
+      $("belly").setAttribute("opacity", cur === "fome" || cur === "sede" ? "1" : "0");
+      $("lungs").setAttribute("opacity", cur === "correr" || cur === "susto" ? "1" : "0");
+      var sleepy = cur === "cansaco";
+      $("eye-l").setAttribute("ry", sleepy ? 1 : 3.5); $("eye-r").setAttribute("ry", sleepy ? 1 : 3.5);
+      $("mouth").setAttribute("d", cur === "frio" || cur === "susto" ? "M92 62 Q100 58 108 62" : "M90 60 Q100 68 110 60");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-care]"), function (b) {
+    b.addEventListener("click", function () {
+      var care = b.getAttribute("data-care");
+      if (!cur) { $("care-msg").textContent = "Primeiro escolha uma coisa para o bonequinho fazer."; $("care-msg").className = "msg warn"; return; }
+      var s = SIGS[cur];
+      if (care === s.care) {
+        solved[cur] = true; chips();
+        targetHeart = 1; targetBreath = 1;
+        $("care-msg").textContent = "Isso! " + s.ask.charAt(0).toUpperCase() + s.ask.slice(1) + " Depois de " + CARE_NAMES[care] + ", ele fica bem de novo.";
+        $("care-msg").className = "msg ok";
+        $("bubble").textContent = "😊";
+        $("r-sig").textContent = "atendido";
+        $("belly").setAttribute("opacity", "0"); $("lungs").setAttribute("opacity", "0");
+        $("eye-l").setAttribute("ry", 3.5); $("eye-r").setAttribute("ry", 3.5);
+        $("mouth").setAttribute("d", "M90 60 Q100 68 110 60");
+        var n = Object.keys(solved).length;
+        if (n >= 2) B.discover("disc", "Cada sinal do corpo é um pedido: o coração rápido pede descanso, a barriga roncando pede comida, a boca seca pede água, os olhos pesados pedem sono, o tremor pede calor. Escutar o corpo ajuda a cuidar dele.");
+        else B.discover("disc", "O sinal do corpo era um pedido, e você descobriu o que ele pedia. Experimente outros sinais.");
+        cur = null;
+        Array.prototype.forEach.call(document.querySelectorAll("[data-sig]"), function (o) { o.setAttribute("aria-pressed", "false"); });
+      } else {
+        $("care-msg").textContent = "Hmm, " + CARE_NAMES[care] + " não resolve esse sinal. Escute de novo o que o corpo está dizendo.";
+        $("care-msg").className = "msg warn";
+      }
+    });
+  });
+
+  var heart = $("heart");
+  B.loop(function (dt, t) {
+    heartRate += (targetHeart - heartRate) * Math.min(1, dt * 2);
+    breathRate += (targetBreath - breathRate) * Math.min(1, dt * 2);
+    var beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1 * heartRate)), 6);
+    heart.setAttribute("font-size", (20 + beat * 8).toFixed(1));
+    var br = 1 + 0.04 * breathRate * Math.sin(t * Math.PI * 2 * 0.3 * breathRate);
+    var svg = $("body");
+    // respiração: peito cresce um pouquinho
+    var chest = svg.querySelector("rect");
+    chest.setAttribute("transform", "translate(100 127) scale(" + br.toFixed(3) + ") translate(-100 -127)");
+    $("r-heart").textContent = heartRate > 1.8 ? "rápido" : heartRate < 0.95 ? "bem calmo" : "calmo";
+    $("r-breath").textContent = breathRate > 1.8 ? "ofegante" : breathRate < 0.95 ? "bem lenta" : "calma";
+    if (cur === "frio") { var fx = Math.sin(t * 30) * 2; svg.style.transform = "translateX(" + fx.toFixed(1) + "px)"; } else svg.style.transform = "";
+  });
+  chips();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2334A899' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D6A954'/%3E%3C/svg%3E">
+<title>Bancada da Mistura de Tintas e de Luz · Ressonância</title>
+<script>
+(function(){
+  var m = "noite";
+  try { var s = localStorage.getItem("jardim_sky_mode"); if (s === "manha" || s === "tarde" || s === "noite") m = s; } catch (e) {}
+  try { if (window.parent && window.parent !== window) { var p = window.parent.document.documentElement.getAttribute("data-sky"); if (p) m = p; } } catch (e) {}
+  document.documentElement.setAttribute("data-sky", m);
+  window.addEventListener("storage", function (e) {
+    if (e.key === "jardim_sky_mode" && (e.newValue === "manha" || e.newValue === "tarde" || e.newValue === "noite")) document.documentElement.setAttribute("data-sky", e.newValue);
+  });
+})();
+</script>
+<style>
+  :root { color-scheme: dark; --gold:#D6A954; --jade:#34A899; --violet:#8E84C9; --text:#ECEEF0; --muted:#9AA3AB; --line: rgba(255,255,255,.10); --accent: #E58BB5; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: 18px 16px 20px; display: flex; justify-content: center; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 860px; min-width: 0; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: #F2D79B; }
+  h1 .emo { margin-right: 6px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; color: var(--accent); }
+  .sub { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; background: rgba(255,255,255,.03); min-width: 0; }
+  .panel p.hint { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 > .panel { margin-bottom: 14px; }
+  canvas.stage { display: block; width: 100%; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); touch-action: manipulation; }
+  .ctl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; margin: 10px 0 4px; font-size: 13px; }
+  .ctl output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .seg button, .btn { padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; min-height: 38px; }
+  .seg button { flex: 1 1 auto; min-width: 64px; }
+  .seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+  .btn.primary { border-color: rgba(214,169,84,.55); background: rgba(214,169,84,.10); }
+  .btn.primary:hover { background: rgba(214,169,84,.22); }
+  .btn.big { font-size: 16px; padding: 12px 18px; border-radius: 18px; width: 100%; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .readout { display: flex; gap: 10px; font-size: 12px; margin-top: 10px; color: var(--muted); flex-wrap: wrap; }
+  .readout div { flex: 1 1 90px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .readout b { display: block; font-size: 16px; color: var(--text); font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .found { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .found .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .found p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .msg { min-height: 1.4em; font-size: 13.5px; line-height: 1.5; margin: 8px 0 0; }
+  .ok { color: #7FD8A8; } .bad { color: #F29B8B; } .warn { color: #F2D79B; }
+  button { font: inherit; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  .swatches { display: flex; gap: 4px; margin-top: 8px; }
+  .swatches button { flex: 1; height: 40px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed=true] { border-color: #fff; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { body { padding: 14px 10px 16px; } .panel { padding: 12px 12px; } h1 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  /* Bancadas do Pensar: peças de brincar */
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage-box { position: relative; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); padding: 12px; min-width: 0; overflow: hidden; }
+  .tiles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .tile { min-width: 52px; min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 26px; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .15s, background .15s; }
+  .tile small { font-size: 11px; color: var(--muted); }
+  .tile:hover { background: rgba(255,255,255,.09); }
+  .tile:active { transform: scale(.94); }
+  .tile.sel, .tile[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tile.good { border-color: #7FD8A8; background: rgba(127,216,168,.16); }
+  .tile.bad { border-color: #F29B8B; background: rgba(242,155,139,.14); }
+  .tile.gone { opacity: .25; }
+  .tile:disabled { cursor: default; }
+  .slot { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: var(--muted); background: rgba(255,255,255,.02); cursor: pointer; padding: 4px; }
+  .slot.filled { border-style: solid; border-color: rgba(255,255,255,.3); color: var(--text); }
+  .slot.next { border-color: var(--accent); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bin { border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 14px; padding: 8px; min-height: 84px; text-align: center; }
+  .bin h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+  .bin .tiles { gap: 4px; }
+  .bin .tile { min-width: 38px; min-height: 38px; font-size: 20px; cursor: default; }
+  .q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .q b { color: var(--accent); font-weight: 600; }
+  .score { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
+  .bars { display: grid; gap: 8px; margin-top: 10px; }
+  .bars .bl { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .bars .bl b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .log { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; padding: 0; list-style: none; max-height: 120px; overflow: auto; }
+  .log li { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .steps span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .steps span.on { color: #0B0E11; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .lamp { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto; display: grid; place-items: center; font-size: 34px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); transition: background .3s, box-shadow .3s; }
+  .lamp.on { background: rgba(255,220,120,.28); box-shadow: 0 0 28px rgba(255,214,110,.65); }
+  .switch { min-width: 84px; }
+  .switch .lever { display: block; font-size: 24px; }
+  .cups { position: relative; height: 150px; margin: 6px 0; }
+  .cup { position: absolute; top: 30px; width: 30%; height: 100px; border: 0; padding: 0; background: transparent; cursor: pointer; transition: left .45s ease-in-out, transform .35s; }
+  .cup .body { position: absolute; left: 8%; right: 8%; bottom: 0; height: 78px; border-radius: 10px 10px 18px 18px; background: linear-gradient(180deg, #C58BE0, #7d4fa0); border: 2px solid rgba(255,255,255,.25); transition: transform .35s; transform-origin: 50% 100%; z-index: 1; }
+  .cup.lift .body { transform: translateY(-46px); }
+  .cup .ball { position: absolute; left: 50%; bottom: 8px; z-index: 0; transform: translateX(-50%); font-size: 30px; }
+  .cup small { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; color: var(--muted); font-size: 12px; }
+  .cloth { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; background: repeating-linear-gradient(45deg, #3d6f8f, #3d6f8f 10px, #35627f 10px, #35627f 20px); border-radius: 12px; transition: transform .5s, opacity .5s; transform-origin: top; }
+  .cloth.up { transform: translateY(-105%); opacity: 0; }
+  .hidebox { position: relative; height: 130px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.06); display: grid; place-items: center; font-size: 56px; overflow: hidden; }
+  .seq { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .seq .cell { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .seq .cell.ask { border: 2px dashed var(--accent); color: var(--accent); }
+  .seq .cell.broke { border-color: #F29B8B; background: rgba(242,155,139,.18); }
+  .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-content: center; min-height: 90px; padding: 8px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--accent); position: relative; }
+  .dot.counted { background: #7FD8A8; }
+  .dot.counted::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #0B0E11; font-weight: 700; }
+  .pile { position: relative; height: 170px; }
+  .pile i { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #F2D79B; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+  .pile i.sq { border-radius: 4px; background: #7FB8E8; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .strip .slot { min-height: 84px; flex-direction: column; font-size: 30px; }
+  .strip .slot small { font-size: 11px; text-align: center; line-height: 1.2; }
+  .cards .tile { min-width: 72px; min-height: 72px; font-size: 30px; }
+  .cards .tile small { font-size: 11px; }
+  @media (max-width: 420px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cup .body { height: 70px; } }
+
+  /* Ateliê da Percepção: peças de desenhar e ouvir */
+  .draw { touch-action: none; cursor: crosshair; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .swatch-row button { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,.18); cursor: pointer; padding: 0; }
+  .swatch-row button[aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .swatch-row button.eraser { background: rgba(255,255,255,.06); color: var(--text); font-size: 20px; border-radius: 12px; }
+  .mixbox { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mixbox .stage-box { padding: 8px; }
+  .mixbox h3 { margin: 0 0 6px; font-size: 13px; text-align: center; font-weight: 600; color: var(--text); }
+  .seqgrid { display: grid; gap: 6px; margin: 10px 0; }
+  .seqgrid .rowlab { font-size: 20px; display: grid; place-items: center; }
+  .step { min-height: 46px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); cursor: pointer; padding: 0; color: var(--muted); font-size: 18px; position: relative; }
+  .step.on { background: color-mix(in srgb, var(--accent) 55%, transparent); border-color: var(--accent); color: #0B0E11; }
+  .step.beat { border-left: 3px solid rgba(255,255,255,.4); }
+  .step.now { box-shadow: 0 0 0 3px #F2D79B; }
+  .step.target { cursor: default; min-height: 34px; font-size: 15px; }
+  .step.miss { border-color: #F29B8B; background: rgba(242,155,139,.25); }
+  .step.hit { border-color: #7FD8A8; }
+  .cards-nat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .nat { border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 6px; text-align: center; background: rgba(255,255,255,.03); }
+  .nat canvas { display: block; width: 100%; border-radius: 10px; background: rgba(0,0,0,.2); }
+  .nat .nm { font-size: 12.5px; margin: 4px 0; }
+  .nat .seg { margin: 4px 0 0; gap: 4px; }
+  .nat .seg button { min-width: 0; padding: 6px 4px; font-size: 12px; }
+  .nat.good { border-color: #7FD8A8; }
+  .nat.bad { border-color: #F29B8B; }
+  .illus { display: grid; gap: 10px; }
+  .body-wrap { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .body-wrap svg { width: 100%; height: auto; display: block; }
+  .sig { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+  .sig button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 12.5px; min-height: 60px; }
+  .sig button .e { font-size: 24px; }
+  .sig button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .sig button.done::after { content: " ✓"; color: #7FD8A8; }
+  .care { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-top: 8px; }
+  .care button { padding: 8px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; cursor: pointer; font-size: 13px; min-height: 44px; }
+  .care button:hover { background: rgba(255,255,255,.09); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair .cap { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+  @media (max-width: 560px) { .body-wrap { grid-template-columns: 1fr; } .body-wrap svg { max-width: 220px; margin: 0 auto; } .cards-nat { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .mixbox { grid-template-columns: 1fr 1fr; gap: 6px; } .step { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="emo">🎨</span>Bancada da Mistura de Tintas e de Luz</h1>
+<p class="sub">As mesmas cores podem dar resultados diferentes. Aqui você mistura tintas numa folha e luzes coloridas numa parede escura, e compara o que acontece.</p>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>1. Tintas na folha</h2>
+    <p class="hint">Toque nas tintas para pingar na folha. Toque de novo para tirar. Repare se a mistura fica mais clara ou mais escura.</p>
+    <canvas class="stage" id="paint" data-h="220" role="img" aria-label="Folha com tintas misturadas"></canvas>
+    <div class="seg" role="group" aria-label="Tintas">
+      <button type="button" data-paint="c" aria-pressed="false">🩵 Ciano</button>
+      <button type="button" data-paint="m" aria-pressed="false">🩷 Magenta</button>
+      <button type="button" data-paint="y" aria-pressed="false">💛 Amarela</button>
+    </div>
+    <div class="row"><button type="button" class="btn" id="paint-clear">↺ Folha limpa</button></div>
+    <div class="readout"><div>Cor da mistura<b id="paint-name">Folha branca</b></div><div>Claridade<b id="paint-light">100%</b></div></div>
+  </div>
+  <div class="panel">
+    <h2>2. Luzes na parede escura</h2>
+    <p class="hint">Ligue as lanternas coloridas. Onde as luzes se encontram, as cores se somam. Repare se fica mais claro ou mais escuro.</p>
+    <canvas class="stage" id="light" data-h="220" role="img" aria-label="Parede escura com luzes coloridas"></canvas>
+    <div class="seg" role="group" aria-label="Luzes">
+      <button type="button" data-light="r" aria-pressed="false">🔴 Vermelha</button>
+      <button type="button" data-light="g" aria-pressed="false">🟢 Verde</button>
+      <button type="button" data-light="b" aria-pressed="false">🔵 Azul</button>
+    </div>
+    <div class="row"><button type="button" class="btn" id="light-clear">↺ Apagar tudo</button></div>
+    <div class="readout"><div>Cor da mistura<b id="light-name">Escuro</b></div><div>Claridade<b id="light-light">0%</b></div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>3. Desafio: ache a cor pedida</h2>
+  <p class="q" id="chal-q">Carregando…</p>
+  <div class="row"><button type="button" class="btn primary" id="chal-check">✔ Conferir</button><button type="button" class="btn" id="chal-next">➡ Próximo desafio</button></div>
+  <p class="msg" id="chal-msg">Misture e depois confira.</p>
+  <div class="chips" id="chal-chips"></div>
+</div>
+
+<div class="found">
+  <div class="lbl">O que você descobriu</div>
+  <p id="disc">Misture tintas e luzes. A descoberta aparece aqui.</p>
+</div>
+
+</main>
+<script>
+/* Utilidades comuns das bancadas: telas nítidas, laço de animação e céu. */
+window.Bancada = (function () {
+  function fit(c) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = c.clientWidth || 300, h = parseFloat(c.getAttribute("data-h")) || 260;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    c.style.height = h + "px";
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function loop(fn) {
+    var last = performance.now();
+    function step(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; fn(dt, now / 1000); requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  function $(id) { return document.getElementById(id); }
+  function press(group, attr, cb) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(group + " [" + attr + "]"));
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      cb(b.getAttribute(attr), b);
+    }); });
+    return btns;
+  }
+  function fmt(n, d) { return Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function discover(id, text) { var el = $(id); if (el) el.textContent = text; }
+  return { fit: fit, loop: loop, $: $, press: press, fmt: fmt, discover: discover };
+})();
+</script>
+<script>
+/* Som do Ateliê: só toca depois de um clique; para tudo ao sair da bancada ou esconder a página. */
+window.Som = (function () {
+  var ctx = null, live = [];
+  function ac() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!ctx) ctx = new C();
+    if (ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function track(n) { live.push(n); n.onended = function () { var i = live.indexOf(n); if (i >= 0) live.splice(i, 1); }; return n; }
+  function tone(freq, when, dur, type, vol) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.25, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.05); track(o);
+    return o;
+  }
+  function noise(when, dur, vol, freq) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    var len = Math.max(1, Math.floor(c.sampleRate * dur));
+    var buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = c.createBufferSource(); s.buffer = buf;
+    var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq || 1800; f.Q.value = 0.8;
+    var g = c.createGain(); g.gain.value = vol || 0.3;
+    s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(t); track(s);
+    return s;
+  }
+  function drum(when, kind) {
+    var c = ac(); if (!c) return;
+    var t = c.currentTime + (when || 0);
+    if (kind === "grave") {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+      g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.35); track(o);
+    } else if (kind === "agudo") {
+      noise(when, 0.08, 0.35, 6000);
+    } else {
+      noise(when, 0.16, 0.4, 1800);
+      tone(220, when, 0.1, "triangle", 0.2);
+    }
+  }
+  function stopAll() {
+    live.slice().forEach(function (n) { try { n.stop(); } catch (e) {} });
+    live = [];
+    if (ctx && ctx.state === "running") { try { ctx.suspend(); } catch (e) {} }
+  }
+  window.addEventListener("pagehide", stopAll);
+  window.addEventListener("beforeunload", stopAll);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stopAll(); });
+  return { ac: ac, tone: tone, noise: noise, drum: drum, stopAll: stopAll, now: function () { var c = ac(); return c ? c.currentTime : 0; } };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var B = window.Bancada, $ = B.$;
+  var P = { c: false, m: false, y: false }, L = { r: false, g: false, b: false };
+  var seenPaintDark = false, seenLightBright = false, triedPaint = 0, triedLight = 0;
+
+  function paintRGB() {
+    // tinta tira luz: cada tinta absorve uma parte
+    var r = 255, g = 255, b = 255;
+    if (P.c) { r = 0; }
+    if (P.m) { g = 0; }
+    if (P.y) { b = 0; }
+    return [r, g, b];
+  }
+  function lightRGB() {
+    return [L.r ? 255 : 0, L.g ? 255 : 0, L.b ? 255 : 0];
+  }
+  function lum(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+  var PAINT_NAMES = { "000": "Folha branca", "100": "Ciano", "010": "Magenta", "001": "Amarela", "110": "Azul", "101": "Verde", "011": "Vermelha", "111": "Quase preto" };
+  var LIGHT_NAMES = { "000": "Escuro", "100": "Vermelho", "010": "Verde", "001": "Azul", "110": "Amarelo", "101": "Magenta", "011": "Ciano", "111": "Branco" };
+  function key(o, ks) { return ks.map(function (k) { return o[k] ? "1" : "0"; }).join(""); }
+
+  function refresh() {
+    var pk = key(P, ["c", "m", "y"]), lk = key(L, ["r", "g", "b"]);
+    $("paint-name").textContent = PAINT_NAMES[pk];
+    $("light-name").textContent = LIGHT_NAMES[lk];
+    $("paint-light").textContent = Math.round(lum(paintRGB()) * 100) + "%";
+    $("light-light").textContent = Math.round(lum(lightRGB()) * 100) + "%";
+    if (pk === "111") seenPaintDark = true;
+    if (lk === "111") seenLightBright = true;
+    if (seenPaintDark && seenLightBright) B.discover("disc", "Juntando as três tintas, a folha ficou quase preta: cada tinta tira um pouco de luz. Juntando as três luzes, a parede ficou branca: cada luz acrescenta claridade. As mesmas cores, misturadas de dois jeitos, dão resultados opostos.");
+    else if (pk.split("1").length === 3 || lk.split("1").length === 3) B.discover("disc", "Duas cores juntas já mudam: tinta com tinta dá uma cor nova e um pouco mais escura; luz com luz dá uma cor nova e mais clara.");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-paint]"), function (b) {
+    b.addEventListener("click", function () { var k = b.getAttribute("data-paint"); P[k] = !P[k]; b.setAttribute("aria-pressed", String(P[k])); triedPaint++; refresh(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-light]"), function (b) {
+    b.addEventListener("click", function () { var k = b.getAttribute("data-light"); L[k] = !L[k]; b.setAttribute("aria-pressed", String(L[k])); triedLight++; refresh(); });
+  });
+  $("paint-clear").addEventListener("click", function () { P = { c: false, m: false, y: false }; Array.prototype.forEach.call(document.querySelectorAll("[data-paint]"), function (b) { b.setAttribute("aria-pressed", "false"); }); refresh(); });
+  $("light-clear").addEventListener("click", function () { L = { r: false, g: false, b: false }; Array.prototype.forEach.call(document.querySelectorAll("[data-light]"), function (b) { b.setAttribute("aria-pressed", "false"); }); refresh(); });
+
+  function drawPaint() {
+    var f = B.fit($("paint")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#f4f1ea"; ctx.fillRect(0, 0, w, h);
+    var cols = { c: "rgba(0,190,220,.62)", m: "rgba(230,40,140,.58)", y: "rgba(250,220,30,.62)" };
+    var pos = { c: [0.38, 0.42], m: [0.62, 0.42], y: [0.5, 0.66] };
+    var R = Math.min(w, h) * 0.3;
+    ctx.globalCompositeOperation = "multiply";
+    ["c", "m", "y"].forEach(function (k) {
+      if (!P[k]) return;
+      var x = w * pos[k][0], y = h * pos[k][1];
+      var g = ctx.createRadialGradient(x, y, R * 0.2, x, y, R);
+      g.addColorStop(0, cols[k]); g.addColorStop(1, cols[k].replace(/[\d.]+\)$/, "0.35)"));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    // resultado: amostra no canto
+    var c = paintRGB(), sw = Math.min(54, w * 0.16);
+    ctx.fillStyle = "rgb(" + c.join(",") + ")";
+    ctx.fillRect(w - sw - 10, h - sw - 10, sw, sw);
+    ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 2; ctx.strokeRect(w - sw - 10, h - sw - 10, sw, sw);
+    ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.font = "11px sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText("resultado", w - 10, h - sw - 13);
+  }
+  function drawLight() {
+    var f = B.fit($("light")), ctx = f.ctx, w = f.w, h = f.h;
+    ctx.fillStyle = "#050608"; ctx.fillRect(0, 0, w, h);
+    var cols = { r: "rgba(255,0,0,.95)", g: "rgba(0,255,0,.95)", b: "rgba(0,60,255,.95)" };
+    var pos = { r: [0.5, 0.36], g: [0.38, 0.62], b: [0.62, 0.62] };
+    var R = Math.min(w, h) * 0.32;
+    ctx.globalCompositeOperation = "lighter";
+    ["r", "g", "b"].forEach(function (k) {
+      if (!L[k]) return;
+      var x = w * pos[k][0], y = h * pos[k][1];
+      var g = ctx.createRadialGradient(x, y, 0, x, y, R);
+      g.addColorStop(0, cols[k]); g.addColorStop(0.75, cols[k].replace(/[\d.]+\)$/, "0.85)")); g.addColorStop(1, cols[k].replace(/[\d.]+\)$/, "0)"));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    var lc = lightRGB(), lw = Math.min(54, w * 0.16);
+    ctx.fillStyle = "rgb(" + lc.join(",") + ")";
+    ctx.fillRect(w - lw - 10, h - lw - 10, lw, lw);
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2; ctx.strokeRect(w - lw - 10, h - lw - 10, lw, lw);
+    ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "11px sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.fillText("resultado", w - 10, h - lw - 13);
+  }
+
+  var CHAL = [
+    { side: "paint", want: "101", text: "Faça a cor VERDE usando só tintas." },
+    { side: "light", want: "110", text: "Faça a cor AMARELA usando só luzes." },
+    { side: "paint", want: "111", text: "Deixe a folha o mais ESCURA possível com tintas." },
+    { side: "light", want: "111", text: "Deixe a parede o mais CLARA possível com luzes." },
+    { side: "paint", want: "011", text: "Faça a cor VERMELHA usando só tintas." },
+    { side: "light", want: "011", text: "Faça a cor CIANO usando só luzes." }
+  ];
+  var ci = 0, done = {};
+  function showChal() {
+    var c = CHAL[ci];
+    $("chal-q").innerHTML = "Desafio " + (ci + 1) + " de " + CHAL.length + ": <b>" + c.text + "</b>";
+    $("chal-msg").textContent = "Misture e depois confira."; $("chal-msg").className = "msg";
+    var chips = $("chal-chips"); chips.innerHTML = "";
+    CHAL.forEach(function (_, i) { var s = document.createElement("span"); s.className = "chip" + (done[i] ? " on" : ""); s.textContent = (i + 1); chips.appendChild(s); });
+  }
+  $("chal-check").addEventListener("click", function () {
+    var c = CHAL[ci];
+    var k = c.side === "paint" ? key(P, ["c", "m", "y"]) : key(L, ["r", "g", "b"]);
+    if (k === c.want) {
+      done[ci] = true;
+      $("chal-msg").textContent = "Isso! " + (c.side === "paint" ? "A mistura de tintas deu " + PAINT_NAMES[k].toLowerCase() + "." : "A mistura de luzes deu " + LIGHT_NAMES[k].toLowerCase() + ".");
+      $("chal-msg").className = "msg ok";
+    } else {
+      $("chal-msg").textContent = "Ainda não: agora está " + (c.side === "paint" ? PAINT_NAMES[k].toLowerCase() : LIGHT_NAMES[k].toLowerCase()) + ". Tente outra combinação.";
+      $("chal-msg").className = "msg warn";
+    }
+    showChipsOnly();
+  });
+  function showChipsOnly() {
+    var chips = $("chal-chips"); chips.innerHTML = "";
+    CHAL.forEach(function (_, i) { var s = document.createElement("span"); s.className = "chip" + (done[i] ? " on" : ""); s.textContent = (i + 1); chips.appendChild(s); });
+  }
+  $("chal-next").addEventListener("click", function () { ci = (ci + 1) % CHAL.length; showChal(); });
+  showChal();
+  refresh();
+  B.loop(function () { drawPaint(); drawLight(); });
+})();
+</script>
+
+</body>
+</html>

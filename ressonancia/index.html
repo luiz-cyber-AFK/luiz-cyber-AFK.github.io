@@ -489,6 +489,31 @@
     .pensar-frame { height: 760px; }
   }
   /* PAR-118-PENSAR:END */
+  /* PAR-119-ATELIE:BEGIN */
+  /* PAR-119-ATELIE: Ateliê da Percepção */
+  .atelie-benches { margin-top: 14px; }
+  .atelie-benches .sound-labs-head h2 { color: var(--text); }
+  .atelie-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .atelie-cards button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+    padding: 10px 12px; border-radius: 14px; cursor: pointer; font: inherit;
+    border: 1px solid var(--panel-border); background: rgba(255,255,255,.03); color: var(--text-muted);
+  }
+  .atelie-cards button .bench-emo { font-size: 1.35rem; line-height: 1; }
+  .atelie-cards button .bench-name { font-size: .84rem; color: var(--text); }
+  .atelie-cards button .bench-sub { font-size: .7rem; line-height: 1.35; }
+  .atelie-cards button[aria-selected="true"] { border-color: var(--jade); background: rgba(52,168,153,.14); box-shadow: 0 0 0 1px rgba(52,168,153,.35) inset; }
+  .atelie-cards button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .atelie-frame {
+    display: block; width: 100%; height: 720px; border: 1px solid var(--panel-border); border-radius: 14px;
+    background: rgba(255,255,255,.02);
+  }
+  @media (max-width: 520px) {
+    .atelie-benches { padding: 14px 10px 12px; }
+    .atelie-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atelie-frame { height: 760px; }
+  }
+  /* PAR-119-ATELIE:END */
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp1">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -755,7 +780,33 @@
       <a class="sound-lab-open" id="pensar-open" href="./labs/bancada-pensar-causa-efeito.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
-  <!-- PAR-118-PENSAR:END section -->
+  <!-- PAR-118-PENSAR:END section -->  <!-- PAR-119-ATELIE:BEGIN section -->
+
+
+  <!-- Ateliê da Percepção: oito bancadas de arte, percepção, som e corpo, sem senha -->
+  <section id="atelie-benches" class="sound-labs atelie-benches" aria-labelledby="atelie-benches-title">
+    <div class="sound-labs-head">
+      <h2 id="atelie-benches-title">Ateliê da Percepção</h2>
+      <p>Oito bancadas para perceber e entender o mundo pelos sentidos, brincando como numa oficina de criança: misturar tintas e luzes, luz e sombra, ilusões, simetria, desenhar o que se vê, ritmo e silêncio, eco e distância, e os sinais do corpo.</p>
+    </div>
+    <div class="atelie-cards" role="tablist" aria-label="Escolher bancada do ateliê">
+      <button type="button" role="tab" id="atelie-tab-0" aria-controls="atelie-panel" aria-selected="true" data-atelie="0"><span class="bench-emo" aria-hidden="true">🎨</span><span class="bench-name">Mistura de Tintas e de Luz</span><span class="bench-sub">Tinta escurece, luz clareia</span></button>
+      <button type="button" role="tab" id="atelie-tab-1" aria-controls="atelie-panel" aria-selected="false" data-atelie="1"><span class="bench-emo" aria-hidden="true">🔦</span><span class="bench-name">Luz e Sombra</span><span class="bench-sub">De onde vem o volume</span></button>
+      <button type="button" role="tab" id="atelie-tab-2" aria-controls="atelie-panel" aria-selected="false" data-atelie="2"><span class="bench-emo" aria-hidden="true">🌀</span><span class="bench-name">Ilusões</span><span class="bench-sub">O olho pode ser enganado</span></button>
+      <button type="button" role="tab" id="atelie-tab-3" aria-controls="atelie-panel" aria-selected="false" data-atelie="3"><span class="bench-emo" aria-hidden="true">🦋</span><span class="bench-name">Simetria e Espelho</span><span class="bench-sub">Um lado repete o outro</span></button>
+      <button type="button" role="tab" id="atelie-tab-4" aria-controls="atelie-panel" aria-selected="false" data-atelie="4"><span class="bench-emo" aria-hidden="true">✏️</span><span class="bench-name">Desenhar o que Vê</span><span class="bench-sub">Olhar as linhas, não o nome</span></button>
+      <button type="button" role="tab" id="atelie-tab-5" aria-controls="atelie-panel" aria-selected="false" data-atelie="5"><span class="bench-emo" aria-hidden="true">🥁</span><span class="bench-name">Ritmo e Silêncio</span><span class="bench-sub">A pausa também é música</span></button>
+      <button type="button" role="tab" id="atelie-tab-6" aria-controls="atelie-panel" aria-selected="false" data-atelie="6"><span class="bench-emo" aria-hidden="true">📣</span><span class="bench-name">Eco e Distância</span><span class="bench-sub">Quanto mais longe, mais demora</span></button>
+      <button type="button" role="tab" id="atelie-tab-7" aria-controls="atelie-panel" aria-selected="false" data-atelie="7"><span class="bench-emo" aria-hidden="true">🫀</span><span class="bench-name">Mapa do Corpo</span><span class="bench-sub">O que cada sinal pede</span></button>
+    </div>
+    <div id="atelie-panel" role="tabpanel" aria-labelledby="atelie-tab-0">
+      <p class="sound-lab-desc" id="atelie-desc">Misture tintas numa folha e luzes coloridas numa parede escura, e descubra por que as mesmas cores dão resultados diferentes.</p>
+      <iframe class="atelie-frame" id="atelie-frame" title="Bancada da Mistura de Tintas e de Luz" loading="lazy"></iframe>
+      <a class="sound-lab-open" id="atelie-open" href="./labs/bancada-atelie-mistura.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+    </div>
+  </section>
+  <!-- PAR-119-ATELIE:END section -->
+
 
 
 </div>
@@ -2183,5 +2234,86 @@
 })();
 </script>
 <!-- PAR-118-PENSAR:END script -->
+<!-- PAR-119-ATELIE:BEGIN script -->
+<script>
+/* Ateliê da Percepção (sem senha) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var BENCHES = [
+    {"src": "./labs/bancada-atelie-mistura.html", "title": "Bancada da Mistura de Tintas e de Luz", "desc": "Misture tintas numa folha e luzes coloridas numa parede escura, e descubra por que as mesmas cores dão resultados diferentes."},
+    {"src": "./labs/bancada-atelie-luz-sombra.html", "title": "Bancada da Luz e Sombra", "desc": "Arraste a lâmpada em volta da bola e veja o lado claro, o lado escuro e a sombra mudando de tamanho e de direção."},
+    {"src": "./labs/bancada-atelie-ilusoes.html", "title": "Bancada das Ilusões", "desc": "Compare linhas e cinzas que parecem diferentes, depois meça e confira: o olho pode ser enganado."},
+    {"src": "./labs/bancada-atelie-simetria.html", "title": "Bancada da Simetria e do Espelho", "desc": "Desenhe de um lado e veja o espelho repetir do outro, com 1, 2 ou 4 espelhos, e descubra o que é simétrico na natureza."},
+    {"src": "./labs/bancada-atelie-desenhar-o-que-ve.html", "title": "Bancada do Desenhar o que Vê", "desc": "Copie uma figura em pé e depois de cabeça para baixo, compare o quanto ficou parecido e descubra o que muda quando se olha só as linhas."},
+    {"src": "./labs/bancada-atelie-ritmo.html", "title": "Bancada do Ritmo e Silêncio", "desc": "Monte batidas e pausas numa grade, ouça o ritmo e tente copiar um ritmo incluindo os silêncios."},
+    {"src": "./labs/bancada-atelie-eco.html", "title": "Bancada do Eco e Distância", "desc": "Afaste e aproxime a parede, grite, ouça o eco demorar mais quando a parede está longe e adivinhe a distância pelo tempo do eco."},
+    {"src": "./labs/bancada-atelie-mapa-corpo.html", "title": "Bancada do Mapa do Corpo", "desc": "Faça o bonequinho correr, sentir fome, sede, cansaço ou frio, e descubra o que cada sinal do corpo está pedindo."}
+  ];
+  var frame = document.getElementById("atelie-frame");
+  if (!frame) return;
+  var desc = document.getElementById("atelie-desc");
+  var openLink = document.getElementById("atelie-open");
+  var panel = document.getElementById("atelie-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".atelie-cards [data-atelie]"));
+  var current = -1;
+
+  function fitFrame() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = Math.ceil(h + 4) + "px";
+    } catch (e) {}
+  }
+  function syncSky() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc) doc.documentElement.setAttribute("data-sky", root.getAttribute("data-sky") || "noite");
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncSky(); fitFrame();
+    setTimeout(fitFrame, 250);
+    setTimeout(fitFrame, 900);
+    try {
+      var doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) new ResizeObserver(fitFrame).observe(doc.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fitFrame);
+  if (window.MutationObserver) new MutationObserver(syncSky).observe(root, { attributes: true, attributeFilter: ["data-sky"] });
+
+  function showBench(i, updateHash) {
+    if (i < 0 || i >= BENCHES.length) i = 0;
+    if (i !== current) {
+      current = i;
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
+      panel.setAttribute("aria-labelledby", "atelie-tab-" + i);
+      desc.textContent = BENCHES[i].desc;
+      frame.title = BENCHES[i].title;
+      openLink.href = BENCHES[i].src;
+      frame.src = BENCHES[i].src;
+    }
+    if (updateHash) { try { history.replaceState(null, "", "#atelie-" + (i + 1)); } catch (e) {} }
+  }
+  tabs.forEach(function (b, k) {
+    b.addEventListener("click", function () { showBench(k, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? k + 1 : e.key === "ArrowLeft" ? k - 1 : null;
+      if (n === null) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus(); showBench(n, true);
+    });
+  });
+  function fromHash() {
+    var m = /^#atelie-(\d{1,2})$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0 && i < BENCHES.length) { showBench(i, false); document.getElementById("atelie-benches").scrollIntoView({ block: "start" }); } });
+  var initial = fromHash();
+  showBench(initial >= 0 && initial < BENCHES.length ? initial : 0, false);
+})();
+</script>
+<!-- PAR-119-ATELIE:END script -->
 </body>
 </html>
