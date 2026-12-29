@@ -574,6 +574,623 @@
   }
   .next-placa-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
   /* PAR-121-PLACA:END */
+
+  /* === PAR-127 RESSONANCIA REDESIGN:BEGIN === */
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  :root {
+    --surface-card: rgba(18, 22, 27, 0.90);
+    --surface-elev: rgba(24, 29, 36, 0.92);
+    --surface-inset: rgba(10, 13, 17, 0.62);
+    --border-subtle: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --text: #F0F3F6;
+    --text-muted: #A9B3BE;
+    --text-dim: #7C8793;
+  }
+  html[data-sky="manha"] {
+    --bg-deep: #0C121B;
+    --bg-mid: #131C29;
+    --surface-card: rgba(16, 23, 34, 0.92);
+    --surface-elev: rgba(22, 31, 45, 0.94);
+    --text: #F2F5F9;
+    --text-muted: #B4C0CE;
+  }
+  html[data-sky="tarde"] {
+    --bg-deep: #140F15;
+    --bg-mid: #1E1620;
+    --surface-card: rgba(24, 18, 25, 0.92);
+    --surface-elev: rgba(33, 24, 34, 0.94);
+    --text: #F4EFEF;
+    --text-muted: #C2B4BC;
+  }
+  html[data-sky="noite"] {
+    --bg-deep: #080A0E;
+    --bg-mid: #0F1318;
+  }
+
+  .app-shell {
+    max-width: 1220px;
+    padding: 14px 20px 52px;
+    gap: 24px;
+  }
+
+  /* Universe Hero polish */
+  .universe-stage {
+    border-radius: 22px;
+    border-color: rgba(255, 255, 255, 0.11);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Overview / Atlas Index near the top */
+  .res-atlas {
+    position: relative;
+    padding: 18px 20px 20px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    scroll-margin-top: 84px;
+  }
+  .res-atlas-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .res-atlas-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .res-atlas-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .res-atlas-summary {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .res-atlas-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .res-atlas-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .res-atlas-chip:hover {
+    color: var(--text);
+    border-color: rgba(214, 169, 84, 0.45);
+    background: rgba(214, 169, 84, 0.10);
+  }
+  .res-atlas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .res-atlas-card {
+    --card-accent: var(--gold);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 14px 12px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .res-atlas-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--card-accent);
+    opacity: 0.65;
+    transition: opacity 0.18s ease;
+  }
+  .res-atlas-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+  }
+  .res-atlas-card:hover::before { opacity: 1; }
+  .res-atlas-card[data-accent="som"] { --card-accent: #E0B45C; }
+  .res-atlas-card[data-accent="sentidos"] { --card-accent: #E69F4E; }
+  .res-atlas-card[data-accent="pensar"] { --card-accent: #38B8A6; }
+  .res-atlas-card[data-accent="atelie"] { --card-accent: #A594E0; }
+  .res-atlas-card[data-accent="mundo"] { --card-accent: #5CC2D6; }
+  .res-atlas-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .res-atlas-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--card-accent);
+    font-weight: 700;
+  }
+  .res-atlas-count {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .res-atlas-name {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .res-atlas-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  /* Quadro polish */
+  .quadro {
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    scroll-margin-top: 84px;
+  }
+
+  /* Unified Bench Sections (all 5 groups) */
+  .sound-labs {
+    --sec-accent: #E0B45C;
+    --sec-accent-soft: rgba(224, 180, 92, 0.14);
+    --sec-accent-border: rgba(224, 180, 92, 0.48);
+    --sec-glow: rgba(224, 180, 92, 0.08);
+    position: relative;
+    margin-top: 0;
+    padding: 26px 24px 24px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    background:
+      radial-gradient(640px 220px at 0% 0%, var(--sec-glow), transparent 70%),
+      linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    scroll-margin-top: 84px;
+    overflow: hidden;
+  }
+  .sound-labs::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sec-accent), transparent 68%);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+  .survival-benches {
+    --sec-accent: #E69F4E;
+    --sec-accent-soft: rgba(230, 159, 78, 0.15);
+    --sec-accent-border: rgba(230, 159, 78, 0.50);
+    --sec-glow: rgba(230, 159, 78, 0.09);
+  }
+  .thinking-benches {
+    --sec-accent: #38B8A6;
+    --sec-accent-soft: rgba(56, 184, 166, 0.15);
+    --sec-accent-border: rgba(56, 184, 166, 0.52);
+    --sec-glow: rgba(56, 184, 166, 0.09);
+  }
+  .atelie-benches {
+    --sec-accent: #A594E0;
+    --sec-accent-soft: rgba(165, 148, 224, 0.16);
+    --sec-accent-border: rgba(165, 148, 224, 0.52);
+    --sec-glow: rgba(165, 148, 224, 0.10);
+  }
+  .mundo-benches {
+    --sec-accent: #5CC2D6;
+    --sec-accent-soft: rgba(92, 194, 214, 0.15);
+    --sec-accent-border: rgba(92, 194, 214, 0.52);
+    --sec-glow: rgba(92, 194, 214, 0.09);
+  }
+
+  .sound-labs-head {
+    margin-bottom: 18px;
+  }
+  .sec-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .sec-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sec-accent);
+  }
+  .sec-count {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+  }
+  .sec-meta-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-swipe-hint {
+    display: none;
+    font-size: 0.72rem;
+    color: var(--sec-accent);
+    letter-spacing: 0.02em;
+  }
+  .sec-top-link {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .sec-top-link:hover {
+    color: var(--text);
+    border-color: var(--border-subtle);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .sound-labs-head h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .sound-labs-head p {
+    margin: 0;
+    max-width: 76ch;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Unified Balanced Bench Card Grids (Desktop) */
+  .sound-lab-tabs,
+  .bench-cards,
+  .pensar-cards,
+  .atelie-cards,
+  .mundo-cards {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 16px;
+  }
+  .sound-lab-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bench-cards    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pensar-cards   { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .atelie-cards   { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mundo-cards    { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  /* Compact Horizontal Card Styling */
+  .sound-lab-tabs button,
+  .bench-cards button,
+  .pensar-cards button,
+  .atelie-cards button,
+  .mundo-cards button {
+    appearance: none;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 13px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    min-width: 0;
+  }
+  .sound-lab-tabs button:hover,
+  .bench-cards button:hover,
+  .pensar-cards button:hover,
+  .atelie-cards button:hover,
+  .mundo-cards button:hover {
+    background: rgba(255, 255, 255, 0.068);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .sound-lab-tabs button:focus-visible,
+  .bench-cards button:focus-visible,
+  .pensar-cards button:focus-visible,
+  .atelie-cards button:focus-visible,
+  .mundo-cards button:focus-visible {
+    outline: 2px solid var(--sec-accent);
+    outline-offset: 2px;
+  }
+  .sound-lab-tabs button[aria-selected="true"],
+  .bench-cards button[aria-selected="true"],
+  .pensar-cards button[aria-selected="true"],
+  .atelie-cards button[aria-selected="true"],
+  .mundo-cards button[aria-selected="true"] {
+    background: var(--sec-accent-soft);
+    border-color: var(--sec-accent-border);
+    color: #FFFFFF;
+    font-weight: inherit;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--sec-accent) 30%, transparent), 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+  .sound-lab-tabs .bench-emo,
+  .bench-cards .bench-emo,
+  .pensar-cards .bench-emo,
+  .atelie-cards .bench-emo,
+  .mundo-cards .bench-emo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 1.08rem;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .sound-lab-tabs button[aria-selected="true"] .bench-emo,
+  .bench-cards button[aria-selected="true"] .bench-emo,
+  .pensar-cards button[aria-selected="true"] .bench-emo,
+  .atelie-cards button[aria-selected="true"] .bench-emo,
+  .mundo-cards button[aria-selected="true"] .bench-emo {
+    background: color-mix(in srgb, var(--sec-accent) 24%, transparent);
+    border-color: color-mix(in srgb, var(--sec-accent) 45%, transparent);
+  }
+  .sound-lab-tabs .bench-name,
+  .bench-cards .bench-name,
+  .pensar-cards .bench-name,
+  .atelie-cards .bench-name,
+  .mundo-cards .bench-name {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sound-lab-tabs button[aria-selected="true"] .bench-name,
+  .bench-cards button[aria-selected="true"] .bench-name,
+  .pensar-cards button[aria-selected="true"] .bench-name,
+  .atelie-cards button[aria-selected="true"] .bench-name,
+  .mundo-cards button[aria-selected="true"] .bench-name {
+    color: #FFFFFF;
+  }
+  .sound-lab-tabs .bench-sub,
+  .bench-cards .bench-sub,
+  .pensar-cards .bench-sub,
+  .atelie-cards .bench-sub,
+  .mundo-cards .bench-sub {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sound-lab-tabs button[aria-selected="true"] .bench-sub,
+  .bench-cards button[aria-selected="true"] .bench-sub,
+  .pensar-cards button[aria-selected="true"] .bench-sub,
+  .atelie-cards button[aria-selected="true"] .bench-sub,
+  .mundo-cards button[aria-selected="true"] .bench-sub {
+    color: color-mix(in srgb, var(--sec-accent) 32%, #FFFFFF);
+  }
+
+  /* Active Bench Stage Toolbar + Framed Iframe */
+  .bench-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+  }
+  .bench-stage-bar .sound-lab-desc {
+    margin: 0;
+    flex: 1 1 320px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .bench-stage-bar .sound-lab-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-strong);
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .bench-stage-bar .sound-lab-open:hover {
+    color: #FFFFFF;
+    border-color: var(--sec-accent-border);
+    background: var(--sec-accent-soft);
+  }
+
+  .sound-lab-frame,
+  .bench-frame,
+  .pensar-frame,
+  .atelie-frame,
+  .mundo-frame {
+    display: block;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: rgba(8, 10, 14, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* Next Placa Card polish */
+  .next-placa-card {
+    margin-top: 0;
+    padding: 26px 28px;
+    border-radius: 20px;
+    scroll-margin-top: 84px;
+  }
+
+  /* Tablet */
+  @media (max-width: 1020px) {
+    .res-atlas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mundo-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .res-atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sound-lab-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bench-cards,
+    .pensar-cards,
+    .atelie-cards,
+    .mundo-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* Mobile: horizontal snap rail for bench tabs so iframes stay immediately reachable */
+  @media (max-width: 640px) {
+    .app-shell {
+      padding: 10px 12px 40px;
+      gap: 18px;
+    }
+    .res-atlas {
+      padding: 14px 12px 14px;
+      border-radius: 16px;
+    }
+    .res-atlas-grid {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .res-atlas-card {
+      flex: 0 0 176px;
+      scroll-snap-align: start;
+      padding: 11px 12px;
+    }
+    .quadro {
+      padding: 14px 12px;
+      border-radius: 16px;
+    }
+    .sound-labs {
+      padding: 18px 12px 16px;
+      border-radius: 16px;
+    }
+    .sec-swipe-hint {
+      display: inline;
+    }
+    .sound-lab-tabs,
+    .bench-cards,
+    .pensar-cards,
+    .atelie-cards,
+    .mundo-cards {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 2px 2px 8px;
+      margin: 0 0 12px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .sound-lab-tabs button,
+    .bench-cards button,
+    .pensar-cards button,
+    .atelie-cards button,
+    .mundo-cards button {
+      flex: 0 0 205px;
+      scroll-snap-align: start;
+      padding: 9px 10px;
+    }
+    .bench-stage-bar {
+      padding: 10px 12px;
+      gap: 10px;
+    }
+    .bench-stage-bar .sound-lab-desc {
+      flex: 1 1 100%;
+      font-size: 0.82rem;
+    }
+    .bench-stage-bar .sound-lab-open {
+      width: 100%;
+      justify-content: center;
+    }
+    .next-placa-card {
+      padding: 20px 16px;
+      border-radius: 16px;
+    }
+    .next-placa-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  /* === PAR-127 RESSONANCIA REDESIGN:END === */
+
 </style>
 <link rel="stylesheet" href="../assets/texugo-clippy.css?v=txp2">
   <link rel="stylesheet" href="../assets/helix-nav.css?v=viva2">
@@ -649,6 +1266,47 @@
   </section>
 
   <!-- Recurrence Quadro -->
+    <!-- Mapa da Ressonância: índice rápido para os laboratórios e bancadas -->
+  <nav class="res-atlas" id="mapa-ressonancia" aria-label="Mapa da Ressonância">
+    <div class="res-atlas-head">
+      <div class="res-atlas-title-wrap">
+        <span class="res-atlas-kicker">Mapa da Ressonância</span>
+        <span class="res-atlas-summary">39 experiências interativas em 5 grupos</span>
+      </div>
+      <div class="res-atlas-quick">
+        <a class="res-atlas-chip" href="#quadro">◎ Quadro de ondas</a>
+        <a class="res-atlas-chip" href="#proxima-placa">✦ A Placa →</a>
+      </div>
+    </div>
+    <div class="res-atlas-grid">
+      <a class="res-atlas-card" data-accent="som" href="#sound-labs">
+        <div class="res-atlas-top"><span class="res-atlas-num">01</span><span class="res-atlas-count">3 labs</span></div>
+        <span class="res-atlas-name">Laboratórios de Som</span>
+        <span class="res-atlas-sub">Escalas, audição e fases</span>
+      </a>
+      <a class="res-atlas-card" data-accent="sentidos" href="#survival-benches">
+        <div class="res-atlas-top"><span class="res-atlas-num">02</span><span class="res-atlas-count">7 bancadas</span></div>
+        <span class="res-atlas-name">Sentidos e Sobrevivência</span>
+        <span class="res-atlas-sub">Luz, tempo, calor e abrigo</span>
+      </a>
+      <a class="res-atlas-card" data-accent="pensar" href="#thinking-benches">
+        <div class="res-atlas-top"><span class="res-atlas-num">03</span><span class="res-atlas-count">11 bancadas</span></div>
+        <span class="res-atlas-name">Pensar a Realidade</span>
+        <span class="res-atlas-sub">Causa, padrões e lógica</span>
+      </a>
+      <a class="res-atlas-card" data-accent="atelie" href="#atelie-benches">
+        <div class="res-atlas-top"><span class="res-atlas-num">04</span><span class="res-atlas-count">8 bancadas</span></div>
+        <span class="res-atlas-name">Ateliê da Percepção</span>
+        <span class="res-atlas-sub">Cores, sombra, ritmo e eco</span>
+      </a>
+      <a class="res-atlas-card" data-accent="mundo" href="#mundo-benches">
+        <div class="res-atlas-top"><span class="res-atlas-num">05</span><span class="res-atlas-count">10 bancadas</span></div>
+        <span class="res-atlas-name">O Mundo e o Outro</span>
+        <span class="res-atlas-sub">Medida, ciclos e convivência</span>
+      </a>
+    </div>
+  </nav>
+
   <main id="quadro" class="quadro">
     <section id="jornada-bar" class="jornada-bar" aria-label="Progresso da Jornada">
       <div class="constellation-row">
@@ -776,18 +1434,24 @@
   <!-- Sound labs: the three sound mini-apps, loaded only after the page is unlocked -->
   <section id="sound-labs" class="sound-labs" aria-labelledby="sound-labs-title">
     <div class="sound-labs-head">
+      <div class="sec-meta">
+        <div class="sec-meta-left"><span class="sec-kicker">01 · Som e Harmonia</span><span class="sec-count">3 laboratórios</span></div>
+        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+      </div>
       <h2 id="sound-labs-title">Laboratórios de som</h2>
       <p>Três pequenos instrumentos para ouvir e testar relações entre notas. Use fones ou aumente o volume com calma.</p>
     </div>
     <div class="sound-lab-tabs" role="tablist" aria-label="Escolher laboratório de som">
-      <button type="button" role="tab" id="lab-tab-0" aria-controls="sound-lab-panel" aria-selected="true" data-lab="0">Exploração sonora</button>
-      <button type="button" role="tab" id="lab-tab-1" aria-controls="sound-lab-panel" aria-selected="false" data-lab="1">Audição intervalar</button>
-      <button type="button" role="tab" id="lab-tab-2" aria-controls="sound-lab-panel" aria-selected="false" data-lab="2">Encontro harmônico</button>
+      <button type="button" role="tab" id="lab-tab-0" aria-controls="sound-lab-panel" aria-selected="true" data-lab="0"><span class="bench-emo" aria-hidden="true">🎵</span><span class="bench-name">Exploração sonora</span><span class="bench-sub">Teclas e constituição</span></button>
+      <button type="button" role="tab" id="lab-tab-1" aria-controls="sound-lab-panel" aria-selected="false" data-lab="1"><span class="bench-emo" aria-hidden="true">🎧</span><span class="bench-name">Audição intervalar</span><span class="bench-sub">Relações entre notas</span></button>
+      <button type="button" role="tab" id="lab-tab-2" aria-controls="sound-lab-panel" aria-selected="false" data-lab="2"><span class="bench-emo" aria-hidden="true">〰️</span><span class="bench-name">Encontro harmônico</span><span class="bench-sub">Harmonia entre ondas</span></button>
     </div>
     <div id="sound-lab-panel" role="tabpanel" aria-labelledby="lab-tab-0">
-      <p class="sound-lab-desc" id="sound-lab-desc">Toque nas oito teclas, de Dó a Dó, para ouvir cada nota e acender ou apagar a participação dela. Depois, “Ouvir constituição” toca juntas as notas que ficaram acesas.</p>
+      <div class="bench-stage-bar">
+        <p class="sound-lab-desc" id="sound-lab-desc">Toque nas oito teclas, de Dó a Dó, para ouvir cada nota e acender ou apagar a participação dela. Depois, “Ouvir constituição” toca juntas as notas que ficaram acesas.</p>
+        <a class="sound-lab-open" id="sound-lab-open" href="./labs/turn-79-exploracao-sonora.html" target="_blank" rel="noopener">Abrir este laboratório em tela separada ↗</a>
+      </div>
       <iframe class="sound-lab-frame" id="sound-lab-frame" title="Exploração sonora" loading="lazy"></iframe>
-      <a class="sound-lab-open" id="sound-lab-open" href="./labs/turn-79-exploracao-sonora.html" target="_blank" rel="noopener">Abrir este laboratório em tela separada ↗</a>
     </div>
   </section>  <!-- PAR-115-BANCADAS:BEGIN section -->
 
@@ -795,6 +1459,10 @@
   <!-- Bancadas dos Sentidos e da Sobrevivência: sete bancadas táteis, sem senha -->
   <section id="survival-benches" class="sound-labs survival-benches" aria-labelledby="survival-benches-title">
     <div class="sound-labs-head">
+      <div class="sec-meta">
+        <div class="sec-meta-left"><span class="sec-kicker">02 · Sentidos e Sobrevivência</span><span class="sec-count">7 bancadas</span></div>
+        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+      </div>
       <h2 id="survival-benches-title">Bancadas dos Sentidos e da Sobrevivência</h2>
       <p>Sete bancadas para mexer, testar e descobrir o que mantém um ser vivo seguro: cores, velocidade, tempo, temperatura, gravidade, água e ar, e os sinais da natureza.</p>
     </div>
@@ -808,9 +1476,11 @@
       <button type="button" role="tab" id="bench-tab-6" aria-controls="bench-panel" aria-selected="false" data-bench="6"><span class="bench-emo" aria-hidden="true">⛈️</span><span class="bench-name">Sinais &amp; Abrigo</span><span class="bench-sub">Perigo e proteção</span></button>
     </div>
     <div id="bench-panel" role="tabpanel" aria-labelledby="bench-tab-0">
-      <p class="sound-lab-desc" id="bench-desc">Mova o ângulo do raio de Sol sobre o prisma de vidro para abrir o arco-íris, toque nas faixas de cor e misture luzes vermelha, verde e azul.</p>
+      <div class="bench-stage-bar">
+        <p class="sound-lab-desc" id="bench-desc">Mova o ângulo do raio de Sol sobre o prisma de vidro para abrir o arco-íris, toque nas faixas de cor e misture luzes vermelha, verde e azul.</p>
+        <a class="sound-lab-open" id="bench-open" href="./labs/bancada-arco-iris-cores.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+      </div>
       <iframe class="bench-frame" id="bench-frame" title="Bancada do Arco-Íris &amp; Cores" loading="lazy"></iframe>
-      <a class="sound-lab-open" id="bench-open" href="./labs/bancada-arco-iris-cores.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
   <!-- PAR-115-BANCADAS:END section -->  <!-- PAR-118-PENSAR:BEGIN section -->
@@ -819,6 +1489,10 @@
   <!-- Bancadas do Pensar — Entender a Realidade: onze bancadas para aprender a pensar, sem senha -->
   <section id="thinking-benches" class="sound-labs thinking-benches" aria-labelledby="thinking-benches-title">
     <div class="sound-labs-head">
+      <div class="sec-meta">
+        <div class="sec-meta-left"><span class="sec-kicker">03 · Pensar a Realidade</span><span class="sec-count">11 bancadas</span></div>
+        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+      </div>
       <h2 id="thinking-benches-title">Bancadas do Pensar — Entender a Realidade</h2>
       <p>Onze bancadas para aprender a pensar, como quem ensina um bebê a entender o mundo: causa e efeito, o que está escondido, igual e diferente, padrões, quantidade, antes e depois, ponto de vista, parte e todo, sinal e ruído, chance e testar uma ideia.</p>
     </div>
@@ -836,9 +1510,11 @@
       <button type="button" role="tab" id="pensar-tab-10" aria-controls="pensar-panel" aria-selected="false" data-pensar="10"><span class="bench-emo" aria-hidden="true">💡</span><span class="bench-name">Testar uma Ideia</span><span class="bench-sub">Tentar, olhar, ajustar</span></button>
     </div>
     <div id="pensar-panel" role="tabpanel" aria-labelledby="pensar-tab-0">
-      <p class="sound-lab-desc" id="pensar-desc">Empurre a bola, puxe a corda do sino, regue a semente e espere o efeito chegar, e descubra qual interruptor acende a luz na hora e qual acende com atraso.</p>
+      <div class="bench-stage-bar">
+        <p class="sound-lab-desc" id="pensar-desc">Empurre a bola, puxe a corda do sino, regue a semente e espere o efeito chegar, e descubra qual interruptor acende a luz na hora e qual acende com atraso.</p>
+        <a class="sound-lab-open" id="pensar-open" href="./labs/bancada-pensar-causa-efeito.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+      </div>
       <iframe class="pensar-frame" id="pensar-frame" title="Bancada da Causa e Efeito" loading="lazy"></iframe>
-      <a class="sound-lab-open" id="pensar-open" href="./labs/bancada-pensar-causa-efeito.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
   <!-- PAR-118-PENSAR:END section -->  <!-- PAR-119-ATELIE:BEGIN section -->
@@ -847,6 +1523,10 @@
   <!-- Ateliê da Percepção: oito bancadas de arte, percepção, som e corpo, sem senha -->
   <section id="atelie-benches" class="sound-labs atelie-benches" aria-labelledby="atelie-benches-title">
     <div class="sound-labs-head">
+      <div class="sec-meta">
+        <div class="sec-meta-left"><span class="sec-kicker">04 · Ateliê da Percepção</span><span class="sec-count">8 bancadas</span></div>
+        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+      </div>
       <h2 id="atelie-benches-title">Ateliê da Percepção</h2>
       <p>Oito bancadas para perceber e entender o mundo pelos sentidos, brincando como numa oficina de criança: misturar tintas e luzes, luz e sombra, ilusões, simetria, desenhar o que se vê, ritmo e silêncio, eco e distância, e os sinais do corpo.</p>
     </div>
@@ -861,9 +1541,11 @@
       <button type="button" role="tab" id="atelie-tab-7" aria-controls="atelie-panel" aria-selected="false" data-atelie="7"><span class="bench-emo" aria-hidden="true">🫀</span><span class="bench-name">Mapa do Corpo</span><span class="bench-sub">O que cada sinal pede</span></button>
     </div>
     <div id="atelie-panel" role="tabpanel" aria-labelledby="atelie-tab-0">
-      <p class="sound-lab-desc" id="atelie-desc">Misture tintas numa folha e luzes coloridas numa parede escura, e descubra por que as mesmas cores dão resultados diferentes.</p>
+      <div class="bench-stage-bar">
+        <p class="sound-lab-desc" id="atelie-desc">Misture tintas numa folha e luzes coloridas numa parede escura, e descubra por que as mesmas cores dão resultados diferentes.</p>
+        <a class="sound-lab-open" id="atelie-open" href="./labs/bancada-atelie-mistura.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+      </div>
       <iframe class="atelie-frame" id="atelie-frame" title="Bancada da Mistura de Tintas e de Luz" loading="lazy"></iframe>
-      <a class="sound-lab-open" id="atelie-open" href="./labs/bancada-atelie-mistura.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
   <!-- PAR-119-ATELIE:END section -->
@@ -873,6 +1555,10 @@
   <!-- O Mundo e o Outro: dez bancadas sobre o mundo e a convivência, sem senha -->
   <section id="mundo-benches" class="sound-labs mundo-benches" aria-labelledby="mundo-benches-title">
     <div class="sound-labs-head">
+      <div class="sec-meta">
+        <div class="sec-meta-left"><span class="sec-kicker">05 · O Mundo e o Outro</span><span class="sec-count">10 bancadas</span></div>
+        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+      </div>
       <h2 id="mundo-benches-title">O Mundo e o Outro</h2>
       <p>Dez bancadas para entender o mundo e conviver: medir, separar seres vivos, ler mapas, ver ciclos, prever o que flutua, achar sons, ler rostos, dividir e trocar, combinar regras e contar histórias.</p>
     </div>
@@ -889,14 +1575,16 @@
       <button type="button" role="tab" id="mundo-tab-9" aria-controls="mundo-panel" aria-selected="false" data-mundo="9"><span class="bench-emo" aria-hidden="true">📚</span><span class="bench-name">Contar uma História</span><span class="bench-sub">Começo, meio e fim</span></button>
     </div>
     <div id="mundo-panel" role="tabpanel" aria-labelledby="mundo-tab-0">
-      <p class="sound-lab-desc" id="mundo-desc">Meça o mesmo tronco com o palmo da coruja, o pé do texugo e o passo do urso, veja por que os números não batem e combine uma medida igual para todos.</p>
+      <div class="bench-stage-bar">
+        <p class="sound-lab-desc" id="mundo-desc">Meça o mesmo tronco com o palmo da coruja, o pé do texugo e o passo do urso, veja por que os números não batem e combine uma medida igual para todos.</p>
+        <a class="sound-lab-open" id="mundo-open" href="./labs/bancada-mundo-medir-sem-regua.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
+      </div>
       <iframe class="mundo-frame" id="mundo-frame" title="Bancada de Medir sem Régua" loading="lazy"></iframe>
-      <a class="sound-lab-open" id="mundo-open" href="./labs/bancada-mundo-medir-sem-regua.html" target="_blank" rel="noopener">Abrir esta bancada em tela separada ↗</a>
     </div>
   </section>
   <!-- PAR-120-MUNDO:END section -->
   <!-- PAR-121-PLACA:BEGIN section -->
-  <section class="next-placa-card" aria-label="Próxima página: A Placa">
+  <section id="proxima-placa" class="next-placa-card" aria-label="Próxima página: A Placa">
     <div>
       <div class="next-placa-kicker">Próxima página · Continuação da Ressonância</div>
       <h2 class="next-placa-title">A Placa: o que precisaria ir num recado mínimo</h2>
@@ -2498,5 +3186,60 @@
 })();
 </script>
 <!-- PAR-120-MUNDO:END script -->
+
+<!-- PAR-127-POLISH:BEGIN script -->
+<script>
+(function () {
+  "use strict";
+  var BENCH_CSS = [
+    "body { padding: 22px 20px 24px !important; }",
+    "main { max-width: 960px !important; }",
+    "h1 { letter-spacing: 0.01em; }",
+    ".panel { background: rgba(255,255,255,0.036) !important; border-color: rgba(255,255,255,0.11) !important; border-radius: 16px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }",
+    "@media (max-width: 520px) { body { padding: 14px 10px 18px !important; } }"
+  ].join("\n");
+  var SOUND_CSS = [
+    "body { padding: 22px 20px 24px !important; }",
+    "main { max-width: 680px !important; }",
+    ".panel { background: rgba(255,255,255,0.036) !important; border-color: rgba(255,255,255,0.11) !important; border-radius: 16px !important; }"
+  ].join("\n");
+
+  function polishFrame(frame, css) {
+    if (!frame) return;
+    function apply() {
+      try {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.head || doc.getElementById("res-bench-polish")) return;
+        var st = doc.createElement("style");
+        st.id = "res-bench-polish";
+        st.textContent = css;
+        doc.head.appendChild(st);
+        var h = Math.max(doc.body ? doc.body.scrollHeight : 0, doc.documentElement ? doc.documentElement.scrollHeight : 0);
+        if (h > 0) frame.style.height = Math.ceil(h + 8) + "px";
+      } catch (e) {}
+    }
+    frame.addEventListener("load", apply);
+    apply();
+  }
+
+  polishFrame(document.getElementById("sound-lab-frame"), SOUND_CSS);
+  ["bench-frame", "pensar-frame", "atelie-frame", "mundo-frame"].forEach(function (id) {
+    polishFrame(document.getElementById(id), BENCH_CSS);
+  });
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[role="tab"]') : null;
+    if (!btn) return;
+    var rail = btn.parentElement;
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 4) return;
+    try {
+      var targetLeft = btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    } catch (e) {}
+  });
+})();
+</script>
+<!-- PAR-127-POLISH:END script -->
+
 </body>
 </html>
