@@ -265,17 +265,27 @@ header.bar > .painel-util-link {
   width: 100vw;
   height: 100vh;
   pointer-events: none !important;
-  z-index: 6;
+  z-index: 1;
   opacity: 1;
+}
+
+:where(body > main, body > footer) {
+  position: relative;
+  z-index: 2;
+}
+body > .app,
+body > .placa-main {
+  position: relative;
+  z-index: 2;
 }
 
 .jdm-corner-flora {
   position: fixed;
   pointer-events: none !important;
-  z-index: 5;
-  width: clamp(120px, 17vw, 230px);
+  z-index: 1;
+  width: clamp(120px, 16vw, 220px);
   height: auto;
-  opacity: 0.44;
+  opacity: 0.36;
   color: var(--jdm-accent);
 }
 .jdm-corner-flora.is-bl { left: 0; bottom: 0; }
@@ -628,7 +638,7 @@ html.txg-still .jdm-divider .jdm-vine {
   .jdm-emblem { width: 42px; height: 42px; }
   .jdm-play-btn { width: 100%; justify-content: center; }
   .jdm-mini-player { left: 10px; bottom: 10px; max-width: calc(100vw - 86px); }
-  .jdm-corner-flora { opacity: 0.28; }
+  .jdm-corner-flora { opacity: 0.24; }
 }
 
 /* ==========================================================================

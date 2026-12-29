@@ -52,6 +52,9 @@
     subscribe: function (fn) { if (typeof fn === "function") motionListeners.push(fn); }
   };
   window.addEventListener("jardim:motion", notifyMotion);
+  window.addEventListener("storage", function (e) {
+    if (!e || !e.key || e.key === "jardim_txg_still") notifyMotion();
+  });
   if (window.MutationObserver) {
     new MutationObserver(function () { notifyMotion(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-sky"] });
@@ -269,7 +272,7 @@
     }
   }
 
-  /* ---------- Unmistakably Visible, Lush Autonomous Organic Ecosystem Canvas ---------- */
+  /* ---------- Balanced, Organic Living Ecosystem Canvas (behind prose, vivid in margins) ---------- */
   function startEcosystemCanvas() {
     var canvas = document.createElement("canvas");
     canvas.id = "jdm-eco-canvas";
@@ -285,6 +288,86 @@
     }, { passive: true });
     window.addEventListener("pointerleave", function () { pointer.active = false; });
 
+    var seed = 1337;
+    for (var k = 0; k < PAGE.branch.length; k++) seed = (seed * 31 + PAGE.branch.charCodeAt(k)) % 999983;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    var branch = PAGE.branch;
+    var particles = [];
+    var stems = [];
+    var rain = [];
+    var ripples = [];
+    var silks = [];
+
+    function buildEntities() {
+      particles = [];
+      stems = [];
+      rain = [];
+      ripples = [];
+      silks = [];
+
+      // Balanced organic motes (spores / fireflies / embers / dew / petals / seeds)
+      var count = Math.min(48, Math.max(24, Math.floor((W * H) / 25000)));
+      for (var i = 0; i < count; i++) {
+        // 78% biased to the reading margins so open edges feel genuinely alive without cluttering prose
+        var inMargin = rand() < 0.78;
+        var marginBand = W < 700 ? W * 0.22 : W * 0.26;
+        var px = inMargin ? (rand() < 0.5 ? rand() * marginBand : W - rand() * marginBand) : rand() * W;
+        particles.push({
+          x: px,
+          y: rand() * H,
+          vx: (rand() - 0.5) * 0.34,
+          vy: (rand() - 0.5) * 0.34,
+          r: 1.4 + rand() * 2.3,
+          phase: rand() * Math.PI * 2,
+          speed: 0.45 + rand() * 0.95,
+          hue: rand() > 0.45 ? 0 : 1,
+          inMargin: inMargin
+        });
+      }
+
+      // Graceful branching botanical stems/roots/tendrils along left & right edges
+      var stemCount = W < 700 ? 6 : 10;
+      for (var sIdx = 0; sIdx < stemCount; sIdx++) {
+        var side = sIdx % 2 === 0 ? 0 : 1;
+        stems.push({
+          side: side,
+          yFrac: 0.10 + (sIdx / stemCount) * 0.82,
+          len: 112 + rand() * 138,
+          phase: rand() * Math.PI * 2,
+          freq: 0.38 + rand() * 0.38,
+          curve: (rand() - 0.5) * 58,
+          branches: 2 + Math.floor(rand() * 2)
+        });
+      }
+
+      // Slanted storm rain for tempestade
+      if (branch === "tempestade") {
+        var rainCount = W < 700 ? 40 : 65;
+        for (var r = 0; r < rainCount; r++) {
+          rain.push({ x: rand() * W, y: rand() * H, len: 16 + rand() * 24, spd: 6.2 + rand() * 4.2, op: 0.16 + rand() * 0.20 });
+        }
+      }
+
+      // Delicate silk filaments for casulo
+      if (branch === "casulo") {
+        var silkCount = W < 700 ? 4 : 6;
+        for (var sk = 0; sk < silkCount; sk++) {
+          var sx = sk % 2 === 0 ? W * (0.04 + rand() * 0.14) : W * (0.82 + rand() * 0.14);
+          silks.push({ x: sx, phase: rand() * Math.PI * 2, amp: 12 + rand() * 16, spd: 0.45 + rand() * 0.35 });
+        }
+      }
+
+      // Harmonic / water / growth-ring / star ripples in margins
+      if (branch === "ressonancia" || branch === "home" || branch === "ancora" || branch === "tronco" || branch === "ponte" || branch === "painel") {
+        var ripCount = W < 700 ? 4 : 6;
+        for (var rp = 0; rp < ripCount; rp++) {
+          var sideX = rp % 2 === 0 ? W * (0.07 + rand() * 0.14) : W * (0.79 + rand() * 0.14);
+          ripples.push({ x: sideX, y: rand() * H, r: 12 + rand() * 95, maxR: 105 + rand() * 125, spd: 0.28 + rand() * 0.24 });
+        }
+      }
+    }
+
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
@@ -292,67 +375,8 @@
       canvas.width = Math.max(1, Math.floor(W * dpr));
       canvas.height = Math.max(1, Math.floor(H * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    var seed = 1337;
-    for (var k = 0; k < PAGE.branch.length; k++) seed = (seed * 31 + PAGE.branch.charCodeAt(k)) % 999983;
-    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-
-    var branch = PAGE.branch;
-
-    // Rich luminous particles (spores / fireflies / embers / dew / petals / seeds / plankton)
-    var count = Math.min(68, Math.max(34, Math.floor((W * H) / 18000)));
-    var particles = [];
-    for (var i = 0; i < count; i++) {
-      // Bias 65% toward reading margins so the center prose stays crisp while edges are lush & alive
-      var inMargin = rand() < 0.65;
-      var px = inMargin ? (rand() < 0.5 ? rand() * W * 0.24 : W - rand() * W * 0.24) : rand() * W;
-      particles.push({
-        x: px,
-        y: rand() * H,
-        vx: (rand() - 0.5) * 0.45,
-        vy: (rand() - 0.5) * 0.45,
-        r: 2.0 + rand() * 3.8,
-        phase: rand() * Math.PI * 2,
-        speed: 0.55 + rand() * 1.15,
-        hue: rand() > 0.45 ? 0 : 1,
-        angle: rand() * Math.PI * 2
-      });
-    }
-
-    // Lush branching botanical stems/roots/tendrils along left & right edges
-    var stems = [];
-    var stemCount = 8;
-    for (var sIdx = 0; sIdx < stemCount; sIdx++) {
-      var side = sIdx % 2 === 0 ? 0 : 1;
-      stems.push({
-        side: side,
-        yFrac: 0.12 + (sIdx / stemCount) * 0.78,
-        len: 105 + rand() * 135,
-        phase: rand() * Math.PI * 2,
-        freq: 0.45 + rand() * 0.45,
-        curve: (rand() - 0.5) * 62,
-        branches: 2 + Math.floor(rand() * 2)
-      });
-    }
-
-    // Slanted storm rain for tempestade
-    var rain = [];
-    if (branch === "tempestade") {
-      for (var r = 0; r < 95; r++) {
-        rain.push({ x: rand() * W, y: rand() * H, len: 18 + rand() * 28, spd: 7 + rand() * 5, op: 0.18 + rand() * 0.24 });
-      }
-    }
-
-    // Harmonic / water / star ripples
-    var ripples = [];
-    if (branch === "ressonancia" || branch === "home" || branch === "ancora" || branch === "tronco" || branch === "ponte" || branch === "painel") {
-      for (var rp = 0; rp < 6; rp++) {
-        var sideX = rp % 2 === 0 ? W * (0.08 + rand() * 0.14) : W * (0.78 + rand() * 0.14);
-        ripples.push({ x: sideX, y: rand() * H, r: rand() * 120, maxR: 120 + rand() * 150, spd: 0.35 + rand() * 0.32 });
-      }
+      if (!particles.length) buildEntities();
+      if (isStill()) renderScene(palette(), 1.2, false);
     }
 
     var rafId = 0, t = 0, lastTs = 0;
@@ -360,157 +384,174 @@
     function palette() {
       var sky = document.documentElement.getAttribute("data-sky") || "noite";
       if (sky === "manha") {
-        // Fresh dawn-lit botanical colors visible over light parchment/mist
         switch (branch) {
-          case "tempestade":  return { a: "180,92,28",  b: "46,98,158",  alpha: 0.62 };
-          case "casulo":      return { a: "136,78,162", b: "176,120,34", alpha: 0.58 };
-          case "mielina":     return { a: "24,132,148", b: "184,126,32", alpha: 0.62 };
-          case "fidelitas":   return { a: "176,104,36", b: "48,128,84",  alpha: 0.60 };
-          case "ancora":      return { a: "52,96,164",  b: "176,122,38", alpha: 0.58 };
-          case "tronco":      return { a: "168,112,32", b: "28,136,124", alpha: 0.62 };
-          case "ponte":       return { a: "36,132,148", b: "174,116,38", alpha: 0.60 };
-          default:            return { a: "168,112,28", b: "38,128,96",  alpha: 0.60 };
+          case "tempestade":  return { a: "172,88,26",  b: "44,94,152",  alpha: 0.56 };
+          case "casulo":      return { a: "128,72,154", b: "168,112,32", alpha: 0.54 };
+          case "mielina":     return { a: "22,124,140", b: "176,120,30", alpha: 0.56 };
+          case "fidelitas":   return { a: "168,98,34",  b: "44,122,80",  alpha: 0.54 };
+          case "ancora":      return { a: "48,92,158",  b: "168,116,36", alpha: 0.54 };
+          case "tronco":      return { a: "162,108,30", b: "26,128,116", alpha: 0.56 };
+          case "ponte":       return { a: "34,124,140", b: "166,110,36", alpha: 0.54 };
+          default:            return { a: "158,104,26", b: "36,122,90",  alpha: 0.56 };
         }
       }
       if (sky === "tarde") {
-        // Warm golden-hour sunset tones
         switch (branch) {
-          case "tempestade":  return { a: "255,156,78", b: "168,196,248", alpha: 0.78 };
-          case "casulo":      return { a: "238,176,248",b: "248,198,114", alpha: 0.76 };
-          case "mielina":     return { a: "118,228,236",b: "255,198,96",  alpha: 0.80 };
-          case "tronco":      return { a: "248,196,94", b: "102,216,198", alpha: 0.78 };
-          case "ponte":       return { a: "126,222,232",b: "246,192,102", alpha: 0.78 };
-          default:            return { a: "248,188,96", b: "232,134,116", alpha: 0.76 };
+          case "tempestade":  return { a: "252,150,74", b: "162,192,244", alpha: 0.70 };
+          case "casulo":      return { a: "234,170,244",b: "244,192,108", alpha: 0.68 };
+          case "mielina":     return { a: "112,222,232",b: "250,192,92",  alpha: 0.72 };
+          case "tronco":      return { a: "244,190,90", b: "98,210,192",  alpha: 0.70 };
+          case "ponte":       return { a: "120,216,228",b: "242,188,98",  alpha: 0.70 };
+          default:            return { a: "244,184,92", b: "228,130,112", alpha: 0.68 };
         }
       }
-      // Noite (Vigília) — vivid bioluminescent night glow
+      // Noite — balanced bioluminescent glow
       switch (branch) {
-        case "home":        return { a: "245,204,118", b: "110,214,226", alpha: 0.82 };
-        case "casulo":      return { a: "226,172,248", b: "245,204,120", alpha: 0.80 };
-        case "jardim":      return { a: "132,224,162", b: "244,196,98",  alpha: 0.82 };
-        case "custodia":    return { a: "134,198,244", b: "242,182,112", alpha: 0.80 };
-        case "mielina":     return { a: "106,234,244", b: "252,202,102", alpha: 0.85 };
-        case "fidelitas":   return { a: "246,180,108", b: "148,222,176", alpha: 0.82 };
-        case "tempestade":  return { a: "255,154,74",  b: "152,200,255", alpha: 0.85 };
-        case "ancora":      return { a: "162,202,255", b: "245,204,126", alpha: 0.80 };
-        case "tronco":      return { a: "246,194,96",  b: "98,216,198",  alpha: 0.84 };
-        case "ponte":       return { a: "128,226,236", b: "246,194,104", alpha: 0.84 };
-        case "origem":      return { a: "248,206,104", b: "134,222,162", alpha: 0.84 };
-        case "ressonancia": return { a: "126,230,240", b: "252,198,108", alpha: 0.84 };
-        case "painel":      return { a: "134,224,174", b: "242,196,112", alpha: 0.78 };
-        default:            return { a: "245,204,118", b: "126,216,226", alpha: 0.80 };
+        case "home":        return { a: "242,200,114", b: "106,210,222", alpha: 0.74 };
+        case "casulo":      return { a: "222,168,244", b: "242,200,116", alpha: 0.72 };
+        case "jardim":      return { a: "128,220,158", b: "240,192,94",  alpha: 0.74 };
+        case "custodia":    return { a: "130,194,240", b: "238,178,108", alpha: 0.72 };
+        case "mielina":     return { a: "102,230,240", b: "248,198,98",  alpha: 0.76 };
+        case "fidelitas":   return { a: "242,176,104", b: "144,218,172", alpha: 0.74 };
+        case "tempestade":  return { a: "250,150,72",  b: "148,196,252", alpha: 0.76 };
+        case "ancora":      return { a: "158,198,252", b: "242,200,122", alpha: 0.72 };
+        case "tronco":      return { a: "242,190,92",  b: "94,212,194",  alpha: 0.76 };
+        case "ponte":       return { a: "124,222,232", b: "242,190,100", alpha: 0.76 };
+        case "origem":      return { a: "244,202,100", b: "130,218,158", alpha: 0.76 };
+        case "ressonancia": return { a: "122,226,236", b: "248,194,104", alpha: 0.76 };
+        case "painel":      return { a: "130,220,170", b: "238,192,108", alpha: 0.70 };
+        default:            return { a: "242,200,114", b: "122,212,222", alpha: 0.72 };
       }
+    }
+
+    function drawLeaf(x, y, angle, size, col, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = "rgba(" + col + "," + alpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(size * 0.65, -size * 0.55, size * 1.45, 0);
+      ctx.quadraticCurveTo(size * 0.65, size * 0.55, 0, 0);
+      ctx.fill();
+      ctx.restore();
     }
 
     function drawBranchingStems(pal, time) {
       ctx.save();
       ctx.lineCap = "round";
-      var maxReach = W < 700 ? 0.55 : 1.0;
+      var maxReach = W < 700 ? 0.48 : 1.0;
       for (var i = 0; i < stems.length; i++) {
         var st = stems[i];
-        var sway = Math.sin(time * st.freq + st.phase) * 22;
+        var sway = Math.sin(time * st.freq + st.phase) * 18;
         var sx = st.side === 0 ? -4 : W + 4;
         var dir = st.side === 0 ? 1 : -1;
         var sy = st.yFrac * H;
         var len = st.len * maxReach;
         var cx1 = sx + dir * len * 0.48;
-        var cy1 = sy + st.curve + sway * 0.55;
+        var cy1 = sy + st.curve + sway * 0.52;
         var ex = sx + dir * len;
         var ey = sy + sway;
 
         var col = i % 2 === 0 ? pal.a : pal.b;
-        ctx.strokeStyle = "rgba(" + col + "," + (pal.alpha * 0.52).toFixed(3) + ")";
-        ctx.lineWidth = branch === "casulo" ? 1.25 : 1.85;
+        ctx.strokeStyle = "rgba(" + col + "," + (pal.alpha * 0.54).toFixed(3) + ")";
+        ctx.lineWidth = branch === "casulo" ? 1.15 : 1.75;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.quadraticCurveTo(cx1, cy1, ex, ey);
         ctx.stroke();
 
-        // Organic sub-twigs / leaves along the stem
+        // Organic sub-twigs & small teardrop leaves along the stem
         for (var b = 1; b <= st.branches; b++) {
-          var u = b / (st.branches + 0.6);
+          var u = b / (st.branches + 0.65);
           var inv = 1 - u;
           var bx = inv * inv * sx + 2 * inv * u * cx1 + u * u * ex;
           var by = inv * inv * sy + 2 * inv * u * cy1 + u * u * ey;
           var twigDir = (b % 2 === 0 ? 1 : -1);
           var tx = bx + dir * (18 + b * 6) * maxReach;
-          var ty = by + twigDir * (16 + Math.sin(time + b) * 6);
-          ctx.strokeStyle = "rgba(" + col + "," + (pal.alpha * 0.42).toFixed(3) + ")";
-          ctx.lineWidth = 1.1;
+          var ty = by + twigDir * (15 + Math.sin(time * 0.8 + b) * 5);
+          ctx.strokeStyle = "rgba(" + col + "," + (pal.alpha * 0.44).toFixed(3) + ")";
+          ctx.lineWidth = 1.05;
           ctx.beginPath();
           ctx.moveTo(bx, by);
-          ctx.quadraticCurveTo(bx + dir * 8, by + twigDir * 12, tx, ty);
+          ctx.quadraticCurveTo(bx + dir * 7, by + twigDir * 11, tx, ty);
           ctx.stroke();
 
-          // Glowing bud / leaf node
-          ctx.fillStyle = "rgba(" + col + "," + (pal.alpha * 0.72).toFixed(3) + ")";
-          ctx.beginPath();
-          ctx.arc(tx, ty, 2.4, 0, Math.PI * 2);
-          ctx.fill();
+          var leafAngle = Math.atan2(ty - by, tx - bx);
+          drawLeaf(tx, ty, leafAngle, 5.2 * maxReach + 1.5, col, pal.alpha * 0.58);
         }
 
-        // Luminous spore / travelling myelin pulse along stem
-        var pu = branch === "mielina" ? ((time * 0.45 + st.phase) % 1) : 1;
+        // Soft glowing bud / travelling myelin pulse along stem
+        var pu = branch === "mielina" ? ((time * 0.42 + st.phase) % 1) : 1;
         var pinv = 1 - pu;
         var px = pinv * pinv * sx + 2 * pinv * pu * cx1 + pu * pu * ex;
         var py = pinv * pinv * sy + 2 * pinv * pu * cy1 + pu * pu * ey;
-        var g = ctx.createRadialGradient(px, py, 0, px, py, 12);
-        g.addColorStop(0, "rgba(" + col + "," + (pal.alpha * 0.92).toFixed(3) + ")");
-        g.addColorStop(0.45, "rgba(" + col + "," + (pal.alpha * 0.35).toFixed(3) + ")");
+        var g = ctx.createRadialGradient(px, py, 0, px, py, 9.5);
+        g.addColorStop(0, "rgba(" + col + "," + (pal.alpha * 0.88).toFixed(3) + ")");
+        g.addColorStop(0.45, "rgba(" + col + "," + (pal.alpha * 0.30).toFixed(3) + ")");
         g.addColorStop(1, "rgba(" + col + ",0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.arc(px, py, 9.5, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     }
 
-    function drawFrame(ts) {
-      if (isStill()) { rafId = 0; return; }
-      var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
-      lastTs = ts;
-      t += dt;
-
+    function renderScene(pal, time, animate) {
       ctx.clearRect(0, 0, W, H);
-      var pal = palette();
 
       if (branch === "tempestade") {
-        // Distant soft sheet-glow
-        var glow = Math.max(0, Math.sin(t * 0.42) * Math.sin(t * 1.19) - 0.62) * 0.28;
-        if (glow > 0.005) {
-          var lg = ctx.createRadialGradient(W * 0.5, H * 0.1, 10, W * 0.5, H * 0.1, W * 0.7);
-          lg.addColorStop(0, "rgba(180,215,255," + glow.toFixed(3) + ")");
-          lg.addColorStop(1, "rgba(180,215,255,0)");
-          ctx.fillStyle = lg;
-          ctx.fillRect(0, 0, W, H);
+        if (animate) {
+          var glow = Math.max(0, Math.sin(time * 0.42) * Math.sin(time * 1.19) - 0.65) * 0.22;
+          if (glow > 0.005) {
+            var lg = ctx.createRadialGradient(W * 0.5, H * 0.1, 10, W * 0.5, H * 0.1, W * 0.7);
+            lg.addColorStop(0, "rgba(180,215,255," + glow.toFixed(3) + ")");
+            lg.addColorStop(1, "rgba(180,215,255,0)");
+            ctx.fillStyle = lg;
+            ctx.fillRect(0, 0, W, H);
+          }
         }
-        // Visible slanted storm rain
-        ctx.strokeStyle = "rgba(" + pal.b + ",0.30)";
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = "rgba(" + pal.b + ",0.26)";
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         for (var r = 0; r < rain.length; r++) {
           var dr = rain[r];
-          dr.x -= dr.spd * 0.26;
-          dr.y += dr.spd;
-          if (dr.y > H + 24) { dr.y = -24; dr.x = Math.random() * (W + 140); }
-          if (dr.x < -24) dr.x = W + 24;
+          if (animate) {
+            dr.x -= dr.spd * 0.26;
+            dr.y += dr.spd;
+            if (dr.y > H + 24) { dr.y = -24; dr.x = Math.random() * (W + 140); }
+            if (dr.x < -24) dr.x = W + 24;
+          }
           ctx.moveTo(dr.x, dr.y);
           ctx.lineTo(dr.x - dr.len * 0.26, dr.y + dr.len);
         }
         ctx.stroke();
       } else if (branch === "custodia" || branch === "fidelitas") {
-        // Visible sweeping wind / twin braided river ribbons
         ctx.save();
-        for (var wIdx = 0; wIdx < 4; wIdx++) {
+        for (var wIdx = 0; wIdx < 3; wIdx++) {
           var colW = wIdx % 2 === 0 ? pal.a : pal.b;
-          ctx.strokeStyle = "rgba(" + colW + "," + (pal.alpha * 0.34).toFixed(3) + ")";
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "rgba(" + colW + "," + (pal.alpha * 0.30).toFixed(3) + ")";
+          ctx.lineWidth = 1.45;
           ctx.beginPath();
-          var baseY = H * (0.18 + wIdx * 0.22);
-          for (var x = 0; x <= W; x += 36) {
-            var y = baseY + Math.sin(x * 0.0045 + t * (0.65 + wIdx * 0.16) + wIdx * 1.9) * 32;
+          var baseY = H * (0.22 + wIdx * 0.27);
+          for (var x = 0; x <= W; x += 40) {
+            var y = baseY + Math.sin(x * 0.0045 + time * (0.55 + wIdx * 0.14) + wIdx * 1.9) * 28;
             if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (branch === "casulo" && silks.length) {
+        ctx.save();
+        for (var sk = 0; sk < silks.length; sk++) {
+          var s = silks[sk];
+          ctx.strokeStyle = "rgba(" + (sk % 2 === 0 ? pal.a : pal.b) + "," + (pal.alpha * 0.24).toFixed(3) + ")";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          for (var sy = 0; sy <= H; sy += 42) {
+            var sx = s.x + Math.sin(sy * 0.008 + time * s.spd + s.phase) * s.amp;
+            if (sy === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
           }
           ctx.stroke();
         }
@@ -521,15 +562,17 @@
         ctx.save();
         for (var rp = 0; rp < ripples.length; rp++) {
           var rip = ripples[rp];
-          rip.r += rip.spd;
-          if (rip.r > rip.maxR) {
-            rip.r = 6;
-            rip.x = rp % 2 === 0 ? W * (0.06 + Math.random() * 0.15) : W * (0.79 + Math.random() * 0.15);
-            rip.y = Math.random() * H;
+          if (animate) {
+            rip.r += rip.spd;
+            if (rip.r > rip.maxR) {
+              rip.r = 6;
+              rip.x = rp % 2 === 0 ? W * (0.06 + Math.random() * 0.15) : W * (0.79 + Math.random() * 0.15);
+              rip.y = Math.random() * H;
+            }
           }
-          var aR = (1 - rip.r / rip.maxR) * pal.alpha * 0.42;
+          var aR = (1 - rip.r / rip.maxR) * pal.alpha * 0.36;
           ctx.strokeStyle = "rgba(" + (rp % 2 === 0 ? pal.b : pal.a) + "," + aR.toFixed(3) + ")";
-          ctx.lineWidth = 1.35;
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
           ctx.stroke();
@@ -537,70 +580,111 @@
         ctx.restore();
       }
 
-      drawBranchingStems(pal, t);
+      drawBranchingStems(pal, time);
 
-      // Vivid glowing spores / fireflies / embers / petals / dew
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        var driftX = branch === "custodia" ? 0.85 : Math.sin(t * p.speed + p.phase) * 0.34;
-        var driftY = (branch === "tempestade" || branch === "origem" || branch === "jardim")
-          ? -(0.42 + p.speed * 0.42)
-          : Math.cos(t * p.speed * 0.85 + p.phase) * 0.28;
-
-        p.x += p.vx + driftX;
-        p.y += p.vy + driftY;
-
-        if (pointer.active) {
-          var dx = p.x - pointer.x, dy = p.y - pointer.y;
-          var dist2 = dx * dx + dy * dy;
-          if (dist2 < 16000 && dist2 > 4) {
-            var push = (1 - dist2 / 16000) * 1.1;
-            var dist = Math.sqrt(dist2);
-            p.x += (dx / dist) * push;
-            p.y += (dy / dist) * push;
+      // Subtle mycelial links between nearby margin spores on ponte / painel / jardim
+      if (branch === "ponte" || branch === "painel" || branch === "jardim") {
+        ctx.save();
+        ctx.lineWidth = 0.85;
+        for (var m1 = 0; m1 < particles.length; m1++) {
+          var p1 = particles[m1];
+          if (!p1.inMargin) continue;
+          for (var m2 = m1 + 1; m2 < particles.length; m2++) {
+            var p2 = particles[m2];
+            if (!p2.inMargin) continue;
+            var mdx = p1.x - p2.x, mdy = p1.y - p2.y;
+            var md2 = mdx * mdx + mdy * mdy;
+            if (md2 < 11500) {
+              var ma = (1 - md2 / 11500) * pal.alpha * 0.24;
+              ctx.strokeStyle = "rgba(" + pal.b + "," + ma.toFixed(3) + ")";
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
           }
         }
+        ctx.restore();
+      }
 
-        if (p.x < -16) p.x = W + 16;
-        if (p.x > W + 16) p.x = -16;
-        if (p.y < -16) p.y = H + 16;
-        if (p.y > H + 16) p.y = -16;
+      // Organic glowing spores / fireflies / embers / dew
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        if (animate) {
+          var driftX = branch === "custodia" ? 0.65 : Math.sin(time * p.speed + p.phase) * 0.26;
+          var driftY = (branch === "tempestade" || branch === "origem" || branch === "jardim")
+            ? -(0.32 + p.speed * 0.32)
+            : Math.cos(time * p.speed * 0.82 + p.phase) * 0.22;
 
-        var pulse = 0.55 + 0.45 * Math.sin(t * 1.7 * p.speed + p.phase);
+          p.x += p.vx + driftX;
+          p.y += p.vy + driftY;
+
+          if (pointer.active) {
+            var dx = p.x - pointer.x, dy = p.y - pointer.y;
+            var dist2 = dx * dx + dy * dy;
+            if (dist2 < 14000 && dist2 > 4) {
+              var push = (1 - dist2 / 14000) * 0.9;
+              var dist = Math.sqrt(dist2);
+              p.x += (dx / dist) * push;
+              p.y += (dy / dist) * push;
+            }
+          }
+
+          if (p.x < -14) p.x = W + 14;
+          if (p.x > W + 14) p.x = -14;
+          if (p.y < -14) p.y = H + 14;
+          if (p.y > H + 14) p.y = -14;
+        }
+
+        var pulse = animate ? (0.58 + 0.42 * Math.sin(time * 1.5 * p.speed + p.phase)) : 0.72;
         var colP = p.hue === 0 ? pal.a : pal.b;
-        var alphaP = pal.alpha * pulse;
+        var alphaP = pal.alpha * pulse * (p.inMargin ? 1.0 : 0.72);
 
-        // Luminous halo
-        var gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.8);
+        // Soft organic halo
+        var haloR = p.r * 3.1;
+        var gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
         gr.addColorStop(0, "rgba(" + colP + "," + alphaP.toFixed(3) + ")");
-        gr.addColorStop(0.45, "rgba(" + colP + "," + (alphaP * 0.34).toFixed(3) + ")");
+        gr.addColorStop(0.45, "rgba(" + colP + "," + (alphaP * 0.30).toFixed(3) + ")");
         gr.addColorStop(1, "rgba(" + colP + ",0)");
         ctx.fillStyle = gr;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 3.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp bright core
-        ctx.fillStyle = "rgba(" + colP + "," + Math.min(1, alphaP * 1.15).toFixed(3) + ")";
+        // Crisp luminous core
+        ctx.fillStyle = "rgba(" + colP + "," + Math.min(1, alphaP * 1.12).toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 0.72, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
 
+    function drawFrame(ts) {
+      if (isStill()) { rafId = 0; return; }
+      if (lastTs && ts - lastTs < 32) {
+        rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
+      var dt = lastTs ? Math.min(0.06, (ts - lastTs) / 1000) : 0.033;
+      lastTs = ts;
+      t += dt;
+
+      renderScene(palette(), t, true);
       rafId = requestAnimationFrame(drawFrame);
     }
 
     function syncRun() {
       if (isStill()) {
         if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-        ctx.clearRect(0, 0, W, H);
-        drawBranchingStems(palette(), 1.2);
+        renderScene(palette(), 1.2, false);
       } else if (!rafId) {
         lastTs = 0;
         rafId = requestAnimationFrame(drawFrame);
       }
     }
 
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
     window.JardimMotion.subscribe(syncRun);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
