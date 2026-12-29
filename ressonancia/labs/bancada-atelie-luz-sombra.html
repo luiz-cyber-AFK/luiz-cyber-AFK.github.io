@@ -317,7 +317,7 @@ window.Som = (function () {
   }
   function refresh() {
     var s = shadowInfo(400, 300);
-    var lit = s.dx > 6 ? "direita" : s.dx < -6 ? "esquerda" : "de cima";
+    var lit = s.dx > 6 ? "esquerda" : s.dx < -6 ? "direita" : "de cima";
     $("lit-side").textContent = lit;
     $("shadow-dir").textContent = s.dir === "a direita" ? "a direita" : s.dir === "a esquerda" ? "a esquerda" : "quase embaixo";
     $("shadow-len").textContent = s.size;
