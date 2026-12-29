@@ -41,7 +41,7 @@
     z-index: 0; pointer-events: none;
   }
   .app-shell {
-    position: relative; z-index: 1; min-height: 100vh;
+    position: relative; z-index: 2; min-height: 100vh;
     display: flex; flex-direction: column;
     padding: 10px 16px 26px; max-width: 1180px; margin: 0 auto; gap: 12px;
   }
@@ -631,7 +631,7 @@
     background: linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    scroll-margin-top: 84px;
+    scroll-margin-top: 110px;
   }
   .res-atlas-head {
     display: flex;
@@ -766,7 +766,7 @@
     background: linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    scroll-margin-top: 84px;
+    scroll-margin-top: 110px;
   }
 
   /* Unified Bench Sections (all 5 groups) */
@@ -784,7 +784,7 @@
       radial-gradient(640px 220px at 0% 0%, var(--sec-glow), transparent 70%),
       linear-gradient(180deg, var(--surface-elev) 0%, var(--surface-card) 100%);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    scroll-margin-top: 84px;
+    scroll-margin-top: 110px;
     overflow: hidden;
   }
   .sound-labs::before {
@@ -1092,7 +1092,7 @@
     margin-top: 0;
     padding: 26px 28px;
     border-radius: 20px;
-    scroll-margin-top: 84px;
+    scroll-margin-top: 110px;
   }
 
   /* Tablet */
@@ -1142,7 +1142,9 @@
       border-radius: 16px;
     }
     .sec-swipe-hint {
-      display: inline;
+      display: block;
+      text-align: right;
+      margin: -4px 2px 6px;
     }
     .sound-lab-tabs,
     .bench-cards,
@@ -1436,11 +1438,12 @@
     <div class="sound-labs-head">
       <div class="sec-meta">
         <div class="sec-meta-left"><span class="sec-kicker">01 · Som e Harmonia</span><span class="sec-count">3 laboratórios</span></div>
-        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+        <div class="sec-meta-right"><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
       </div>
       <h2 id="sound-labs-title">Laboratórios de som</h2>
       <p>Três pequenos instrumentos para ouvir e testar relações entre notas. Use fones ou aumente o volume com calma.</p>
     </div>
+    <div class="sec-swipe-hint" aria-hidden="true">Deslize para o lado →</div>
     <div class="sound-lab-tabs" role="tablist" aria-label="Escolher laboratório de som">
       <button type="button" role="tab" id="lab-tab-0" aria-controls="sound-lab-panel" aria-selected="true" data-lab="0"><span class="bench-emo" aria-hidden="true">🎵</span><span class="bench-name">Exploração sonora</span><span class="bench-sub">Teclas e constituição</span></button>
       <button type="button" role="tab" id="lab-tab-1" aria-controls="sound-lab-panel" aria-selected="false" data-lab="1"><span class="bench-emo" aria-hidden="true">🎧</span><span class="bench-name">Audição intervalar</span><span class="bench-sub">Relações entre notas</span></button>
@@ -1461,11 +1464,12 @@
     <div class="sound-labs-head">
       <div class="sec-meta">
         <div class="sec-meta-left"><span class="sec-kicker">02 · Sentidos e Sobrevivência</span><span class="sec-count">7 bancadas</span></div>
-        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+        <div class="sec-meta-right"><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
       </div>
       <h2 id="survival-benches-title">Bancadas dos Sentidos e da Sobrevivência</h2>
       <p>Sete bancadas para mexer, testar e descobrir o que mantém um ser vivo seguro: cores, velocidade, tempo, temperatura, gravidade, água e ar, e os sinais da natureza.</p>
     </div>
+    <div class="sec-swipe-hint" aria-hidden="true">Deslize para o lado →</div>
     <div class="bench-cards" role="tablist" aria-label="Escolher bancada">
       <button type="button" role="tab" id="bench-tab-0" aria-controls="bench-panel" aria-selected="true" data-bench="0"><span class="bench-emo" aria-hidden="true">🌈</span><span class="bench-name">Arco-Íris &amp; Cores</span><span class="bench-sub">Luz, prisma e avisos das cores</span></button>
       <button type="button" role="tab" id="bench-tab-1" aria-controls="bench-panel" aria-selected="false" data-bench="1"><span class="bench-emo" aria-hidden="true">💨</span><span class="bench-name">Velocidade</span><span class="bench-sub">Movimento, distância e reação</span></button>
@@ -1491,11 +1495,12 @@
     <div class="sound-labs-head">
       <div class="sec-meta">
         <div class="sec-meta-left"><span class="sec-kicker">03 · Pensar a Realidade</span><span class="sec-count">11 bancadas</span></div>
-        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+        <div class="sec-meta-right"><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
       </div>
       <h2 id="thinking-benches-title">Bancadas do Pensar — Entender a Realidade</h2>
       <p>Onze bancadas para aprender a pensar, como quem ensina um bebê a entender o mundo: causa e efeito, o que está escondido, igual e diferente, padrões, quantidade, antes e depois, ponto de vista, parte e todo, sinal e ruído, chance e testar uma ideia.</p>
     </div>
+    <div class="sec-swipe-hint" aria-hidden="true">Deslize para o lado →</div>
     <div class="pensar-cards" role="tablist" aria-label="Escolher bancada do pensar">
       <button type="button" role="tab" id="pensar-tab-0" aria-controls="pensar-panel" aria-selected="true" data-pensar="0"><span class="bench-emo" aria-hidden="true">🔗</span><span class="bench-name">Causa e Efeito</span><span class="bench-sub">O que faz o quê acontecer</span></button>
       <button type="button" role="tab" id="pensar-tab-1" aria-controls="pensar-panel" aria-selected="false" data-pensar="1"><span class="bench-emo" aria-hidden="true">🙈</span><span class="bench-name">Permanência</span><span class="bench-sub">Escondido não é sumido</span></button>
@@ -1525,11 +1530,12 @@
     <div class="sound-labs-head">
       <div class="sec-meta">
         <div class="sec-meta-left"><span class="sec-kicker">04 · Ateliê da Percepção</span><span class="sec-count">8 bancadas</span></div>
-        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+        <div class="sec-meta-right"><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
       </div>
       <h2 id="atelie-benches-title">Ateliê da Percepção</h2>
       <p>Oito bancadas para perceber e entender o mundo pelos sentidos, brincando como numa oficina de criança: misturar tintas e luzes, luz e sombra, ilusões, simetria, desenhar o que se vê, ritmo e silêncio, eco e distância, e os sinais do corpo.</p>
     </div>
+    <div class="sec-swipe-hint" aria-hidden="true">Deslize para o lado →</div>
     <div class="atelie-cards" role="tablist" aria-label="Escolher bancada do ateliê">
       <button type="button" role="tab" id="atelie-tab-0" aria-controls="atelie-panel" aria-selected="true" data-atelie="0"><span class="bench-emo" aria-hidden="true">🎨</span><span class="bench-name">Mistura de Tintas e de Luz</span><span class="bench-sub">Tinta escurece, luz clareia</span></button>
       <button type="button" role="tab" id="atelie-tab-1" aria-controls="atelie-panel" aria-selected="false" data-atelie="1"><span class="bench-emo" aria-hidden="true">🔦</span><span class="bench-name">Luz e Sombra</span><span class="bench-sub">De onde vem o volume</span></button>
@@ -1557,11 +1563,12 @@
     <div class="sound-labs-head">
       <div class="sec-meta">
         <div class="sec-meta-left"><span class="sec-kicker">05 · O Mundo e o Outro</span><span class="sec-count">10 bancadas</span></div>
-        <div class="sec-meta-right"><span class="sec-swipe-hint" aria-hidden="true">Deslize →</span><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
+        <div class="sec-meta-right"><a class="sec-top-link" href="#mapa-ressonancia">↑ Mapa</a></div>
       </div>
       <h2 id="mundo-benches-title">O Mundo e o Outro</h2>
       <p>Dez bancadas para entender o mundo e conviver: medir, separar seres vivos, ler mapas, ver ciclos, prever o que flutua, achar sons, ler rostos, dividir e trocar, combinar regras e contar histórias.</p>
     </div>
+    <div class="sec-swipe-hint" aria-hidden="true">Deslize para o lado →</div>
     <div class="mundo-cards" role="tablist" aria-label="Escolher bancada do mundo e do outro">
       <button type="button" role="tab" id="mundo-tab-0" aria-controls="mundo-panel" aria-selected="true" data-mundo="0"><span class="bench-emo" aria-hidden="true">📏</span><span class="bench-name">Medir sem Régua</span><span class="bench-sub">Cada um mede do seu jeito</span></button>
       <button type="button" role="tab" id="mundo-tab-1" aria-controls="mundo-panel" aria-selected="false" data-mundo="1"><span class="bench-emo" aria-hidden="true">🌱</span><span class="bench-name">Classificar Seres Vivos</span><span class="bench-sub">O que é vivo e o que não é</span></button>
