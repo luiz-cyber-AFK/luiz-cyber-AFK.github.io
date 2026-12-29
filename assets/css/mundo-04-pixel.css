@@ -193,3 +193,11 @@ body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main pre code { backgroun
   body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main .viewbar { flex-wrap: wrap !important; max-width: 100%; box-sizing: border-box; row-gap: .6rem !important; }
   body:is([data-mundo="pixel"], [data-mundo="pixelart"]) main .viewbar button { font-size: .9rem !important; }
 }
+
+/* Cap. IV /custodia/ (pixel art): painéis com borda pixel de 4px e conteúdo
+   com padding 0 — as letras encostavam na borda. Espaço interno. */
+body:is([data-mundo="pixel"], [data-mundo="pixelart"]):is([data-mundo]) main article.panel {
+  padding-left: clamp(1rem, 2.2vw, 1.8rem) !important;
+  padding-right: clamp(1rem, 2.2vw, 1.8rem) !important;
+  padding-bottom: clamp(.9rem, 1.8vw, 1.4rem);
+}

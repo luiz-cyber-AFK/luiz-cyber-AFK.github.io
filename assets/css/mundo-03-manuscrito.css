@@ -165,3 +165,13 @@ body[data-mundo="manuscrito"] main :not(pre) > code {
   background: color-mix(in srgb, var(--m-ink) 7%, var(--m-panel, var(--m-bg))) !important;
   color: var(--m-ink) !important;
 }
+
+/* Cap. III /jardim/ (manuscrito): os painéis ganharam moldura de fio duplo,
+   mas o conteúdo continuava com padding 0 — as letras encostavam nas bordas
+   (capitular "T" em cima da moldura; no celular, dos dois lados).
+   Espaço interno confortável entre o texto e a moldura. */
+body[data-mundo="manuscrito"][data-mundo] main article.panel {
+  padding-left: clamp(1.2rem, 2.6vw, 2.1rem) !important;
+  padding-right: clamp(1.2rem, 2.6vw, 2.1rem) !important;
+  padding-bottom: clamp(1rem, 2vw, 1.6rem);
+}

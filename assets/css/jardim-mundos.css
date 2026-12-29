@@ -9,8 +9,8 @@
 
 @import url("mundo-01-aquarela.css");
 @import url("mundo-02-caderno.css");
-@import url("mundo-03-manuscrito.css");
-@import url("mundo-04-pixel.css");
+@import url("mundo-03-manuscrito.css?v=borda1");
+@import url("mundo-04-pixel.css?v=borda1");
 @import url("mundo-05-atlas.css");
 @import url("mundo-06-risograph.css");
 @import url("mundo-07-papiro.css");
