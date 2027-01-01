@@ -999,3 +999,229 @@
     ctx.strokeStyle = "rgba(116, 208, 232, 0.65)";
     ctx.lineWidth = 4;
     ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 0.55, cy + ry * 0.15);
+    ctx.quadraticCurveTo(cx - rx * 0.1, cy - ry * 0.25, cx + rx * 0.18, cy + ry * 0.08);
+    ctx.quadraticCurveTo(cx + rx * 0.4, cy + ry * 0.35, cx + rx * 0.62, cy - ry * 0.05);
+    ctx.stroke();
+
+    // Garden trees
+    var trees = [
+      { dx: -0.48, dy: -0.25, s: 1.0 },
+      { dx: -0.22, dy: -0.42, s: 1.25 },
+      { dx:  0.26, dy: -0.38, s: 1.18 },
+      { dx:  0.52, dy: -0.18, s: 0.92 }
+    ];
+    for (var i = 0; i < trees.length; i++) {
+      var tr = trees[i];
+      var tx = cx + tr.dx * rx;
+      var ty = cy + tr.dy * ry;
+      var ts = tr.s * Math.min(1, W / 780);
+      ctx.fillStyle = "#5a402c";
+      ctx.fillRect(tx - 3 * ts, ty - 14 * ts, 6 * ts, 18 * ts);
+      ctx.fillStyle = i % 2 === 0 ? "#3f945c" : "#56ab6a";
+      ctx.beginPath();
+      ctx.arc(tx, ty - 22 * ts, 16 * ts, 0, Math.PI * 2);
+      ctx.arc(tx - 10 * ts, ty - 16 * ts, 11 * ts, 0, Math.PI * 2);
+      ctx.arc(tx + 10 * ts, ty - 16 * ts, 11 * ts, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Texugo silhouette inside garden, stepping outward once walls fall
+    var stepOut = easeInOutCubic(clamp((t - 15.0) / 4.2, 0, 1));
+    var bx = lerp(cx - rx * 0.08, cx + rx * 0.32, stepOut);
+    var by = lerp(cy + ry * 0.05, cy + ry * 0.42, stepOut);
+    ctx.fillStyle = "#20242c";
+    ctx.beginPath();
+    ctx.ellipse(bx, by, 10, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Badger head & white stripe
+    ctx.beginPath();
+    ctx.arc(bx + 9, by - 2.5, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#f2eee6";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(bx + 6, by - 6.5);
+    ctx.lineTo(bx + 13.5, by - 1.5);
+    ctx.stroke();
+
+    // Compiled snail & bird appearing at the open garden border
+    var ecoReveal = smoothstep(15.2, 18.8, t);
+    if (ecoReveal > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = ecoReveal;
+      // Luminous snail on a stem at left-front border
+      var sx = cx - rx * 0.72, sy = cy + ry * 0.42;
+      ctx.strokeStyle = "#6bc487";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy + 14);
+      ctx.quadraticCurveTo(sx - 3, sy, sx + 4, sy - 8);
+      ctx.stroke();
+      // Snail shell spiral
+      ctx.fillStyle = "#e8be68";
+      ctx.beginPath();
+      ctx.arc(sx + 1, sy - 6, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#5c3d12";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(sx + 1, sy - 6, 2.7, 0, Math.PI * 1.6);
+      ctx.stroke();
+
+      // Gliding bird across the city-garden horizon
+      var bClock = stillMode ? 0 : amb;
+      var birdX = cx + Math.sin(bClock * 0.42) * rx * 0.85;
+      var birdY = H * 0.47 + Math.cos(bClock * 0.85) * 9;
+      var flap = Math.sin(bClock * 4.5) * 4;
+      ctx.strokeStyle = getSkyMode() === "manha" ? "#26384a" : "#e8dfce";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(birdX - 10, birdY + flap);
+      ctx.quadraticCurveTo(birdX - 4, birdY - 5, birdX, birdY);
+      ctx.quadraticCurveTo(birdX + 4, birdY - 5, birdX + 10, birdY + flap);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWallsAndDust(t) {
+    var cx = W * 0.5;
+    var cy = H * 0.78;
+    var rx = Math.min(W * 0.30, 266);
+    var ry = Math.min(H * 0.16, 88);
+
+    // Wall blocks: standing at t=0, cracking & toppling 0..4.2s, rubble afterwards
+    for (var i = 0; i < WALL_BLOCKS.length; i++) {
+      var b = WALL_BLOCKS[i];
+      var x0, y0;
+      if (b.side === "left") {
+        var u = b.idx / 11;
+        x0 = cx - rx * (0.98 - u * 0.12);
+        y0 = cy - ry * 0.55 + u * ry * 1.1;
+      } else if (b.side === "right") {
+        var u2 = b.idx / 11;
+        x0 = cx + rx * (0.98 - u2 * 0.12);
+        y0 = cy - ry * 0.55 + u2 * ry * 1.1;
+      } else if (b.side === "back") {
+        var u3 = (b.idx + 0.5) / 10;
+        x0 = cx - rx * 0.85 + u3 * rx * 1.7;
+        y0 = cy - ry * 0.82;
+      } else {
+        var u4 = (b.idx + 0.5) / 10;
+        x0 = cx - rx * 0.82 + u4 * rx * 1.64;
+        y0 = cy + ry * 0.76;
+      }
+
+      var fallT = Math.max(0, t - b.delay);
+      var falling = clamp(fallT / 2.2, 0, 1);
+      var x = x0 + b.vx * falling;
+      var drop = b.vy * falling + 92 * falling * falling;
+      var y = y0 + Math.min(drop, 28);
+      var rot = b.rotSpd * falling;
+      var alpha = 1 - smoothstep(3.8, 7.0, t) * 0.78;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = b.tone > 0.5 ? "#9e8e79" : "#7e705e";
+      ctx.strokeStyle = "rgba(40, 32, 24, 0.55)";
+      ctx.lineWidth = 1;
+      var bh = b.h * (1 - smoothstep(1.5, 4.5, t) * 0.35);
+      ctx.fillRect(-b.w * 0.5, -bh * 0.5, b.w, bh);
+      ctx.strokeRect(-b.w * 0.5, -bh * 0.5, b.w, bh);
+
+      // Crack flash right as block breaks loose
+      if (t > 0.05 && fallT < 0.35) {
+        ctx.strokeStyle = "rgba(255, 224, 150, 0.85)";
+        ctx.beginPath();
+        ctx.moveTo(-b.w * 0.3, -bh * 0.4);
+        ctx.lineTo(b.w * 0.25, bh * 0.4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Billowing dust clouds (0.35s -> 7.8s)
+    if (t > 0.3 && t < 8.5) {
+      ctx.save();
+      for (var d = 0; d < DUST_PUFFS.length; d++) {
+        var p = DUST_PUFFS[d];
+        var dt = t - p.delay;
+        if (dt <= 0 || dt >= p.life) continue;
+        var u = dt / p.life;
+        var ease = easeOutCubic(u);
+        var px = cx + p.ox * W + p.driftX * ease;
+        var py = cy + p.oy * H + p.driftY * ease + u * u * 18;
+        var pr = lerp(p.r0, p.r1, ease);
+        var a = Math.sin(u * Math.PI) * 0.36;
+        var dg = ctx.createRadialGradient(px, py, pr * 0.1, px, py, pr);
+        var c = p.warm > 0.5 ? "214, 192, 158" : "186, 170, 146";
+        dg.addColorStop(0, "rgba(" + c + "," + a.toFixed(3) + ")");
+        dg.addColorStop(1, "rgba(" + c + ",0)");
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function render(now) {
+    if (!lastFrame) lastFrame = now;
+    var dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    ambientTime += dt;
+
+    if (state === "playing") {
+      seqTime += dt;
+      if (seqTime >= DURATION) {
+        finishSequence();
+      } else {
+        updateUI();
+      }
+    }
+
+    var t = (state === "walled") ? 0 : (state === "opened" ? DURATION : seqTime);
+
+    ctx.save();
+    // Gentle camera tremor while walls collapse (0.1s..2.6s)
+    if (state === "playing" && t > 0.1 && t < 2.8) {
+      var shake = (1 - (t - 0.1) / 2.7) * 3.2;
+      ctx.translate((Math.sin(t * 47) * shake), (Math.cos(t * 53) * shake));
+    }
+
+    drawSky(t, ambientTime);
+    drawElectronsAndPlanets(t, ambientTime);
+    drawGroundAndCities(t);
+    drawGarden(t, ambientTime);
+    drawWallsAndDust(t);
+    ctx.restore();
+
+    requestAnimationFrame(render);
+  }
+
+  /* Restore saved opened state if visitor already opened the garden */
+  var alreadyOpened = false;
+  try { alreadyOpened = localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) {}
+  if (alreadyOpened) {
+    state = "opened";
+    seqTime = DURATION;
+  }
+
+  resize();
+  updateUI();
+  window.addEventListener("resize", resize, { passive: true });
+  requestAnimationFrame(render);
+})();
+</script>
+<script src="../assets/js/jardim-ecosistema.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-musica.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-shell.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-leitura.js?v=viva2" defer></script>
+</body>
+</html>
