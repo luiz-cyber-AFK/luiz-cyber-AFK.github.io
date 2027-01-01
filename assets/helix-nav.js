@@ -909,11 +909,11 @@
     if (!document.querySelector('link[href*="texugo-clippy.css"]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = base + "texugo-clippy.css?v=txp2";
+      link.href = base + "texugo-clippy.css?v=txp3";
       document.head.appendChild(link);
     }
     const s = document.createElement("script");
-    s.src = base + "texugo-clippy.js?v=txp2";
+    s.src = base + "texugo-clippy.js?v=txp3";
     s.defer = true;
     s.setAttribute("data-texugo-clippy-loader", "1");
     document.head.appendChild(s);
@@ -924,7 +924,7 @@
     if (root.getAttribute("data-page")) return;
     let p = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
     p = p.split("/").pop();
-    const knownPages = ["jardim", "custodia", "mielina", "casulo", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "bolo"];
+    const knownPages = ["jardim", "custodia", "mielina", "casulo", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "bolo", "abrir"];
     const pg = knownPages.indexOf(p) >= 0 ? p : "home";
     root.setAttribute("data-page", pg);
   }
@@ -1007,6 +1007,25 @@
     else header.appendChild(a);
   }
 
+  function injectAbrirLink(header) {
+    if (!header || header.querySelector(".abrir-util-link")) return;
+    const isAbrir = document.documentElement.getAttribute("data-page") === "abrir";
+    const a = document.createElement("a");
+    a.className = "painel-util-link abrir-util-link" + (isAbrir ? " is-active" : "");
+    a.href = "/abrir/";
+    a.setAttribute("aria-label", "Abrir Jardim");
+    a.setAttribute("title", "Abrir Jardim");
+    if (isAbrir) a.setAttribute("aria-current", "page");
+    a.innerHTML =
+      '<svg class="painel-util-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<path d="M2 13h12M3.5 13V6.5L6.5 4v9M12.5 13V6.5L9.5 4v9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="8" cy="9.5" r="1.1" fill="currentColor"/>' +
+      '</svg>' +
+      '<span class="painel-util-lbl">Abrir</span>';
+    const res = header.querySelector(".ressonancia-util-link") || header.querySelector(".painel-util-link");
+    if (res) { res.parentNode.insertBefore(a, res); return; }
+    header.appendChild(a);
+  }
   function init() {
     markPage();
     const visitState = trackChapterVisit();
@@ -1025,6 +1044,7 @@
       injectSkySwitch(headers[h]);
       injectPainelLink(headers[h]);
       injectRessonanciaLink(headers[h]);
+      injectAbrirLink(headers[h]);
     }
     loadClippyCompanion();
     // Auto-sky per story + Texugo & Coruja transition animation on story change

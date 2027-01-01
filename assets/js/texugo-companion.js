@@ -32,6 +32,7 @@
     if (path.indexOf("/ressonancia") >= 0) return "ressonancia";
     if (path.indexOf("/casulo") >= 0) return en ? "en-casulo" : "casulo";
     if (path.indexOf("/fidelitas") >= 0) return en ? "en-fidelitas" : "fidelitas";
+    if (path.indexOf("/abrir") >= 0) return "abrir";
     if (path.indexOf("/jardim") >= 0) return "jardim";
     if (path.indexOf("/custodia") >= 0) return "custodia";
     if (path.indexOf("/mielina") >= 0) return "mielina";

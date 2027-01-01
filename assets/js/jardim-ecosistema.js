@@ -22,6 +22,7 @@
     if (p.indexOf("/origem") !== -1)      return { key: "origem", branch: "origem", en: false };
     if (p.indexOf("/ressonancia/placa") !== -1) return { key: "placa", branch: "ressonancia", en: false };
     if (p.indexOf("/ressonancia") !== -1) return { key: "ressonancia", branch: "ressonancia", en: false };
+    if (p.indexOf("/abrir") !== -1)       return { key: "abrir", branch: "abrir", en: false };
     if (p.indexOf("/painel") !== -1)      return { key: "painel", branch: "painel", en: false };
     return { key: isEn ? "en-home" : "home", branch: "home", en: isEn };
   }
@@ -159,6 +160,12 @@
       welcome: "Monte um recado curto, feito de poucas peças, que alguém de fora consiga entender sem conhecer a nossa língua.",
       readMin: 4, ecoName: "Ondas Harmônicas & Fios Vibrantes",
       glyph: '<rect x="3" y="6" width="22" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M16 11h6M16 14h5M16 17h6" stroke="currentColor" stroke-width="1.2" opacity=".8"/>'
+    },
+    "abrir": {
+      kicker: "Passagem · Abertura", title: "Abrir Jardim · O Externo Compilado",
+      welcome: "Os muros caem, os elétrons param e viram planetas vazios, o céu acalma e a cidade inteira aparece em volta.",
+      readMin: 6, ecoName: "Poeira Dourada e Horizonte Urbano",
+      glyph: '<path d="M4 20h16M6 20V10l4-3v13M18 20V10l-4-3v13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/>'
     },
     "painel": {
       kicker: "Caule · Mapa Vivo", title: "Painel · Sopa Primordial",
@@ -419,6 +426,7 @@
         case "ponte":       return { a: "124,222,232", b: "242,190,100", alpha: 0.76 };
         case "origem":      return { a: "244,202,100", b: "130,218,158", alpha: 0.76 };
         case "ressonancia": return { a: "122,226,236", b: "248,194,104", alpha: 0.76 };
+        case "abrir":       return { a: "238,200,132", b: "126,204,174", alpha: 0.68 };
         case "painel":      return { a: "130,220,170", b: "238,192,108", alpha: 0.70 };
         default:            return { a: "242,200,114", b: "122,212,222", alpha: 0.72 };
       }

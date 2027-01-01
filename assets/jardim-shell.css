@@ -239,7 +239,8 @@ html body header.jardim-canon > .jc-right { margin-left: auto !important; }
 html body header.jardim-canon .jc-right > nav.lang,
 html body header.jardim-canon nav.lang { display: none !important; }
 /* Ressonância shortcut visible on every page (older rule hid it where a PT/EN switch exists) */
-html body header.jardim-canon .jc-right > .ressonancia-util-link { display: inline-flex !important; }
+html body header.jardim-canon .jc-right > .ressonancia-util-link,
+html body header.jardim-canon .jc-right > .abrir-util-link { display: inline-flex !important; }
 
 
 /* ==========================================================================
@@ -422,6 +423,7 @@ html body header.jardim-canon .jc-music { flex: 0 0 auto !important; display: in
 /* Ressonância + Painel: text labels on desktop, icons on mobile */
 html body header.jardim-canon .jc-right > .painel-util-link,
 html body header.jardim-canon .jc-right > .ressonancia-util-link,
+html body header.jardim-canon .jc-right > .abrir-util-link,
 html body header.jardim-canon .ressonancia-util-link {
   display: inline-flex !important;
   position: relative !important;

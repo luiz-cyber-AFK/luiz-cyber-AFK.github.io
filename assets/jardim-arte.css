@@ -200,6 +200,7 @@ header.bar > #menu {
   margin: 0 !important;
   flex: 0 0 auto !important;
 }
+header.bar > .abrir-util-link { order: 5.5 !important; margin: 0 !important; flex: 0 0 auto !important; }
 header.bar > .ressonancia-util-link {
   order: 6 !important;
   margin: 0 !important;
@@ -237,7 +238,8 @@ header.bar > .painel-util-link {
   .sky-switch .sky-opt { width: 20px !important; height: 22px !important; }
   .sky-switch .sky-opt svg { width: 12px !important; height: 12px !important; }
   .painel-util-link .painel-util-lbl,
-  .ressonancia-util-link .painel-util-lbl { display: none !important; }
+  .ressonancia-util-link .painel-util-lbl,
+  .abrir-util-link .painel-util-lbl { display: none !important; }
 }
 @media (max-width: 420px) {
   header.bar {

@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sky="noite" data-page="abrir">
+<head>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("jardim-embedded");}catch(e){document.documentElement.classList.add("jardim-embedded");}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Abrir Jardim · O Externo Compilado</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1018'/%3E%3Crect x='8' y='34' width='12' height='20' rx='2' fill='%236E88A8'/%3E%3Crect x='44' y='28' width='12' height='26' rx='2' fill='%236E88A8'/%3E%3Cellipse cx='32' cy='46' rx='16' ry='8' fill='%234FA974'/%3E%3Ccircle cx='46' cy='16' r='6' fill='%23D6C7A8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/helix-nav.css?v=viva3">
+<script src="../assets/helix-nav.js?v=abrir1" defer></script>
+<link rel="stylesheet" href="../assets/jardim-arte.css?v=abrir1">
+<link rel="stylesheet" href="../assets/jardim-shell.css?v=abrir1">
+<link rel="stylesheet" href="../assets/jardim-leitura.css?v=viva2">
+<style>
+  :root {
+    --bg-deep: #070b12;
+    --bg-mid: #0e1622;
+    --card-bg: rgba(12, 18, 28, 0.88);
+    --card-bg-soft: rgba(18, 26, 40, 0.78);
+    --card-border: rgba(229, 185, 92, 0.24);
+    --card-border-strong: rgba(229, 185, 92, 0.52);
+    --gold: #e5b95c;
+    --gold-bright: #fae39e;
+    --jade: #58c9a8;
+    --sky-accent: #7ec4e8;
+    --text: #f3ede0;
+    --text-muted: #b8c2cf;
+    --text-dim: #8391a3;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+  html[data-sky="manha"] {
+    --bg-deep: #dce8f2;
+    --bg-mid: #edf4fa;
+    --card-bg: rgba(252, 250, 245, 0.92);
+    --card-bg-soft: rgba(244, 240, 230, 0.86);
+    --card-border: rgba(138, 96, 30, 0.24);
+    --card-border-strong: rgba(138, 96, 30, 0.52);
+    --gold: #9a6714;
+    --gold-bright: #6e4708;
+    --jade: #1e7f63;
+    --sky-accent: #22668f;
+    --text: #1c2430;
+    --text-muted: #435061;
+    --text-dim: #617082;
+  }
+  html[data-sky="tarde"] {
+    --bg-deep: #1a1118;
+    --bg-mid: #281923;
+    --card-bg: rgba(28, 18, 25, 0.90);
+    --card-bg-soft: rgba(38, 25, 34, 0.82);
+    --card-border: rgba(240, 174, 108, 0.28);
+    --card-border-strong: rgba(240, 174, 108, 0.56);
+    --gold: #f0b26c;
+    --gold-bright: #fde0b4;
+    --jade: #6bd0b0;
+    --sky-accent: #e59c80;
+    --text: #f7eee6;
+    --text-muted: #cab9be;
+    --text-dim: #9b8890;
+  }
+  html[data-sky="noite"] {
+    --bg-deep: #070b12;
+    --bg-mid: #0e1622;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg-deep); color: var(--text);
+    font-family: var(--font-sans); line-height: 1.62;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease, color 0.4s ease;
+  }
+
+  .abrir-main {
+    position: relative; z-index: 2;
+    max-width: 1180px; margin: 0 auto;
+    padding: calc(var(--meadow-h, 94px) + 18px) clamp(14px, 3vw, 28px) 64px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  html.jardim-embedded .abrir-main {
+    padding-top: 18px;
+  }
+  .abrir-main > .jdm-banner { order: -1; margin-top: 0; }
+
+  .abrir-crumb {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .back-btn:hover { border-color: var(--card-border-strong); transform: translateY(-1px); }
+  .abrir-badge {
+    font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-muted); padding: 6px 12px; border-radius: 999px;
+    background: var(--card-bg-soft); border: 1px solid var(--card-border);
+  }
+
+  .abrir-hero {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: clamp(18px, 3vw, 28px) clamp(18px, 3.2vw, 32px);
+    backdrop-filter: blur(10px);
+  }
+  .abrir-hero h1 {
+    margin: 0 0 8px; font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.2;
+    color: var(--gold-bright); font-weight: 700;
+  }
+  .abrir-hero p {
+    margin: 0; max-width: 780px; color: var(--text-muted); font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  }
+
+  /* Stage */
+  .stage-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--card-border-strong);
+    background: #060a12;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(460px, 68vh, 650px);
+    min-height: 440px;
+    overflow: hidden;
+  }
+  #abertura-canvas {
+    display: block;
+    width: 100%; height: 100%;
+  }
+
+  /* HUD overlay */
+  .stage-hud-top {
+    position: absolute; top: 14px; left: 14px; right: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none; z-index: 4;
+  }
+  .stage-pill {
+    pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 13px; border-radius: 999px;
+    background: rgba(8, 13, 22, 0.76);
+    border: 1px solid rgba(229, 185, 92, 0.34);
+    color: #f4eee0; font-size: 0.82rem; font-weight: 600;
+    backdrop-filter: blur(8px);
+    max-width: 100%;
+  }
+  .stage-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto;
+    background: #6ee7c8; box-shadow: 0 0 10px #6ee7c8;
+  }
+  .stage-dot.is-walled { background: #78d8ff; box-shadow: 0 0 10px #78d8ff; }
+  .stage-dot.is-playing { background: #f6c453; box-shadow: 0 0 12px #f6c453; }
+
+  .stage-controls {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stage-btn {
+    appearance: none; cursor: pointer; font-family: inherit;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(8, 13, 22, 0.80);
+    border: 1px solid rgba(229, 185, 92, 0.44);
+    color: #fae39e; font-size: 0.82rem; font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, transform 0.15s, border-color 0.2s;
+  }
+  .stage-btn:hover { background: rgba(24, 34, 52, 0.92); border-color: #fae39e; transform: translateY(-1px); }
+  .stage-btn[hidden] { display: none !important; }
+
+  /* Center CTA before opening */
+  .stage-cta-wrap {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 20px 18px clamp(26px, 6vh, 46px);
+    pointer-events: none; z-index: 5;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .stage-cta-wrap.is-hidden {
+    opacity: 0; transform: translateY(14px); pointer-events: none;
+  }
+  .stage-cta-box {
+    pointer-events: auto;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 16px 22px; border-radius: 18px;
+    background: rgba(7, 12, 20, 0.78);
+    border: 1px solid rgba(229, 185, 92, 0.45);
+    backdrop-filter: blur(10px);
+    text-align: center; max-width: 440px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  }
+  .stage-cta-wrap.is-hidden .stage-cta-box { pointer-events: none; }
+  .btn-abrir {
+    appearance: none; cursor: pointer; font-family: var(--font-serif);
+    padding: 13px 30px; border-radius: 999px;
+    background: linear-gradient(135deg, #f7df94 0%, #e1ae45 55%, #c78b26 100%);
+    border: 1px solid #fff0be;
+    color: #1a1103; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 0 10px 30px rgba(229, 185, 92, 0.36);
+    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-abrir:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); box-shadow: 0 14px 36px rgba(229, 185, 92, 0.48); }
+  .btn-abrir:active { transform: translateY(0) scale(0.99); }
+  .cta-hint {
+    margin: 0; font-size: 0.85rem; color: #d6dde8; line-height: 1.45;
+  }
+
+  /* Bottom caption & timeline */
+  .stage-caption-bar {
+    position: absolute; left: 14px; right: 14px; bottom: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none; z-index: 4;
+    transition: opacity 0.35s ease;
+  }
+  .stage-caption-bar.is-hidden { opacity: 0; }
+  .stage-caption-text {
+    align-self: center;
+    max-width: 720px; text-align: center;
+    padding: 10px 18px; border-radius: 14px;
+    background: rgba(7, 12, 20, 0.82);
+    border: 1px solid rgba(229, 185, 92, 0.30);
+    color: #f6f0e4; font-size: clamp(0.86rem, 1.5vw, 0.98rem);
+    backdrop-filter: blur(8px);
+  }
+  .stage-progress-track {
+    width: 100%; height: 4px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16); overflow: hidden;
+  }
+  .stage-progress-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #7ad8ff, #f2c361, #68d4ad);
+    transition: width 0.08s linear;
+  }
+
+  /* Editorial chronicle card */
+  .chronicle-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: clamp(20px, 3.2vw, 34px);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+  .chronicle-card.is-revealed {
+    border-color: var(--card-border-strong);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+  }
+  .chronicle-kicker {
+    margin: 0 0 6px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--jade);
+  }
+  .chronicle-card h2 {
+    margin: 0 0 14px; font-family: var(--font-serif);
+    font-size: clamp(1.32rem, 2.5vw, 1.85rem); line-height: 1.25;
+    color: var(--gold-bright);
+  }
+  .chronicle-body {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px;
+  }
+  .chronicle-body p {
+    margin: 0; color: var(--text); font-size: 0.98rem; line-height: 1.72;
+  }
+  .chronicle-next {
+    margin-top: 20px; padding: 14px 18px; border-radius: 14px;
+    background: var(--card-bg-soft);
+    border-left: 3px solid var(--jade);
+    color: var(--text); font-size: 0.96rem;
+  }
+  .chronicle-next strong { color: var(--jade); }
+
+  /* Compiled elements grid */
+  .elements-section h2 {
+    margin: 0 0 6px; font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.3vw, 1.65rem); color: var(--gold-bright);
+  }
+  .elements-sub {
+    margin: 0 0 16px; color: var(--text-muted); font-size: 0.94rem;
+  }
+  .elements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .el-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+    backdrop-filter: blur(8px);
+  }
+  .el-card-head {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .el-ico {
+    width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card-bg-soft); border: 1px solid var(--card-border);
+    color: var(--gold);
+  }
+  .el-card h3 {
+    margin: 0; font-size: 0.98rem; color: var(--gold-bright); font-weight: 700;
+  }
+  .el-card p {
+    margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.56;
+  }
+  .el-card a { color: var(--jade); text-decoration: none; font-weight: 600; }
+  .el-card a:hover { text-decoration: underline; }
+
+  /* Footer */
+  .abrir-foot {
+    padding-top: 18px; border-top: 1px solid var(--card-border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 0.86rem; color: var(--text-muted);
+  }
+  .abrir-foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  .abrir-foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .abrir-foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 780px) {
+    .chronicle-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .stage-viewport { height: clamp(410px, 62vh, 520px); min-height: 390px; }
+  }
+  @media (max-width: 480px) {
+    .abrir-main { padding-left: 12px; padding-right: 12px; gap: 18px; }
+    .stage-hud-top { top: 10px; left: 10px; right: 10px; }
+    .stage-pill { font-size: 0.76rem; padding: 6px 10px; }
+    .stage-btn { font-size: 0.76rem; padding: 7px 11px; }
+    .stage-cta-box { padding: 14px 16px; }
+    .btn-abrir { padding: 11px 24px; font-size: 1rem; }
+    .stage-caption-text { padding: 8px 12px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <nav class="books helix-nav" data-helix-theme="dark" data-helix-active="III" data-helix-lang="pt" aria-label="Capítulos">
+      <a href="../index.html" data-gene="I" data-title="A Água" class="helix-gene"><span class="helix-node">I</span></a>
+      <a href="../casulo/index.html" data-gene="II" data-title="O Casulo" class="helix-gene"><span class="helix-node">II</span></a>
+      <a href="../jardim/index.html" data-gene="III" data-title="O Jardim" class="helix-gene"><span class="helix-node">III</span></a>
+      <a href="../custodia/index.html" data-gene="IV" data-title="O Horizonte" class="helix-gene"><span class="helix-node">IV</span></a>
+      <a href="../mielina/index.html" data-gene="V" data-title="Mielina" class="helix-gene"><span class="helix-node">V</span></a>
+      <a href="../fidelitas/index.html" data-gene="VI" data-title="Fidelitas" class="helix-gene"><span class="helix-node">VI</span></a>
+      <a href="../tempestade/index.html" data-gene="VII" data-title="Depois da Tempestade" class="helix-gene"><span class="helix-node">VII</span></a>
+      <a href="../ancora/index.html" data-gene="VIII" data-title="O Espaço Aberto Depois da Âncora" class="helix-gene"><span class="helix-node">VIII</span></a>
+      <a href="../tronco/index.html" data-gene="IX" data-title="Onde Estamos" class="helix-gene"><span class="helix-node">IX</span></a>
+      <a href="../ponte/index.html" data-gene="X" data-title="O Que Falta para o NOX" class="helix-gene"><span class="helix-node">X</span></a>
+      <a href="../origem/index.html" data-gene="O" data-title="Origem" class="helix-gene"><span class="helix-node">O</span></a>
+    </nav>
+  </header>
+
+  <main class="abrir-main">
+    <div class="abrir-crumb">
+      <a class="back-btn" href="../jardim/index.html">← Voltar ao Jardim</a>
+      <span class="abrir-badge">Passagem · Abertura do Jardim</span>
+    </div>
+
+    <section class="abrir-hero">
+      <h1>Abrir Jardim</h1>
+      <p>Enquanto estávamos dentro dos muros, o lado de fora continuou trabalhando em silêncio. Derrube os muros para ver o que foi compilado lá fora.</p>
+    </section>
+
+    <section class="stage-card" id="palco-abertura" aria-label="Cena interativa da abertura do jardim">
+      <div class="stage-viewport">
+        <canvas id="abertura-canvas"></canvas>
+
+        <div class="stage-hud-top">
+          <div class="stage-pill" id="stage-status-pill">
+            <span class="stage-dot is-walled" id="stage-dot" aria-hidden="true"></span>
+            <span id="stage-status-text">Jardim murado · elétrons em órbita lá fora</span>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="stage-btn" id="btn-pular" hidden>Pular abertura</button>
+            <button type="button" class="stage-btn" id="btn-rever" hidden>Rever abertura</button>
+          </div>
+        </div>
+
+        <div class="stage-cta-wrap" id="stage-cta-wrap">
+          <div class="stage-cta-box">
+            <button type="button" class="btn-abrir" id="btn-abrir-jardim">Abrir jardim</button>
+            <p class="cta-hint">Os muros caem, os elétrons param e a cidade inteira aparece em volta.</p>
+          </div>
+        </div>
+
+        <div class="stage-caption-bar is-hidden" id="stage-caption-bar">
+          <div class="stage-caption-text" id="stage-caption-text">Os muros começam a ceder...</div>
+          <div class="stage-progress-track" aria-hidden="true">
+            <div class="stage-progress-fill" id="stage-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chronicle-card" id="cronica-abertura">
+      <p class="chronicle-kicker" id="chronicle-kicker">Antes da abertura</p>
+      <h2 id="chronicle-title">O que já foi compilado do lado de fora</h2>
+      <div class="chronicle-body">
+        <p>Enquanto o jardim esteve cercado por muros, o lado de fora não ficou esperando. Tudo o que parecia só imaginação — o caracol subindo o galho, a ave que observa, o parasita que molda o sinal, os planetas mudos e a cidade inteira em volta — já foi compilado enquanto olhávamos para dentro.</p>
+        <p>Quando os muros caem e a poeira assenta, o céu de elétrons deixa de correr: os elétrons param no lugar e viram planetas fixos, feitos apenas de matéria, vazios e sem vida. O céu acalma até ficar igual ao céu comum da Terra, quase sem alteração, seguindo apenas manhã, tarde e noite.</p>
+      </div>
+      <div class="chronicle-next">
+        <strong>Próxima etapa — analisar tudo isso:</strong> o jardim agora está aberto no meio de uma cidade inteira. O trabalho deixou de ser imaginar atrás de um muro e passou a ser olhar com calma, medir e analisar o ecossistema completo que já existe lá fora.
+      </div>
+    </section>
+
+    <section class="elements-section" id="elementos-compilados">
+      <h2>Mapa do que apareceu lá fora</h2>
+      <p class="elements-sub">Cinco camadas visíveis assim que os muros descem ao chão.</p>
+      <div class="elements-grid">
+        <article class="el-card">
+          <div class="el-card-head">
+            <span class="el-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19h18M4 15l3-6 4 4 3-5 6 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Os muros caídos</h3>
+          </div>
+          <p>A borda de pedra que separava o jardim do resto virou poeira e passagem aberta. Não há mais parede entre quem observa e o terreno compilado.</p>
+        </article>
+        <article class="el-card">
+          <div class="el-card-head">
+            <span class="el-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="10" ry="3.2" transform="rotate(-18 12 12)"/></svg></span>
+            <h3>Planetas fixos e vazios</h3>
+          </div>
+          <p>Os elétrons que corriam lá fora pararam no alto e viraram corpos sólidos, mudos e sem vida — apenas matéria fixa no horizonte.</p>
+        </article>
+        <article class="el-card">
+          <div class="el-card-head">
+            <span class="el-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16a5 5 0 0 1 9.6-1.8A3.8 3.8 0 1 1 16.5 21H7a4 4 0 0 1-3-5z"/><circle cx="17.5" cy="6.5" r="2.5"/></svg></span>
+            <h3>Céu comum da Terra</h3>
+          </div>
+          <p>A tempestade elétrica se desfez num céu estável, com pouca alteração, acompanhando apenas o ciclo calmo de Manhã, Tarde e Noite.</p>
+        </article>
+        <article class="el-card">
+          <div class="el-card-head">
+            <span class="el-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l5-3v15M8 21V5l6-2v18M14 21v-9l7-2v11M2 21h20" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Cidades em volta</h3>
+          </div>
+          <p>Prédios, torres, janelas e quarteirões inteiros cresceram ao redor do jardim — uma malha inteira já de pé para ser estudada.</p>
+        </article>
+        <article class="el-card">
+          <div class="el-card-head">
+            <span class="el-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c2 0 3.5-1.2 4.5-2.5A6 6 0 1 1 17 17H4z"/><circle cx="13.5" cy="11.5" r="2.2"/><path d="M19 14l2-3M17.5 14l1.5-2.5" stroke-linecap="round"/></svg></span>
+            <h3>Caracol, ave e camada</h3>
+          </div>
+          <p>O ecossistema externo já traz o caracol, a ave e o circuito da <a href="../painel/#historia-extra">história extra do Painel</a>. O Texugo agora atravessa a borda para analisar.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="abrir-foot">
+      <span>Jardim do Texugo · Abrir Jardim</span>
+      <nav class="abrir-foot-links" aria-label="Continuação">
+        <a href="../jardim/index.html">← III · O Jardim</a>
+        <a href="../painel/#historia-extra">História do Caracol (Painel)</a>
+        <a href="../ressonancia/index.html">Ressonância →</a>
+      </nav>
+    </footer>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "jardim_aberto_v1";
+  var DURATION = 20.0; // seconds
+
+  var canvas = document.getElementById("abertura-canvas");
+  var ctx = canvas.getContext("2d");
+  var btnAbrir = document.getElementById("btn-abrir-jardim");
+  var btnPular = document.getElementById("btn-pular");
+  var btnRever = document.getElementById("btn-rever");
+  var ctaWrap = document.getElementById("stage-cta-wrap");
+  var captionBar = document.getElementById("stage-caption-bar");
+  var captionText = document.getElementById("stage-caption-text");
+  var progressFill = document.getElementById("stage-progress-fill");
+  var statusDot = document.getElementById("stage-dot");
+  var statusText = document.getElementById("stage-status-text");
+  var chronicleCard = document.getElementById("cronica-abertura");
+  var chronicleKicker = document.getElementById("chronicle-kicker");
+
+  var W = 900, H = 560, DPR = 1;
+  var state = "walled"; // "walled" | "playing" | "opened"
+  var seqTime = 0;
+  var ambientTime = 0;
+  var lastFrame = 0;
+  var stillMode = document.documentElement.classList.contains("txg-still");
+
+  /* Deterministic PRNG so the world compiles cleanly every time */
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOutCubic(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+  /* Scene data generated deterministically */
+  var rng = mulberry32(20270101);
+
+  // 6 major planets that condense from outer electrons
+  var PLANETS = [
+    { fx: 0.14, fy: 0.21, r: 22, col: "#b9a894", shade: "#5b4f44", ring: false, orbitR: 0.34, orbitSpd: 1.55, phase: 0.4, craters: 4 },
+    { fx: 0.29, fy: 0.13, r: 15, col: "#9aa5b4", shade: "#475160", ring: false, orbitR: 0.29, orbitSpd: -1.9, phase: 1.8, craters: 3 },
+    { fx: 0.48, fy: 0.16, r: 28, col: "#cbb696", shade: "#645643", ring: true,  orbitR: 0.38, orbitSpd: 1.35, phase: 3.1, craters: 5 },
+    { fx: 0.67, fy: 0.12, r: 17, col: "#a89d95", shade: "#504843", ring: false, orbitR: 0.31, orbitSpd: -1.65, phase: 4.5, craters: 3 },
+    { fx: 0.83, fy: 0.22, r: 24, col: "#9ca8b0", shade: "#454f58", ring: false, orbitR: 0.36, orbitSpd: 1.45, phase: 5.4, craters: 4 },
+    { fx: 0.91, fy: 0.33, r: 12, col: "#bfb2a0", shade: "#5c5349", ring: false, orbitR: 0.41, orbitSpd: -2.1, phase: 2.3, craters: 2 }
+  ];
+
+  // Fast ambient electrons in the electron sky (64 particles)
+  var ELECTRONS = [];
+  for (var ei = 0; ei < 64; ei++) {
+    ELECTRONS.push({
+      rx: 0.18 + rng() * 0.38,
+      ry: 0.10 + rng() * 0.26,
+      tilt: (rng() - 0.5) * 0.85,
+      spd: (rng() < 0.5 ? -1 : 1) * (1.2 + rng() * 2.2),
+      ph: rng() * Math.PI * 2,
+      size: 1.6 + rng() * 2.2,
+      hue: ei % 3 === 0 ? "125,225,255" : (ei % 3 === 1 ? "246,204,116" : "188,162,255"),
+      targetPlanet: ei % PLANETS.length
+    });
+  }
+
+  // Calm Earth stars (noite) and thin clouds
+  var STARS = [];
+  for (var si = 0; si < 72; si++) {
+    STARS.push({ x: rng(), y: 0.03 + rng() * 0.46, r: 0.6 + rng() * 1.15, a: 0.25 + rng() * 0.55 });
+  }
+  var CLOUDS = [
+    { x: 0.16, y: 0.20, w: 145, h: 24, spd: 0.0016 },
+    { x: 0.54, y: 0.15, w: 185, h: 28, spd: 0.0012 },
+    { x: 0.82, y: 0.26, w: 135, h: 22, spd: 0.0015 }
+  ];
+
+  // Wall blocks (left, back, right, front perimeter around the garden)
+  var WALL_BLOCKS = [];
+  for (var wi = 0; wi < 44; wi++) {
+    var side = wi < 12 ? "left" : (wi < 24 ? "right" : (wi < 34 ? "back" : "front"));
+    var idx = side === "left" ? wi : (side === "right" ? wi - 12 : (side === "back" ? wi - 24 : wi - 34));
+    WALL_BLOCKS.push({
+      side: side,
+      idx: idx,
+      delay: 0.15 + rng() * 1.45,
+      vx: (side === "left" ? -1 : (side === "right" ? 1 : (rng() - 0.5) * 1.4)) * (24 + rng() * 48),
+      vy: -(18 + rng() * 34),
+      rotSpd: (rng() - 0.5) * 4.2,
+      w: 16 + rng() * 12,
+      h: 11 + rng() * 8,
+      tone: rng()
+    });
+  }
+
+  // Dust puffs when walls fall
+  var DUST_PUFFS = [];
+  for (var di = 0; di < 58; di++) {
+    var ang = rng() * Math.PI * 2;
+    var ringX = Math.cos(ang);
+    var ringY = Math.sin(ang);
+    DUST_PUFFS.push({
+      ox: ringX * (0.15 + rng() * 0.10),
+      oy: ringY * (0.045 + rng() * 0.03),
+      delay: 0.35 + rng() * 2.1,
+      life: 3.4 + rng() * 2.6,
+      r0: 14 + rng() * 20,
+      r1: 42 + rng() * 54,
+      driftX: ringX * (28 + rng() * 52),
+      driftY: -(26 + rng() * 58),
+      warm: rng()
+    });
+  }
+
+  // City buildings on left, horizon, and right (3 depth layers)
+  var BUILDINGS = [];
+  function addCityLayer(layer, count, minH, maxH, minW, maxW, delayBase) {
+    for (var bi = 0; bi < count; bi++) {
+      var u = (bi + 0.15 + rng() * 0.7) / count;
+      // Leave the central garden corridor open in foreground layer
+      if (layer === 2 && u > 0.29 && u < 0.71) continue;
+      if (layer === 1 && u > 0.36 && u < 0.64) continue;
+      var bh = minH + rng() * (maxH - minH);
+      var bw = minW + rng() * (maxW - minW);
+      var cols = Math.max(2, Math.floor(bw / 9));
+      var rows = Math.max(3, Math.floor(bh / 13));
+      var litMask = [];
+      for (var k = 0; k < cols * rows; k++) litMask.push(rng() < 0.42 ? (0.45 + rng() * 0.55) : 0);
+      BUILDINGS.push({
+        layer: layer,
+        u: u,
+        w: bw,
+        h: bh,
+        roof: rng() < 0.25 ? "spire" : (rng() < 0.4 ? "step" : "flat"),
+        delay: delayBase + Math.abs(u - 0.5) * 1.4 + rng() * 1.2,
+        cols: cols,
+        rows: rows,
+        litMask: litMask,
+        shade: rng()
+      });
+    }
+  }
+  addCityLayer(0, 34, 48, 128, 22, 46, 13.5);
+  addCityLayer(1, 24, 72, 168, 28, 56, 14.3);
+  addCityLayer(2, 18, 96, 210, 38, 72, 15.1);
+
+  function getSkyMode() {
+    return document.documentElement.getAttribute("data-sky") || "noite";
+  }
+
+  function skyPalette(mode) {
+    if (mode === "manha") {
+      return {
+        top: [72, 134, 198], mid: [148, 196, 232], hor: [236, 224, 198],
+        ground: "#6d8868", city0: "#7a93ad", city1: "#5e768f", city2: "#475c73",
+        winCol: "rgba(255, 248, 224, 0.55)", celestial: "#fff3c4"
+      };
+    }
+    if (mode === "tarde") {
+      return {
+        top: [44, 34, 68], mid: [132, 74, 88], hor: [234, 156, 102],
+        ground: "#3b4234", city0: "#4c3948", city1: "#382838", city2: "#261b29",
+        winCol: "rgba(255, 210, 130, 0.85)", celestial: "#ffd699"
+      };
+    }
+    return {
+      top: [8, 15, 30], mid: [17, 30, 56], hor: [34, 52, 78],
+      ground: "#182824", city0: "#1c283d", city1: "#141f31", city2: "#0d1523",
+      winCol: "rgba(255, 216, 132, 0.88)", celestial: "#e9eef7"
+    };
+  }
+
+  function rgbLerp(a, b, t) {
+    return "rgb(" + Math.round(lerp(a[0], b[0], t)) + "," + Math.round(lerp(a[1], b[1], t)) + "," + Math.round(lerp(a[2], b[2], t)) + ")";
+  }
+
+  function resize() {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(300, Math.round(rect.width));
+    H = Math.max(360, Math.round(rect.height));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function updateUI() {
+    if (state === "walled") {
+      ctaWrap.classList.remove("is-hidden");
+      captionBar.classList.add("is-hidden");
+      btnPular.hidden = true;
+      btnRever.hidden = true;
+      statusDot.className = "stage-dot is-walled";
+      statusText.textContent = "Jardim murado · elétrons em órbita lá fora";
+      chronicleKicker.textContent = "Antes da abertura";
+      chronicleCard.classList.remove("is-revealed");
+    } else if (state === "playing") {
+      ctaWrap.classList.add("is-hidden");
+      captionBar.classList.remove("is-hidden");
+      btnPular.hidden = false;
+      btnRever.hidden = true;
+      statusDot.className = "stage-dot is-playing";
+      var pct = clamp((seqTime / DURATION) * 100, 0, 100);
+      progressFill.style.width = pct.toFixed(1) + "%";
+      if (seqTime < 4.5) {
+        statusText.textContent = "Etapa 1/4 · Os muros caem";
+        captionText.textContent = "Os muros racham e desabam em nuvens de poeira — a fronteira do jardim se abre.";
+      } else if (seqTime < 9.5) {
+        statusText.textContent = "Etapa 2/4 · Elétrons viram planetas vazios";
+        captionText.textContent = "Os elétrons lá fora param no lugar e se condensam em planetas fixos e vazios, feitos apenas de matéria.";
+      } else if (seqTime < 13.5) {
+        statusText.textContent = "Etapa 3/4 · O céu se acalma";
+        captionText.textContent = "O céu elétrico se fixa num céu comum da Terra, calmo e quase sem alteração.";
+      } else {
+        statusText.textContent = "Etapa 4/4 · Cidades surgem em volta";
+        captionText.textContent = "Prédios e cidades inteiras sobem ao redor do jardim. O caracol e o ecossistema externo já estavam compilados.";
+      }
+    } else {
+      ctaWrap.classList.add("is-hidden");
+      captionBar.classList.add("is-hidden");
+      btnPular.hidden = true;
+      btnRever.hidden = false;
+      statusDot.className = "stage-dot";
+      statusText.textContent = "Jardim aberto · externo compilado e pronto para análise";
+      chronicleKicker.textContent = "Jardim aberto · nova etapa";
+      chronicleCard.classList.add("is-revealed");
+    }
+  }
+
+  function startSequence() {
+    seqTime = 0;
+    state = "playing";
+    updateUI();
+  }
+
+  function finishSequence() {
+    seqTime = DURATION;
+    state = "opened";
+    try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+    updateUI();
+  }
+
+  btnAbrir.addEventListener("click", startSequence);
+  btnRever.addEventListener("click", startSequence);
+  btnPular.addEventListener("click", finishSequence);
+
+  window.addEventListener("jardim:motion", function (ev) {
+    stillMode = document.documentElement.classList.contains("txg-still") || !!(ev && ev.detail && ev.detail.still);
+  });
+
+  /* Drawing helpers */
+  function drawSky(t, amb) {
+    var pal = skyPalette(getSkyMode());
+    var skyCalm = smoothstep(9.0, 13.5, t);
+    var elecTop = [7, 10, 24], elecMid = [16, 20, 48], elecHor = [28, 36, 72];
+    var g = ctx.createLinearGradient(0, 0, 0, H * 0.68);
+    g.addColorStop(0, rgbLerp(elecTop, pal.top, skyCalm));
+    g.addColorStop(0.55, rgbLerp(elecMid, pal.mid, skyCalm));
+    g.addColorStop(1, rgbLerp(elecHor, pal.hor, skyCalm));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Calm Earth stars (noite) or gentle sun/moon
+    var mode = getSkyMode();
+    if (skyCalm > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = skyCalm;
+      if (mode === "noite") {
+        for (var i = 0; i < STARS.length; i++) {
+          var s = STARS[i];
+          ctx.fillStyle = "rgba(232,240,255," + s.a.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      // Subtle calm celestial body (sun/moon)
+      var cx = mode === "manha" ? W * 0.78 : (mode === "tarde" ? W * 0.24 : W * 0.76);
+      var cy = mode === "tarde" ? H * 0.44 : H * 0.20;
+      var cr = mode === "noite" ? 16 : 22;
+      var halo = ctx.createRadialGradient(cx, cy, cr * 0.3, cx, cy, cr * 4.2);
+      halo.addColorStop(0, pal.celestial);
+      halo.addColorStop(0.35, mode === "noite" ? "rgba(210,224,248,0.22)" : "rgba(255,226,160,0.28)");
+      halo.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = pal.celestial;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Slow, minimal Earth clouds
+      var cloudAlpha = mode === "manha" ? 0.52 : (mode === "tarde" ? 0.28 : 0.10);
+      ctx.fillStyle = mode === "tarde" ? "rgba(248,196,158," + cloudAlpha + ")" : "rgba(244,248,255," + cloudAlpha + ")";
+      for (var ci = 0; ci < CLOUDS.length; ci++) {
+        var cl = CLOUDS[ci];
+        var clx = ((cl.x + (stillMode ? 0 : amb * cl.spd)) % 1.25 - 0.12) * W;
+        var cly = cl.y * H;
+        ctx.beginPath();
+        ctx.ellipse(clx, cly, cl.w * 0.5, cl.h * 0.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(clx - cl.w * 0.24, cly + 4, cl.w * 0.32, cl.h * 0.38, 0, 0, Math.PI * 2);
+        ctx.ellipse(clx + cl.w * 0.26, cly + 3, cl.w * 0.30, cl.h * 0.36, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Restless electron sky orbital rings (fade as sky calms)
+    var elecFieldAlpha = 1 - smoothstep(8.2, 12.6, t);
+    if (elecFieldAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = elecFieldAlpha * 0.42;
+      var ecx = W * 0.5, ecy = H * 0.34;
+      for (var r = 0; r < 5; r++) {
+        ctx.save();
+        ctx.translate(ecx, ecy);
+        var rot = (r * 0.62) + (stillMode && state !== "playing" ? 0 : amb * (r % 2 === 0 ? 0.16 : -0.13) * (1 - smoothstep(4.5, 9.2, t)));
+        ctx.rotate(rot);
+        ctx.strokeStyle = r % 2 === 0 ? "rgba(116, 218, 255, 0.55)" : "rgba(190, 160, 255, 0.42)";
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, W * (0.24 + r * 0.065), H * (0.08 + r * 0.032), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawElectronsAndPlanets(t, amb) {
+    var freezeP = easeOutCubic(clamp((t - 4.5) / 4.8, 0, 1));
+    var elecFade = 1 - smoothstep(6.2, 10.6, t);
+    var cx = W * 0.5, cy = H * 0.35;
+    var motionClock = (state === "playing") ? t : (stillMode ? 0 : amb);
+
+    // Ambient zipping electrons that slow down and fade into the planets
+    if (elecFade > 0.01) {
+      ctx.save();
+      for (var i = 0; i < ELECTRONS.length; i++) {
+        var e = ELECTRONS[i];
+        var ang = e.ph + motionClock * e.spd * (1 - freezeP * 0.92);
+        var ox = Math.cos(ang) * W * e.rx;
+        var oy = Math.sin(ang) * H * e.ry;
+        var ex = cx + ox * Math.cos(e.tilt) - oy * Math.sin(e.tilt);
+        var ey = cy + ox * Math.sin(e.tilt) + oy * Math.cos(e.tilt);
+        var tp = PLANETS[e.targetPlanet];
+        var px = lerp(ex, tp.fx * W, freezeP * 0.85);
+        var py = lerp(ey, tp.fy * H, freezeP * 0.85);
+
+        ctx.fillStyle = "rgba(" + e.hue + "," + (0.85 * elecFade).toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(px, py, e.size * (1 - freezeP * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (freezeP < 0.75) {
+          var prevAng = ang - e.spd * 0.06 * (1 - freezeP);
+          var pox = Math.cos(prevAng) * W * e.rx;
+          var poy = Math.sin(prevAng) * H * e.ry;
+          var pex = cx + pox * Math.cos(e.tilt) - poy * Math.sin(e.tilt);
+          var pey = cy + pox * Math.sin(e.tilt) + poy * Math.cos(e.tilt);
+          ctx.strokeStyle = "rgba(" + e.hue + "," + (0.35 * elecFade * (1 - freezeP)).toFixed(2) + ")";
+          ctx.lineWidth = e.size * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(pex, pey);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // The 6 major outer electrons -> fixed empty matter planets
+    var planetForm = smoothstep(4.5, 9.2, t);
+    for (var pi = 0; pi < PLANETS.length; pi++) {
+      var p = PLANETS[pi];
+      var orbAng = p.phase + motionClock * p.orbitSpd * (1 - freezeP);
+      var orbX = cx + Math.cos(orbAng) * W * p.orbitR;
+      var orbY = cy + Math.sin(orbAng) * H * (p.orbitR * 0.45);
+      var x = lerp(orbX, p.fx * W, freezeP);
+      var y = lerp(orbY, p.fy * H, freezeP);
+      var scale = Math.min(1, W / 860);
+      var rad = lerp(4.2, p.r * (0.72 + 0.28 * scale), planetForm);
+
+      ctx.save();
+      // Electron glow fades as it cools into bare rock
+      if (planetForm < 0.95) {
+        var glow = ctx.createRadialGradient(x, y, rad * 0.3, x, y, rad * 3.2);
+        glow.addColorStop(0, "rgba(130,226,255," + ((1 - planetForm) * 0.85).toFixed(2) + ")");
+        glow.addColorStop(1, "rgba(130,226,255,0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y, rad * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Solid barren planet body (matter only, silent, no life)
+      if (planetForm > 0.08) {
+        ctx.globalAlpha = clamp(planetForm * 1.15, 0, 1);
+        var sg = ctx.createRadialGradient(x - rad * 0.35, y - rad * 0.35, rad * 0.12, x, y, rad);
+        sg.addColorStop(0, p.col);
+        sg.addColorStop(0.72, p.shade);
+        sg.addColorStop(1, "#1e2026");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle craters on barren rock
+        ctx.fillStyle = "rgba(20, 22, 28, 0.26)";
+        for (var k = 0; k < p.craters; k++) {
+          var ca = k * 1.7 + pi;
+          var crx = x + Math.cos(ca) * rad * 0.42;
+          var cry = y + Math.sin(ca) * rad * 0.38;
+          ctx.beginPath();
+          ctx.arc(crx, cry, Math.max(1.4, rad * 0.14), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Dust ring on the ringed planet
+        if (p.ring) {
+          ctx.strokeStyle = "rgba(214, 198, 170, 0.52)";
+          ctx.lineWidth = Math.max(1.5, rad * 0.11);
+          ctx.beginPath();
+          ctx.ellipse(x, y, rad * 1.72, rad * 0.42, -0.24, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = "#c8f4ff";
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawGroundAndCities(t) {
+    var pal = skyPalette(getSkyMode());
+    var horizonY = H * 0.62;
+    var groundWarm = smoothstep(9.0, 14.0, t);
+
+    // Ground plane
+    var g = ctx.createLinearGradient(0, horizonY, 0, H);
+    g.addColorStop(0, groundWarm > 0.5 ? pal.ground : "#121a26");
+    g.addColorStop(1, getSkyMode() === "manha" ? "#4e6d52" : "#0b1414");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
+
+    // Cities rising in 3 layers (13.5s -> 19.5s)
+    if (t > 13.3) {
+      var colors = [pal.city0, pal.city1, pal.city2];
+      var baseYs = [horizonY + 6, horizonY + H * 0.06, horizonY + H * 0.15];
+      for (var layer = 0; layer < 3; layer++) {
+        var baseY = baseYs[layer];
+        for (var i = 0; i < BUILDINGS.length; i++) {
+          var b = BUILDINGS[i];
+          if (b.layer !== layer) continue;
+          var rise = easeOutCubic(clamp((t - b.delay) / 2.6, 0, 1));
+          if (rise <= 0.005) continue;
+          var scaleX = W / 1000;
+          var scaleY = H / 560;
+          var bw = Math.max(14, b.w * scaleX);
+          var bh = b.h * scaleY * rise;
+          var bx = b.u * W - bw * 0.5;
+          var by = baseY - bh;
+
+          ctx.save();
+          ctx.fillStyle = colors[layer];
+          ctx.fillRect(bx, by, bw, bh + 30);
+
+          // Roof silhouette
+          if (b.roof === "spire" && rise > 0.8) {
+            ctx.fillRect(bx + bw * 0.45, by - 14 * scaleY, Math.max(2, bw * 0.1), 14 * scaleY);
+          } else if (b.roof === "step" && rise > 0.65) {
+            ctx.fillRect(bx + bw * 0.16, by - 8 * scaleY, bw * 0.68, 8 * scaleY);
+          }
+
+          // Subtle side highlight
+          ctx.fillStyle = "rgba(255,255,255,0.06)";
+          ctx.fillRect(bx, by, Math.max(2, bw * 0.14), bh);
+
+          // Lit windows
+          if (rise > 0.35 && layer >= 1) {
+            var padX = 4, padY = 6;
+            var cellW = (bw - padX * 2) / b.cols;
+            var cellH = (b.h * scaleY - padY * 2) / b.rows;
+            ctx.fillStyle = pal.winCol;
+            for (var r = 0; r < b.rows; r++) {
+              var wy = by + padY + r * cellH;
+              if (wy + 4 > baseY) break;
+              for (var c = 0; c < b.cols; c++) {
+                var lit = b.litMask[r * b.cols + c];
+                if (!lit) continue;
+                ctx.globalAlpha = lit * clamp((rise - 0.35) / 0.5, 0, 1);
+                ctx.fillRect(bx + padX + c * cellW, wy, Math.max(2, cellW * 0.52), Math.max(2.5, cellH * 0.45));
+              }
+            }
+          }
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  function drawGarden(t, amb) {
+    var cx = W * 0.5;
+    var cy = H * 0.78;
+    var rx = Math.min(W * 0.28, 250);
+    var ry = Math.min(H * 0.14, 78);
+
+    ctx.save();
+    // Lush garden meadow ellipse
+    var mg = ctx.createRadialGradient(cx, cy - ry * 0.15, rx * 0.12, cx, cy, rx * 1.15);
+    mg.addColorStop(0, "#4ea86d");
+    mg.addColorStop(0.65, "#2d6f49");
+    mg.addColorStop(1, "#1c4932");
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Winding stream inside garden
+    ctx.strokeStyle = "rgba(116, 208, 232, 0.65)";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 0.55, cy + ry * 0.15);
+    ctx.quadraticCurveTo(cx - rx * 0.1, cy - ry * 0.25, cx + rx * 0.18, cy + ry * 0.08);
+    ctx.quadraticCurveTo(cx + rx * 0.4, cy + ry * 0.35, cx + rx * 0.62, cy - ry * 0.05);
+    ctx.stroke();
+
+    // Garden trees
+    var trees = [
+      { dx: -0.48, dy: -0.25, s: 1.0 },
+      { dx: -0.22, dy: -0.42, s: 1.25 },
+      { dx:  0.26, dy: -0.38, s: 1.18 },
+      { dx:  0.52, dy: -0.18, s: 0.92 }
+    ];
+    for (var i = 0; i < trees.length; i++) {
+      var tr = trees[i];
+      var tx = cx + tr.dx * rx;
+      var ty = cy + tr.dy * ry;
+      var ts = tr.s * Math.min(1, W / 780);
+      ctx.fillStyle = "#5a402c";
+      ctx.fillRect(tx - 3 * ts, ty - 14 * ts, 6 * ts, 18 * ts);
+      ctx.fillStyle = i % 2 === 0 ? "#3f945c" : "#56ab6a";
+      ctx.beginPath();
+      ctx.arc(tx, ty - 22 * ts, 16 * ts, 0, Math.PI * 2);
+      ctx.arc(tx - 10 * ts, ty - 16 * ts, 11 * ts, 0, Math.PI * 2);
+      ctx.arc(tx + 10 * ts, ty - 16 * ts, 11 * ts, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Texugo silhouette inside garden, stepping outward once walls fall
+    var stepOut = easeInOutCubic(clamp((t - 15.0) / 4.2, 0, 1));
+    var bx = lerp(cx - rx * 0.08, cx + rx * 0.32, stepOut);
+    var by = lerp(cy + ry * 0.05, cy + ry * 0.42, stepOut);
+    ctx.fillStyle = "#20242c";
+    ctx.beginPath();
+    ctx.ellipse(bx, by, 10, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Badger head & white stripe
+    ctx.beginPath();
+    ctx.arc(bx + 9, by - 2.5, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#f2eee6";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(bx + 6, by - 6.5);
+    ctx.lineTo(bx + 13.5, by - 1.5);
+    ctx.stroke();
+
+    // Compiled snail & bird appearing at the open garden border
+    var ecoReveal = smoothstep(15.2, 18.8, t);
+    if (ecoReveal > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = ecoReveal;
+      // Luminous snail on a stem at left-front border
+      var sx = cx - rx * 0.72, sy = cy + ry * 0.42;
+      ctx.strokeStyle = "#6bc487";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy + 14);
+      ctx.quadraticCurveTo(sx - 3, sy, sx + 4, sy - 8);
+      ctx.stroke();
+      // Snail shell spiral
+      ctx.fillStyle = "#e8be68";
+      ctx.beginPath();
+      ctx.arc(sx + 1, sy - 6, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#5c3d12";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(sx + 1, sy - 6, 2.7, 0, Math.PI * 1.6);
+      ctx.stroke();
+
+      // Gliding bird across the city-garden horizon
+      var bClock = stillMode ? 0 : amb;
+      var birdX = cx + Math.sin(bClock * 0.42) * rx * 0.85;
+      var birdY = H * 0.47 + Math.cos(bClock * 0.85) * 9;
+      var flap = Math.sin(bClock * 4.5) * 4;
+      ctx.strokeStyle = getSkyMode() === "manha" ? "#26384a" : "#e8dfce";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(birdX - 10, birdY + flap);
+      ctx.quadraticCurveTo(birdX - 4, birdY - 5, birdX, birdY);
+      ctx.quadraticCurveTo(birdX + 4, birdY - 5, birdX + 10, birdY + flap);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWallsAndDust(t) {
+    var cx = W * 0.5;
+    var cy = H * 0.78;
+    var rx = Math.min(W * 0.30, 266);
+    var ry = Math.min(H * 0.16, 88);
+
+    // Wall blocks: standing at t=0, cracking & toppling 0..4.2s, rubble afterwards
+    for (var i = 0; i < WALL_BLOCKS.length; i++) {
+      var b = WALL_BLOCKS[i];
+      var x0, y0;
+      if (b.side === "left") {
+        var u = b.idx / 11;
+        x0 = cx - rx * (0.98 - u * 0.12);
+        y0 = cy - ry * 0.55 + u * ry * 1.1;
+      } else if (b.side === "right") {
+        var u2 = b.idx / 11;
+        x0 = cx + rx * (0.98 - u2 * 0.12);
+        y0 = cy - ry * 0.55 + u2 * ry * 1.1;
+      } else if (b.side === "back") {
+        var u3 = (b.idx + 0.5) / 10;
+        x0 = cx - rx * 0.85 + u3 * rx * 1.7;
+        y0 = cy - ry * 0.82;
+      } else {
+        var u4 = (b.idx + 0.5) / 10;
+        x0 = cx - rx * 0.82 + u4 * rx * 1.64;
+        y0 = cy + ry * 0.76;
+      }
+
+      var fallT = Math.max(0, t - b.delay);
+      var falling = clamp(fallT / 2.2, 0, 1);
+      var x = x0 + b.vx * falling;
+      var drop = b.vy * falling + 92 * falling * falling;
+      var y = y0 + Math.min(drop, 28);
+      var rot = b.rotSpd * falling;
+      var alpha = 1 - smoothstep(3.8, 7.0, t) * 0.78;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = b.tone > 0.5 ? "#9e8e79" : "#7e705e";
+      ctx.strokeStyle = "rgba(40, 32, 24, 0.55)";
+      ctx.lineWidth = 1;
+      var bh = b.h * (1 - smoothstep(1.5, 4.5, t) * 0.35);
+      ctx.fillRect(-b.w * 0.5, -bh * 0.5, b.w, bh);
+      ctx.strokeRect(-b.w * 0.5, -bh * 0.5, b.w, bh);
+
+      // Crack flash right as block breaks loose
+      if (t > 0.05 && fallT < 0.35) {
+        ctx.strokeStyle = "rgba(255, 224, 150, 0.85)";
+        ctx.beginPath();
+        ctx.moveTo(-b.w * 0.3, -bh * 0.4);
+        ctx.lineTo(b.w * 0.25, bh * 0.4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Billowing dust clouds (0.35s -> 7.8s)
+    if (t > 0.3 && t < 8.5) {
+      ctx.save();
+      for (var d = 0; d < DUST_PUFFS.length; d++) {
+        var p = DUST_PUFFS[d];
+        var dt = t - p.delay;
+        if (dt <= 0 || dt >= p.life) continue;
+        var u = dt / p.life;
+        var ease = easeOutCubic(u);
+        var px = cx + p.ox * W + p.driftX * ease;
+        var py = cy + p.oy * H + p.driftY * ease + u * u * 18;
+        var pr = lerp(p.r0, p.r1, ease);
+        var a = Math.sin(u * Math.PI) * 0.36;
+        var dg = ctx.createRadialGradient(px, py, pr * 0.1, px, py, pr);
+        var c = p.warm > 0.5 ? "214, 192, 158" : "186, 170, 146";
+        dg.addColorStop(0, "rgba(" + c + "," + a.toFixed(3) + ")");
+        dg.addColorStop(1, "rgba(" + c + ",0)");
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function render(now) {
+    if (!lastFrame) lastFrame = now;
+    var dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    ambientTime += dt;
+
+    if (state === "playing") {
+      seqTime += dt;
+      if (seqTime >= DURATION) {
+        finishSequence();
+      } else {
+        updateUI();
+      }
+    }
+
+    var t = (state === "walled") ? 0 : (state === "opened" ? DURATION : seqTime);
+
+    ctx.save();
+    // Gentle camera tremor while walls collapse (0.1s..2.6s)
+    if (state === "playing" && t > 0.1 && t < 2.8) {
+      var shake = (1 - (t - 0.1) / 2.7) * 3.2;
+      ctx.translate((Math.sin(t * 47) * shake), (Math.cos(t * 53) * shake));
+    }
+
+    drawSky(t, ambientTime);
+    drawElectronsAndPlanets(t, ambientTime);
+    drawGroundAndCities(t);
+    drawGarden(t, ambientTime);
+    drawWallsAndDust(t);
+    ctx.restore();
+
+    requestAnimationFrame(render);
+  }
+
+  /* Restore saved opened state if visitor already opened the garden */
+  var alreadyOpened = false;
+  try { alreadyOpened = localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) {}
+  if (alreadyOpened) {
+    state = "opened";
+    seqTime = DURATION;
+  }
+
+  resize();
+  updateUI();
+  window.addEventListener("resize", resize, { passive: true });
+  requestAnimationFrame(render);
+})();
+</script>
+<script src="../assets/js/jardim-ecosistema.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-musica.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-shell.js?v=abrir1" defer></script>
+<script src="../assets/js/jardim-leitura.js?v=viva2" defer></script>
+</body>
+</html>

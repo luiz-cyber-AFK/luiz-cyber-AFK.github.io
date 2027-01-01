@@ -14,7 +14,7 @@
   var root = document.documentElement;
   if (EMBEDDED) root.classList.add("jardim-embedded");
 
-  var CHAPTER_DIRS = ["", "casulo", "jardim", "custodia", "mielina", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "ressonancia/placa"];
+  var CHAPTER_DIRS = ["", "casulo", "jardim", "custodia", "mielina", "fidelitas", "tempestade", "ancora", "tronco", "ponte", "origem", "painel", "ressonancia", "ressonancia/placa", "abrir"];
 
   function siteRoot() {
     var sc = document.querySelector('script[src*="jardim-shell.js"]');
@@ -279,15 +279,16 @@
     var right = header.querySelector(".jc-right");
     if (!right) return;
     var sky = header.querySelector(".sky-switch");
+    var abrir = header.querySelector(".abrir-util-link");
     var res = header.querySelector(".ressonancia-util-link");
-    var painel = header.querySelector(".painel-util-link:not(.ressonancia-util-link)");
+    var painel = header.querySelector(".painel-util-link:not(.ressonancia-util-link):not(.abrir-util-link)");
     var music = right.querySelector(".jc-music");
     var lang = right.querySelector("nav.lang");
     [sky, music, res, painel].forEach(function (el) {
       if (el && el.parentNode !== right || (el && el !== right.lastElementChild)) { /* reorder below */ }
     });
     var trackSelector = right.querySelector(".jdm-track-select-wrap");
-    var order = [lang, sky, music, trackSelector, res, painel];
+    var order = [lang, sky, music, trackSelector, abrir, res, painel];
     order.forEach(function (el) { if (el) right.appendChild(el); });
     // any legacy nodes that were inside wrappers and got moved? nothing else.
     Array.prototype.forEach.call(header.querySelectorAll(".bar-l, .bar-r, .top-actions, .bar-actions, .sound"), function (w) {

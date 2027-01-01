@@ -348,6 +348,23 @@
     end: "Você percorreu toda a Placa. Que tal testar uma combinação nova de 5 símbolos?"
   };
 
+  P.abrir = {
+    label: "Abrir Jardim · O Externo Compilado",
+    welcome: "Quando os muros caem, descobrimos que o lado de fora já foi compilado enquanto estávamos no jardim: planetas vazios, céu calmo, cidades e o caracol.",
+    selectors: [
+      ["#palco-abertura", "Cena da Abertura", "Clique em Abrir jardim para derrubar os muros, ver os elétrons pararem em planetas vazios e a cidade subir em volta."],
+      ["#cronica-abertura", "O Externo Compilado", "O resumo do que aconteceu lá fora enquanto olhávamos para dentro — e qual é a próxima etapa."],
+      ["#elementos-compilados", "Mapa do que Apareceu", "As cinco camadas que ficaram visíveis: muros caídos, planetas mudos, céu da Terra, cidades e o circuito do caracol."]
+    ],
+    ask: [
+      { q: "Por que os elétrons viram planetas vazios?", a: "Fora dos muros eles corriam como campo solto; quando o externo é compilado, param no lugar e viram matéria fixa, sem vida e sem ruído." },
+      { q: "Por que o caracol já estava lá fora?", a: "Porque tudo o que parecia só imaginação enquanto estávamos murados já havia sido compilado no ecossistema externo." },
+      { q: "Qual é a próxima etapa agora?", a: "Sair de trás do muro e analisar com calma tudo o que já está de pé em volta do jardim." }
+    ],
+    pets: ["Os muros caíram — agora dá para ver a cidade inteira.", "Pode rever a abertura quantas vezes quiser."],
+    end: "O jardim está aberto. Agora a etapa é analisar tudo o que foi compilado lá fora."
+  };
+
   /* English pages */
   P["en-home"] = {
     label: "I · The Water Between Us",
